@@ -2,7 +2,9 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useLocale } from "../i18n";
 import { Icons } from "./Icons";
-import { SectionHeader } from "./Cards";
+import { SectionHeader, WallStyleCard } from "./Cards";
+import WallDetailView from "./WallDetailView";
+import DetailOverlay from "./DetailOverlay";
 import { setSocialMeta } from "../services/seo";
 import { CITY_ZH, COUNTRY_ZH, SECTION_ZH, VENUE_ZH, glossSourceLabel } from "./festivalGlossary.js";
 import SiteFooter from "./SiteFooter";
@@ -553,10 +555,13 @@ function FestivalCard({ card, locale, onOpen }) {
 
 function TodayView({ locale, onOpen }) {
   const { data, loading, error, retry } = useJsonData("/api/festivals.json");
+  const { data: moviesData } = useJsonData("/api/movies.json");
+  const [detailItem, setDetailItem] = useState(null);
   if (loading) return <LoadingSpinner locale={locale} />;
   if (error) return <DataError locale={locale} onRetry={retry} />;
   if (!data) return <Empty locale={locale} />;
 
+  const zh = locale === "zh";
   const stats = data.stats || {};
   const cards = data.festivals || [];
   const live = cards.filter((c) => c.lifecycle === "LIVE" || (c.startDate <= data.today && c.endDate >= data.today));
@@ -564,32 +569,76 @@ function TodayView({ locale, onOpen }) {
   const pending = cards.filter((c) => c.statusDetail?.schedule === "PENDING" && c.startDate > data.today);
   const ended = cards.filter((c) => c.endDate < data.today).sort((a, b) => b.endDate.localeCompare(a.endDate));
 
+  // ── 精选单元：从已解析的 movies.json.festival 桶中，优先取「正在举行的电影节」
+  // 的精选单元影片；今日无 live 电影节时回退到全集。按「天」偏移轮换，尽量每天不同。 ──
+  const festFilms = moviesData?.festival || [];
+  const liveIds = new Set(live.map((c) => c.festivalId).filter(Boolean));
+  let pool = festFilms.filter((m) => liveIds.has(m.festival));
+  if (pool.length < 6) pool = festFilms;
+  const dayIdx = Math.floor(Date.now() / 86400000);
+  const picks = [];
+  if (pool.length) {
+    const start = (dayIdx * 7) % pool.length;
+    for (let i = 0; i < Math.min(6, pool.length); i++) picks.push(pool[(start + i) % pool.length]);
+  }
+
+  // ── 每日摘要：格式完全对齐 Intelligence 总览的「每日摘要」，内容取自电影节数据 ──
+  const liveNames = live.map((c) => fname(c.name, locale));
+  const screenings = stats.screeningsToday ?? live.reduce((n, c) => n + (c.today?.screenings || 0), 0);
+  const events = stats.eventsToday ?? live.reduce((n, c) => n + (c.today?.events || 0), 0);
+  const headline = live.length
+    ? (zh ? `今日 ${live.length} 个电影节正在举行` : `${live.length} FESTIVAL${live.length > 1 ? "S" : ""} LIVE TODAY`)
+    : (zh ? "电影节速览 · 精选单元" : "FESTIVAL SPOTLIGHT · CURATED SELECTION");
+  const firstTitle = (picks[0]?.title || "").trim();
+  const hasActivity = screenings > 0 || events > 0;
+  const activityZh = hasActivity ? `今日共 ${screenings} 场放映、${events} 项活动` : "今日排片尚未公布";
+  const activityEn = hasActivity ? `${screenings} screenings and ${events} events today` : "today's schedule is not published yet";
+  const summary = live.length
+    ? (zh
+        ? `${liveNames.slice(0, 2).join("、")}${liveNames.length > 2 ? " 等" : ""} 共 ${live.length} 个电影节正在进行，${activityZh}。${firstTitle ? `精选《${firstTitle}》等 ${picks.length} 部影片正在展映。` : ""}`
+        : `${liveNames.slice(0, 2).join(" / ")}${liveNames.length > 2 ? " and more" : ""} are underway — ${activityEn}.${firstTitle ? ` Featuring ${picks.length} curated films including “${firstTitle}”.` : ""}`)
+    : (zh
+        ? `当前没有正在举行的电影节；这是跨届精选的 ${picks.length} 部重点影片，每日轮换。`
+        : `No festival is running today — ${picks.length} standout films from across editions, rotated daily.`);
+  const trends = (live.length ? liveNames : picks.map((p) => (p.title || "").trim())).filter(Boolean).slice(0, 6);
+
   return (
     <div className="space-y-6">
-      <div className="border-4 border-black bg-black max-sm:p-0 sm:p-3" style={{ boxShadow: "6px 6px 0 0 #ff00ff" }}>
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-sm sm:text-lg font-black pixel-font text-white uppercase">
-            {locale === "zh" ? `今天 · ${fmtDate(data.today, locale)}` : `TODAY · ${fmtDate(data.today, locale)}`}
-          </h2>
-          <span className="text-[9px] pixel-font text-gray-500">
-            {locale === "zh" ? `数据更新：${timeAgo(data.updated, locale)}` : `Updated ${timeAgo(data.updated, locale)}`}
-          </span>
+      {/* 每日摘要 —— 格式完全对齐 Intelligence 总览的「每日摘要」 */}
+      <section>
+        <SectionHeader label={locale === "zh" ? "☎ 每日摘要" : "☎ Daily Digest"} color="#ff00ff" />
+        <div className="bg-black border-4 border-[#ffff00] p-5 shadow-[6px_6px_0_0_rgba(0,255,255,0.3)]">
+          <h3 className="text-base font-black text-[#ffff00] mb-2">{headline}</h3>
+          <p className="text-sm text-gray-200 leading-relaxed">{summary}</p>
+          {trends.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {trends.map((tr, i) => (
+                <span key={i} className="text-[10px] px-2 py-0.5 bg-[#ff00ff] text-black font-black">#{tr}</span>
+              ))}
+            </div>
+          )}
+          <p className="text-[10px] text-gray-500 mt-2 pixel-font">
+            {locale === "zh" ? "数据更新于 " : "Data updated "}{(data.updated || data.today || "").slice(0, 10)}
+          </p>
+          {contentText(data.scopeNote, locale) ? (
+            <p className="text-[9px] text-gray-500 mt-2 leading-relaxed">ⓘ {contentText(data.scopeNote, locale)}</p>
+          ) : null}
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
-          <Tile label={locale === "zh" ? "正在举行" : "FESTIVALS TODAY"} value={stats.liveToday ?? live.length} color="#ff00ff" />
-          <Tile label={locale === "zh" ? "今日场次" : "SCREENINGS TODAY"} value={stats.screeningsToday ?? 0} color="#00ffff" />
-          <Tile label={locale === "zh" ? "即将到来" : "UPCOMING"} value={stats.upcoming ?? upcoming.length} color="#ffff00" />
-          <Tile label={locale === "zh" ? "已结束" : "ENDED"} value={ended.length} color="#9ca3af" />
-        </div>
-        <p className="text-[9px] pixel-font text-gray-400 mt-2">
-          {locale === "zh"
-            ? `共收录 ${cards.length} 届 · 举行中 ${live.length} · 即将到来 ${upcoming.length} · 已结束 ${ended.length}`
-            : `${cards.length} TRACKED · ${live.length} LIVE · ${upcoming.length} UPCOMING · ${ended.length} ENDED`}
-        </p>
-        {contentText(data.scopeNote, locale) ? (
-          <p className="text-[9px] text-gray-500 mt-3 leading-relaxed">ⓘ {contentText(data.scopeNote, locale)}</p>
-        ) : null}
-      </div>
+      </section>
+
+      {/* 精选单元 —— 格式完全对齐 Intelligence「编辑精选」；6 部每日轮换 */}
+      {picks.length > 0 && (
+        <section>
+          <SectionHeader label={locale === "zh" ? "★ 精选单元" : "★ Curated Selection"} count={picks.length} color="#ff00ff" />
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 max-sm:gap-2">
+            {picks.map((p, i) => (
+              <WallStyleCard key={`fp-${p.tmdbId}-${i}`} item={p} locale={locale}
+                subBadge={locale === "zh" ? "电影" : "MOVIE"} subBadgeColor="#ff00ff"
+                onClick={(item) => setDetailItem(item)} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {live.length ? (
         <section>
@@ -669,6 +718,12 @@ function TodayView({ locale, onOpen }) {
           </div>
         </section>
       ) : null}
+
+      {detailItem && (
+        <DetailOverlay onClose={() => setDetailItem(null)}>
+          <WallDetailView item={detailItem} locale={locale} onClose={() => setDetailItem(null)} />
+        </DetailOverlay>
+      )}
     </div>
   );
 }

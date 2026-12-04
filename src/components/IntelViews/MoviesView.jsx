@@ -36,9 +36,13 @@ function MoviesView({ locale, onViewDetail }) {
   const tabs = [
     { id: "week", zh: "本周上映", en: "This Week", key: "releasedThisWeek" },
     { id: "upcoming", zh: "即将上映", en: "Upcoming", key: "upcoming" },
-    { id: "playing", zh: "热映中", en: "Now Playing", key: "nowPlaying" },
+    // nowPlaying is split by source: pipeline films stay under 正在上映 (previous
+    // logic); festival-resolved films (source:"festival") move to 电影节精选.
+    { id: "playing", zh: "正在上映", en: "Now Showing", key: "nowPlaying", filter: (m) => m.source !== "festival" },
+    { id: "festival", zh: "电影节精选", en: "Festival Picks", key: "nowPlaying", filter: (m) => m.source === "festival" },
   ];
-  const current = data?.[tabs.find(t => t.id === tab)?.key] || [];
+  const listFor = (t) => { const raw = data?.[t.key] || []; return t.filter ? raw.filter(t.filter) : raw; };
+  const current = listFor(tabs.find(t => t.id === tab) || tabs[0]);
 
   return (
     <div className="space-y-6">
@@ -49,7 +53,7 @@ function MoviesView({ locale, onViewDetail }) {
             className={`px-3 py-1.5 text-[10px] font-black pixel-font uppercase border-2 border-black transition-colors ${tab === t.id ? "bg-black text-white" : "bg-white text-black hover:bg-gray-100"}`}
           >
             {locale === "zh" ? t.zh : t.en}
-            {data?.[t.key]?.length > 0 && <span className="ml-1 opacity-60">({data[t.key].length})</span>}
+            {listFor(t).length > 0 && <span className="ml-1 opacity-60">({listFor(t).length})</span>}
           </button>
         ))}
       </div>
