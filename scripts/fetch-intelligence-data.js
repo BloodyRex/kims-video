@@ -586,6 +586,7 @@ async function main() {
     const today = beijingDate();
     const sources = [];
     let upgraded = 0;
+    let added = 0;                 // declared up here so the festival merge below can count into it
     const delta = []; // today's new additions → wall-delta.json (daily email section)
 
     // Cleanup: remove previously-collected TV shows (wall is movies-only).
@@ -652,8 +653,6 @@ async function main() {
         }
       }
     }
-
-    let added = 0;
     for (const it of sources) {
       if (!it || it.tmdbId == null) continue;
       // Wall is MOVIES ONLY — drop anything that isn't a film
