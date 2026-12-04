@@ -1793,6 +1793,57 @@ async function searchTMDBList(query, token, language) {
 
 async function fetchTMDBEnrichment(title, year, token, language) { language = language || "zh-CN"; let r = await searchTMDB(title, year, "movie", token, language); if (r.poster || r.tmdbId) return r; return searchTMDB(title, year, "tv", token, language); }
 
+// ── Festival resolve (2026-12-04) ──
+// Festival programme JSON carries no TMDB ids, so the daily pipeline resolves
+// notable festival films through this endpoint (the worker holds the TMDB
+// token). Given a festival title + optional year/director, returns the best
+// TMDB movie with zh-CN details so the pipeline can inject a first-class card
+// into both the movie wall and the Intelligence movie feed. A director surname
+// cross-check guards against resolving a same-titled film.
+async function handleFestivalResolve(request, env) {
+  const p = new URL(request.url).searchParams;
+  const title = (p.get("title") || "").replace(/[《》「」『』【】]/g, "").trim();
+  const yearRaw = (p.get("year") || "").trim();
+  const directorQ = (p.get("director") || "").trim();
+  const token = env.TMDB_API_READ_ACCESS_TOKEN;
+  if (!token || title.length < 2) return { found: false, reason: "no-token-or-title" };
+  const year = /^\d{4}$/.test(yearRaw) ? Number(yearRaw) : null;
+
+  // Resolve id: try en-US then zh-CN (festival titles are usually English).
+  let hit = null;
+  for (const lang of ["en-US", "zh-CN"]) {
+    const r = await searchTMDB(title, year, "movie", token, lang);
+    if (r && r.tmdbId) { hit = r; break; }
+  }
+  if (!hit) return { found: false };
+
+  // Director surname cross-check (loose): keep the hit but flag confidence.
+  let directorMatch = true;
+  if (directorQ && hit.director) {
+    const toks = (s) => (s || "").toLowerCase().replace(/[^a-z\u4e00-\u9fff ]/g, " ").split(/\s+/).filter(Boolean);
+    const want = toks(directorQ), got = toks(hit.director);
+    directorMatch = want.some((t) => t.length >= 3 && got.includes(t));
+  }
+
+  // Full zh-CN detail (title / overview / release / vote / genres / poster).
+  const zh = (await fetchTMDBDetails(hit.tmdbId, token, "zh-CN")) || {};
+  const hasZhTitle = /[\u4e00-\u9fff]/.test(zh.title || "");
+  return {
+    found: true,
+    tmdbId: hit.tmdbId,
+    title: hasZhTitle ? zh.title : (hit.title || zh.title || title),
+    titleEn: zh.originalTitle || hit.originalTitle || hit.title || title,
+    year: zh.year || hit.year || (year ? String(year) : ""),
+    releaseDate: zh.release_date || "",
+    poster: zh.poster || hit.poster || "",
+    rating: zh.vote_average || 0,
+    genre: Array.isArray(zh.genres) ? zh.genres : [],
+    summary: zh.overview || "",
+    director: zh.director || hit.director || "",
+    directorMatch,
+  };
+}
+
 async function translateText(text, env) {
   if (!env.DEEPSEEK_API_KEY || !text) return "";
   try {
@@ -2131,6 +2182,12 @@ export default {
       }
       // Public: AI-search recommendation ratio subset (no auth — only the ai.* knobs)
       if (path === "/intelligence/ai-config") { const cfg = await getIntelConfig(env); return Response.json({ ai: cfg.ai }, { headers: corsHeaders }); }
+
+      // Festival resolve — pipeline-only bridge (festival JSON has no TMDB ids)
+      if (path === "/intelligence/festival-resolve") {
+        try { return Response.json(await handleFestivalResolve(request, env), { headers: corsHeaders }); }
+        catch (e) { return Response.json({ found: false, error: e.message }, { status: 500, headers: corsHeaders }); }
+      }
 
       // Fallback: health check
       return Response.json({ status: "ok", worker: "intel" }, { headers: corsHeaders });

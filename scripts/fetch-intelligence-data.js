@@ -4,7 +4,7 @@
  * Calls Cloudflare Worker endpoints, saves JSON to public/api/
  */
 
-import { writeFileSync, mkdirSync, existsSync, readFileSync } from "fs";
+import { writeFileSync, mkdirSync, existsSync, readFileSync, readdirSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { INTELLIGENCE_CONFIG } from "../config/intelligence.config.js";
@@ -100,6 +100,9 @@ function filterChineseContent(data, fileName = "") {
     data[key] = val.filter(item => {
       const hasChinese = (text) => typeof text === "string" && /[\u4e00-\u9fff]/.test(text);
 
+      // Festival-resolved cards are pre-curated + zh-translated → always keep.
+      if (item.source === "festival") return true;
+
       // ── MIXED DUAL SOURCE: TVTVAZE fallback to TMDB for international shows ──
       if (item.source === 'tvmaze') {
         // TVMAZE 来源剧集：仅要求有英文标题即可（无中文名/简介）
@@ -117,6 +120,136 @@ function filterChineseContent(data, fileName = "") {
              hasChinese(item.summary || item.overview);
     });
   }
+}
+
+// ── Festival → main merge (2026-12-04) ──────────────────────────────────────
+// Festival programme JSON carries no TMDB ids nor award fields, so "notable"
+// films are picked by curated prestige sections (competition / galas / special —
+// where award contenders premiere) and resolved to TMDB through the intel
+// worker's /intelligence/festival-resolve endpoint (it holds the TMDB token).
+// Resolved films are written to festival-films.json and injected as first-class
+// zh-complete cards into BOTH the movie wall and the Intelligence movie feed —
+// the pipeline-side realization of the "award-film cnFilter/bypass" rule.
+const FESTIVAL_NOTABLE_SECTIONS = {
+  cannes: ["In Competition — Feature films", "Un Certain Regard", "Cannes Premiere", "Special Screenings"],
+  venice: ["Venezia 83 Competition", "Orizzonti", "Giornate degli Autori", "Settimana internazionale della critica"],
+  biff:   ["Competition", "Gala Presentation", "Open Cinema", "Icons"],
+  bfi:    ["Galas", "Special Presentations", "LFFAWARDS", "Debate"],
+  iffr:   ["Tiger Competition", "Big Screen Competition"],
+  idfa:   ["International Competition", "Envision Competition"],
+  hkiff:  ["Special Presentation"],
+};
+const FESTIVAL_DIR = join(__dirname, "..", "data", "festivals");
+const FESTIVAL_FILMS_PATH = join(API_DIR, "festivals", "festival-films.json");
+// Cache lives under public/api so the daily workflow's `git add public/api/`
+// persists it — re-runs then only resolve NEW titles instead of re-querying.
+const FESTIVAL_MAP_PATH = join(API_DIR, "festivals", "tmdb-map.json");
+
+// Resolve notable festival films → TMDB (via worker), cached in tmdb-map.json so
+// re-runs only resolve NEW titles. Writes festival-films.json and returns array.
+async function buildFestivalFilms() {
+  const editionsDir = join(FESTIVAL_DIR, "editions");
+  if (!existsSync(editionsDir)) return [];
+  let map = {};
+  try { map = JSON.parse(readFileSync(FESTIVAL_MAP_PATH, "utf8")); } catch {}
+  const resolveBudget = Number(process.env.FESTIVAL_RESOLVE_BUDGET) || 200;
+  const translateBudget = Number(process.env.FESTIVAL_TRANSLATE_BUDGET) || 60;
+  let resolvedNew = 0, translateNew = 0;
+  const byId = new Map(); // dedup across festivals by TMDB id
+  for (const f of readdirSync(editionsDir)) {
+    if (!f.endsWith(".json")) continue;
+    let j; try { j = JSON.parse(readFileSync(join(editionsDir, f), "utf8")); } catch { continue; }
+    const festId = j.festivalId || f.replace(/-2026\.json$/, "");
+    const sections = FESTIVAL_NOTABLE_SECTIONS[festId];
+    if (!sections) continue;
+    const year = (j.edition && (j.edition.year || j.edition.number)) || 2026;
+    for (const film of j.films || []) {
+      if (!film || !film.title || !sections.includes(film.sectionName)) continue;
+      const key = `${film.title}|${year}`.toLowerCase();
+      let entry = map[key];
+      if (!entry && resolvedNew < resolveBudget) {
+        const q = new URLSearchParams({ title: film.title, year: String(year) });
+        if (film.director) q.set("director", film.director);
+        try {
+          const r = await fetch(`${WORKER_BASE}/intelligence/festival-resolve?${q}`);
+          if (r.ok) {
+            const d = await r.json();
+            // Only trust a REAL resolve answer (has a boolean `found`). A missing
+            // endpoint returns the health fallback → don't cache, retry next run.
+            if (d && typeof d.found === "boolean") entry = d.found && d.tmdbId ? d : { notFound: true };
+          }
+        } catch {}
+        if (entry) { map[key] = entry; if (!entry.notFound) resolvedNew++; }
+      }
+      if (!entry || entry.notFound || !entry.tmdbId) continue;
+      if (byId.has(entry.tmdbId)) continue;
+      byId.set(entry.tmdbId, { ...entry, festival: festId, section: film.sectionName });
+    }
+  }
+  const films = [...byId.values()];
+  // Translate missing zh summaries — site rule is Chinese title + Chinese summary.
+  for (const m of films) {
+    if (hasChineseText(m.summary)) continue;
+    if (translateNew >= translateBudget) break;
+    try {
+      const r = await fetch(`${WORKER_BASE}/intelligence/translate-overview`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tmdbId: m.tmdbId }),
+      });
+      if (r.ok) { const c = (await r.json()).content || {}; if (c.translated) { m.summary = c.translated; translateNew++; } }
+    } catch {}
+  }
+  mkdirSync(dirname(FESTIVAL_FILMS_PATH), { recursive: true });
+  writeFileSync(FESTIVAL_MAP_PATH, JSON.stringify(map), "utf8");
+  writeFileSync(FESTIVAL_FILMS_PATH, JSON.stringify({ updated: beijingDate(), count: films.length, films }, null, 2), "utf8");
+  console.log(`OK festival-films — ${films.length} resolved (+${resolvedNew} new), ${translateNew} translated`);
+  return films;
+}
+
+// Shape a resolved festival film into an Intelligence movie card.
+function festivalToMovieCard(m) {
+  return {
+    tmdbId: m.tmdbId,
+    title: m.title || "",
+    titleEn: m.titleEn || "",
+    originalLanguage: "",
+    originCountry: [],
+    year: m.year || (m.releaseDate || "").slice(0, 4),
+    releaseDate: m.releaseDate || "",
+    poster: m.poster || "",
+    rating: m.rating || 0,
+    genre: Array.isArray(m.genre) ? m.genre : [],
+    summary: m.summary || "",
+    source: "festival",
+    festival: m.festival || "",
+    section: m.section || "",
+  };
+}
+
+// Merge resolved festival films into the static movies.json feed (Intelligence
+// page). Dated within the last 90 days → nowPlaying; future → upcoming. Dedup
+// by tmdbId against what the Worker already returned.
+function injectFestivalIntoMovies(films) {
+  if (!Array.isArray(films) || !films.length) return;
+  const moviesPath = join(API_DIR, "movies.json");
+  let data; try { data = JSON.parse(readFileSync(moviesPath, "utf8")); } catch { return; }
+  const today = beijingDate();
+  const ninetyAgo = new Date(Date.now() - 90 * 86400000).toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
+  const have = new Set();
+  for (const k of ["releasedThisWeek", "upcoming", "nowPlaying"]) for (const it of (data[k] || [])) have.add(String(it.tmdbId));
+  const addPlaying = [], addUpcoming = [];
+  for (const m of films) {
+    if (have.has(String(m.tmdbId))) continue;
+    const card = festivalToMovieCard(m);
+    if (!card.summary) continue; // needs zh summary to be a usable card
+    if (card.releaseDate && card.releaseDate > today) addUpcoming.push(card);
+    else if (!card.releaseDate || card.releaseDate >= ninetyAgo) addPlaying.push(card);
+  }
+  if (!addPlaying.length && !addUpcoming.length) return;
+  data.nowPlaying = [...(data.nowPlaying || []), ...addPlaying];
+  data.upcoming = [...(data.upcoming || []), ...addUpcoming];
+  writeFileSync(moviesPath, JSON.stringify(data, null, 2), "utf8");
+  console.log(`OK movies.json — +${addPlaying.length} festival nowPlaying, +${addUpcoming.length} upcoming`);
 }
 
 async function main() {
@@ -467,6 +600,39 @@ async function main() {
       console.log(`OK wall.json — removed ${preLen - wall.length} TV shows (movies-only rule)`);
     }
 
+    // ── Festival films FIRST (2026-12-04) so the wall card keeps source:"festival".
+    // The movies.json loop below would otherwise add the same ids without a label
+    // (they're injected into movies.json.nowPlaying for the Intelligence page).
+    try {
+      const ff = JSON.parse(readFileSync(FESTIVAL_FILMS_PATH, "utf8")).films || [];
+      let fAdded = 0;
+      for (const m of ff) {
+        if (!m || m.tmdbId == null) continue;
+        const id = String(m.tmdbId);
+        if (seen.has(id)) continue;
+        seen.add(id);
+        const entry = {
+          tmdbId: m.tmdbId,
+          mediaType: "movie",
+          title: m.title || "",
+          titleEn: m.titleEn || "",
+          year: m.year || (m.releaseDate || "").slice(0, 4),
+          releaseDate: m.releaseDate || "",
+          poster: m.poster || "",
+          rating: m.rating || 0,
+          genre: Array.isArray(m.genre) ? m.genre : [],
+          summary: m.summary || "",
+          source: "festival",
+          firstSeen: today,
+        };
+        wall.push(entry);
+        delta.push(entry);
+        added++;
+        fAdded++;
+      }
+      if (fAdded) console.log(`OK wall.json — +${fAdded} festival films`);
+    } catch {}
+
     for (const file of ["movies.json", "coming.json"]) {
       let data;
       try {
@@ -638,6 +804,12 @@ async function main() {
     if (delta.length > 0) anyChange = true;
     console.log(`OK wall-delta.json — ${delta.length} new today`);
   }
+
+  // ── Festival → main merge (2026-12-04): resolve notable festival films via the
+  // worker, inject into the movie feed (Intelligence page) + wall. Runs right
+  // before buildWall so the wall picks them up with source:"festival". ──
+  const festivalFilms = await buildFestivalFilms();
+  injectFestivalIntoMovies(festivalFilms);
 
   await buildWall();
 
