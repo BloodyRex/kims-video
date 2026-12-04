@@ -140,10 +140,13 @@ const FESTIVAL_NOTABLE_SECTIONS = {
   hkiff:  ["Special Presentation"],
 };
 const FESTIVAL_DIR = join(__dirname, "..", "data", "festivals");
-const FESTIVAL_FILMS_PATH = join(API_DIR, "festivals", "festival-films.json");
+// Kept at the api ROOT (not under festivals/) — the festival verify gate treats
+// every public/api/festivals/*.json as an edition detail file and would flag
+// these as unauthorized strays. Root files are outside that scan.
+const FESTIVAL_FILMS_PATH = join(API_DIR, "festival-films.json");
 // Cache lives under public/api so the daily workflow's `git add public/api/`
 // persists it — re-runs then only resolve NEW titles instead of re-querying.
-const FESTIVAL_MAP_PATH = join(API_DIR, "festivals", "tmdb-map.json");
+const FESTIVAL_MAP_PATH = join(API_DIR, "festival-tmdb-map.json");
 
 // Resolve notable festival films → TMDB (via worker), cached in tmdb-map.json so
 // re-runs only resolve NEW titles. Writes festival-films.json and returns array.
