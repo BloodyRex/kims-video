@@ -227,8 +227,9 @@ function festivalToMovieCard(m) {
 }
 
 // Merge resolved festival films into the static movies.json feed (Intelligence
-// page). Dated within the last 90 days → nowPlaying; future → upcoming. Dedup
-// by tmdbId against what the Worker already returned.
+// page). Recent (≤90d) → nowPlaying grid; future → upcoming; and the FULL slate
+// goes into a `festival` bucket so ALL festival films are searchable on the
+// Intelligence page (SearchView aggregates it) without mislabeling the 热映 grid.
 function injectFestivalIntoMovies(films) {
   if (!Array.isArray(films) || !films.length) return;
   const moviesPath = join(API_DIR, "movies.json");
@@ -237,19 +238,20 @@ function injectFestivalIntoMovies(films) {
   const ninetyAgo = new Date(Date.now() - 90 * 86400000).toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
   const have = new Set();
   for (const k of ["releasedThisWeek", "upcoming", "nowPlaying"]) for (const it of (data[k] || [])) have.add(String(it.tmdbId));
-  const addPlaying = [], addUpcoming = [];
+  const addPlaying = [], addUpcoming = [], festivalCards = [];
   for (const m of films) {
-    if (have.has(String(m.tmdbId))) continue;
     const card = festivalToMovieCard(m);
-    if (!card.summary) continue; // needs zh summary to be a usable card
+    if (!card.summary) continue;            // needs zh summary to be a usable card
+    festivalCards.push(card);               // full slate → searchable bucket
+    if (have.has(String(m.tmdbId))) continue;
     if (card.releaseDate && card.releaseDate > today) addUpcoming.push(card);
     else if (!card.releaseDate || card.releaseDate >= ninetyAgo) addPlaying.push(card);
   }
-  if (!addPlaying.length && !addUpcoming.length) return;
   data.nowPlaying = [...(data.nowPlaying || []), ...addPlaying];
   data.upcoming = [...(data.upcoming || []), ...addUpcoming];
+  data.festival = festivalCards;            // ignored by MoviesView, read by SearchView
   writeFileSync(moviesPath, JSON.stringify(data, null, 2), "utf8");
-  console.log(`OK movies.json — +${addPlaying.length} festival nowPlaying, +${addUpcoming.length} upcoming`);
+  console.log(`OK movies.json — +${addPlaying.length} festival nowPlaying, +${addUpcoming.length} upcoming, ${festivalCards.length} festival searchable`);
 }
 
 async function main() {
