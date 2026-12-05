@@ -1,6 +1,26 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "movies": [
+    {
+      "tmdbId": 1400940,
+      "title": "泥面人",
+      "titleEn": "Clayface",
+      "originalLanguage": "en",
+      "originCountry": [],
+      "year": "2026",
+      "releaseDate": "2026-10-19",
+      "poster": "https://image.tmdb.org/t/p/w500/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
+      "rating": 7.553,
+      "genre": [
+        "Horror",
+        "Thriller",
+        "Sci-Fi"
+      ],
+      "summary": "马特·哈根曾是哥谭街头一个出身平凡的少年，一路飞升为好莱坞当红巨星，却因当地黑帮头目的残暴行径惨遭毁容，星途戛然而止。马特被团队抛弃，一无所有之时，一种前沿疗法竟奇迹般帮他恢复了容貌……",
+      "summaryEn": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothi",
+      "rank": 1,
+      "trend": "new"
+    },
     {
       "tmdbId": 1003596,
       "title": "复仇者联盟5",
@@ -18,7 +38,7 @@
       ],
       "summary": "来自三个截然不同宇宙的传奇英雄们，将被推向一场生死对决，并最终直面一股前所未见、足以撼动万物存亡的终极威胁。",
       "summaryEn": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
-      "rank": 1,
+      "rank": 2,
       "trend": "new"
     },
     {
@@ -30,7 +50,7 @@
       "year": "2026",
       "releaseDate": "2026-12-02",
       "poster": "https://image.tmdb.org/t/p/w500/f3NfaHrYoLlPpMMIoI5DkPdtkhY.jpg",
-      "rating": 6.184,
+      "rating": 6.339,
       "genre": [
         "Family",
         "Comedy",
@@ -39,7 +59,25 @@
       ],
       "summary": "圣诞老人的标志性红色礼物袋遭一名心怀怨恨的精灵盗走，圣诞节岌岌可危。为了追回礼物袋，圣诞老人找来一名身处淘气名单上的窃贼，后者集结一群身怀绝技的罪犯，在精灵和驯鹿的帮助下，策划一场意想不到的劫案。",
       "summaryEn": "When Santa's iconic red bag is stolen by a rogue elf with a grudge, Christmas is suddenly at risk. With his biggest night of the year fast-approaching, Santa recruits a thief from his 'Naughty List' w",
-      "rank": 2,
+      "rank": 3,
+      "trend": "new"
+    },
+    {
+      "tmdbId": 1255833,
+      "title": "鲸口脱险",
+      "titleEn": "Whalefall",
+      "originalLanguage": "en",
+      "originCountry": [],
+      "year": "2026",
+      "releaseDate": "2026-10-14",
+      "poster": "https://image.tmdb.org/t/p/w500/yWHIxYJII7fRpbgZZVEUk7uxDZs.jpg",
+      "rating": 7.143,
+      "genre": [
+        "Thriller"
+      ],
+      "summary": "杰伊的父亲痴迷大海，却与儿子的关系日渐生疏。父亲去世后，杰伊前往加州中部海岸潜水，只为寻找父亲的遗骨，却意外被一头巨型抹香鲸吞入腹中。幽暗、狭窄、黏腻的鲸腹之内，他携带的氧气仅够维持一小时。时间的每一秒流逝，都意味着生机正被一点点吞噬，没有救援，更没有退路——50层楼深度的深海死寂，与巨兽体内的压迫交织成一张密不透风的死亡罗网，杰伊必须在这前所未有的绝境之中，与时间赛跑、与恐惧对抗，为自己杀出一条",
+      "summaryEn": "Following the death of his father, Jay Gardiner goes diving off the central Coast of California in search of his remains, but is swallowed by a massive sperm whale. While trapped inside its belly with",
+      "rank": 4,
       "trend": "new"
     },
     {
@@ -58,64 +96,7 @@
       ],
       "summary": "保罗·厄崔迪夺取帝国统治权近二十年后，成为冷酷的皇帝。面对旧盟友回归、新威胁浮现与暗中背叛，保罗深陷一场阴谋，并必须直面权力的代价与所爱之人的命运。",
       "summaryEn": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, an",
-      "rank": 3,
-      "trend": "new"
-    },
-    {
-      "tmdbId": 1255833,
-      "title": "鲸口脱险",
-      "titleEn": "Whalefall",
-      "originalLanguage": "en",
-      "originCountry": [],
-      "year": "2026",
-      "releaseDate": "2026-10-14",
-      "poster": "https://image.tmdb.org/t/p/w500/yWHIxYJII7fRpbgZZVEUk7uxDZs.jpg",
-      "rating": 7.1,
-      "genre": [
-        "Thriller"
-      ],
-      "summary": "杰伊的父亲痴迷大海，却与儿子的关系日渐生疏。父亲去世后，杰伊前往加州中部海岸潜水，只为寻找父亲的遗骨，却意外被一头巨型抹香鲸吞入腹中。幽暗、狭窄、黏腻的鲸腹之内，他携带的氧气仅够维持一小时。时间的每一秒流逝，都意味着生机正被一点点吞噬，没有救援，更没有退路——50层楼深度的深海死寂，与巨兽体内的压迫交织成一张密不透风的死亡罗网，杰伊必须在这前所未有的绝境之中，与时间赛跑、与恐惧对抗，为自己杀出一条",
-      "summaryEn": "Following the death of his father, Jay Gardiner goes diving off the central Coast of California in search of his remains, but is swallowed by a massive sperm whale. While trapped inside its belly with",
-      "rank": 4,
-      "trend": "new"
-    },
-    {
-      "tmdbId": 1379537,
-      "title": "画廊主",
-      "titleEn": "The Gallerist",
-      "originalLanguage": "en",
-      "originCountry": [],
-      "year": "2026",
-      "releaseDate": "2026-12-04",
-      "poster": "https://image.tmdb.org/t/p/w500/gxoL76u7JPmwbcz55zoLzN257x7.jpg",
-      "rating": 6.7,
-      "genre": [
-        "Comedy",
-        "Drama"
-      ],
-      "summary": "波琳娜经营着一家陷入困境的迈阿密画廊。为了挽救事业，她竟将一具意外死亡的尸体伪装成艺术品展出，没想到作品迅速走红，也引来了网红与警方的关注。一场荒诞的骗局就此失控。",
-      "summaryEn": "Desperate to save her career, an opportunistic gallerist passes off a corpse as art at Art Basel Miami, drawing the attention of influencers and police.",
       "rank": 5,
-      "trend": "new"
-    },
-    {
-      "tmdbId": 969681,
-      "title": "蜘蛛侠：崭新之日",
-      "titleEn": "Spider-Man: Brand New Day",
-      "originalLanguage": "en",
-      "originCountry": [],
-      "year": "2026",
-      "releaseDate": "2026-07-29",
-      "poster": "https://image.tmdb.org/t/p/w500/9zFVOpQ0QSg0pOHQdFtNj7NDamp.jpg",
-      "rating": 8.443,
-      "genre": [
-        "Sci-Fi",
-        "Action",
-        "Adventure"
-      ],
-      "summary": "《蜘蛛侠：英雄无归》事件四年后，世界已经忘记了彼得·帕克的存在。他独自生活在纽约，将全部精力投入打击犯罪，成为一名全职蜘蛛侠。然而，看着昔日好友各自开启新的生活，长期的孤独与日益沉重的责任让彼得承受着巨大的压力，他的身体也开始发生难以控制的异常变化。与此同时，一名行踪难以察觉的强大敌人正悄然威胁着纽约及他所珍视的人。面对身体的异变与不断逼近的危机，彼得不得不独自迎接新的挑战……",
-      "summaryEn": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to ",
-      "rank": 6,
       "trend": "new"
     },
     {
@@ -127,7 +108,7 @@
       "year": "2026",
       "releaseDate": "2026-07-15",
       "poster": "https://image.tmdb.org/t/p/w500/Aj0Uykxj0vhwVsyrRJka0aM3SP1.jpg",
-      "rating": 8.036,
+      "rating": 8,
       "genre": [
         "Adventure",
         "Action",
@@ -135,26 +116,45 @@
       ],
       "summary": "特洛伊战争结束后，伊萨卡国王奥德修斯踏上归途，却因触怒神明而漂泊十年。与此同时，他的妻子珀涅罗珀与儿子忒勒玛科斯在家乡被一群狂妄的求婚者围困，苦苦支撑着一个摇摇欲坠的王国......",
       "summaryEn": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, ",
+      "rank": 6,
+      "trend": "new"
+    },
+    {
+      "tmdbId": 969681,
+      "title": "蜘蛛侠：崭新之日",
+      "titleEn": "Spider-Man: Brand New Day",
+      "originalLanguage": "en",
+      "originCountry": [],
+      "year": "2026",
+      "releaseDate": "2026-07-29",
+      "poster": "https://image.tmdb.org/t/p/w500/9zFVOpQ0QSg0pOHQdFtNj7NDamp.jpg",
+      "rating": 8.441,
+      "genre": [
+        "Sci-Fi",
+        "Action",
+        "Adventure"
+      ],
+      "summary": "《蜘蛛侠：英雄无归》事件四年后，世界已经忘记了彼得·帕克的存在。他独自生活在纽约，将全部精力投入打击犯罪，成为一名全职蜘蛛侠。然而，看着昔日好友各自开启新的生活，长期的孤独与日益沉重的责任让彼得承受着巨大的压力，他的身体也开始发生难以控制的异常变化。与此同时，一名行踪难以察觉的强大敌人正悄然威胁着纽约及他所珍视的人。面对身体的异变与不断逼近的危机，彼得不得不独自迎接新的挑战……",
+      "summaryEn": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to ",
       "rank": 7,
       "trend": "new"
     },
     {
-      "tmdbId": 1400940,
-      "title": "泥面人",
-      "titleEn": "Clayface",
+      "tmdbId": 1379537,
+      "title": "画廊主",
+      "titleEn": "The Gallerist",
       "originalLanguage": "en",
       "originCountry": [],
       "year": "2026",
-      "releaseDate": "2026-10-19",
-      "poster": "https://image.tmdb.org/t/p/w500/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
-      "rating": 7.548,
+      "releaseDate": "2026-12-04",
+      "poster": "https://image.tmdb.org/t/p/w500/gxoL76u7JPmwbcz55zoLzN257x7.jpg",
+      "rating": 6.4,
       "genre": [
-        "Horror",
-        "Thriller",
-        "Sci-Fi"
+        "Comedy",
+        "Drama"
       ],
-      "summary": "马特·哈根曾是哥谭街头一个出身平凡的少年，一路飞升为好莱坞当红巨星，却因当地黑帮头目的残暴行径惨遭毁容，星途戛然而止。马特被团队抛弃，一无所有之时，一种前沿疗法竟奇迹般帮他恢复了容貌……",
-      "summaryEn": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothi",
+      "summary": "波琳娜经营着一家陷入困境的迈阿密画廊。为了挽救事业，她竟将一具意外死亡的尸体伪装成艺术品展出，没想到作品迅速走红，也引来了网红与警方的关注。一场荒诞的骗局就此失控。",
+      "summaryEn": "Desperate to save her career, an opportunistic gallerist passes off a corpse as art at Art Basel Miami, drawing the attention of influencers and police.",
       "rank": 8,
       "trend": "new"
     },
@@ -167,7 +167,7 @@
       "year": "2026",
       "releaseDate": "2026-10-13",
       "poster": "https://image.tmdb.org/t/p/w500/B7id5YjOBmyvlzIRrlhqA051EW.jpg",
-      "rating": 6.431,
+      "rating": 6.4,
       "genre": [
         "Action",
         "Fantasy"
@@ -186,7 +186,7 @@
       "year": "2026",
       "releaseDate": "2026-11-18",
       "poster": "https://image.tmdb.org/t/p/w500/r47dh8cGfgJ7yCq07oBY7bS1sKs.jpg",
-      "rating": 7.661,
+      "rating": 7.646,
       "genre": [
         "Sci-Fi",
         "Action",
@@ -201,7 +201,7 @@
   "tv": [
     {
       "tmdbId": 294607,
-      "title": "三位一体：核灭边缘",
+      "title": "核潜密令",
       "titleEn": "Trinity",
       "originalLanguage": "en",
       "originCountry": [
@@ -211,7 +211,7 @@
       "year": "2026",
       "releaseDate": "2026-12-01",
       "poster": "https://image.tmdb.org/t/p/w500/RpTtrk34ilDtu5kYKlcJACfl0k.jpg",
-      "rating": 5.863,
+      "rating": 5.796,
       "genre": [
         "Drama",
         "Crime"
@@ -225,6 +225,30 @@
       "trend": "new"
     },
     {
+      "tmdbId": 258862,
+      "title": "神之珠",
+      "titleEn": "Sacred Jewel",
+      "originalLanguage": "ko",
+      "originCountry": [
+        "KR"
+      ],
+      "year": "2026",
+      "releaseDate": "2026-12-05",
+      "poster": "https://image.tmdb.org/t/p/w500/4tFAkQYedSlLFFxwSpnzTM9FJXr.jpg",
+      "rating": 10,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "本剧以1258年的高丽王朝为背景，在与蒙古长达30年的惨烈战争中，高丽气数将尽，国家命运危在旦夕。故事围绕着传说中的护国圣物——“神之珠”观音宝珠展开。为了寻找并守护这颗关乎国家存亡的宝珠，一支护送队毅然踏入硝烟弥漫的战场；与此同时，一位高丽皇女也挺身而出，踏上了营救护送队的艰难险阻之路。在战火纷飞的绝境中，两股力量交织，谱写出一场关乎信仰与拯救的史诗壮举。",
+      "summaryEn": "In 1258, with defeat looming after nearly three decades of war against the Mongols, Goryeo's emperor orders the Sacred Jewel of Avalokitesvara retrieved. An elite Yabyeolcho unit leaves Gangdo to find",
+      "nextAirDate": "2026-12-05",
+      "season": 1,
+      "episode": 1,
+      "latestAirDate": "2026-12-05",
+      "rank": 3,
+      "trend": "new"
+    },
+    {
       "tmdbId": 259909,
       "title": "嗜血法医：杀魔复生",
       "titleEn": "Dexter: Resurrection",
@@ -235,7 +259,7 @@
       "year": "2025",
       "releaseDate": "2025-07-13",
       "poster": "https://image.tmdb.org/t/p/w500/7VEnzLC07bIlOtSxnNKrXd5vMWO.jpg",
-      "rating": 8.5,
+      "rating": 8.534,
       "genre": [
         "Crime",
         "Drama",
@@ -247,29 +271,6 @@
       "season": 2,
       "episode": 5,
       "latestAirDate": "2026-11-29",
-      "rank": 3,
-      "trend": "new"
-    },
-    {
-      "tmdbId": 288672,
-      "title": "傲慢与偏见",
-      "titleEn": "Pride and Prejudice",
-      "originalLanguage": "en",
-      "originCountry": [
-        "GB"
-      ],
-      "year": "2026",
-      "releaseDate": "2026-12-03",
-      "poster": "https://image.tmdb.org/t/p/w500/rWsONSbDfcCe0UhTWgEEzGQtFCg.jpg",
-      "rating": 6.1,
-      "genre": [
-        "Drama"
-      ],
-      "summary": "改编自简·奥斯汀的同名小说。富有的宾利先生来到庄园，贝内特家的五姐妹必须在爱情与世俗期待中抉择。简与宾利渐生好感，伊丽莎白则和傲慢的达西先生冲突不断。接连的变故，让伊丽莎白重新认清心意，读懂爱情。",
-      "summaryEn": "When wealthy bachelors arrive in their neighbourhood, the five Bennet sisters must navigate love, family, and society's expectations to secure their futures. Jane falls for the charming Mr Bingley, wh",
-      "season": 1,
-      "episode": 6,
-      "latestAirDate": "2026-12-03",
       "rank": 4,
       "trend": "new"
     },
@@ -284,7 +285,7 @@
       "year": "2026",
       "releaseDate": "2026-11-11",
       "poster": "https://image.tmdb.org/t/p/w500/nJ88PfR5ah5PAbybxMfeCvxJ5Yy.jpg",
-      "rating": 8.1,
+      "rating": 8.064,
       "genre": [
         "Mystery",
         "Drama"
@@ -295,32 +296,6 @@
       "episode": 8,
       "latestAirDate": "2026-11-11",
       "rank": 6,
-      "trend": "new"
-    },
-    {
-      "tmdbId": 157061,
-      "title": "魔鬼时刻",
-      "titleEn": "The Devil's Hour",
-      "originalLanguage": "en",
-      "originCountry": [
-        "GB"
-      ],
-      "year": "2022",
-      "releaseDate": "2022-10-28",
-      "poster": "https://image.tmdb.org/t/p/w500/uitIoKHvNcWubrRzwsYqDvlxWT8.jpg",
-      "rating": 7.234,
-      "genre": [
-        "Mystery",
-        "Crime",
-        "Drama"
-      ],
-      "summary": "露西每天都会在凌晨3点33分准时醒来。长期以来，她的生活充斥着各种不合常理的事。但一切的答案就隐藏在某个地方，直到一系列残酷谋杀案将其揭晓。",
-      "summaryEn": "Lucy wakes every night at exactly 3:33 am. Nothing in her life has made sense for a long time. But the answers are out there, somewhere, at the end of a trail of brutal murders.",
-      "nextAirDate": "2026-12-04",
-      "season": 2,
-      "episode": 5,
-      "latestAirDate": "2024-10-18",
-      "rank": 7,
       "trend": "new"
     },
     {
@@ -341,7 +316,7 @@
       "season": 3,
       "episode": 8,
       "latestAirDate": "2026-11-24",
-      "rank": 8,
+      "rank": 7,
       "trend": "new"
     },
     {
@@ -363,35 +338,59 @@
       ],
       "summary": "纽约黑手党头目德怀特·曼弗雷迪服刑25年后获释，却被组织放逐至俄克拉何马州塔尔萨。他逐步招募一群意想不到的伙伴，在这座陌生城市建立自己的犯罪帝国。",
       "summaryEn": "New York mafia capo Dwight \"The General\" Manfredi is released from prison after 25 years and exiled by his boss to set up shop in Tulsa, Oklahoma. Realizing that his mob family may not have his best i",
-      "nextAirDate": "2026-12-04",
+      "nextAirDate": "2026-12-11",
       "season": 4,
-      "episode": 7,
-      "latestAirDate": "2026-11-27",
-      "rank": 9,
+      "episode": 8,
+      "latestAirDate": "2026-12-04",
+      "rank": 8,
       "trend": "new"
     },
     {
-      "tmdbId": 130853,
-      "title": "坏猴子",
-      "titleEn": "Bad Monkey",
+      "tmdbId": 213375,
+      "title": "幻视任务",
+      "titleEn": "VisionQuest",
       "originalLanguage": "en",
       "originCountry": [
         "US"
       ],
-      "year": "2024",
-      "releaseDate": "2024-08-13",
-      "poster": "https://image.tmdb.org/t/p/w500/hE0F8gAafaNWadntvcnkWFt6SFj.jpg",
-      "rating": 7.2,
+      "year": "2026",
+      "releaseDate": "2026-10-13",
+      "poster": "https://image.tmdb.org/t/p/w500/9rWX1tRNd1wIf0XnTjd8GOUoTlH.jpg",
+      "rating": 8.174,
       "genre": [
-        "Comedy",
-        "Crime"
+        "Drama"
       ],
-      "summary": "佛罗里达州前警探安德鲁·扬西因一条被游客发现的人类断臂，意外卷入一桩谋杀案。随着调查深入，他逐渐揭开当地贪腐、贪婪与环境破坏交织的黑暗秘密。",
-      "summaryEn": "A detective turned restaurant inspector in Southern Florida is pulled into a world of greed and corruption after a tourist finds a severed arm while fishing. And yes, there's a monkey.",
-      "nextAirDate": "2026-12-08",
-      "season": 2,
-      "episode": 1,
-      "latestAirDate": "2026-12-01",
+      "summary": "重启后的幻视隐居避世，试图摆脱将他武器化的人，并通过与体内的AI人格交流寻找存在意义，其中包括恶名昭彰的奥创。然而高额悬赏打破了平静，他被迫与神秘少年托马斯·谢泼德一同逃亡，后者或许是他重生后的儿子。",
+      "summaryEn": "With a bounty on his head, Vision must confront his nature and resist Ultron's influence to survive.",
+      "season": 1,
+      "episode": 8,
+      "latestAirDate": "2026-11-10",
+      "rank": 9,
+      "trend": "new"
+    },
+    {
+      "tmdbId": 326247,
+      "title": "愚者之夜",
+      "titleEn": "Fool Night",
+      "originalLanguage": "ja",
+      "originCountry": [
+        "JP",
+        "US"
+      ],
+      "year": "2026",
+      "releaseDate": "2026-11-26",
+      "poster": "https://image.tmdb.org/t/p/w500/id15rr4VKQOrxBBBgMe7MfITzTT.jpg",
+      "rating": 8.576,
+      "genre": [
+        "Animation",
+        "Drama",
+        "Mystery"
+      ],
+      "summary": "这个未来的世界没有阳光，人类得变成植物来产生氧气。年轻男子神谷十四郎走投无路，决定变成植物，不料却挖掘出深埋的阴谋。",
+      "summaryEn": "In a sunless future where humans become plants to make oxygen, a desperate young man begins the transformation — and unearths a deep-rooted conspiracy.",
+      "season": 1,
+      "episode": 12,
+      "latestAirDate": "2026-11-26",
       "rank": 10,
       "trend": "new"
     }

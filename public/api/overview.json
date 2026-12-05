@@ -1,13 +1,31 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "degraded": [],
   "stats": {
-    "moviesReleased": 6,
+    "moviesReleased": 7,
     "tvAiringThisWeek": 20,
-    "albumsReleased": 0,
+    "albumsReleased": 25,
     "trending": 20
   },
   "editorsPicks": [
+    {
+      "tmdbId": 1078446,
+      "title": "暴力之夜2",
+      "titleEn": "Violent Night 2",
+      "originalLanguage": "en",
+      "originCountry": [],
+      "year": "2026",
+      "releaseDate": "2026-12-04",
+      "poster": "https://image.tmdb.org/t/p/w500/sjcfwR731f5dqeeIqOt60xO1Ukz.jpg",
+      "rating": 7.13,
+      "genre": [
+        "Action",
+        "Comedy"
+      ],
+      "summary": "圣诞老人再次出手，对抗侵扰银铃购物中心商户的残暴黑帮头目。然而，当他逐渐失去魔力，必须重新找回圣诞的真正意义，并与克劳斯夫人联手，守护深陷危机的购物中心。",
+      "summaryEn": "When Santa forgets the true meaning of Christmas, he finds himself in the heart of a lively mall community in desperate need of his help. Sapped of his magic, he’ll need another way to take on the goo",
+      "pickCategory": "editors"
+    },
     {
       "tmdbId": 1129104,
       "title": "弗拉维亚",
@@ -17,7 +35,7 @@
       "year": "2026",
       "releaseDate": "2026-12-04",
       "poster": "https://image.tmdb.org/t/p/w500/xwm7TGTmQcM2PkVvMxTjpYYk600.jpg",
-      "rating": 6.5,
+      "rating": 6.571,
       "genre": [
         "Adventure",
         "Mystery",
@@ -29,118 +47,180 @@
       "pickCategory": "editors"
     },
     {
-      "tmdbId": 1165369,
-      "title": "戴高乐之战：我写下你的名字",
-      "titleEn": "De Gaulle: Liberté",
-      "originalLanguage": "fr",
+      "tmdbId": 1599230,
+      "title": "埃尔西诺",
+      "titleEn": "Elsinore",
+      "originalLanguage": "en",
+      "originCountry": [],
+      "year": "2026",
+      "releaseDate": "2026-11-20",
+      "poster": "https://image.tmdb.org/t/p/w500/kohUtEueIVyDXC30MaOdi36aAwn.jpg",
+      "rating": 8,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "影片根据真实故事改编。天赋异禀的苏格兰男演员伊恩·查尔森在面对生命中巨大逆境的同时，倾尽全力在伦敦皇家国家剧院筹备并奉献出他人生中最巅峰、最具感染力的《哈姆雷特》舞台表演。",
+      "summaryEn": "The deeply emotional and inspirational true story of Ian Charleson, a gifted actor whose greatest challenge becomes his greatest triumph. Facing his own mortality with unflinching honesty, wit, and gr",
+      "pickCategory": "gem"
+    },
+    {
+      "tmdbId": 1299329,
+      "title": "目击者约瑟芬",
+      "titleEn": "Josephine",
+      "originalLanguage": "en",
       "originCountry": [],
       "year": "2026",
       "releaseDate": "2026-12-04",
-      "poster": "https://image.tmdb.org/t/p/w500/yA1qJp3E6Sef1wnqkZkt1aAWYPA.jpg",
-      "rating": 7.9,
+      "poster": "https://image.tmdb.org/t/p/w500/alBLQvssdxxhdQaghXVG6EhWRi5.jpg",
+      "rating": 8.6,
       "genre": [
         "Drama",
-        "War",
-        "History"
+        "Crime"
       ],
-      "summary": "传记片《戴高乐之战》两部曲第二部。1943年，戴高乐在伦敦面临盟军的不信任，尤其是罗斯福试图以吉罗将军取代他。在这场外交较量中，他得到让·穆兰和勒克莱尔将军的支持。",
-      "summaryEn": "While World War II is raging, General De Gaulle seeks to convince the world that the battle for France not lost. Reality seems determined to prove him wrong. Yet, little by little, resistance fighters",
-      "pickCategory": "editors"
+      "summary": "8岁的约瑟芬在公园目睹了一场残酷的意外事件，这场经历彻底改变了她的童年，恐惧与焦虑从此如影随形。父亲与母亲拼尽全力守护女儿，却束手无策。一道残酷的两难摆在全家面前：想要将施暴者绳之以法，就必须让年幼的她站上法庭 作证。",
+      "summaryEn": "After eight-year-old Josephine accidentally witnesses a brutal assault, she begins acting out violently to protect herself. This emotional trauma leads to conflicts between her parents as they search ",
+      "pickCategory": "gem"
     },
     {
-      "tmdbId": 1732479,
-      "title": "宪法第十四条修正案",
-      "titleEn": "14TH",
+      "tmdbId": 1538497,
+      "title": "魔法秘境",
+      "titleEn": "Hexed",
       "originalLanguage": "en",
       "originCountry": [],
       "year": "2026",
       "releaseDate": "2026-11-27",
-      "poster": "https://image.tmdb.org/t/p/w500/vbgSiEMUWuMQrPvlUw0p5AqteXv.jpg",
-      "rating": 8.5,
-      "genre": [
-        "Documentary",
-        "History"
-      ],
-      "summary": "这部发人深省的纪录片由奥斯卡提名导演艾娃·杜威内执导，深入探讨美国宪法第十四修正案的核心原则，并提出一个迫切的问题：谁有资格享有公民权？",
-      "summaryEn": "Revolves around the equal protection and citizenship-focused 14th amendment, which was ratified in 1868 in the turbulent era of Reconstruction and has been a contentious part of the American body poli",
-      "pickCategory": "gem"
-    },
-    {
-      "tmdbId": 1339713,
-      "title": "痴迷",
-      "titleEn": "Obsession",
-      "originalLanguage": "en",
-      "originCountry": [],
-      "year": "2026",
-      "releaseDate": "2026-07-24",
-      "poster": "https://image.tmdb.org/t/p/w500/32HbiLe4AWBqsM7WrYEYpL3oHmS.jpg",
-      "rating": 8.2,
-      "genre": [
-        "Horror",
-        "Thriller"
-      ],
-      "summary": "一个渴望爱情的浪漫主义者打破神秘的“许愿柳”，希望赢得心仪之人的芳心。当愿望如愿实现，他却发现，有些欲望背后隐藏着黑暗而可怕的代价。",
-      "summaryEn": "一个渴望爱情的浪漫主义者打破神秘的“许愿柳”，希望赢得心仪之人的芳心。当愿望如愿实现，他却发现，有些欲望背后隐藏着黑暗而可怕的代价。",
-      "pickCategory": "trending"
-    },
-    {
-      "tmdbId": 1255833,
-      "title": "鲸口脱险",
-      "titleEn": "Whalefall",
-      "originalLanguage": "en",
-      "originCountry": [],
-      "year": "2026",
-      "releaseDate": "2026-10-16",
-      "poster": "https://image.tmdb.org/t/p/w500/yWHIxYJII7fRpbgZZVEUk7uxDZs.jpg",
-      "rating": 7.1,
-      "genre": [
-        "Thriller"
-      ],
-      "summary": "杰伊的父亲痴迷大海，却与儿子的关系日渐生疏。父亲去世后，杰伊前往加州中部海岸潜水，只为寻找父亲的遗骨，却意外被一头巨型抹香鲸吞入腹中。幽暗、狭窄、黏腻的鲸腹之内，他携带的氧气仅够维持一小时。时间的每一秒流逝，都意味着生机正被一点点吞噬，没有救援，更没有退路——50层楼深度的深海死寂，与巨兽体内的压迫交织成一张密不透风的死亡罗网，杰伊必须在这前所未有的绝境之中，与时间赛跑、与恐惧对抗，为自己杀出一条",
-      "summaryEn": "Following the death of his father, Jay Gardiner goes diving off the central Coast of California in search of his remains, but is swallowed by a massive sperm whale. While trapped inside its belly with",
-      "pickCategory": "trending"
-    },
-    {
-      "tmdbId": 940009,
-      "title": "雷·古恩：黑暗星城",
-      "titleEn": "Ray Gunn",
-      "originalLanguage": "en",
-      "originCountry": [],
-      "year": "2026",
-      "releaseDate": "2026-12-04",
-      "poster": "https://image.tmdb.org/t/p/w500/ytFdjG6v1gytDfwIMPGcaDp5jJQ.jpg",
-      "rating": 8.9,
+      "poster": "https://image.tmdb.org/t/p/w500/jsAhBolI6Rn9Iva635bNf27rJc2.jpg",
+      "rating": 6.516,
       "genre": [
         "Animation",
-        "Sci-Fi",
-        "Crime",
-        "Mystery"
+        "Adventure",
+        "Fantasy",
+        "Family",
+        "Comedy"
       ],
-      "summary": "在充满复古未来主义风格的都市大都会，私家侦探雷蒙德·古恩卷入一桩离奇案件，牵涉到外星人、谋杀，以及多媒体明星维纳斯·诺娃。",
-      "summaryEn": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova.",
-      "pickCategory": "editors"
+      "summary": "一名冲动、不拘一格的少女比莉意外发现自己拥有隐藏的魔法能力，由此进入广阔的女巫王国赫克塞。她与谨慎的母亲艾丽丝联手，揭开可能改变女巫世界的家族秘密。",
+      "summaryEn": "An impulsive and unconventional teenage girl named Billie discovers secret magical abilities which, once unleashed, hurtle her into a spectacle-filled journey out of suburbia and into a vast witch rea",
+      "pickCategory": "trending"
+    },
+    {
+      "tmdbId": 1368337,
+      "title": "奥德赛",
+      "titleEn": "The Odyssey",
+      "originalLanguage": "en",
+      "originCountry": [],
+      "year": "2026",
+      "releaseDate": "2026-08-01",
+      "poster": "https://image.tmdb.org/t/p/w500/Aj0Uykxj0vhwVsyrRJka0aM3SP1.jpg",
+      "rating": 8,
+      "genre": [
+        "Adventure",
+        "Action",
+        "Fantasy"
+      ],
+      "summary": "特洛伊战争结束后，伊萨卡国王奥德修斯踏上归途，却因触怒神明而漂泊十年。与此同时，他的妻子珀涅罗珀与儿子忒勒玛科斯在家乡被一群狂妄的求婚者围困，苦苦支撑着一个摇摇欲坠的王国......",
+      "summaryEn": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, ",
+      "pickCategory": "trending"
     }
   ],
   "weeklyHotTv": [
     {
-      "tmdbId": 259909,
-      "title": "嗜血法医：杀魔复生",
-      "titleEn": "Dexter: Resurrection",
+      "tmdbId": 302987,
+      "title": "天赋",
+      "titleEn": "Gift",
+      "originalLanguage": "ko",
+      "originCountry": [
+        "KR"
+      ],
+      "year": "2026",
+      "releaseDate": "2026-12-05",
+      "poster": "https://image.tmdb.org/t/p/w500/mLt9ra3NoSgF1zEwEbsQa7m2eGa.jpg",
+      "rating": 0,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "陷入低潮的教练意外获得特殊能力，能够精准预测棒球天赋，于是他接下重任，要率领一支战绩惨淡的高中球队逆袭夺胜。",
+      "summaryEn": "When a struggling coach becomes strangely gifted at predicting baseball talent, he takes on the task of guiding a failing high school team to victory.",
+      "pickCategory": "tvhot"
+    },
+    {
+      "tmdbId": 73223,
+      "title": "黑色五叶草",
+      "titleEn": "Black Clover",
+      "originalLanguage": "ja",
+      "originCountry": [
+        "JP"
+      ],
+      "year": "2017",
+      "releaseDate": "2017-10-03",
+      "poster": "https://image.tmdb.org/t/p/w500/6BOecDN3uz2RAmn3BaCyg4Nh5A0.jpg",
+      "rating": 8.535,
+      "genre": [
+        "Animation"
+      ],
+      "summary": "两个孤儿一起长大，情同手足，却为争夺这个世界最高的魔法等级“魔法帝”的称号成为了对手。",
+      "summaryEn": "Asta and Yuno are two orphans who want the same thing: to become the Wizard King. Locked in a friendly rivalry, they work hard towards their goal. While Yuno excels at magic, Asta has a problem uncomm",
+      "pickCategory": "tvhot"
+    },
+    {
+      "tmdbId": 37854,
+      "title": "航海王",
+      "titleEn": "One Piece",
+      "originalLanguage": "ja",
+      "originCountry": [
+        "JP"
+      ],
+      "year": "1999",
+      "releaseDate": "1999-10-20",
+      "poster": "https://image.tmdb.org/t/p/w500/f9AFdxegmmWOghgw9E6ebICkstl.jpg",
+      "rating": 8.756,
+      "genre": [
+        "Comedy",
+        "Animation"
+      ],
+      "summary": "拥有财富、名声、势力，拥有整个世界的海贼王 – 哥尔·D·罗杰，他在临刑前的一句话，让人们趋之若鹜奔向大海。“想要我的财宝吗？想要的话可以全部给你，去找吧！我把所有财宝都放在那里。”于是所有男子汉航向伟大的航路追逐梦想，世界开始迎接“大海贼时代”。",
+      "summaryEn": "Years ago, the fearsome Pirate King, Gol D. Roger was executed leaving a huge pile of treasure and the famous \"One Piece\" behind. Whoever claims the \"One Piece\" will be named the new King of the Pirat",
+      "pickCategory": "tvhot"
+    },
+    {
+      "tmdbId": 326247,
+      "title": "愚者之夜",
+      "titleEn": "Fool Night",
+      "originalLanguage": "ja",
+      "originCountry": [
+        "JP",
+        "US"
+      ],
+      "year": "2026",
+      "releaseDate": "2026-11-26",
+      "poster": "https://image.tmdb.org/t/p/w500/id15rr4VKQOrxBBBgMe7MfITzTT.jpg",
+      "rating": 8.576,
+      "genre": [
+        "Animation",
+        "Drama",
+        "Mystery"
+      ],
+      "summary": "这个未来的世界没有阳光，人类得变成植物来产生氧气。年轻男子神谷十四郎走投无路，决定变成植物，不料却挖掘出深埋的阴谋。",
+      "summaryEn": "In a sunless future where humans become plants to make oxygen, a desperate young man begins the transformation — and unearths a deep-rooted conspiracy.",
+      "pickCategory": "tvhot"
+    },
+    {
+      "tmdbId": 124364,
+      "title": "梦魇绝镇",
+      "titleEn": "FROM",
       "originalLanguage": "en",
       "originCountry": [
         "US"
       ],
-      "year": "2025",
-      "releaseDate": "2025-07-13",
-      "poster": "https://image.tmdb.org/t/p/w500/7VEnzLC07bIlOtSxnNKrXd5vMWO.jpg",
-      "rating": 8.5,
+      "year": "2022",
+      "releaseDate": "2022-02-20",
+      "poster": "https://image.tmdb.org/t/p/w500/y8ZYIY6YCNZMIkqjqNFIZlo9xt8.jpg",
+      "rating": 8.486,
       "genre": [
-        "Crime",
-        "Drama",
-        "Mystery"
+        "Mystery",
+        "Drama"
       ],
-      "summary": "迈阿密血迹分析师德克斯特·摩根以连环杀手为目标，在隐藏真实身份的同时，继续遵循自己的杀戮准则，并面对儿子哈里森及过往带来的种种纠葛。",
-      "summaryEn": "Set 10 weeks after Dexter: New Blood, Dexter Morgan chases a missing Harrison to New York City, where Captain Angel Batista is hot on their trail from way down in Miami.",
+      "summary": "一群陌生人误入一座无法逃离的小镇，白天寻找出路，夜晚则必须躲避森林中出现的怪物。博伊德带领居民求生，同时调查小镇的诡异规则、失踪者与隐藏在背后的神秘力量。",
+      "summaryEn": "Unravel the mystery of a nightmarish town in middle America that traps all those who enter. As the unwilling residents fight to keep a sense of normalcy and search for a way out, they must also surviv",
       "pickCategory": "tvhot"
     },
     {
@@ -158,88 +238,6 @@
       "genre": [],
       "summary": "强大的力量锻造成型，王国辉煌崛起又陨落成尘，让人意想不到的英雄遭受考验，而强大的反派势要让整个世界蒙上黑暗。\n\n一组为人熟悉的人物和全新的角色，他们必须对抗邪恶势力在中土世界再度崛起。从迷雾山脉的最深处、林顿壮丽的森林、努曼诺尔的海岛王国到地图的最边缘，这些领土和角色将联手创造传奇，即使他们不在人世后仍流芳百世。\n\n本剧设定在托尔金的《霍比特人》和《指环王》事件前的数千年，将带领观众回到那个年代。",
       "summaryEn": "Beginning in a time of relative peace, we follow an ensemble cast of characters as they confront the re-emergence of evil to Middle-earth. From the darkest depths of the Misty Mountains, to the majest",
-      "pickCategory": "tvhot"
-    },
-    {
-      "tmdbId": 117488,
-      "title": "黄蜂",
-      "titleEn": "Yellowjackets",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "year": "2021",
-      "releaseDate": "2021-11-14",
-      "poster": "https://image.tmdb.org/t/p/w500/sCxnWfzQvJDzrkfopQfa66jW8gw.jpg",
-      "rating": 7.4,
-      "genre": [
-        "Drama",
-        "Mystery"
-      ],
-      "summary": "一支实力出众的高中女子足球队遭遇空难，坠落在偏远荒野。幸存者逐渐陷入野蛮部落的生存状态。近25年后，少数幸存者努力重建生活，却始终无法摆脱那段黑暗往事。",
-      "summaryEn": "This equal parts survival epic, psychological horror story and coming-of-age drama tells the saga of a team of wildly talented high school girls soccer players who become the (un)lucky survivors of a ",
-      "pickCategory": "tvhot"
-    },
-    {
-      "tmdbId": 130853,
-      "title": "坏猴子",
-      "titleEn": "Bad Monkey",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "year": "2024",
-      "releaseDate": "2024-08-13",
-      "poster": "https://image.tmdb.org/t/p/w500/hE0F8gAafaNWadntvcnkWFt6SFj.jpg",
-      "rating": 7.2,
-      "genre": [
-        "Comedy",
-        "Crime"
-      ],
-      "summary": "佛罗里达州前警探安德鲁·扬西因一条被游客发现的人类断臂，意外卷入一桩谋杀案。随着调查深入，他逐渐揭开当地贪腐、贪婪与环境破坏交织的黑暗秘密。",
-      "summaryEn": "A detective turned restaurant inspector in Southern Florida is pulled into a world of greed and corruption after a tourist finds a severed arm while fishing. And yes, there's a monkey.",
-      "pickCategory": "tvhot"
-    },
-    {
-      "tmdbId": 291507,
-      "title": "青春共体",
-      "titleEn": "The Body",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "year": "2026",
-      "releaseDate": "2026-11-11",
-      "poster": "https://image.tmdb.org/t/p/w500/nJ88PfR5ah5PAbybxMfeCvxJ5Yy.jpg",
-      "rating": 8.1,
-      "genre": [
-        "Mystery",
-        "Drama"
-      ],
-      "summary": "万圣夜当晚，一场入队仪式沦为人间炼狱，天主教女子舞团因而陷入叛教的罪咎、不洁的欲望与鬼魅的幻影之中。",
-      "summaryEn": "On Halloween night, an all-girls dance squad tumbles into Catholic guilt, unholy desires and ghostly visions when an initiation goes to hell.",
-      "pickCategory": "tvhot"
-    },
-    {
-      "tmdbId": 326247,
-      "title": "愚者之夜",
-      "titleEn": "Fool Night",
-      "originalLanguage": "ja",
-      "originCountry": [
-        "JP",
-        "US"
-      ],
-      "year": "2026",
-      "releaseDate": "2026-11-26",
-      "poster": "https://image.tmdb.org/t/p/w500/id15rr4VKQOrxBBBgMe7MfITzTT.jpg",
-      "rating": 8.81,
-      "genre": [
-        "Animation",
-        "Drama",
-        "Mystery"
-      ],
-      "summary": "这个未来的世界没有阳光，人类得变成植物来产生氧气。年轻男子神谷十四郎走投无路，决定变成植物，不料却挖掘出深埋的阴谋。",
-      "summaryEn": "In a sunless future where humans become plants to make oxygen, a desperate young man begins the transformation — and unearths a deep-rooted conspiracy.",
       "pickCategory": "tvhot"
     }
   ],
@@ -259,7 +257,7 @@
       ],
       "summary": "",
       "summaryEn": "Nurullah’s coffeehouse is on the verge of closing under mounting unpaid tabs. When Recep learns that one of its biggest debtors, Hulusi, was fired and denied his retirement payment, he decides to step",
-      "daysUntil": 6
+      "daysUntil": 5
     },
     {
       "tmdbId": 1170608,
@@ -277,7 +275,7 @@
       ],
       "summary": "保罗·厄崔迪夺取帝国统治权近二十年后，成为冷酷的皇帝。面对旧盟友回归、新威胁浮现与暗中背叛，保罗深陷一场阴谋，并必须直面权力的代价与所爱之人的命运。",
       "summaryEn": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, an",
-      "daysUntil": 10
+      "daysUntil": 9
     },
     {
       "tmdbId": 1003596,
@@ -296,7 +294,7 @@
       ],
       "summary": "来自三个截然不同宇宙的传奇英雄们，将被推向一场生死对决，并最终直面一股前所未见、足以撼动万物存亡的终极威胁。",
       "summaryEn": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
-      "daysUntil": 11
+      "daysUntil": 10
     },
     {
       "tmdbId": 1260649,
@@ -315,6 +313,44 @@
       ],
       "summary": "改编自克里斯·范·奥斯伯格创作的同名图画书。我们的英雄曾成功逃离危机四伏的勇敢者游戏丛林，但这一次，游戏挣脱游戏机的束缚，将混乱席卷现实世界。",
       "summaryEn": "Our heroes have escaped the ever-changing jungles of Jumanji before, but this time, the game comes home—as Jumanji breaks free of its console, unleashing its chaos into our world.",
+      "daysUntil": 17
+    },
+    {
+      "tmdbId": 1300926,
+      "title": "愤怒的小鸟3",
+      "titleEn": "The Angry Birds Movie 3",
+      "originalLanguage": "en",
+      "originCountry": [],
+      "year": "2026",
+      "releaseDate": "2026-12-23",
+      "poster": "https://image.tmdb.org/t/p/w500/99BuTG4IzbOeCDjoKuiR49LBzKF.jpg",
+      "rating": 0,
+      "genre": [
+        "Adventure",
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "summary": "不会飞的鸟儿们世世代代生活在鸟岛，过着平静的生活。脾气火爆、长着一对招牌粗眉毛的胖红，如今已经和心爱的炫舞银结为夫妻，还当上了三个孩子的爸爸！然而，养育孩子可没那么容易。面对好奇心旺盛、正值高中年纪的儿子格莱德，以及正处于青春叛逆期的女儿琼，胖红常常感到头疼不已。偏偏这时候，炫舞银决定重返职场，照顾家中年幼的小儿子奥利的重任便落在了胖红一个人身上。面对毫无经验的育儿生活，胖红不得不手忙脚乱地应对各",
+      "summaryEn": "Red faces his greatest challenge yet—surviving fatherhood… while saving the world.",
+      "daysUntil": 17
+    },
+    {
+      "tmdbId": 1421903,
+      "title": "狼人",
+      "titleEn": "Werwulf",
+      "originalLanguage": "en",
+      "originCountry": [],
+      "year": "2026",
+      "releaseDate": "2026-12-24",
+      "poster": "https://image.tmdb.org/t/p/w500/2rnCOUzwymilUMstsBOPsGCL1rR.jpg",
+      "rating": 0,
+      "genre": [
+        "Horror",
+        "Fantasy"
+      ],
+      "summary": "中世纪时期的不列颠，迷雾笼罩乡野，一只神秘生物悄然潜行。当古老的超自然威胁降临，当地村民世代相传的民间传说，化作了令人胆寒的现实。",
+      "summaryEn": "A harrowing tale of devotion, damnation and the devil within.",
       "daysUntil": 18
     }
   ],
@@ -336,7 +372,7 @@
       ],
       "summary": "《梦响年代》以 20 世纪 60 至 80 年代那个肆无忌惮又冷酷无情的韩国娱乐圈为背景，刻画了一群几乎一无所有的人如何孤注一掷，为实现功成名就的梦想而不懈追逐。",
       "summaryEn": "《梦响年代》以 20 世纪 60 至 80 年代那个肆无忌惮又冷酷无情的韩国娱乐圈为背景，刻画了一群几乎一无所有的人如何孤注一掷，为实现功成名就的梦想而不懈追逐。",
-      "daysUntil": 6
+      "daysUntil": 5
     },
     {
       "tmdbId": 283220,
@@ -355,7 +391,7 @@
       ],
       "summary": "在平行世界的日本，政府特许的问答节目《国民Quiz》已成为至高无上的权威。凡是在节目中获胜的参赛者，政府都必须实现他们的任何愿望，不论要求多么荒诞。落败者则面临罚款、强制劳动或征兵等严厉后果。",
       "summaryEn": "在平行世界的日本，政府特许的问答节目《国民Quiz》已成为至高无上的权威。凡是在节目中获胜的参赛者，政府都必须实现他们的任何愿望，不论要求多么荒诞。落败者则面临罚款、强制劳动或征兵等严厉后果。",
-      "daysUntil": 12
+      "daysUntil": 11
     },
     {
       "tmdbId": 224377,
@@ -372,7 +408,7 @@
       "genre": [],
       "summary": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。随着成长，他与朋友们共同面对接连而来的危险与挑战。",
       "summaryEn": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。随着成长，他与朋友们共同面对接连而来的危险与挑战。",
-      "daysUntil": 20
+      "daysUntil": 19
     },
     {
       "tmdbId": 248334,
@@ -392,7 +428,7 @@
       ],
       "summary": "故事讲述了日本殖民时期，画家李浩受委托为一位与世隔绝、魅力四射的女子宋贞花画像，却意外揭开了她的秘密。",
       "summaryEn": "故事讲述了日本殖民时期，画家李浩受委托为一位与世隔绝、魅力四射的女子宋贞花画像，却意外揭开了她的秘密。",
-      "daysUntil": 32
+      "daysUntil": 31
     },
     {
       "tmdbId": 248172,
@@ -411,7 +447,7 @@
       ],
       "summary": "新版剧集将围绕已经成为海滩救护队队长的霍比·布坎南（前作中男主角米奇的儿子，斯蒂芬·阿梅尔饰演）、以及他的小队成员们展开，除了追随父亲米奇的脚步，霍比还将面对自己素未谋面的女儿查莉，而查莉的心愿也是成为一名海滩救生员，与父亲霍比并肩作战，继承布坎南家族的荣耀。",
       "summaryEn": "新版剧集将围绕已经成为海滩救护队队长的霍比·布坎南（前作中男主角米奇的儿子，斯蒂芬·阿梅尔饰演）、以及他的小队成员们展开，除了追随父亲米奇的脚步，霍比还将面对自己素未谋面的女儿查莉，而查莉的心愿也是成为一名海滩救生员，与父亲霍比并肩作战，继承布坎南家族的荣耀。",
-      "daysUntil": 33
+      "daysUntil": 32
     },
     {
       "tmdbId": 215528,
@@ -430,8 +466,8 @@
       ],
       "summary": "改编自威廉·吉布森的同名科幻小说。一位声名扫地的顶级黑客凯斯与一名刀锋女刺客莫莉受雇执行一场生死攸关的劫案，目标是一个坐拥巨额财富、并誓死守护秘密的强大企业王朝。",
       "summaryEn": "改编自威廉·吉布森的同名科幻小说。一位声名扫地的顶级黑客凯斯与一名刀锋女刺客莫莉受雇执行一场生死攸关的劫案，目标是一个坐拥巨额财富、并誓死守护秘密的强大企业王朝。",
-      "daysUntil": 47
+      "daysUntil": 46
     }
   ],
-  "brief": "Today: 6 movie(s) released, 20 TV show(s) airing, 0 new album(s)."
+  "brief": "Today: 7 movie(s) released, 20 TV show(s) airing, 25 new album(s)."
 }
