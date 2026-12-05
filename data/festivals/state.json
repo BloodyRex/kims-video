@@ -1,8 +1,8 @@
 {
  "editions": {
   "biff-2026": {
-   "lastFetchedAt": "2026-12-05T10:30:44Z",
-   "lastVerifiedAt": "2026-12-05T10:30:44Z",
+   "lastFetchedAt": "2026-12-05T18:54:12Z",
+   "lastVerifiedAt": "2026-12-05T18:54:12Z",
    "lastChangedAt": "2026-11-10T11:40:04Z",
    "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
@@ -35,15 +35,15 @@
     "films": 260,
     "screenings": 261
    },
-   "failCount": 22,
+   "failCount": 23,
    "lastError": "schedule covers only 5/11 days",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-05T10:30:44Z"
+   "lastAttemptAt": "2026-12-05T18:54:12Z"
   },
   "bfi-2026": {
-   "lastFetchedAt": "2026-12-05T10:30:55Z",
-   "lastVerifiedAt": "2026-12-05T10:30:55Z",
+   "lastFetchedAt": "2026-12-05T18:54:24Z",
+   "lastVerifiedAt": "2026-12-05T18:54:24Z",
    "lastChangedAt": "2026-10-19T00:07:40Z",
    "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
@@ -62,8 +62,8 @@
    "collapsed": 0
   },
   "hkiff-cinefan-2026": {
-   "lastFetchedAt": "2026-12-05T10:30:55Z",
-   "lastVerifiedAt": "2026-12-05T10:30:55Z",
+   "lastFetchedAt": "2026-12-05T18:54:24Z",
+   "lastVerifiedAt": "2026-12-05T18:54:24Z",
    "lastChangedAt": "2026-11-30T12:11:43Z",
    "lastStatus": "SCREENING_LIVE",
    "statusDetail": {
@@ -82,9 +82,9 @@
    "collapsed": 0
   },
   "venice-2026": {
-   "lastFetchedAt": "2026-12-05T10:31:23.854Z",
-   "lastVerifiedAt": "2026-12-05T10:31:23.854Z",
-   "lastChangedAt": "2026-12-05T10:30:44Z",
+   "lastFetchedAt": "2026-12-05T18:54:43.502Z",
+   "lastVerifiedAt": "2026-12-05T18:54:43.502Z",
+   "lastChangedAt": "2026-12-05T18:54:12Z",
    "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
     "dates": "CONFIRMED",
@@ -98,7 +98,7 @@
    },
    "failCount": 0,
    "lastError": null,
-   "changesLastRun": 155,
+   "changesLastRun": 120,
    "collapsed": 0
   },
   "iffr-2026": {
@@ -116,15 +116,15 @@
     "films": 496,
     "screenings": 0
    },
-   "failCount": 27,
+   "failCount": 28,
    "lastError": "iffr feed yielded 0 films (parse warnings: feed fetch failed: HTTP 403; feed parse failed: Unexpected end of JSON input)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-05T10:30:44Z"
+   "lastAttemptAt": "2026-12-05T18:54:12Z"
   },
   "cannes-2026": {
-   "lastFetchedAt": "2026-12-05T10:31:23Z",
-   "lastVerifiedAt": "2026-12-05T10:31:23Z",
+   "lastFetchedAt": "2026-12-05T18:54:43Z",
+   "lastVerifiedAt": "2026-12-05T18:54:43Z",
    "lastChangedAt": "2026-10-11T04:47:16Z",
    "lastStatus": "PROGRAM_RELEASED",
    "statusDetail": {
@@ -143,5 +143,5 @@
    "collapsed": 0
   }
  },
- "updated": "2026-12-05T10:30:44Z"
+ "updated": "2026-12-05T18:54:12Z"
 }
