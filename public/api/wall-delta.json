@@ -1,162 +1,249 @@
 {
-  "updated": "2026-12-06",
-  "count": 10,
+  "updated": "2026-12-07",
+  "count": 15,
   "movies": [
     {
-      "tmdbId": 1591961,
+      "tmdbId": 1839745,
       "mediaType": "movie",
-      "title": "疯了！我的女友是女性主义者",
-      "titleEn": "My Crazy Feminist Girlfriend",
+      "title": "西游记之真假美猴王",
+      "titleEn": "西游记之真假美猴王",
       "year": "2026",
-      "releaseDate": "2026-12-03",
-      "poster": "https://image.tmdb.org/t/p/w500/wWDf7exT80LnYkbHNWo6nwz6OoL.jpg",
-      "rating": 6.188,
+      "releaseDate": "2026-12-05",
+      "poster": "https://image.tmdb.org/t/p/w500/oyaHMf2MuIwr6aVWIF9FLCEqDxq.jpg",
+      "rating": 5,
       "genre": [
-        "Romance",
-        "Comedy"
-      ],
-      "firstSeen": "2026-12-06"
-    },
-    {
-      "tmdbId": 1858306,
-      "mediaType": "movie",
-      "title": "蛇窝",
-      "titleEn": "蛇窝",
-      "year": "2026",
-      "releaseDate": "2026-12-02",
-      "poster": "https://image.tmdb.org/t/p/w500/xicb9V279Oqy9GLJrQSoRoVnDyI.jpg",
-      "rating": 6,
-      "genre": [
-        "Action",
-        "Thriller",
+        "Animation",
+        "Fantasy",
         "Adventure"
       ],
-      "firstSeen": "2026-12-06"
+      "firstSeen": "2026-12-07"
     },
     {
-      "tmdbId": 1300926,
+      "tmdbId": 1519780,
       "mediaType": "movie",
-      "title": "愤怒的小鸟3",
-      "titleEn": "The Angry Birds Movie 3",
+      "title": "小屁孩日记：圣诞节大暴走",
+      "titleEn": "Diary of a Wimpy Kid Christmas: The Getaway",
       "year": "2026",
-      "releaseDate": "2026-12-23",
-      "poster": "https://image.tmdb.org/t/p/w500/99BuTG4IzbOeCDjoKuiR49LBzKF.jpg",
-      "rating": 0,
+      "releaseDate": "2026-12-04",
+      "poster": "https://image.tmdb.org/t/p/w500/tnRx8Jy0gBc7mZig8ssrsT7c6H.jpg",
+      "rating": 6.944,
       "genre": [
-        "Adventure",
         "Animation",
         "Comedy",
         "Family"
       ],
-      "firstSeen": "2026-12-06"
+      "firstSeen": "2026-12-07"
     },
     {
-      "tmdbId": 1421903,
+      "tmdbId": 1402181,
       "mediaType": "movie",
-      "title": "狼人",
-      "titleEn": "Werwulf",
+      "title": "案发现场",
+      "titleEn": "Scene",
       "year": "2026",
-      "releaseDate": "2026-12-24",
-      "poster": "https://image.tmdb.org/t/p/w500/2rnCOUzwymilUMstsBOPsGCL1rR.jpg",
-      "rating": 0,
+      "releaseDate": "2026-11-05",
+      "poster": "https://image.tmdb.org/t/p/w500/kfc4w3OX8QsFm8f9MPUdmGheNl3.jpg",
+      "rating": 7.688,
       "genre": [
-        "Horror",
-        "Fantasy"
+        "Comedy",
+        "Romance",
+        "Crime",
+        "Action"
       ],
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "tmdbId": 13980,
+      "mediaType": "movie",
+      "title": "异邦人：无皇刃谭",
+      "titleEn": "ストレンヂア -無皇刃譚-",
+      "year": "2007",
+      "releaseDate": "2007-09-29",
+      "poster": "https://image.tmdb.org/t/p/w342/lMsUYZq5ITW3rAqF3tB7v74KEnH.jpg",
+      "rating": 7.601,
+      "genre": [
+        "动作",
+        "动画",
+        "历史"
+      ],
+      "source": "rec",
       "firstSeen": "2026-12-06"
     },
     {
-      "tmdbId": 160270,
+      "tmdbId": 18320,
       "mediaType": "movie",
-      "title": "情事",
-      "titleEn": "정사",
-      "year": "1998",
-      "releaseDate": "1998-10-03",
-      "poster": "https://image.tmdb.org/t/p/w342/2eN83E4gvGrxg5nxThqkgzWfZqy.jpg",
-      "rating": 6.1,
+      "title": "年轻的维多利亚",
+      "titleEn": "The Young Victoria",
+      "year": "2009",
+      "releaseDate": "2009-03-04",
+      "poster": "https://image.tmdb.org/t/p/w342/iGyuReyij3bPCtzJdSjTR8PR0pa.jpg",
+      "rating": 7.149,
       "genre": [
         "剧情",
-        "爱情"
-      ],
-      "source": "rec",
-      "firstSeen": "2026-12-05"
-    },
-    {
-      "tmdbId": 346685,
-      "mediaType": "movie",
-      "title": "火车上的女孩",
-      "titleEn": "The Girl on the Train",
-      "year": "2016",
-      "releaseDate": "2016-10-05",
-      "poster": "https://image.tmdb.org/t/p/w342/AhTO2QWG0tug7yDoh0XoaMhPt3J.jpg",
-      "rating": 6.439,
-      "genre": [
-        "犯罪",
-        "悬疑",
-        "惊悚"
-      ],
-      "source": "rec",
-      "firstSeen": "2026-12-05"
-    },
-    {
-      "tmdbId": 382892,
-      "mediaType": "movie",
-      "title": "同船爱歌",
-      "titleEn": "Théo et Hugo dans le même bateau",
-      "year": "2016",
-      "releaseDate": "2016-04-27",
-      "poster": "https://image.tmdb.org/t/p/w342/hcxPzjmNJ797OS19ohuvgrDx4Yt.jpg",
-      "rating": 6.691,
-      "genre": [
-        "剧情",
+        "历史",
         "爱情"
       ],
       "source": "rec",
       "firstSeen": "2026-12-06"
     },
     {
-      "tmdbId": 46638,
+      "tmdbId": 205,
       "mediaType": "movie",
-      "title": "Skalní v ofsajde",
-      "titleEn": "Skalní v ofsajde",
-      "year": "1961",
-      "releaseDate": "1961-03-03",
-      "poster": "https://image.tmdb.org/t/p/w342/6h8Srsdg0tm2kD23CRvc5xLAHCc.jpg",
-      "rating": 6.5,
+      "title": "卢旺达饭店",
+      "titleEn": "Hotel Rwanda",
+      "year": "2004",
+      "releaseDate": "2004-12-22",
+      "poster": "https://image.tmdb.org/t/p/w342/p3pHw85UMZPegfMZBA6dZ06yarm.jpg",
+      "rating": 7.718,
       "genre": [
+        "剧情",
+        "历史",
+        "战争"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-06"
+    },
+    {
+      "tmdbId": 29698,
+      "mediaType": "movie",
+      "title": "捕鼠者",
+      "titleEn": "Ratcatcher",
+      "year": "1999",
+      "releaseDate": "1999-11-12",
+      "poster": "https://image.tmdb.org/t/p/w342/dvrN33jql75Bd0I0i75oSJ9pXzX.jpg",
+      "rating": 7.116,
+      "genre": [
+        "剧情"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-06"
+    },
+    {
+      "tmdbId": 299117,
+      "mediaType": "movie",
+      "title": "十二公民",
+      "titleEn": "十二公民",
+      "year": "2014",
+      "releaseDate": "2014-10-19",
+      "poster": "https://image.tmdb.org/t/p/w342/8ewbDgWOEtg6Riassh0e1VDVtat.jpg",
+      "rating": 7.2,
+      "genre": [
+        "剧情",
+        "犯罪"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-06"
+    },
+    {
+      "tmdbId": 339408,
+      "mediaType": "movie",
+      "title": "一个国家的诞生",
+      "titleEn": "The Birth of a Nation",
+      "year": "2016",
+      "releaseDate": "2016-09-09",
+      "poster": "https://image.tmdb.org/t/p/w342/vlbvPL3uXem7JaVWM2mVHJLkRqW.jpg",
+      "rating": 6.551,
+      "genre": [
+        "剧情"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-06"
+    },
+    {
+      "tmdbId": 34615,
+      "mediaType": "movie",
+      "title": "哭泣的大地",
+      "titleEn": "Cry, the Beloved Country",
+      "year": "1995",
+      "releaseDate": "1995-10-27",
+      "poster": "https://image.tmdb.org/t/p/w342/96TZr6o4kuiIEryC5jkzaQoP6m5.jpg",
+      "rating": 6.845,
+      "genre": [
+        "剧情"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-06"
+    },
+    {
+      "tmdbId": 354072,
+      "mediaType": "movie",
+      "title": "我的少女时代",
+      "titleEn": "我的少女時代",
+      "year": "2015",
+      "releaseDate": "2015-08-13",
+      "poster": "https://image.tmdb.org/t/p/w342/c445M1xu2M0NlcFD9hMOOgsfYFD.jpg",
+      "rating": 7.453,
+      "genre": [
+        "爱情",
         "喜剧"
       ],
       "source": "rec",
-      "firstSeen": "2026-12-05"
+      "firstSeen": "2026-12-06"
     },
     {
-      "tmdbId": 66292,
+      "tmdbId": 51828,
       "mediaType": "movie",
-      "title": "圣火的见证",
-      "titleEn": "Agni Sakshi",
-      "year": "1996",
-      "releaseDate": "1996-03-14",
-      "poster": "https://image.tmdb.org/t/p/w342/ylH8UvFRzapsmbgtdkwoFHiPmoj.jpg",
-      "rating": 6.9,
+      "title": "一天",
+      "titleEn": "One Day",
+      "year": "2011",
+      "releaseDate": "2011-03-02",
+      "poster": "https://image.tmdb.org/t/p/w342/n9jMwSg4IavdD8wqdYnyW5w3Mvp.jpg",
+      "rating": 7.416,
       "genre": [
         "剧情",
-        "惊悚"
+        "爱情"
       ],
       "source": "rec",
-      "firstSeen": "2026-12-05"
+      "firstSeen": "2026-12-06"
     },
     {
-      "tmdbId": 664576,
+      "tmdbId": 55186,
       "mediaType": "movie",
-      "title": "鸟类变形记",
-      "titleEn": "A Metamorfose dos Pássaros",
-      "year": "2021",
-      "releaseDate": "2021-07-30",
-      "poster": "https://image.tmdb.org/t/p/w342/qsXOh2SG9yMb8i5zwCBVqByYJPg.jpg",
-      "rating": 6.719,
+      "title": "Fatal Error",
+      "titleEn": "Fatal Error",
+      "year": "1999",
+      "releaseDate": "1999-03-28",
+      "poster": "https://image.tmdb.org/t/p/w342/iRBBZ2gQnk8PAl52MWSpXk7YX4R.jpg",
+      "rating": 5.2,
       "genre": [
-        "纪录",
+        "悬疑",
+        "动作",
+        "科幻",
+        "惊悚",
+        "电视电影",
+        "恐怖"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-06"
+    },
+    {
+      "tmdbId": 926180,
+      "mediaType": "movie",
+      "title": "阿曼德拉",
+      "titleEn": "Amandla",
+      "year": "2022",
+      "releaseDate": "2022-01-21",
+      "poster": "https://image.tmdb.org/t/p/w342/qrT3Y0ERClIKCeq025L5rN1xgzr.jpg",
+      "rating": 5.9,
+      "genre": [
+        "犯罪",
         "剧情"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-06"
+    },
+    {
+      "tmdbId": 96724,
+      "mediaType": "movie",
+      "title": "安娜·卡列尼娜",
+      "titleEn": "Anna Karenina",
+      "year": "2012",
+      "releaseDate": "2012-09-06",
+      "poster": "https://image.tmdb.org/t/p/w342/b9mvt1kKqDuveD1AJuGSkBEuagU.jpg",
+      "rating": 6.7,
+      "genre": [
+        "剧情",
+        "爱情",
+        "历史"
       ],
       "source": "rec",
       "firstSeen": "2026-12-06"
