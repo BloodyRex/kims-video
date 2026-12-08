@@ -38,6 +38,12 @@ Promise.race([
 if ("serviceWorker" in navigator && import.meta.env.PROD) {
   window.addEventListener("load", () => {
     const base = import.meta.env.BASE_URL || "/";
-    navigator.serviceWorker.register(`${base}sw.js`).catch(() => {});
+    // ?v=2 bypasses the old /sw.js HTTP cache once (Cloudflare Pages serves
+    // sw.js with max-age=14400); updateViaCache:"none" keeps future updates
+    // from being delayed by that cache.
+    navigator.serviceWorker
+      .register(`${base}sw.js?v=2`, { updateViaCache: "none" })
+      .then((reg) => reg.update().catch(() => {}))
+      .catch(() => {});
   });
 }

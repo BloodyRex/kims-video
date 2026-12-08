@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Icons } from "./Icons";
 import { useLocale } from "../i18n";
 import { GENRE_ZH, RatingBadge, FavoriteButton, makeEntry } from "./Cards";
@@ -186,10 +186,11 @@ function TvWallCard({ show, locale, todayStr, todayTs, onOpen }) {
 const WallPage = () => {
   const { t, locale, toggleLocale } = useLocale();
   // Dual mode (2026-08-24): /wall = 🎬 movie wall (default), /wall?type=tv = 📺 TV wall.
-  // One page, two datasets — footer/nav links stay untouched, ?type=tv is shareable.
-  const [wallType, setWallType] = useState(() =>
-    new URLSearchParams(window.location.search).get("type") === "tv" ? "tv" : "movie"
-  );
+  // 2026-12-08: wallType derives from the URL (source of truth). The previous
+  // one-shot useState let the switcher change React state without touching the
+  // URL, so refresh/back/forward/shared links flipped to the other wall.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const wallType = searchParams.get("type") === "tv" ? "tv" : "movie";
   const [tvData, setTvData] = useState(null);
   const [tvUpcoming, setTvUpcoming] = useState([]); // 即将上映 TV from intelligence tv.json
   const [data, setData] = useState(null);
@@ -201,6 +202,30 @@ const WallPage = () => {
   const [searchQuery, setSearchQuery] = useState(""); // film title search (zh + en)
   const [page, setPage] = useState(1);
   const [detailItem, setDetailItem] = useState(null); // open WallDetailView when set
+
+  const switchWall = (next) => {
+    // Clear synchronously with the URL change so the new wall never paints with
+    // the previous wall's search/filter state for a frame.
+    setStatusFilter("all");
+    setGenreFilter("all");
+    setSourceFilter("all");
+    setSearchQuery("");
+    setPage(1);
+    setDetailItem(null);
+    setSearchParams(next === "tv" ? { type: "tv" } : {}, { replace: true });
+  };
+
+  // Reset per-wall UI state whenever the wall changes (switch button, browser
+  // back/forward, or a shared ?type=tv link). Keeps TV-only filters/search from
+  // leaking into the movie wall and clears any open detail overlay.
+  useEffect(() => {
+    setStatusFilter("all");
+    setGenreFilter("all");
+    setSourceFilter("all");
+    setSearchQuery("");
+    setPage(1);
+    setDetailItem(null);
+  }, [wallType]);
 
   const { todayStr, todayTs } = useMemo(todayInfo, []);
 
@@ -241,7 +266,7 @@ const WallPage = () => {
     document.title = locale === "zh"
       ? (wallType === "tv" ? "剧集墙 | TV Wall | Kim's Video" : "影视墙 | Movie Wall | Kim's Video")
       : "Movie Wall | Kim's Video";
-    setCanonical("https://bloodyrex.xyz/wall/");
+    setCanonical(wallType === "tv" ? "https://bloodyrex.xyz/wall/?type=tv" : "https://bloodyrex.xyz/wall/");
   }, [locale, wallType]);
 
   // TV wall items: latestAirDate is the axis. Status = 追更中(30d activity) /
@@ -395,12 +420,12 @@ const WallPage = () => {
             Rex 2026-08-25: padding matched to Discover/Wall filter chips (px-2.5 py-1) */}
         <div className="inline-flex mt-4 border-2 border-black shadow-[3px_3px_0_0_#000] bg-white">
           <button
-            onClick={() => { setWallType("movie"); setPage(1); }}
+            onClick={() => switchWall("movie")}
             className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase transition-colors ${wallType === "movie" ? "bg-[#ff00ff] text-white" : "bg-white text-black hover:bg-gray-100"}`}>
             🎬 {zh ? "电影墙" : "MOVIES"}
           </button>
           <button
-            onClick={() => { setWallType("tv"); setStatusFilter("all"); setPage(1); }}
+            onClick={() => switchWall("tv")}
             className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-l-2 border-black transition-colors ${wallType === "tv" ? "bg-[#00ffff] text-black" : "bg-white text-black hover:bg-gray-100"}`}>
             📺 {zh ? "剧集墙" : "TV"}
           </button>
