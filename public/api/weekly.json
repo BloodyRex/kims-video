@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "movies": [
     {
       "tmdbId": 1003596,
@@ -30,7 +30,7 @@
       "year": "2026",
       "releaseDate": "2026-10-19",
       "poster": "https://image.tmdb.org/t/p/w500/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
-      "rating": 7.599,
+      "rating": 7.638,
       "genre": [
         "Horror",
         "Thriller",
@@ -50,7 +50,7 @@
       "year": "2026",
       "releaseDate": "2026-12-02",
       "poster": "https://image.tmdb.org/t/p/w500/f3NfaHrYoLlPpMMIoI5DkPdtkhY.jpg",
-      "rating": 6.532,
+      "rating": 6.504,
       "genre": [
         "Family",
         "Comedy",
@@ -90,7 +90,7 @@
       "year": "2026",
       "releaseDate": "2026-07-29",
       "poster": "https://image.tmdb.org/t/p/w500/9zFVOpQ0QSg0pOHQdFtNj7NDamp.jpg",
-      "rating": 8.438,
+      "rating": 8.433,
       "genre": [
         "Sci-Fi",
         "Action",
@@ -110,7 +110,7 @@
       "year": "2026",
       "releaseDate": "2026-07-15",
       "poster": "https://image.tmdb.org/t/p/w500/Aj0Uykxj0vhwVsyrRJka0aM3SP1.jpg",
-      "rating": 8,
+      "rating": 8.042,
       "genre": [
         "Adventure",
         "Action",
@@ -122,6 +122,26 @@
       "trend": "new"
     },
     {
+      "tmdbId": 791523,
+      "title": "荒野丛林",
+      "titleEn": "Wildwood",
+      "originalLanguage": "en",
+      "originCountry": [],
+      "year": "2026",
+      "releaseDate": "2026-10-22",
+      "poster": "https://image.tmdb.org/t/p/w500/akNZ99hHnUHy7V25GHykEzpeL4d.jpg",
+      "rating": 8.447,
+      "genre": [
+        "Animation",
+        "Adventure",
+        "Fantasy"
+      ],
+      "summary": "普鲁和同班同学柯蒂斯误入一片禁忌魔法森林，林中遍布魔法生灵、忠心伙伴与强大劲敌。二人踏上一场凶险万分的营救之旅，要从神秘女子亚历山德拉统领的鸦群手中，救出被掳走的婴儿弟弟麦克。",
+      "summaryEn": "Prue and her classmate Curtis are drawn into a magical forest filled with enchanted creatures, loyal allies, and formidable adversaries as they embark on a desperate quest to rescue Prue's abducted ba",
+      "rank": 7,
+      "trend": "new"
+    },
+    {
       "tmdbId": 1255833,
       "title": "鲸口脱险",
       "titleEn": "Whalefall",
@@ -130,13 +150,13 @@
       "year": "2026",
       "releaseDate": "2026-10-14",
       "poster": "https://image.tmdb.org/t/p/w500/yWHIxYJII7fRpbgZZVEUk7uxDZs.jpg",
-      "rating": 7.147,
+      "rating": 7.188,
       "genre": [
         "Thriller"
       ],
       "summary": "杰伊的父亲痴迷大海，却与儿子的关系日渐生疏。父亲去世后，杰伊前往加州中部海岸潜水，只为寻找父亲的遗骨，却意外被一头巨型抹香鲸吞入腹中。幽暗、狭窄、黏腻的鲸腹之内，他携带的氧气仅够维持一小时。时间的每一秒流逝，都意味着生机正被一点点吞噬，没有救援，更没有退路——50层楼深度的深海死寂，与巨兽体内的压迫交织成一张密不透风的死亡罗网，杰伊必须在这前所未有的绝境之中，与时间赛跑、与恐惧对抗，为自己杀出一条",
       "summaryEn": "Following the death of his father, Jay Gardiner goes diving off the central Coast of California in search of his remains, but is swallowed by a massive sperm whale. While trapped inside its belly with",
-      "rank": 7,
+      "rank": 8,
       "trend": "new"
     },
     {
@@ -148,14 +168,14 @@
       "year": "2026",
       "releaseDate": "2026-12-04",
       "poster": "https://image.tmdb.org/t/p/w500/gxoL76u7JPmwbcz55zoLzN257x7.jpg",
-      "rating": 6.3,
+      "rating": 6.1,
       "genre": [
         "Comedy",
         "Drama"
       ],
       "summary": "波琳娜经营着一家陷入困境的迈阿密画廊。为了挽救事业，她竟将一具意外死亡的尸体伪装成艺术品展出，没想到作品迅速走红，也引来了网红与警方的关注。一场荒诞的骗局就此失控。",
       "summaryEn": "Desperate to save her career, an opportunistic gallerist passes off a corpse as art at Art Basel Miami, drawing the attention of influencers and police.",
-      "rank": 8,
+      "rank": 9,
       "trend": "new"
     },
     {
@@ -167,7 +187,7 @@
       "year": "2026",
       "releaseDate": "2026-11-18",
       "poster": "https://image.tmdb.org/t/p/w500/r47dh8cGfgJ7yCq07oBY7bS1sKs.jpg",
-      "rating": 7.644,
+      "rating": 7.62,
       "genre": [
         "Sci-Fi",
         "Action",
@@ -175,30 +195,37 @@
       ],
       "summary": "改编自苏珊·柯林斯的同名小说。故事发生在《饥饿游戏》事件发生前24年，讲述第50届饥饿游戏（第二次四分区叛乱纪念赛）抽签日当天，年轻的黑密斯·阿伯纳西被选中参赛的故事。",
       "summaryEn": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quel",
-      "rank": 9,
-      "trend": "new"
-    },
-    {
-      "tmdbId": 1153576,
-      "title": "街头霸王",
-      "titleEn": "Street Fighter",
-      "originalLanguage": "en",
-      "originCountry": [],
-      "year": "2026",
-      "releaseDate": "2026-10-13",
-      "poster": "https://image.tmdb.org/t/p/w500/B7id5YjOBmyvlzIRrlhqA051EW.jpg",
-      "rating": 6.441,
-      "genre": [
-        "Action",
-        "Fantasy"
-      ],
-      "summary": "改编自卡普空同名系列格斗游戏。1993年，昔日形同兄弟的街头格斗家隆与肯因春丽的邀请重返赛场，参加世界格斗王大赛。然而，一场致命阴谋潜伏其中，迫使两人再次面对彼此与各自的过去。",
-      "summaryEn": "In 1993, estranged Street Fighters Ryu and Ken Masters are thrown back into combat when the mysterious Chun-Li recruits them for the next World Warrior Tournament: a brutal clash of fists, fate, and f",
       "rank": 10,
       "trend": "new"
     }
   ],
   "tv": [
+    {
+      "tmdbId": 64840,
+      "title": "信号",
+      "titleEn": "Signal",
+      "originalLanguage": "ko",
+      "originCountry": [
+        "KR"
+      ],
+      "year": "2016",
+      "releaseDate": "2016-01-22",
+      "poster": "https://image.tmdb.org/t/p/w500/z0I8jcDQ4A70TMp12pFZJxaGMo8.jpg",
+      "rating": 8.1,
+      "genre": [
+        "Crime",
+        "Mystery",
+        "Drama"
+      ],
+      "summary": "谜案搜查队的刑警朴海英，是一个不满爆棚、对警察充满不信任感的警队异端分子。为了维持生计，海英把才能浪费在了调查名人隐私，然后再卖给媒体的事情上，一直到一部10多年的老无线电响起。而曾在80年代活跃在警界的刑警李材韩，不会耍小聪明，只会向前冲的耿直男人，材韩用无线机与海英联系，开始解决过去的未解事件。",
+      "summaryEn": " Detectives from the present and a detective from the past communicate via walkie-talkie to solve a long-time unsolved case.",
+      "nextAirDate": "2026-12-08",
+      "season": 2,
+      "episode": 2,
+      "latestAirDate": "2026-12-07",
+      "rank": 1,
+      "trend": "new"
+    },
     {
       "tmdbId": 294607,
       "title": "核潜密令",
@@ -211,7 +238,7 @@
       "year": "2026",
       "releaseDate": "2026-12-01",
       "poster": "https://image.tmdb.org/t/p/w500/57HDehyGb3HDLah0infmvT8padS.jpg",
-      "rating": 5.808,
+      "rating": 6,
       "genre": [
         "Drama",
         "Crime"
@@ -221,7 +248,7 @@
       "season": 1,
       "episode": 7,
       "latestAirDate": "2026-12-01",
-      "rank": 1,
+      "rank": 2,
       "trend": "new"
     },
     {
@@ -235,38 +262,17 @@
       "year": "2026",
       "releaseDate": "2026-12-05",
       "poster": "https://image.tmdb.org/t/p/w500/4tFAkQYedSlLFFxwSpnzTM9FJXr.jpg",
-      "rating": 8,
+      "rating": 6.6,
       "genre": [
         "Drama"
       ],
       "summary": "本剧以1258年的高丽王朝为背景，在与蒙古长达30年的惨烈战争中，高丽气数将尽，国家命运危在旦夕。故事围绕着传说中的护国圣物——“神之珠”观音宝珠展开。为了寻找并守护这颗关乎国家存亡的宝珠，一支护送队毅然踏入硝烟弥漫的战场；与此同时，一位高丽皇女也挺身而出，踏上了营救护送队的艰难险阻之路。在战火纷飞的绝境中，两股力量交织，谱写出一场关乎信仰与拯救的史诗壮举。",
       "summaryEn": "In 1258, with defeat looming after nearly three decades of war against the Mongols, Goryeo's emperor orders the Sacred Jewel of Avalokitesvara retrieved. An elite Yabyeolcho unit leaves Gangdo to find",
-      "nextAirDate": "2026-12-06",
+      "nextAirDate": "2026-12-12",
       "season": 1,
-      "episode": 1,
-      "latestAirDate": "2026-12-05",
+      "episode": 2,
+      "latestAirDate": "2026-12-06",
       "rank": 3,
-      "trend": "new"
-    },
-    {
-      "tmdbId": 84773,
-      "title": "指环王：力量之戒",
-      "titleEn": "The Lord of the Rings: The Rings of Power",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "year": "2022",
-      "releaseDate": "2022-09-01",
-      "poster": "https://image.tmdb.org/t/p/w500/x4puqjv2DJL5JnicLzEl8YmEkNc.jpg",
-      "rating": 7.224,
-      "genre": [],
-      "summary": "强大的力量锻造成型，王国辉煌崛起又陨落成尘，让人意想不到的英雄遭受考验，而强大的反派势要让整个世界蒙上黑暗。\n\n一组为人熟悉的人物和全新的角色，他们必须对抗邪恶势力在中土世界再度崛起。从迷雾山脉的最深处、林顿壮丽的森林、努曼诺尔的海岛王国到地图的最边缘，这些领土和角色将联手创造传奇，即使他们不在人世后仍流芳百世。\n\n本剧设定在托尔金的《霍比特人》和《指环王》事件前的数千年，将带领观众回到那个年代。",
-      "summaryEn": "Beginning in a time of relative peace, we follow an ensemble cast of characters as they confront the re-emergence of evil to Middle-earth. From the darkest depths of the Misty Mountains, to the majest",
-      "season": 3,
-      "episode": 8,
-      "latestAirDate": "2026-11-24",
-      "rank": 4,
       "trend": "new"
     },
     {
@@ -280,7 +286,7 @@
       "year": "2025",
       "releaseDate": "2025-07-13",
       "poster": "https://image.tmdb.org/t/p/w500/7VEnzLC07bIlOtSxnNKrXd5vMWO.jpg",
-      "rating": 8.5,
+      "rating": 8.54,
       "genre": [
         "Crime",
         "Drama",
@@ -288,36 +294,11 @@
       ],
       "summary": "迈阿密血迹分析师德克斯特·摩根以连环杀手为目标，在隐藏真实身份的同时，继续遵循自己的杀戮准则，并面对儿子哈里森及过往带来的种种纠葛。",
       "summaryEn": "Set 10 weeks after Dexter: New Blood, Dexter Morgan chases a missing Harrison to New York City, where Captain Angel Batista is hot on their trail from way down in Miami.",
-      "nextAirDate": "2026-12-06",
+      "nextAirDate": "2026-12-13",
       "season": 2,
-      "episode": 5,
-      "latestAirDate": "2026-11-29",
+      "episode": 6,
+      "latestAirDate": "2026-12-06",
       "rank": 5,
-      "trend": "new"
-    },
-    {
-      "tmdbId": 85077,
-      "title": "拣选",
-      "titleEn": "The Chosen",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "year": "2019",
-      "releaseDate": "2019-04-21",
-      "poster": "https://image.tmdb.org/t/p/w500/nr0r7YTn1l84KLG1iCSO5ofHTvO.jpg",
-      "rating": 8.876,
-      "genre": [
-        "Family",
-        "Drama"
-      ],
-      "summary": "拣选是第一部关于基督生平的多季电视连续剧，通过他影响的人的眼睛见证。",
-      "summaryEn": "The life of Christ through the eyes of those who encountered him.",
-      "nextAirDate": "2026-12-06",
-      "season": 6,
-      "episode": 5,
-      "latestAirDate": "2026-11-29",
-      "rank": 6,
       "trend": "new"
     },
     {
@@ -331,7 +312,7 @@
       "year": "2026",
       "releaseDate": "2026-11-11",
       "poster": "https://image.tmdb.org/t/p/w500/nJ88PfR5ah5PAbybxMfeCvxJ5Yy.jpg",
-      "rating": 8.1,
+      "rating": 8.08,
       "genre": [
         "Mystery",
         "Drama"
@@ -345,54 +326,71 @@
       "trend": "new"
     },
     {
-      "tmdbId": 153312,
-      "title": "塔尔萨之王",
-      "titleEn": "Tulsa King",
+      "tmdbId": 84773,
+      "title": "指环王：力量之戒",
+      "titleEn": "The Lord of the Rings: The Rings of Power",
       "originalLanguage": "en",
       "originCountry": [
         "US"
       ],
       "year": "2022",
-      "releaseDate": "2022-11-13",
-      "poster": "https://image.tmdb.org/t/p/w500/7kIKWlPZraQNQTHrUZWKEZft9hp.jpg",
-      "rating": 8.321,
-      "genre": [
-        "Crime",
-        "Drama",
-        "Comedy"
-      ],
-      "summary": "纽约黑手党头目德怀特·曼弗雷迪服刑25年后获释，却被组织放逐至俄克拉何马州塔尔萨。他逐步招募一群意想不到的伙伴，在这座陌生城市建立自己的犯罪帝国。",
-      "summaryEn": "New York mafia capo Dwight \"The General\" Manfredi is released from prison after 25 years and exiled by his boss to set up shop in Tulsa, Oklahoma. Realizing that his mob family may not have his best i",
-      "nextAirDate": "2026-12-11",
-      "season": 4,
+      "releaseDate": "2022-09-01",
+      "poster": "https://image.tmdb.org/t/p/w500/x4puqjv2DJL5JnicLzEl8YmEkNc.jpg",
+      "rating": 7.2,
+      "genre": [],
+      "summary": "强大的力量锻造成型，王国辉煌崛起又陨落成尘，让人意想不到的英雄遭受考验，而强大的反派势要让整个世界蒙上黑暗。\n\n一组为人熟悉的人物和全新的角色，他们必须对抗邪恶势力在中土世界再度崛起。从迷雾山脉的最深处、林顿壮丽的森林、努曼诺尔的海岛王国到地图的最边缘，这些领土和角色将联手创造传奇，即使他们不在人世后仍流芳百世。\n\n本剧设定在托尔金的《霍比特人》和《指环王》事件前的数千年，将带领观众回到那个年代。",
+      "summaryEn": "Beginning in a time of relative peace, we follow an ensemble cast of characters as they confront the re-emergence of evil to Middle-earth. From the darkest depths of the Misty Mountains, to the majest",
+      "season": 3,
       "episode": 8,
-      "latestAirDate": "2026-12-04",
+      "latestAirDate": "2026-11-24",
+      "rank": 8,
+      "trend": "new"
+    },
+    {
+      "tmdbId": 213375,
+      "title": "幻视任务",
+      "titleEn": "VisionQuest",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "year": "2026",
+      "releaseDate": "2026-10-13",
+      "poster": "https://image.tmdb.org/t/p/w500/9rWX1tRNd1wIf0XnTjd8GOUoTlH.jpg",
+      "rating": 8.1,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "重启后的幻视隐居避世，试图摆脱将他武器化的人，并通过与体内的AI人格交流寻找存在意义，其中包括恶名昭彰的奥创。然而高额悬赏打破了平静，他被迫与神秘少年托马斯·谢泼德一同逃亡，后者或许是他重生后的儿子。",
+      "summaryEn": "With a bounty on his head, Vision must confront his nature and resist Ultron's influence to survive.",
+      "season": 1,
+      "episode": 8,
+      "latestAirDate": "2026-11-10",
       "rank": 9,
       "trend": "new"
     },
     {
-      "tmdbId": 326247,
-      "title": "愚者之夜",
-      "titleEn": "Fool Night",
-      "originalLanguage": "ja",
+      "tmdbId": 157061,
+      "title": "魔鬼时刻",
+      "titleEn": "The Devil's Hour",
+      "originalLanguage": "en",
       "originCountry": [
-        "JP",
-        "US"
+        "GB"
       ],
-      "year": "2026",
-      "releaseDate": "2026-11-26",
-      "poster": "https://image.tmdb.org/t/p/w500/id15rr4VKQOrxBBBgMe7MfITzTT.jpg",
-      "rating": 8.385,
+      "year": "2022",
+      "releaseDate": "2022-10-28",
+      "poster": "https://image.tmdb.org/t/p/w500/56OqzBFmwLKncUoiIPcwCfxxHf9.jpg",
+      "rating": 7.222,
       "genre": [
-        "Animation",
-        "Drama",
-        "Mystery"
+        "Mystery",
+        "Crime",
+        "Drama"
       ],
-      "summary": "这个未来的世界没有阳光，人类得变成植物来产生氧气。年轻男子神谷十四郎走投无路，决定变成植物，不料却挖掘出深埋的阴谋。",
-      "summaryEn": "In a sunless future where humans become plants to make oxygen, a desperate young man begins the transformation — and unearths a deep-rooted conspiracy.",
-      "season": 1,
-      "episode": 12,
-      "latestAirDate": "2026-11-26",
+      "summary": "露西·钱伯斯每晚都会在凌晨3点33分准时醒来，接连不断的诡异幻象将她卷入一系列谋杀案。随着真相逐渐揭开，她发现自己与连环杀手吉迪恩·谢泼德之间存在着跨越时间与生命的神秘联系。",
+      "summaryEn": "Lucy wakes every night at exactly 3:33 am. Nothing in her life has made sense for a long time. But the answers are out there, somewhere, at the end of a trail of brutal murders.",
+      "season": 3,
+      "episode": 5,
+      "latestAirDate": "2026-12-04",
       "rank": 10,
       "trend": "new"
     }
