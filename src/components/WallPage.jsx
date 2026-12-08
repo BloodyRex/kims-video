@@ -23,6 +23,17 @@ const COMMON_GENRES = [
 const normGenre = (g) => GENRE_ZH[g] || g;
 const COMMON_ZH = COMMON_GENRES.map(normGenre);
 
+// TV wall genre chips — current TV data only carries these eight valid genres;
+// null/empty values fall into "其他". Kept separate from the movie list because
+// Mystery/Crime/Family/Western are the TV wall's main genres.
+const TV_COMMON_GENRES = [
+  "Drama", "Mystery", "Crime", "Comedy",
+  "Animation", "Family", "Documentary", "Western",
+];
+const TV_COMMON_ZH = TV_COMMON_GENRES.map(normGenre);
+const cleanTvGenres = (genres) =>
+  (Array.isArray(genres) ? genres : []).filter((g) => g && g !== "null");
+
 const PAGE_SIZE = 24;
 
 const genreLabel = (g, locale) => (locale === "zh" ? GENRE_ZH[g] || g : g);
@@ -293,6 +304,7 @@ const WallPage = () => {
       seen.add(k);
       out.push({
         ...s,
+        genre: cleanTvGenres(s.genre),
         releaseDate: s.releaseDate || s.latestAirDate || s.seriesFirstAirDate || "",
       });
     }
@@ -301,7 +313,8 @@ const WallPage = () => {
       if (seen.has(k)) continue;
       seen.add(k);
       const firstSignal = s.seriesFirstAirDate || s.releaseDate || "";
-      out.push(firstSignal && firstSignal > todayStr ? { ...s, releaseDate: firstSignal } : s);
+      const entry = { ...s, genre: cleanTvGenres(s.genre) };
+      out.push(firstSignal && firstSignal > todayStr ? { ...entry, releaseDate: firstSignal } : entry);
     }
     return out;
   }, [tvData, tvUpcoming, todayStr]);
@@ -310,17 +323,23 @@ const WallPage = () => {
     const q = searchQuery.trim().toLowerCase().replace(/[\u200B-\u200D\uFEFF]/g, "");
     const matches = (s) =>
       !q || ((s.title || "").toLowerCase().includes(q) || (s.titleEn || "").toLowerCase().includes(q));
-    if (statusFilter === "upcoming") return tvAll.filter((s) => matches(s) && isFuture(s));
+    const genreOk = (s) => {
+      if (genreFilter === "all") return true;
+      const gs = (s.genre || []).map(normGenre);
+      if (genreFilter === "other") return !gs.some((g) => TV_COMMON_ZH.includes(g));
+      return gs.includes(normGenre(genreFilter));
+    };
+    if (statusFilter === "upcoming") return tvAll.filter((s) => matches(s) && genreOk(s) && isFuture(s));
     // ALL: upcoming first (same as movie wall — unreleased on top), then aired.
-    if (statusFilter === "all") return tvAll.filter(matches);
+    if (statusFilter === "all") return tvAll.filter((s) => matches(s) && genreOk(s));
     // released / hiatus: only aired shows (future-dated rows are upcoming).
     return tvAll.filter((s) => {
-      if (!matches(s) || isFuture(s)) return false;
+      if (!matches(s) || !genreOk(s) || isFuture(s)) return false;
       if (statusFilter === "released" && !isActive(s)) return false; // only 追更中
       if (statusFilter === "hiatus" && isActive(s)) return false;    // only 待回归
       return true;
     });
-  }, [tvAll, statusFilter, searchQuery, todayStr]);
+  }, [tvAll, statusFilter, searchQuery, genreFilter, todayStr]);
 
   const filtered = useMemo(() => {
     if (!data) return [];
@@ -521,6 +540,14 @@ const WallPage = () => {
                 {zh ? `共 ${tvFiltered.length} 季` : `${tvFiltered.length} SEASONS`}
               </span>
             </div>
+            {/* TV genre row — TV-specific list (Mystery/Crime/Family/Western are
+                the TV wall's main genres; the movie COMMON_GENRES list omits them).
+                "其他" also catches null/empty genre values. */}
+            <div className="flex flex-wrap items-center gap-1.5 mt-2">
+              {genreBtn("all", zh ? "全部类型" : "ALL GENRES")}
+              {TV_COMMON_GENRES.map((g) => genreBtn(g, genreLabel(g, locale)))}
+              {genreBtn("other", zh ? "其他" : "OTHER")}
+            </div>
           </div>
 
           {/* TV wall grid — per-season cards, latestAirDate axis */}
@@ -594,7 +621,7 @@ const WallPage = () => {
                   sourceFilter === "festival" ? "bg-[#ffff00] text-black" : "bg-white text-black hover:bg-gray-100"
                 }`}
               >
-                🎞️ {zh ? "精选单元" : "CURATED UNITS"}
+                {zh ? "精选单元" : "CURATED UNITS"}
               </button>
               {genreBtn("all", zh ? "全部类型" : "ALL GENRES")}
               {COMMON_GENRES.map((g) => genreBtn(g, genreLabel(g, locale)))}
