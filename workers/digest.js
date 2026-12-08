@@ -151,7 +151,12 @@ Top 3-5 trends (mix movies and TV by heat).`;
               method: "POST",
               signal: ac.signal,
               headers: { Authorization: `Bearer ${env.DEEPSEEK_API_KEY}`, "Content-Type": "application/json" },
-              body: JSON.stringify({ model: "deepseek-v4-flash", messages: [{ role: "user", content: prompt }], temperature: 0.7, max_tokens: 3000 }),
+              // 2026-12-08: deepseek-v4-flash defaults to thinking ON, which consumes
+              // the max_tokens budget and intermittently returns empty/truncated JSON
+              // → blank digest headline/summary (observed 12/2–12/7). The endpoints
+              // that already pass thinking:disabled (translateText / core recommend)
+              // never failed. JSON mode also guarantees bare JSON for intelParseJSON.
+              body: JSON.stringify({ model: "deepseek-v4-flash", messages: [{ role: "user", content: prompt }], temperature: 0.7, max_tokens: 3000, thinking: { type: "disabled" }, response_format: { type: "json_object" } }),
             });
           } finally {
             clearTimeout(tt);
@@ -163,7 +168,9 @@ Top 3-5 trends (mix movies and TV by heat).`;
           }
         }
     if (!raw) throw new Error(`Empty content from DeepSeek`);
-    const parsed = intelParseJSON(raw);
+    let parsed;
+    try { parsed = intelParseJSON(raw); }
+    catch (pe) { console.warn(`Digest JSON parse failed (raw ${raw.length} chars): ${pe.message}`); throw pe; }
     // Backend fallback: if the AI omitted topTrends, synthesize programmatically
     // from today's trending (zero extra LLM cost) so the digest never ships empty tags
     if (!Array.isArray(parsed.topTrends) || parsed.topTrends.length === 0) {

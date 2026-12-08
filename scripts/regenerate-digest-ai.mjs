@@ -104,11 +104,17 @@ Return JSON only:
           messages: [{ role: "user", content: prompt }],
           temperature: 0.7,
           max_tokens: 3000,
+          // 2026-12-08: thinking ON by default eats the token budget → intermittent
+          // empty/truncated JSON ("parse/no-headline"). Disable it and force JSON.
+          thinking: { type: "disabled" },
+          response_format: { type: "json_object" },
         }),
       });
       if (!r.ok) { lastErr = `HTTP ${r.status}`; continue; }
       const dr = await r.json();
-      const raw = dr?.choices?.[0]?.message?.content || "";
+      const choice = dr?.choices?.[0];
+      const raw = choice?.message?.content || "";
+      const finish = choice?.finish_reason || "?";
       const parsed = safeJsonParse(raw);
       if (parsed && parsed.headline && parsed.summary) {
         // Merge: keep Worker's topTrends/date, replace empty AI fields.
@@ -126,7 +132,11 @@ Return JSON only:
         console.log("regenerate-digest-ai: regenerated digest (CI-side, attempt", ai + 1 + ")");
         process.exit(0);
       }
-      lastErr = "parse/no-headline";
+      lastErr = !raw
+        ? `empty-content (finish=${finish})`
+        : !parsed
+          ? `parse-failed (raw ${raw.length} chars, finish=${finish})`
+          : `missing-fields (raw ${raw.length} chars, finish=${finish})`;
     } catch (e) { lastErr = e.message; }
   }
   console.log("regenerate-digest-ai: all attempts failed (" + lastErr + ") — keeping Worker digest");
