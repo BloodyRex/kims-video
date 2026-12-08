@@ -270,29 +270,57 @@ const WallPage = () => {
   }, [locale, wallType]);
 
   // TV wall items: latestAirDate is the axis. Status = 追更中(30d activity) /
-  // 待回归(older) — everything on this wall has aired by definition.
-  // (2026-09-02 Rex): added "待回归"(hiatus) as a first-class filter tier —
-  // before, only 全部+AIRING existed, so the 14 inactive shows were never
-  // viewable on page 1 (newest-first sorted them all to later pages) and the
-  // AIRING filter "did nothing" visually.
-  const isActive = (s) => !!s.latestAirDate && s.latestAirDate >= thirtyDaysAgoStr();
+  // 待回归(older). A show with a future latestAirDate is NOT active yet.
+  const isFuture = (s) => {
+    const d = s.releaseDate || s.seriesFirstAirDate || "";
+    return !!d && d > todayStr;
+  };
+  const isActive = (s) =>
+    !!s.latestAirDate && s.latestAirDate <= todayStr && s.latestAirDate >= thirtyDaysAgoStr();
+
+  // 2026-12-08: merge tv.json.upcoming + tvwall.json.shows into one card per
+  // tmdbId:season. The same series can appear in both sources (e.g. the 2026
+  // Harry Potter series), which previously produced duplicate React keys,
+  // duplicate cards, and an orphaned TV card left inside the movie grid after
+  // switching walls. Upcoming wins (Rex: "以即将上映状态为优先").
+  const tvAll = useMemo(() => {
+    const keyOf = (s) => `${s.tmdbId ?? s.id ?? s.title}:S${s.season ?? "?"}`;
+    const seen = new Set();
+    const out = [];
+    for (const s of (tvUpcoming || [])) {
+      const k = keyOf(s);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push({
+        ...s,
+        releaseDate: s.releaseDate || s.latestAirDate || s.seriesFirstAirDate || "",
+      });
+    }
+    for (const s of (tvData ? tvData.shows || [] : [])) {
+      const k = keyOf(s);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      const firstSignal = s.seriesFirstAirDate || s.releaseDate || "";
+      out.push(firstSignal && firstSignal > todayStr ? { ...s, releaseDate: firstSignal } : s);
+    }
+    return out;
+  }, [tvData, tvUpcoming, todayStr]);
+
   const tvFiltered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase().replace(/[\u200B-\u200D\uFEFF]/g, "");
     const matches = (s) =>
       !q || ((s.title || "").toLowerCase().includes(q) || (s.titleEn || "").toLowerCase().includes(q));
-    const airing = tvData ? (tvData.shows || []) : [];
-    // 即将上映 (upcoming) from intelligence tv.json.
-    const upcoming = tvUpcoming || [];
-    if (statusFilter === "upcoming") return upcoming.filter(matches);
-    // ALL: 即将上映 first (same as movie wall — unreleased on top), then aired.
-    if (statusFilter === "all") return [...upcoming.filter(matches), ...airing.filter(matches)];
-    // released / hiatus: only aired shows.
-    return airing.filter((s) => {
+    if (statusFilter === "upcoming") return tvAll.filter((s) => matches(s) && isFuture(s));
+    // ALL: upcoming first (same as movie wall — unreleased on top), then aired.
+    if (statusFilter === "all") return tvAll.filter(matches);
+    // released / hiatus: only aired shows (future-dated rows are upcoming).
+    return tvAll.filter((s) => {
+      if (!matches(s) || isFuture(s)) return false;
       if (statusFilter === "released" && !isActive(s)) return false; // only 追更中
       if (statusFilter === "hiatus" && isActive(s)) return false;    // only 待回归
-      return matches(s);
+      return true;
     });
-  }, [tvData, tvUpcoming, statusFilter, searchQuery]);
+  }, [tvAll, statusFilter, searchQuery, todayStr]);
 
   const filtered = useMemo(() => {
     if (!data) return [];
@@ -507,7 +535,7 @@ const WallPage = () => {
                 <p className="text-gray-400 text-sm font-bold">{t('wall.empty')}</p>
               </div>
             ) : (
-              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 max-sm:gap-2">
+              <div key="tv-grid" className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 max-sm:gap-2">
                 {pageItems.map((s) => (
                   <TvWallCard key={`${s.tmdbId}:S${s.season}`} show={s} locale={locale} todayStr={todayStr} todayTs={todayTs} onOpen={setDetailItem} />
                 ))}
@@ -582,7 +610,7 @@ const WallPage = () => {
                 <p className="text-gray-400 text-sm font-bold">{t('wall.empty')}</p>
               </div>
             ) : (
-              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 max-sm:gap-2">
+              <div key="movie-grid" className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 max-sm:gap-2">
                 {pageItems.map((m) => (
                   <WallCard key={m.tmdbId} movie={m} locale={locale} todayStr={todayStr} todayTs={todayTs} onOpen={setDetailItem} />
                 ))}

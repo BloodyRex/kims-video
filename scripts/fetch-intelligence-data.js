@@ -858,6 +858,14 @@ async function main() {
       const premiereYear = Number(String(it.releaseDate || "").slice(0, 4));
       const community = tag === "rec" || tag === "community" || it.source === "rec";
       if (!community && premiereYear > 0 && premiereYear < 2010) continue;
+      // 2026-12-08: unaired shows belong to tv.json.upcoming / 即将播出, not the
+      // cumulative wall. The old code only filtered tvData.upcoming; weekly.json.tv
+      // trending could still inject future premieres (e.g. the 2026 Harry Potter
+      // series), which then duplicated the tv.json.upcoming card.
+      const firstSignal = it.releaseDate || it.seriesFirstAirDate || "";
+      const unaired = (firstSignal && firstSignal > today)
+        || (!firstSignal && it.latestAirDate && it.latestAirDate > today);
+      if (unaired && !community) continue;
       const key = `${it.tmdbId}:S${season}`;
       if (seen.has(key)) {
         // Same-season episode progress: upgrade in place, NOT a new card
