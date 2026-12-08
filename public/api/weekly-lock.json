@@ -12,8 +12,8 @@
       "1071640",
       "1546991",
       "1335881",
-      "1519780",
       "1839745",
+      "1519780",
       "1299329",
       "1376400",
       "1588626",
@@ -41,8 +41,8 @@
     "tv.json.ongoing": [
       "79744",
       "84773",
-      "1413",
-      "279246"
+      "279246",
+      "1413"
     ],
     "coming.json.next30Days": [
       "movie:1003596",
@@ -67,13 +67,13 @@
   "delta": {
     "date": "2026-12-08",
     "bySection": {
-      "movies.json.releasedThisWeek": 1,
-      "movies.json.nowPlaying": 1,
-      "tv.json.ongoing": 1,
-      "coming.json.next30Days": 3,
-      "tv.json.premieresThisWeek": 1
+      "movies.json.releasedThisWeek": 0,
+      "movies.json.nowPlaying": 0,
+      "tv.json.ongoing": 0,
+      "coming.json.next30Days": 0,
+      "tv.json.premieresThisWeek": 0
     },
-    "total": 7
+    "total": 0
   },
   "prevCounts": {
     "weekStart": "2026-12-07",
