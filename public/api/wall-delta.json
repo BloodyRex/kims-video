@@ -1,68 +1,38 @@
 {
-  "updated": "2026-12-12",
-  "count": 4,
+  "updated": "2026-12-13",
+  "count": 2,
   "movies": [
     {
-      "tmdbId": 1515392,
+      "tmdbId": 12689,
       "mediaType": "movie",
-      "title": "超级倒霉日",
-      "titleEn": "Bad Day",
-      "year": "2026",
-      "releaseDate": "2026-12-11",
-      "poster": "https://image.tmdb.org/t/p/w500/vcnI9AjHLgLtSA6xPLoo0pMgDfl.jpg",
-      "rating": 6.591,
+      "title": "青春爱欲吻",
+      "titleEn": "Angus, Thongs and Perfect Snogging",
+      "year": "2008",
+      "releaseDate": "2008-07-25",
+      "poster": "https://image.tmdb.org/t/p/w342/3WLMr49X84qGiFn1pkCyhS5SEBZ.jpg",
+      "rating": 6.471,
       "genre": [
-        "Comedy"
+        "喜剧",
+        "剧情",
+        "家庭",
+        "爱情"
       ],
+      "source": "rec",
       "firstSeen": "2026-12-12"
     },
     {
-      "tmdbId": 1623160,
+      "tmdbId": 244772,
       "mediaType": "movie",
-      "title": "以他之名",
-      "titleEn": "Proxies",
-      "year": "2026",
-      "releaseDate": "2026-12-11",
-      "poster": "https://image.tmdb.org/t/p/w500/n4dQX2kYjni6UUHVcgHBJzaGiux.jpg",
-      "rating": 8.375,
+      "title": "失魂姐弟",
+      "titleEn": "The Skeleton Twins",
+      "year": "2014",
+      "releaseDate": "2014-06-05",
+      "poster": "https://image.tmdb.org/t/p/w342/lDygTdg1KlrVJVzqsFL515uGzSe.jpg",
+      "rating": 6.628,
       "genre": [
-        "Mystery",
-        "Thriller",
-        "Drama"
+        "剧情"
       ],
-      "firstSeen": "2026-12-12"
-    },
-    {
-      "tmdbId": 1389765,
-      "mediaType": "movie",
-      "title": "蝙蝠侠：骑士陨落 第二部",
-      "titleEn": "Batman: Knightfall Part 2: Knightquest",
-      "year": "2026",
-      "releaseDate": "2026-12-14",
-      "poster": "https://image.tmdb.org/t/p/w500/nIc9dGVJAYtG3zMoHz8pWHmFC8B.jpg",
-      "rating": 9.5,
-      "genre": [
-        "Animation",
-        "Action",
-        "Adventure"
-      ],
-      "firstSeen": "2026-12-12"
-    },
-    {
-      "tmdbId": 1653298,
-      "mediaType": "movie",
-      "title": "巴瑟",
-      "titleEn": "Prasert",
-      "year": "2026",
-      "releaseDate": "2026-11-26",
-      "poster": "https://image.tmdb.org/t/p/w500/3fBaPL34Ny8ajcA4UESrg670hgB.jpg",
-      "rating": 2,
-      "genre": [
-        "Action",
-        "Drama",
-        "Crime",
-        "Comedy"
-      ],
+      "source": "rec",
       "firstSeen": "2026-12-12"
     }
   ]
