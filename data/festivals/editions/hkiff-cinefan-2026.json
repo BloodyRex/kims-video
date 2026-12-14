@@ -27,12 +27,12 @@
   "id": "hkiff-cinefan-2026",
   "year": 2026,
   "startDate": "2026-09-12",
-  "endDate": "2026-12-27",
+  "endDate": "2027-02-28",
   "timezone": "Asia/Hong_Kong",
-  "dayCount": 107,
+  "dayCount": 170,
   "registryEndDate": "2026-10-31",
   "endDateExtended": true,
-  "dataEndDate": "2026-12-27",
+  "dataEndDate": "2027-02-28",
   "officialUrl": "https://cinefan.hkiff.org.hk/",
   "coverageMinDays": 10
  },
@@ -54,7 +54,7 @@
    "url": "https://cinefan.hkiff.org.hk/schedule",
    "httpStatus": 200,
    "ok": true,
-   "fetchedAt": "2026-12-14T05:34:30Z"
+   "fetchedAt": "2026-12-14T23:17:54Z"
   },
   {
    "kind": "PROGRAMME",
@@ -62,7 +62,15 @@
    "url": "https://cinefan.hkiff.org.hk/period/2027/jan-feb-2027",
    "httpStatus": 200,
    "ok": true,
-   "fetchedAt": "2026-12-14T05:34:30Z"
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — 12-monkeys-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/12-monkeys-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
   },
   {
    "kind": "FILM_DETAIL",
@@ -70,7 +78,7 @@
    "url": "https://cinefan.hkiff.org.hk/movie/4-months-3-weeks-and-2-days-26",
    "httpStatus": 200,
    "ok": true,
-   "fetchedAt": "2026-12-14T05:34:30Z"
+   "fetchedAt": "2026-12-14T23:17:54Z"
   },
   {
    "kind": "FILM_DETAIL",
@@ -78,7 +86,7 @@
    "url": "https://cinefan.hkiff.org.hk/movie/aferim-26",
    "httpStatus": 200,
    "ok": true,
-   "fetchedAt": "2026-12-14T05:34:30Z"
+   "fetchedAt": "2026-12-14T23:17:54Z"
   },
   {
    "kind": "FILM_DETAIL",
@@ -86,7 +94,39 @@
    "url": "https://cinefan.hkiff.org.hk/movie/amour-26",
    "httpStatus": 200,
    "ok": true,
-   "fetchedAt": "2026-12-14T05:34:30Z"
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — antonio-das-mortes-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/antonio-das-mortes-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — barren-lives-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/barren-lives-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — black-god-white-devil-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/black-god-white-devil-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — bye-bye-brazil-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/bye-bye-brazil-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
   },
   {
    "kind": "FILM_DETAIL",
@@ -94,7 +134,7 @@
    "url": "https://cinefan.hkiff.org.hk/movie/california-dreamin-26",
    "httpStatus": 200,
    "ok": true,
-   "fetchedAt": "2026-12-14T05:34:30Z"
+   "fetchedAt": "2026-12-14T23:17:54Z"
   },
   {
    "kind": "FILM_DETAIL",
@@ -102,7 +142,7 @@
    "url": "https://cinefan.hkiff.org.hk/movie/childs-pose-26",
    "httpStatus": 200,
    "ok": true,
-   "fetchedAt": "2026-12-14T05:34:30Z"
+   "fetchedAt": "2026-12-14T23:17:54Z"
   },
   {
    "kind": "FILM_DETAIL",
@@ -110,7 +150,15 @@
    "url": "https://cinefan.hkiff.org.hk/movie/code-unknown-26",
    "httpStatus": 200,
    "ok": true,
-   "fetchedAt": "2026-12-14T05:34:30Z"
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — entranced-earth-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/entranced-earth-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
   },
   {
    "kind": "FILM_DETAIL",
@@ -118,7 +166,7 @@
    "url": "https://cinefan.hkiff.org.hk/movie/funny-games-2007-26",
    "httpStatus": 200,
    "ok": true,
-   "fetchedAt": "2026-12-14T05:34:30Z"
+   "fetchedAt": "2026-12-14T23:17:54Z"
   },
   {
    "kind": "FILM_DETAIL",
@@ -126,7 +174,7 @@
    "url": "https://cinefan.hkiff.org.hk/movie/hidden-26",
    "httpStatus": 200,
    "ok": true,
-   "fetchedAt": "2026-12-14T05:34:30Z"
+   "fetchedAt": "2026-12-14T23:17:54Z"
   },
   {
    "kind": "FILM_DETAIL",
@@ -134,7 +182,39 @@
    "url": "https://cinefan.hkiff.org.hk/movie/if-i-want-to-whistle-i-whistle-26",
    "httpStatus": 200,
    "ok": true,
-   "fetchedAt": "2026-12-14T05:34:30Z"
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — invention-for-destruction-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/invention-for-destruction-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — iracema-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/iracema-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — jabberwocky-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/jabberwocky-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — journey-to-the-beginning-of-time-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/journey-to-the-beginning-of-time-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
   },
   {
    "kind": "FILM_DETAIL",
@@ -142,7 +222,39 @@
    "url": "https://cinefan.hkiff.org.hk/movie/lemmings-26",
    "httpStatus": 200,
    "ok": true,
-   "fetchedAt": "2026-12-14T05:34:30Z"
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — man-marked-for-death-20-years-later-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/man-marked-for-death-20-years-later-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — monty-python-and-the-holy-grail-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/monty-python-and-the-holy-grail-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — monty-pythons-life-of-brian-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/monty-pythons-life-of-brian-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — monty-pythons-the-meaning-of-life-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/monty-pythons-the-meaning-of-life-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
   },
   {
    "kind": "FILM_DETAIL",
@@ -150,7 +262,23 @@
    "url": "https://cinefan.hkiff.org.hk/movie/occident-26",
    "httpStatus": 200,
    "ok": true,
-   "fetchedAt": "2026-12-14T05:34:30Z"
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — sao-paulo-incorporated-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/sao-paulo-incorporated-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — the-adventures-of-baron-munchausen-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/the-adventures-of-baron-munchausen-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
   },
   {
    "kind": "FILM_DETAIL",
@@ -158,7 +286,31 @@
    "url": "https://cinefan.hkiff.org.hk/movie/the-autobiography-of-nicolae-ceausescu-26",
    "httpStatus": 200,
    "ok": true,
-   "fetchedAt": "2026-12-14T05:34:30Z"
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — the-fabulous-baron-munchausen-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/the-fabulous-baron-munchausen-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — the-guns-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/the-guns-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — the-hour-and-turn-of-augusto-matraga-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/the-hour-and-turn-of-augusto-matraga-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
   },
   {
    "kind": "FILM_DETAIL",
@@ -166,7 +318,15 @@
    "url": "https://cinefan.hkiff.org.hk/movie/the-piano-teacher-26",
    "httpStatus": 200,
    "ok": true,
-   "fetchedAt": "2026-12-14T05:34:30Z"
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — the-sorcerers-apprentice-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/the-sorcerers-apprentice-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
   },
   {
    "kind": "FILM_DETAIL",
@@ -174,7 +334,7 @@
    "url": "https://cinefan.hkiff.org.hk/movie/the-vanishing-26",
    "httpStatus": 200,
    "ok": true,
-   "fetchedAt": "2026-12-14T05:34:30Z"
+   "fetchedAt": "2026-12-14T23:17:54Z"
   },
   {
    "kind": "FILM_DETAIL",
@@ -182,7 +342,7 @@
    "url": "https://cinefan.hkiff.org.hk/movie/the-white-ribbon-26",
    "httpStatus": 200,
    "ok": true,
-   "fetchedAt": "2026-12-14T05:34:30Z"
+   "fetchedAt": "2026-12-14T23:17:54Z"
   },
   {
    "kind": "FILM_DETAIL",
@@ -190,18 +350,60 @@
    "url": "https://cinefan.hkiff.org.hk/movie/thesis-26",
    "httpStatus": 200,
    "ok": true,
-   "fetchedAt": "2026-12-14T05:34:30Z"
+   "fetchedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "kind": "FILM_DETAIL",
+   "label": "Film detail — time-bandits-27",
+   "url": "https://cinefan.hkiff.org.hk/movie/time-bandits-27",
+   "httpStatus": 200,
+   "ok": true,
+   "fetchedAt": "2026-12-14T23:17:54Z"
   }
  ],
- "sections": [],
+ "sections": [
+  {
+   "id": "c83010",
+   "cIdx": 83010,
+   "name": "Back to the Screen"
+  },
+  {
+   "id": "c83011",
+   "cIdx": 83011,
+   "name": "Restored Classics"
+  },
+  {
+   "id": "c83012",
+   "cIdx": 83012,
+   "name": "Serious Nonsense—The Monty Python Trilogy"
+  },
+  {
+   "id": "c83014",
+   "cIdx": 83014,
+   "name": "The Fiery Visions of Brazilian Cinema Novo"
+  },
+  {
+   "id": "c83013",
+   "cIdx": 83013,
+   "name": "The Magic Kingdom of Karel Zeman"
+  }
+ ],
  "venues": [
   {
    "id": "emp-cinemas-isquare",
    "name": "EMP Cinemas iSQUARE"
   },
   {
+   "id": "emp-cinemas-times-square",
+   "name": "EMP Cinemas Times Square"
+  },
+  {
    "id": "hong-kong-arts-centre-louis-koo-cinema",
    "name": "Hong Kong Arts Centre Louis Koo Cinema"
+  },
+  {
+   "id": "m-cinema",
+   "name": "M+ Cinema"
   },
   {
    "id": "premiere-elements",
@@ -210,8 +412,8 @@
  ],
  "films": [
   {
-   "id": "hkiff-cinefan-2026-f3",
-   "idx": 3,
+   "id": "hkiff-cinefan-2026-f4",
+   "idx": 4,
    "cIdx": null,
    "title": "Amour",
    "director": "Michael Haneke",
@@ -222,8 +424,8 @@
    "inProgramme": true
   },
   {
-   "id": "hkiff-cinefan-2026-f6",
-   "idx": 6,
+   "id": "hkiff-cinefan-2026-f11",
+   "idx": 11,
    "cIdx": null,
    "title": "Code Unknown",
    "director": "Michael Haneke",
@@ -234,8 +436,8 @@
    "inProgramme": true
   },
   {
-   "id": "hkiff-cinefan-2026-f8",
-   "idx": 8,
+   "id": "hkiff-cinefan-2026-f14",
+   "idx": 14,
    "cIdx": null,
    "title": "Hidden",
    "director": "Michael Haneke",
@@ -246,8 +448,8 @@
    "inProgramme": true
   },
   {
-   "id": "hkiff-cinefan-2026-f13",
-   "idx": 13,
+   "id": "hkiff-cinefan-2026-f32",
+   "idx": 32,
    "cIdx": null,
    "title": "The Piano Teacher",
    "director": "Michael Haneke",
@@ -258,8 +460,8 @@
    "inProgramme": true
   },
   {
-   "id": "hkiff-cinefan-2026-f15",
-   "idx": 15,
+   "id": "hkiff-cinefan-2026-f35",
+   "idx": 35,
    "cIdx": null,
    "title": "The White Ribbon",
    "director": "Michael Haneke",
@@ -270,8 +472,20 @@
    "inProgramme": true
   },
   {
-   "id": "hkiff-cinefan-2026-f14",
-   "idx": 14,
+   "id": "hkiff-cinefan-2026-f1",
+   "idx": 1,
+   "cIdx": 83010,
+   "title": "12 Monkeys",
+   "director": "Terry Gilliam",
+   "country": "France/Germany/UK/USA",
+   "sectionId": "c83010",
+   "sectionName": "Back to the Screen",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/12-monkeys-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f34",
+   "idx": 34,
    "cIdx": null,
    "title": "The Vanishing",
    "director": "George Sluizer",
@@ -282,8 +496,8 @@
    "inProgramme": true
   },
   {
-   "id": "hkiff-cinefan-2026-f16",
-   "idx": 16,
+   "id": "hkiff-cinefan-2026-f36",
+   "idx": 36,
    "cIdx": null,
    "title": "Thesis",
    "director": "Alejandro Amenábar",
@@ -294,8 +508,80 @@
    "inProgramme": true
   },
   {
-   "id": "hkiff-cinefan-2026-f7",
-   "idx": 7,
+   "id": "hkiff-cinefan-2026-f37",
+   "idx": 37,
+   "cIdx": 83010,
+   "title": "Time Bandits",
+   "director": "Terry Gilliam",
+   "country": "UK",
+   "sectionId": "c83010",
+   "sectionName": "Back to the Screen",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/time-bandits-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f18",
+   "idx": 18,
+   "cIdx": 83011,
+   "title": "Jabberwocky",
+   "director": "Terry Gilliam",
+   "country": "UK",
+   "sectionId": "c83011",
+   "sectionName": "Restored Classics",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/jabberwocky-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f27",
+   "idx": 27,
+   "cIdx": 83011,
+   "title": "The Adventures of Baron Munchausen",
+   "director": "Terry Gilliam",
+   "country": "UK/USA/West Germany",
+   "sectionId": "c83011",
+   "sectionName": "Restored Classics",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/the-adventures-of-baron-munchausen-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f22",
+   "idx": 22,
+   "cIdx": 83012,
+   "title": "Monty Python and the Holy Grail",
+   "director": "Terry Jones, Terry Gilliam",
+   "country": "UK",
+   "sectionId": "c83012",
+   "sectionName": "Serious Nonsense—The Monty Python Trilogy",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/monty-python-and-the-holy-grail-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f23",
+   "idx": 23,
+   "cIdx": 83012,
+   "title": "Monty Python's Life of Brian",
+   "director": "Terry Jones",
+   "country": "UK",
+   "sectionId": "c83012",
+   "sectionName": "Serious Nonsense—The Monty Python Trilogy",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/monty-pythons-life-of-brian-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f24",
+   "idx": 24,
+   "cIdx": 83012,
+   "title": "Monty Python's The Meaning of Life",
+   "director": "Terry Jones",
+   "country": "UK",
+   "sectionId": "c83012",
+   "sectionName": "Serious Nonsense—The Monty Python Trilogy",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/monty-pythons-the-meaning-of-life-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f13",
+   "idx": 13,
    "cIdx": null,
    "title": "Funny Games (2007)",
    "director": "Michael Haneke",
@@ -306,8 +592,8 @@
    "inProgramme": true
   },
   {
-   "id": "hkiff-cinefan-2026-f10",
-   "idx": 10,
+   "id": "hkiff-cinefan-2026-f20",
+   "idx": 20,
    "cIdx": null,
    "title": "Lemmings",
    "director": "Michael Haneke",
@@ -318,8 +604,8 @@
    "inProgramme": true
   },
   {
-   "id": "hkiff-cinefan-2026-f1",
-   "idx": 1,
+   "id": "hkiff-cinefan-2026-f2",
+   "idx": 2,
    "cIdx": null,
    "title": "4 Months, 3 Weeks and 2 Days",
    "director": "Cristian Mungiu",
@@ -330,8 +616,8 @@
    "inProgramme": true
   },
   {
-   "id": "hkiff-cinefan-2026-f2",
-   "idx": 2,
+   "id": "hkiff-cinefan-2026-f3",
+   "idx": 3,
    "cIdx": null,
    "title": "Aferim!",
    "director": "Radu Jude",
@@ -342,8 +628,8 @@
    "inProgramme": true
   },
   {
-   "id": "hkiff-cinefan-2026-f4",
-   "idx": 4,
+   "id": "hkiff-cinefan-2026-f9",
+   "idx": 9,
    "cIdx": null,
    "title": "California Dreamin'",
    "director": "Cristian Nemescu",
@@ -354,8 +640,8 @@
    "inProgramme": true
   },
   {
-   "id": "hkiff-cinefan-2026-f5",
-   "idx": 5,
+   "id": "hkiff-cinefan-2026-f10",
+   "idx": 10,
    "cIdx": null,
    "title": "Child's Pose",
    "director": "Călin Peter Netzer",
@@ -366,8 +652,8 @@
    "inProgramme": true
   },
   {
-   "id": "hkiff-cinefan-2026-f9",
-   "idx": 9,
+   "id": "hkiff-cinefan-2026-f15",
+   "idx": 15,
    "cIdx": null,
    "title": "If I Want to Whistle, I Whistle",
    "director": "Florin Șerban",
@@ -378,8 +664,8 @@
    "inProgramme": true
   },
   {
-   "id": "hkiff-cinefan-2026-f11",
-   "idx": 11,
+   "id": "hkiff-cinefan-2026-f25",
+   "idx": 25,
    "cIdx": null,
    "title": "Occident",
    "director": "Cristian Mungiu",
@@ -390,8 +676,8 @@
    "inProgramme": true
   },
   {
-   "id": "hkiff-cinefan-2026-f12",
-   "idx": 12,
+   "id": "hkiff-cinefan-2026-f28",
+   "idx": 28,
    "cIdx": null,
    "title": "The Autobiography of Nicolae Ceaușescu",
    "director": "Andrei Ujică",
@@ -400,13 +686,181 @@
    "sectionName": "The Biting Ironies of the Romanian New Wave",
    "officialUrl": "https://cinefan.hkiff.org.hk/movie/the-autobiography-of-nicolae-ceausescu-26",
    "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f5",
+   "idx": 5,
+   "cIdx": 83014,
+   "title": "Antonio das Mortes",
+   "director": "Glauber Rocha",
+   "country": "Brazil",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/antonio-das-mortes-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f6",
+   "idx": 6,
+   "cIdx": 83014,
+   "title": "Barren Lives",
+   "director": "Nelson Pereira dos Santos",
+   "country": "Brazil",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/barren-lives-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f7",
+   "idx": 7,
+   "cIdx": 83014,
+   "title": "Black God, White Devil",
+   "director": "Glauber Rocha",
+   "country": "Brazil",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/black-god-white-devil-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f8",
+   "idx": 8,
+   "cIdx": 83014,
+   "title": "Bye Bye Brazil",
+   "director": "Carlos Diegues",
+   "country": "France/Brazil/Argentina",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/bye-bye-brazil-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f12",
+   "idx": 12,
+   "cIdx": 83014,
+   "title": "Entranced Earth",
+   "director": "Glauber Rocha",
+   "country": "Brazil",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/entranced-earth-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f17",
+   "idx": 17,
+   "cIdx": 83014,
+   "title": "Iracema",
+   "director": "Jorge Bodanzky, Orlando Senna",
+   "country": "Brazil/West Germany",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/iracema-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f21",
+   "idx": 21,
+   "cIdx": 83014,
+   "title": "Man Marked for Death, 20 Years Later",
+   "director": "Eduardo Coutinho",
+   "country": "Brazil",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/man-marked-for-death-20-years-later-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f26",
+   "idx": 26,
+   "cIdx": 83014,
+   "title": "São Paulo, Incorporated",
+   "director": "Luiz Sérgio Person",
+   "country": "Brazil",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/sao-paulo-incorporated-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f30",
+   "idx": 30,
+   "cIdx": 83014,
+   "title": "The Guns",
+   "director": "Ruy Guerra",
+   "country": "Brazil/Argentina",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/the-guns-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f31",
+   "idx": 31,
+   "cIdx": 83014,
+   "title": "The Hour and Turn of Augusto Matraga",
+   "director": "Roberto Santos",
+   "country": "Brazil",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/the-hour-and-turn-of-augusto-matraga-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f16",
+   "idx": 16,
+   "cIdx": 83013,
+   "title": "Invention for Destruction",
+   "director": "Karel Zeman",
+   "country": "Czechoslovakia",
+   "sectionId": "c83013",
+   "sectionName": "The Magic Kingdom of Karel Zeman",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/invention-for-destruction-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f19",
+   "idx": 19,
+   "cIdx": 83013,
+   "title": "Journey to the Beginning of Time",
+   "director": "Karel Zeman",
+   "country": "Czechoslovakia",
+   "sectionId": "c83013",
+   "sectionName": "The Magic Kingdom of Karel Zeman",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/journey-to-the-beginning-of-time-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f29",
+   "idx": 29,
+   "cIdx": 83013,
+   "title": "The Fabulous Baron Munchausen",
+   "director": "Karel Zeman",
+   "country": "Czechoslovakia",
+   "sectionId": "c83013",
+   "sectionName": "The Magic Kingdom of Karel Zeman",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/the-fabulous-baron-munchausen-27",
+   "inProgramme": true
+  },
+  {
+   "id": "hkiff-cinefan-2026-f33",
+   "idx": 33,
+   "cIdx": 83013,
+   "title": "The Sorcerer's Apprentice",
+   "director": "Karel Zeman",
+   "country": "Czechoslovakia/West Germany/East Germany",
+   "sectionId": "c83013",
+   "sectionName": "The Magic Kingdom of Karel Zeman",
+   "officialUrl": "https://cinefan.hkiff.org.hk/movie/the-sorcerers-apprentice-27",
+   "inProgramme": true
   }
  ],
  "screenings": [
   {
    "id": "hkiff-cinefan-2026-20261107-202611071615",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f11",
+   "filmId": "hkiff-cinefan-2026-f25",
    "title": "Occident",
    "sectionId": null,
    "sectionName": "The Biting Ironies of the Romanian New Wave",
@@ -423,12 +877,12 @@
    "ticketUrl": "https://www.urbtix.hk/event-detail/15774/",
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/occident-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/occident-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261114-202611141400",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f4",
+   "filmId": "hkiff-cinefan-2026-f9",
    "title": "California Dreamin'",
    "sectionId": null,
    "sectionName": "The Biting Ironies of the Romanian New Wave",
@@ -445,12 +899,12 @@
    "ticketUrl": "https://www.urbtix.hk/event-detail/15774/",
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/california-dreamin-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/california-dreamin-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261114-202611141700",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f1",
+   "filmId": "hkiff-cinefan-2026-f2",
    "title": "4 Months, 3 Weeks and 2 Days",
    "sectionId": null,
    "sectionName": "The Biting Ironies of the Romanian New Wave",
@@ -467,12 +921,12 @@
    "ticketUrl": "https://www.urbtix.hk/event-detail/15774/",
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/4-months-3-weeks-and-2-days-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/4-months-3-weeks-and-2-days-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261115-202611151400",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f9",
+   "filmId": "hkiff-cinefan-2026-f15",
    "title": "If I Want to Whistle, I Whistle",
    "sectionId": null,
    "sectionName": "The Biting Ironies of the Romanian New Wave",
@@ -489,12 +943,12 @@
    "ticketUrl": "https://www.urbtix.hk/event-detail/15774/",
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/if-i-want-to-whistle-i-whistle-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/if-i-want-to-whistle-i-whistle-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261115-202611151600",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f12",
+   "filmId": "hkiff-cinefan-2026-f28",
    "title": "The Autobiography of Nicolae Ceaușescu",
    "sectionId": null,
    "sectionName": "The Biting Ironies of the Romanian New Wave",
@@ -511,12 +965,12 @@
    "ticketUrl": "https://www.urbtix.hk/event-detail/15774/",
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-autobiography-of-nicolae-ceausescu-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/the-autobiography-of-nicolae-ceausescu-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261121-202611212000",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f5",
+   "filmId": "hkiff-cinefan-2026-f10",
    "title": "Child's Pose",
    "sectionId": null,
    "sectionName": "The Biting Ironies of the Romanian New Wave",
@@ -533,12 +987,12 @@
    "ticketUrl": "https://www.urbtix.hk/event-detail/15764/",
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/childs-pose-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/childs-pose-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261122-202611221930",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f2",
+   "filmId": "hkiff-cinefan-2026-f3",
    "title": "Aferim!",
    "sectionId": null,
    "sectionName": "The Biting Ironies of the Romanian New Wave",
@@ -555,12 +1009,12 @@
    "ticketUrl": "https://www.urbtix.hk/event-detail/15764/",
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/aferim-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/aferim-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261128-202611281400",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f6",
+   "filmId": "hkiff-cinefan-2026-f11",
    "title": "Code Unknown",
    "sectionId": null,
    "sectionName": "Anatomy of Violence: Michael Haneke",
@@ -577,12 +1031,12 @@
    "ticketUrl": null,
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/code-unknown-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/code-unknown-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261128-202611281730",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f7",
+   "filmId": "hkiff-cinefan-2026-f13",
    "title": "Funny Games (2007)",
    "sectionId": null,
    "sectionName": "Special Presentation",
@@ -599,12 +1053,12 @@
    "ticketUrl": "https://www.urbtix.hk/event-detail/15764/",
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/funny-games-2007-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/funny-games-2007-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261129-202611291945",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f14",
+   "filmId": "hkiff-cinefan-2026-f34",
    "title": "The Vanishing",
    "sectionId": null,
    "sectionName": "Back to the Screen",
@@ -621,12 +1075,12 @@
    "ticketUrl": null,
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-vanishing-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/the-vanishing-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261205-202612051400",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f13",
+   "filmId": "hkiff-cinefan-2026-f32",
    "title": "The Piano Teacher",
    "sectionId": null,
    "sectionName": "Anatomy of Violence: Michael Haneke",
@@ -643,12 +1097,12 @@
    "ticketUrl": null,
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-piano-teacher-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/the-piano-teacher-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261205-202612051745",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f10",
+   "filmId": "hkiff-cinefan-2026-f20",
    "title": "Lemmings",
    "sectionId": null,
    "sectionName": "Special Presentation",
@@ -665,12 +1119,12 @@
    "ticketUrl": "https://www.urbtix.hk/event-detail/15764/",
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/lemmings-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/lemmings-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261206-202612061330",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f8",
+   "filmId": "hkiff-cinefan-2026-f14",
    "title": "Hidden",
    "sectionId": null,
    "sectionName": "Anatomy of Violence: Michael Haneke",
@@ -687,12 +1141,12 @@
    "ticketUrl": null,
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/hidden-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/hidden-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261206-202612061700",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f4",
+   "filmId": "hkiff-cinefan-2026-f9",
    "title": "California Dreamin'",
    "sectionId": null,
    "sectionName": "The Biting Ironies of the Romanian New Wave",
@@ -709,12 +1163,12 @@
    "ticketUrl": "https://www.urbtix.hk/event-detail/15764/",
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/california-dreamin-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/california-dreamin-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261206-202612062000",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f16",
+   "filmId": "hkiff-cinefan-2026-f36",
    "title": "Thesis",
    "sectionId": null,
    "sectionName": "Back to the Screen",
@@ -731,12 +1185,12 @@
    "ticketUrl": "https://www.urbtix.hk/event-detail/15764/",
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/thesis-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/thesis-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261212-202612121400",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f15",
+   "filmId": "hkiff-cinefan-2026-f35",
    "title": "The White Ribbon",
    "sectionId": null,
    "sectionName": "Anatomy of Violence: Michael Haneke",
@@ -753,12 +1207,12 @@
    "ticketUrl": null,
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-white-ribbon-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/the-white-ribbon-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261212-202612121745",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f11",
+   "filmId": "hkiff-cinefan-2026-f25",
    "title": "Occident",
    "sectionId": null,
    "sectionName": "The Biting Ironies of the Romanian New Wave",
@@ -775,12 +1229,12 @@
    "ticketUrl": "https://www.urbtix.hk/event-detail/15764/",
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/occident-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/occident-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261212-202612122000",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f1",
+   "filmId": "hkiff-cinefan-2026-f2",
    "title": "4 Months, 3 Weeks and 2 Days",
    "sectionId": null,
    "sectionName": "The Biting Ironies of the Romanian New Wave",
@@ -797,12 +1251,12 @@
    "ticketUrl": null,
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/4-months-3-weeks-and-2-days-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/4-months-3-weeks-and-2-days-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261213-202612131430",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f5",
+   "filmId": "hkiff-cinefan-2026-f10",
    "title": "Child's Pose",
    "sectionId": null,
    "sectionName": "The Biting Ironies of the Romanian New Wave",
@@ -819,12 +1273,12 @@
    "ticketUrl": "https://www.urbtix.hk/event-detail/15771/",
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/childs-pose-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/childs-pose-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261213-202612131700",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f6",
+   "filmId": "hkiff-cinefan-2026-f11",
    "title": "Code Unknown",
    "sectionId": null,
    "sectionName": "Anatomy of Violence: Michael Haneke",
@@ -841,12 +1295,12 @@
    "ticketUrl": null,
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/code-unknown-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/code-unknown-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261213-202612131930",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f13",
+   "filmId": "hkiff-cinefan-2026-f32",
    "title": "The Piano Teacher",
    "sectionId": null,
    "sectionName": "Anatomy of Violence: Michael Haneke",
@@ -863,12 +1317,12 @@
    "ticketUrl": null,
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-piano-teacher-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/the-piano-teacher-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261219-202612191400",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f3",
+   "filmId": "hkiff-cinefan-2026-f4",
    "title": "Amour",
    "sectionId": null,
    "sectionName": "Anatomy of Violence: Michael Haneke",
@@ -885,12 +1339,12 @@
    "ticketUrl": null,
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/amour-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/amour-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261219-202612191745",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f2",
+   "filmId": "hkiff-cinefan-2026-f3",
    "title": "Aferim!",
    "sectionId": null,
    "sectionName": "The Biting Ironies of the Romanian New Wave",
@@ -907,12 +1361,12 @@
    "ticketUrl": "https://www.urbtix.hk/event-detail/15764/",
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/aferim-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/aferim-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261219-202612192000",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f9",
+   "filmId": "hkiff-cinefan-2026-f15",
    "title": "If I Want to Whistle, I Whistle",
    "sectionId": null,
    "sectionName": "The Biting Ironies of the Romanian New Wave",
@@ -929,12 +1383,12 @@
    "ticketUrl": "https://www.urbtix.hk/event-detail/15764/",
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/if-i-want-to-whistle-i-whistle-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/if-i-want-to-whistle-i-whistle-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261220-202612201330",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f14",
+   "filmId": "hkiff-cinefan-2026-f34",
    "title": "The Vanishing",
    "sectionId": null,
    "sectionName": "Back to the Screen",
@@ -951,12 +1405,12 @@
    "ticketUrl": null,
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-vanishing-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/the-vanishing-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261220-202612201615",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f16",
+   "filmId": "hkiff-cinefan-2026-f36",
    "title": "Thesis",
    "sectionId": null,
    "sectionName": "Back to the Screen",
@@ -973,12 +1427,12 @@
    "ticketUrl": null,
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/thesis-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/thesis-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261220-202612201900",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f12",
+   "filmId": "hkiff-cinefan-2026-f28",
    "title": "The Autobiography of Nicolae Ceaușescu",
    "sectionId": null,
    "sectionName": "The Biting Ironies of the Romanian New Wave",
@@ -995,12 +1449,12 @@
    "ticketUrl": "https://www.urbtix.hk/event-detail/15764/",
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-autobiography-of-nicolae-ceausescu-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/the-autobiography-of-nicolae-ceausescu-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261226-202612261400",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f10",
+   "filmId": "hkiff-cinefan-2026-f20",
    "title": "Lemmings",
    "sectionId": null,
    "sectionName": "Special Presentation",
@@ -1017,12 +1471,12 @@
    "ticketUrl": "https://www.urbtix.hk/event-detail/15764/",
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/lemmings-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/lemmings-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261226-202612261900",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f8",
+   "filmId": "hkiff-cinefan-2026-f14",
    "title": "Hidden",
    "sectionId": null,
    "sectionName": "Anatomy of Violence: Michael Haneke",
@@ -1039,12 +1493,12 @@
    "ticketUrl": null,
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/hidden-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/hidden-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261227-202612271400",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f7",
+   "filmId": "hkiff-cinefan-2026-f13",
    "title": "Funny Games (2007)",
    "sectionId": null,
    "sectionName": "Special Presentation",
@@ -1061,12 +1515,12 @@
    "ticketUrl": "https://www.urbtix.hk/event-detail/15764/",
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/funny-games-2007-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/funny-games-2007-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261227-202612271630",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f15",
+   "filmId": "hkiff-cinefan-2026-f35",
    "title": "The White Ribbon",
    "sectionId": null,
    "sectionName": "Anatomy of Violence: Michael Haneke",
@@ -1083,12 +1537,12 @@
    "ticketUrl": null,
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-white-ribbon-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/the-white-ribbon-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   },
   {
    "id": "hkiff-cinefan-2026-20261227-202612271945",
    "kind": "SCREENING",
-   "filmId": "hkiff-cinefan-2026-f3",
+   "filmId": "hkiff-cinefan-2026-f4",
    "title": "Amour",
    "sectionId": null,
    "sectionName": "Anatomy of Violence: Michael Haneke",
@@ -1105,20 +1559,944 @@
    "ticketUrl": null,
    "eventUrl": "https://cinefan.hkiff.org.hk/movie/amour-26",
    "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/amour-26",
-   "lastVerifiedAt": "2026-12-14T05:34:30Z"
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270102-202701021430",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f6",
+   "title": "Barren Lives",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-01-02",
+   "localTime": "14:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "hong-kong-arts-centre-louis-koo-cinema",
+   "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+   "code": "202701021430",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/barren-lives-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/barren-lives-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270102-202701021645",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f7",
+   "title": "Black God, White Devil",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-01-02",
+   "localTime": "16:45",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "hong-kong-arts-centre-louis-koo-cinema",
+   "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+   "code": "202701021645",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/black-god-white-devil-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/black-god-white-devil-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270102-202701021930",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f18",
+   "title": "Jabberwocky",
+   "sectionId": "c83011",
+   "sectionName": "Restored Classics",
+   "date": "2027-01-02",
+   "localTime": "19:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "hong-kong-arts-centre-louis-koo-cinema",
+   "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+   "code": "202701021930",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/jabberwocky-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/jabberwocky-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270103-202701031430",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f30",
+   "title": "The Guns",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-01-03",
+   "localTime": "14:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "hong-kong-arts-centre-louis-koo-cinema",
+   "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+   "code": "202701031430",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-guns-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/the-guns-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270103-202701031630",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f26",
+   "title": "São Paulo, Incorporated",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-01-03",
+   "localTime": "16:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "hong-kong-arts-centre-louis-koo-cinema",
+   "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+   "code": "202701031630",
+   "grade": null,
+   "subtitle": null,
+   "qa": true,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/sao-paulo-incorporated-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/sao-paulo-incorporated-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270103-202701031930",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f37",
+   "title": "Time Bandits",
+   "sectionId": "c83010",
+   "sectionName": "Back to the Screen",
+   "date": "2027-01-03",
+   "localTime": "19:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "hong-kong-arts-centre-louis-koo-cinema",
+   "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+   "code": "202701031930",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/time-bandits-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/time-bandits-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270109-202701091430",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f19",
+   "title": "Journey to the Beginning of Time",
+   "sectionId": "c83013",
+   "sectionName": "The Magic Kingdom of Karel Zeman",
+   "date": "2027-01-09",
+   "localTime": "14:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "m-cinema",
+   "venueName": "M+ Cinema",
+   "code": "202701091430",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/journey-to-the-beginning-of-time-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/journey-to-the-beginning-of-time-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270109-202701091630",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f16",
+   "title": "Invention for Destruction",
+   "sectionId": "c83013",
+   "sectionName": "The Magic Kingdom of Karel Zeman",
+   "date": "2027-01-09",
+   "localTime": "16:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "m-cinema",
+   "venueName": "M+ Cinema",
+   "code": "202701091630",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/invention-for-destruction-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/invention-for-destruction-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270109-202701091845",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f1",
+   "title": "12 Monkeys",
+   "sectionId": "c83010",
+   "sectionName": "Back to the Screen",
+   "date": "2027-01-09",
+   "localTime": "18:45",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "m-cinema",
+   "venueName": "M+ Cinema",
+   "code": "202701091845",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/12-monkeys-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/12-monkeys-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270110-202701101430",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f29",
+   "title": "The Fabulous Baron Munchausen",
+   "sectionId": "c83013",
+   "sectionName": "The Magic Kingdom of Karel Zeman",
+   "date": "2027-01-10",
+   "localTime": "14:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "m-cinema",
+   "venueName": "M+ Cinema",
+   "code": "202701101430",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-fabulous-baron-munchausen-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/the-fabulous-baron-munchausen-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270110-202701101630",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f33",
+   "title": "The Sorcerer's Apprentice",
+   "sectionId": "c83013",
+   "sectionName": "The Magic Kingdom of Karel Zeman",
+   "date": "2027-01-10",
+   "localTime": "16:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "m-cinema",
+   "venueName": "M+ Cinema",
+   "code": "202701101630",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-sorcerers-apprentice-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/the-sorcerers-apprentice-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270110-202701101845",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f27",
+   "title": "The Adventures of Baron Munchausen",
+   "sectionId": "c83011",
+   "sectionName": "Restored Classics",
+   "date": "2027-01-10",
+   "localTime": "18:45",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "m-cinema",
+   "venueName": "M+ Cinema",
+   "code": "202701101845",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-adventures-of-baron-munchausen-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/the-adventures-of-baron-munchausen-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270116-202701161430",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f31",
+   "title": "The Hour and Turn of Augusto Matraga",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-01-16",
+   "localTime": "14:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "emp-cinemas-isquare",
+   "venueName": "EMP Cinemas iSQUARE",
+   "code": "202701161430",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-hour-and-turn-of-augusto-matraga-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/the-hour-and-turn-of-augusto-matraga-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270116-202701161700",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f12",
+   "title": "Entranced Earth",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-01-16",
+   "localTime": "17:00",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "emp-cinemas-isquare",
+   "venueName": "EMP Cinemas iSQUARE",
+   "code": "202701161700",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/entranced-earth-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/entranced-earth-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270116-202701161930",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f22",
+   "title": "Monty Python and the Holy Grail",
+   "sectionId": "c83012",
+   "sectionName": "Serious Nonsense—The Monty Python Trilogy",
+   "date": "2027-01-16",
+   "localTime": "19:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "emp-cinemas-isquare",
+   "venueName": "EMP Cinemas iSQUARE",
+   "code": "202701161930",
+   "grade": null,
+   "subtitle": null,
+   "qa": true,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/monty-python-and-the-holy-grail-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/monty-python-and-the-holy-grail-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270117-202701171430",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f5",
+   "title": "Antonio das Mortes",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-01-17",
+   "localTime": "14:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "emp-cinemas-isquare",
+   "venueName": "EMP Cinemas iSQUARE",
+   "code": "202701171430",
+   "grade": null,
+   "subtitle": null,
+   "qa": true,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/antonio-das-mortes-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/antonio-das-mortes-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270117-202701171745",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f17",
+   "title": "Iracema",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-01-17",
+   "localTime": "17:45",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "emp-cinemas-isquare",
+   "venueName": "EMP Cinemas iSQUARE",
+   "code": "202701171745",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/iracema-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/iracema-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270117-202701172000",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f23",
+   "title": "Monty Python's Life of Brian",
+   "sectionId": "c83012",
+   "sectionName": "Serious Nonsense—The Monty Python Trilogy",
+   "date": "2027-01-17",
+   "localTime": "20:00",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "emp-cinemas-isquare",
+   "venueName": "EMP Cinemas iSQUARE",
+   "code": "202701172000",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/monty-pythons-life-of-brian-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/monty-pythons-life-of-brian-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270123-202701231430",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f8",
+   "title": "Bye Bye Brazil",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-01-23",
+   "localTime": "14:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "premiere-elements",
+   "venueName": "PREMIERE Elements",
+   "code": "202701231430",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/bye-bye-brazil-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/bye-bye-brazil-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270123-202701231700",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f21",
+   "title": "Man Marked for Death, 20 Years Later",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-01-23",
+   "localTime": "17:00",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "premiere-elements",
+   "venueName": "PREMIERE Elements",
+   "code": "202701231700",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/man-marked-for-death-20-years-later-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/man-marked-for-death-20-years-later-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270123-202701231930",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f24",
+   "title": "Monty Python's The Meaning of Life",
+   "sectionId": "c83012",
+   "sectionName": "Serious Nonsense—The Monty Python Trilogy",
+   "date": "2027-01-23",
+   "localTime": "19:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "premiere-elements",
+   "venueName": "PREMIERE Elements",
+   "code": "202701231930",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/monty-pythons-the-meaning-of-life-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/monty-pythons-the-meaning-of-life-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270124-202701241430",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f18",
+   "title": "Jabberwocky",
+   "sectionId": "c83011",
+   "sectionName": "Restored Classics",
+   "date": "2027-01-24",
+   "localTime": "14:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "premiere-elements",
+   "venueName": "PREMIERE Elements",
+   "code": "202701241430",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/jabberwocky-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/jabberwocky-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270124-202701241645",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f6",
+   "title": "Barren Lives",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-01-24",
+   "localTime": "16:45",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "premiere-elements",
+   "venueName": "PREMIERE Elements",
+   "code": "202701241645",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/barren-lives-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/barren-lives-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270124-202701241915",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f30",
+   "title": "The Guns",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-01-24",
+   "localTime": "19:15",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "premiere-elements",
+   "venueName": "PREMIERE Elements",
+   "code": "202701241915",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-guns-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/the-guns-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270130-202701301430",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f37",
+   "title": "Time Bandits",
+   "sectionId": "c83010",
+   "sectionName": "Back to the Screen",
+   "date": "2027-01-30",
+   "localTime": "14:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "hong-kong-arts-centre-louis-koo-cinema",
+   "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+   "code": "202701301430",
+   "grade": null,
+   "subtitle": null,
+   "qa": true,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/time-bandits-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/time-bandits-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270130-202701301715",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f19",
+   "title": "Journey to the Beginning of Time",
+   "sectionId": "c83013",
+   "sectionName": "The Magic Kingdom of Karel Zeman",
+   "date": "2027-01-30",
+   "localTime": "17:15",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "hong-kong-arts-centre-louis-koo-cinema",
+   "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+   "code": "202701301715",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/journey-to-the-beginning-of-time-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/journey-to-the-beginning-of-time-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270130-202701301915",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f16",
+   "title": "Invention for Destruction",
+   "sectionId": "c83013",
+   "sectionName": "The Magic Kingdom of Karel Zeman",
+   "date": "2027-01-30",
+   "localTime": "19:15",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "hong-kong-arts-centre-louis-koo-cinema",
+   "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+   "code": "202701301915",
+   "grade": null,
+   "subtitle": null,
+   "qa": true,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/invention-for-destruction-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/invention-for-destruction-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270131-202701311430",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f1",
+   "title": "12 Monkeys",
+   "sectionId": "c83010",
+   "sectionName": "Back to the Screen",
+   "date": "2027-01-31",
+   "localTime": "14:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "hong-kong-arts-centre-louis-koo-cinema",
+   "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+   "code": "202701311430",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/12-monkeys-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/12-monkeys-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270131-202701311715",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f7",
+   "title": "Black God, White Devil",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-01-31",
+   "localTime": "17:15",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "hong-kong-arts-centre-louis-koo-cinema",
+   "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+   "code": "202701311715",
+   "grade": null,
+   "subtitle": null,
+   "qa": true,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/black-god-white-devil-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/black-god-white-devil-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270131-202701312015",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f5",
+   "title": "Antonio das Mortes",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-01-31",
+   "localTime": "20:15",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "hong-kong-arts-centre-louis-koo-cinema",
+   "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+   "code": "202701312015",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/antonio-das-mortes-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/antonio-das-mortes-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270220-202702201430",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f27",
+   "title": "The Adventures of Baron Munchausen",
+   "sectionId": "c83011",
+   "sectionName": "Restored Classics",
+   "date": "2027-02-20",
+   "localTime": "14:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "hong-kong-arts-centre-louis-koo-cinema",
+   "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+   "code": "202702201430",
+   "grade": null,
+   "subtitle": null,
+   "qa": true,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-adventures-of-baron-munchausen-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/the-adventures-of-baron-munchausen-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270220-202702201745",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f29",
+   "title": "The Fabulous Baron Munchausen",
+   "sectionId": "c83013",
+   "sectionName": "The Magic Kingdom of Karel Zeman",
+   "date": "2027-02-20",
+   "localTime": "17:45",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "hong-kong-arts-centre-louis-koo-cinema",
+   "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+   "code": "202702201745",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-fabulous-baron-munchausen-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/the-fabulous-baron-munchausen-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270220-202702201945",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f33",
+   "title": "The Sorcerer's Apprentice",
+   "sectionId": "c83013",
+   "sectionName": "The Magic Kingdom of Karel Zeman",
+   "date": "2027-02-20",
+   "localTime": "19:45",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "hong-kong-arts-centre-louis-koo-cinema",
+   "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+   "code": "202702201945",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-sorcerers-apprentice-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/the-sorcerers-apprentice-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270221-202702211430",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f22",
+   "title": "Monty Python and the Holy Grail",
+   "sectionId": "c83012",
+   "sectionName": "Serious Nonsense—The Monty Python Trilogy",
+   "date": "2027-02-21",
+   "localTime": "14:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "hong-kong-arts-centre-louis-koo-cinema",
+   "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+   "code": "202702211430",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/monty-python-and-the-holy-grail-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/monty-python-and-the-holy-grail-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270221-202702211645",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f31",
+   "title": "The Hour and Turn of Augusto Matraga",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-02-21",
+   "localTime": "16:45",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "hong-kong-arts-centre-louis-koo-cinema",
+   "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+   "code": "202702211645",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-hour-and-turn-of-augusto-matraga-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/the-hour-and-turn-of-augusto-matraga-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270221-202702211930",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f26",
+   "title": "São Paulo, Incorporated",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-02-21",
+   "localTime": "19:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "hong-kong-arts-centre-louis-koo-cinema",
+   "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+   "code": "202702211930",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/sao-paulo-incorporated-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/sao-paulo-incorporated-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270227-202702271430",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f23",
+   "title": "Monty Python's Life of Brian",
+   "sectionId": "c83012",
+   "sectionName": "Serious Nonsense—The Monty Python Trilogy",
+   "date": "2027-02-27",
+   "localTime": "14:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "emp-cinemas-times-square",
+   "venueName": "EMP Cinemas Times Square",
+   "code": "202702271430",
+   "grade": null,
+   "subtitle": null,
+   "qa": true,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/monty-pythons-life-of-brian-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/monty-pythons-life-of-brian-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270227-202702271700",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f17",
+   "title": "Iracema",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-02-27",
+   "localTime": "17:00",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "emp-cinemas-times-square",
+   "venueName": "EMP Cinemas Times Square",
+   "code": "202702271700",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/iracema-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/iracema-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270227-202702271915",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f8",
+   "title": "Bye Bye Brazil",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-02-27",
+   "localTime": "19:15",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "emp-cinemas-times-square",
+   "venueName": "EMP Cinemas Times Square",
+   "code": "202702271915",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/bye-bye-brazil-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/bye-bye-brazil-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270228-202702281430",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f24",
+   "title": "Monty Python's The Meaning of Life",
+   "sectionId": "c83012",
+   "sectionName": "Serious Nonsense—The Monty Python Trilogy",
+   "date": "2027-02-28",
+   "localTime": "14:30",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "emp-cinemas-times-square",
+   "venueName": "EMP Cinemas Times Square",
+   "code": "202702281430",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/monty-pythons-the-meaning-of-life-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/monty-pythons-the-meaning-of-life-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270228-202702281645",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f12",
+   "title": "Entranced Earth",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-02-28",
+   "localTime": "16:45",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "emp-cinemas-times-square",
+   "venueName": "EMP Cinemas Times Square",
+   "code": "202702281645",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/entranced-earth-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/entranced-earth-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
+  },
+  {
+   "id": "hkiff-cinefan-2026-20270228-202702281915",
+   "kind": "SCREENING",
+   "filmId": "hkiff-cinefan-2026-f21",
+   "title": "Man Marked for Death, 20 Years Later",
+   "sectionId": "c83014",
+   "sectionName": "The Fiery Visions of Brazilian Cinema Novo",
+   "date": "2027-02-28",
+   "localTime": "19:15",
+   "timezone": "Asia/Hong_Kong",
+   "venueId": "emp-cinemas-times-square",
+   "venueName": "EMP Cinemas Times Square",
+   "code": "202702281915",
+   "grade": null,
+   "subtitle": null,
+   "qa": false,
+   "ticketStatus": null,
+   "ticketUrl": null,
+   "eventUrl": "https://cinefan.hkiff.org.hk/movie/man-marked-for-death-20-years-later-27",
+   "officialSourceUrl": "https://cinefan.hkiff.org.hk/movie/man-marked-for-death-20-years-later-27",
+   "lastVerifiedAt": "2026-12-14T23:17:54Z"
   }
  ],
  "stats": {
-  "films": 16,
-  "filmsTotal": 16,
-  "screenings": 32,
+  "films": 37,
+  "filmsTotal": 37,
+  "screenings": 74,
   "events": 0,
   "pending": 0,
-  "entries": 32,
-  "venues": 3,
-  "sections": 0,
-  "days": 15,
-  "guestVisits": 7
+  "entries": 74,
+  "venues": 5,
+  "sections": 5,
+  "days": 29,
+  "guestVisits": 15
  },
  "days": [
   {
@@ -1240,10 +2618,122 @@
    "heading": null,
    "venues": 0,
    "items": 3
+  },
+  {
+   "date": "2027-01-02",
+   "tab": 0,
+   "sourceUrl": "https://cinefan.hkiff.org.hk/schedule",
+   "heading": null,
+   "venues": 0,
+   "items": 3
+  },
+  {
+   "date": "2027-01-03",
+   "tab": 0,
+   "sourceUrl": "https://cinefan.hkiff.org.hk/schedule",
+   "heading": null,
+   "venues": 0,
+   "items": 3
+  },
+  {
+   "date": "2027-01-09",
+   "tab": 0,
+   "sourceUrl": "https://cinefan.hkiff.org.hk/schedule",
+   "heading": null,
+   "venues": 0,
+   "items": 3
+  },
+  {
+   "date": "2027-01-10",
+   "tab": 0,
+   "sourceUrl": "https://cinefan.hkiff.org.hk/schedule",
+   "heading": null,
+   "venues": 0,
+   "items": 3
+  },
+  {
+   "date": "2027-01-16",
+   "tab": 0,
+   "sourceUrl": "https://cinefan.hkiff.org.hk/schedule",
+   "heading": null,
+   "venues": 0,
+   "items": 3
+  },
+  {
+   "date": "2027-01-17",
+   "tab": 0,
+   "sourceUrl": "https://cinefan.hkiff.org.hk/schedule",
+   "heading": null,
+   "venues": 0,
+   "items": 3
+  },
+  {
+   "date": "2027-01-23",
+   "tab": 0,
+   "sourceUrl": "https://cinefan.hkiff.org.hk/schedule",
+   "heading": null,
+   "venues": 0,
+   "items": 3
+  },
+  {
+   "date": "2027-01-24",
+   "tab": 0,
+   "sourceUrl": "https://cinefan.hkiff.org.hk/schedule",
+   "heading": null,
+   "venues": 0,
+   "items": 3
+  },
+  {
+   "date": "2027-01-30",
+   "tab": 0,
+   "sourceUrl": "https://cinefan.hkiff.org.hk/schedule",
+   "heading": null,
+   "venues": 0,
+   "items": 3
+  },
+  {
+   "date": "2027-01-31",
+   "tab": 0,
+   "sourceUrl": "https://cinefan.hkiff.org.hk/schedule",
+   "heading": null,
+   "venues": 0,
+   "items": 3
+  },
+  {
+   "date": "2027-02-20",
+   "tab": 0,
+   "sourceUrl": "https://cinefan.hkiff.org.hk/schedule",
+   "heading": null,
+   "venues": 0,
+   "items": 3
+  },
+  {
+   "date": "2027-02-21",
+   "tab": 0,
+   "sourceUrl": "https://cinefan.hkiff.org.hk/schedule",
+   "heading": null,
+   "venues": 0,
+   "items": 3
+  },
+  {
+   "date": "2027-02-27",
+   "tab": 0,
+   "sourceUrl": "https://cinefan.hkiff.org.hk/schedule",
+   "heading": null,
+   "venues": 0,
+   "items": 3
+  },
+  {
+   "date": "2027-02-28",
+   "tab": 0,
+   "sourceUrl": "https://cinefan.hkiff.org.hk/schedule",
+   "heading": null,
+   "venues": 0,
+   "items": 3
   }
  ],
  "warnings": [],
- "fetchedAt": "2026-12-14T05:34:30Z",
- "lastVerifiedAt": "2026-12-14T05:34:30Z",
+ "fetchedAt": "2026-12-14T23:17:54Z",
+ "lastVerifiedAt": "2026-12-14T23:17:54Z",
  "dataSource": "official"
 }
