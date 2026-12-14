@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "movies": [
     {
       "tmdbId": 1003596,
@@ -10,7 +10,7 @@
       "year": "2026",
       "releaseDate": "2026-12-15",
       "poster": "https://image.tmdb.org/t/p/w500/8vLatLOSrVS5nyljHw6lBWA5aBu.jpg",
-      "rating": 7.8,
+      "rating": 7.984,
       "genre": [
         "Sci-Fi",
         "Action",
@@ -22,45 +22,6 @@
       "trend": "new"
     },
     {
-      "tmdbId": 1170608,
-      "title": "沙丘3",
-      "titleEn": "Dune: Part Three",
-      "originalLanguage": "en",
-      "originCountry": [],
-      "year": "2026",
-      "releaseDate": "2026-12-15",
-      "poster": "https://image.tmdb.org/t/p/w500/KDlLzHTTE7vjplaXT5SfRZahwZ.jpg",
-      "rating": 5.2,
-      "genre": [
-        "Sci-Fi",
-        "Adventure"
-      ],
-      "summary": "保罗·厄崔迪夺取帝国统治权近二十年后，成为冷酷的皇帝。面对旧盟友回归、新威胁浮现与暗中背叛，保罗深陷一场阴谋，并必须直面权力的代价与所爱之人的命运。改编自弗兰克·赫伯特的科幻小说《沙丘2：沙丘救世主》。",
-      "summaryEn": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, an",
-      "rank": 2,
-      "trend": "new"
-    },
-    {
-      "tmdbId": 1400940,
-      "title": "泥面人",
-      "titleEn": "Clayface",
-      "originalLanguage": "en",
-      "originCountry": [],
-      "year": "2026",
-      "releaseDate": "2026-10-19",
-      "poster": "https://image.tmdb.org/t/p/w500/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
-      "rating": 7.711,
-      "genre": [
-        "Horror",
-        "Thriller",
-        "Sci-Fi"
-      ],
-      "summary": "好莱坞新星马特·哈根遭犯罪头目毁容后，为恢复容貌接受先进治疗，却意外陷入疯狂，走上复仇之路。改编自DC漫画旗下角色泥面人及相关漫画。",
-      "summaryEn": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothi",
-      "rank": 3,
-      "trend": "new"
-    },
-    {
       "tmdbId": 791523,
       "title": "荒野丛林",
       "titleEn": "Wildwood",
@@ -69,15 +30,16 @@
       "year": "2026",
       "releaseDate": "2026-10-22",
       "poster": "https://image.tmdb.org/t/p/w500/akNZ99hHnUHy7V25GHykEzpeL4d.jpg",
-      "rating": 8.26,
+      "rating": 8.289,
       "genre": [
         "Animation",
+        "Fantasy",
         "Adventure",
-        "Fantasy"
+        "Action"
       ],
       "summary": "普鲁和同班同学柯蒂斯误入一片禁忌魔法森林，林中遍布魔法生灵、忠心伙伴与强大劲敌。二人踏上一场凶险万分的营救之旅，要从神秘女子亚历山德拉统领的鸦群手中，救出被掳走的婴儿弟弟麦克。",
-      "summaryEn": "Prue and her classmate Curtis are drawn into a magical forest filled with enchanted creatures, loyal allies, and formidable adversaries as they embark on a desperate quest to rescue Prue's abducted ba",
-      "rank": 4,
+      "summaryEn": "After her baby brother is abducted by a murder of crows, a headstrong teenager and her unlikely companion must risk everything by entering a darkly magical forest teeming with talking animals, bandits",
+      "rank": 2,
       "trend": "new"
     },
     {
@@ -89,13 +51,32 @@
       "year": "2026",
       "releaseDate": "2026-12-11",
       "poster": "https://image.tmdb.org/t/p/w500/vcnI9AjHLgLtSA6xPLoo0pMgDfl.jpg",
-      "rating": 6.438,
+      "rating": 6.194,
       "genre": [
         "Comedy"
       ],
       "summary": "在人生中最糟糕最混乱的一天，单亲妈妈乔伊努力兑现对女儿的一个小小承诺。",
       "summaryEn": "On one of the worst and wildest days of her life, single mom Joy fights to keep one little promise to her daughter.",
-      "rank": 5,
+      "rank": 3,
+      "trend": "new"
+    },
+    {
+      "tmdbId": 1170608,
+      "title": "沙丘3",
+      "titleEn": "Dune: Part Three",
+      "originalLanguage": "en",
+      "originCountry": [],
+      "year": "2026",
+      "releaseDate": "2026-12-15",
+      "poster": "https://image.tmdb.org/t/p/w500/KDlLzHTTE7vjplaXT5SfRZahwZ.jpg",
+      "rating": 5.629,
+      "genre": [
+        "Sci-Fi",
+        "Adventure"
+      ],
+      "summary": "保罗·厄崔迪夺取帝国统治权近二十年后，成为冷酷的皇帝。面对旧盟友回归、新威胁浮现与暗中背叛，保罗深陷一场阴谋，并必须直面权力的代价与所爱之人的命运。改编自弗兰克·赫伯特的科幻小说《沙丘2：沙丘救世主》。",
+      "summaryEn": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, an",
+      "rank": 4,
       "trend": "new"
     },
     {
@@ -107,7 +88,7 @@
       "year": "2026",
       "releaseDate": "2026-11-10",
       "poster": "https://image.tmdb.org/t/p/w500/qAoG1zAfc3Phd0u4A6TY2JjikyW.jpg",
-      "rating": 6.552,
+      "rating": 6.639,
       "genre": [
         "Action",
         "Crime",
@@ -115,27 +96,27 @@
       ],
       "summary": "别人抢劫东躲西藏，他们直播全网教学，别人抢劫只想暴富，他们只为分给需要的人！当规则不再公平，欲望横流的金钱游戏，谁才是真的掠夺者？",
       "summaryEn": "A crew of social media-savvy bank robbers broadcasts their daring heists, unaware that their growing viral fame has put them in the crosshairs of a veteran FBI agent and a brilliant software engineer.",
-      "rank": 6,
+      "rank": 5,
       "trend": "new"
     },
     {
-      "tmdbId": 1368337,
-      "title": "奥德赛",
-      "titleEn": "The Odyssey",
+      "tmdbId": 1400940,
+      "title": "泥面人",
+      "titleEn": "Clayface",
       "originalLanguage": "en",
       "originCountry": [],
       "year": "2026",
-      "releaseDate": "2026-07-15",
-      "poster": "https://image.tmdb.org/t/p/w500/Aj0Uykxj0vhwVsyrRJka0aM3SP1.jpg",
-      "rating": 8.047,
+      "releaseDate": "2026-10-19",
+      "poster": "https://image.tmdb.org/t/p/w500/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
+      "rating": 7.705,
       "genre": [
-        "Adventure",
-        "Action",
-        "Fantasy"
+        "Horror",
+        "Thriller",
+        "Sci-Fi"
       ],
-      "summary": "特洛伊战争结束后，伊萨卡国王奥德修斯率领部下踏上漫长的归乡之旅。一路上，他们历经重重磨难与恐怖威胁，奥德修斯也因自己的抉择而陷入挣扎，开始怀疑自己是否还能、又是否应该回到妻子和儿子身边。改编自古希腊诗人荷马的同名史诗。",
-      "summaryEn": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, ",
-      "rank": 7,
+      "summary": "好莱坞新星马特·哈根遭犯罪头目毁容后，为恢复容貌接受先进治疗，却意外陷入疯狂，走上复仇之路。改编自DC漫画旗下角色泥面人及相关漫画。",
+      "summaryEn": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothi",
+      "rank": 6,
       "trend": "new"
     },
     {
@@ -147,7 +128,7 @@
       "year": "2026",
       "releaseDate": "2026-07-29",
       "poster": "https://image.tmdb.org/t/p/w500/9zFVOpQ0QSg0pOHQdFtNj7NDamp.jpg",
-      "rating": 8.424,
+      "rating": 8.422,
       "genre": [
         "Sci-Fi",
         "Action",
@@ -155,19 +136,39 @@
       ],
       "summary": "彼得·帕克以蜘蛛侠的身份全职打击犯罪，但在一个无人记得他的世界里，看着昔日好友各自开启新生活的压力，正引发他无法掌控的变化。而这场蜕变，或许也是阻止威胁城市及他所爱之人的强大隐形反派的唯一希望。改编自漫威漫画旗下角色蜘蛛侠及相关漫画。",
       "summaryEn": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to ",
+      "rank": 7,
+      "trend": "new"
+    },
+    {
+      "tmdbId": 1368337,
+      "title": "奥德赛",
+      "titleEn": "The Odyssey",
+      "originalLanguage": "en",
+      "originCountry": [],
+      "year": "2026",
+      "releaseDate": "2026-07-15",
+      "poster": "https://image.tmdb.org/t/p/w500/Aj0Uykxj0vhwVsyrRJka0aM3SP1.jpg",
+      "rating": 8,
+      "genre": [
+        "Adventure",
+        "Action",
+        "Fantasy"
+      ],
+      "summary": "特洛伊战争结束后，伊萨卡国王奥德修斯率领部下踏上漫长的归乡之旅。一路上，他们历经重重磨难与恐怖威胁，奥德修斯也因自己的抉择而陷入挣扎，开始怀疑自己是否还能、又是否应该回到妻子和儿子身边。改编自古希腊诗人荷马的同名史诗。",
+      "summaryEn": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, ",
       "rank": 8,
       "trend": "new"
     },
     {
       "tmdbId": 1623160,
-      "title": "以他之名",
+      "title": "以他人之名",
       "titleEn": "Proxies",
       "originalLanguage": "es",
       "originCountry": [],
       "year": "2026",
       "releaseDate": "2026-12-11",
-      "poster": "https://image.tmdb.org/t/p/w500/n4dQX2kYjni6UUHVcgHBJzaGiux.jpg",
-      "rating": 8.294,
+      "poster": "https://image.tmdb.org/t/p/w500/9xXVga5O4VKuJuwCDH4BXbgpYfd.jpg",
+      "rating": 8,
       "genre": [
         "Mystery",
         "Thriller",
@@ -187,7 +188,7 @@
       "year": "2026",
       "releaseDate": "2026-10-21",
       "poster": "https://image.tmdb.org/t/p/w500/syzxaCGdVZ9YWUHctN29fVUuGkb.jpg",
-      "rating": 6,
+      "rating": 6.132,
       "genre": [
         "Sci-Fi",
         "Drama"
@@ -199,6 +200,56 @@
     }
   ],
   "tv": [
+    {
+      "tmdbId": 256726,
+      "title": "梦响年代",
+      "titleEn": "Tantara",
+      "originalLanguage": "ko",
+      "originCountry": [
+        "KR"
+      ],
+      "year": "2026",
+      "releaseDate": "2026-12-11",
+      "poster": "https://image.tmdb.org/t/p/w500/gkWetqp6No0ADqS8hHN4fTpgZul.jpg",
+      "rating": 7,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "几个出身平凡的好友抓住机会，闯荡 20 世纪 70 年代韩国光鲜亮丽的演艺圈，凭借一股不服输的韧劲，力争闯出一番名堂。",
+      "summaryEn": "In years of crackdowns and fear, Korea's show world kept the lights on and the dream alive — fighting for a stage where grit could turn to glory.",
+      "nextAirDate": "2026-12-18",
+      "season": 1,
+      "episode": 8,
+      "latestAirDate": "2026-12-11",
+      "rank": 1,
+      "trend": "new"
+    },
+    {
+      "tmdbId": 259909,
+      "title": "嗜血法医：杀魔复生",
+      "titleEn": "Dexter: Resurrection",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "year": "2025",
+      "releaseDate": "2025-07-13",
+      "poster": "https://image.tmdb.org/t/p/w500/7VEnzLC07bIlOtSxnNKrXd5vMWO.jpg",
+      "rating": 8.546,
+      "genre": [
+        "Crime",
+        "Drama",
+        "Mystery"
+      ],
+      "summary": "迈阿密血迹分析师德克斯特·摩根以连环杀手为目标，在隐藏真实身份的同时，继续遵循自己的杀戮准则，并面对儿子哈里森及过往带来的种种纠葛。",
+      "summaryEn": "Set 10 weeks after Dexter: New Blood, Dexter Morgan chases a missing Harrison to New York City, where Captain Angel Batista is hot on their trail from way down in Miami.",
+      "nextAirDate": "2026-12-20",
+      "season": 2,
+      "episode": 7,
+      "latestAirDate": "2026-12-13",
+      "rank": 2,
+      "trend": "new"
+    },
     {
       "tmdbId": 64840,
       "title": "信号",
@@ -222,105 +273,7 @@
       "season": 2,
       "episode": 3,
       "latestAirDate": "2026-12-08",
-      "rank": 1,
-      "trend": "new"
-    },
-    {
-      "tmdbId": 256726,
-      "title": "梦响年代",
-      "titleEn": "Tantara",
-      "originalLanguage": "ko",
-      "originCountry": [
-        "KR"
-      ],
-      "year": "2026",
-      "releaseDate": "2026-12-11",
-      "poster": "https://image.tmdb.org/t/p/w500/gkWetqp6No0ADqS8hHN4fTpgZul.jpg",
-      "rating": 6.5,
-      "genre": [
-        "Drama"
-      ],
-      "summary": "几个出身平凡的好友抓住机会，闯荡 20 世纪 70 年代韩国光鲜亮丽的演艺圈，凭借一股不服输的韧劲，力争闯出一番名堂。",
-      "summaryEn": "In years of crackdowns and fear, Korea's show world kept the lights on and the dream alive — fighting for a stage where grit could turn to glory.",
-      "nextAirDate": "2026-12-18",
-      "season": 1,
-      "episode": 8,
-      "latestAirDate": "2026-12-11",
-      "rank": 2,
-      "trend": "new"
-    },
-    {
-      "tmdbId": 259909,
-      "title": "嗜血法医：杀魔复生",
-      "titleEn": "Dexter: Resurrection",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "year": "2025",
-      "releaseDate": "2025-07-13",
-      "poster": "https://image.tmdb.org/t/p/w500/7VEnzLC07bIlOtSxnNKrXd5vMWO.jpg",
-      "rating": 8.545,
-      "genre": [
-        "Crime",
-        "Drama",
-        "Mystery"
-      ],
-      "summary": "迈阿密血迹分析师德克斯特·摩根以连环杀手为目标，在隐藏真实身份的同时，继续遵循自己的杀戮准则，并面对儿子哈里森及过往带来的种种纠葛。",
-      "summaryEn": "Set 10 weeks after Dexter: New Blood, Dexter Morgan chases a missing Harrison to New York City, where Captain Angel Batista is hot on their trail from way down in Miami.",
-      "nextAirDate": "2026-12-13",
-      "season": 2,
-      "episode": 6,
-      "latestAirDate": "2026-12-06",
       "rank": 3,
-      "trend": "new"
-    },
-    {
-      "tmdbId": 224377,
-      "title": "哈利·波特",
-      "titleEn": "Harry Potter",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "year": "2026",
-      "releaseDate": "2026-12-25",
-      "poster": "https://image.tmdb.org/t/p/w500/dqPKf8Ox9YGaeDIo7M9CKDbpQ1L.jpg",
-      "rating": 0,
-      "genre": [],
-      "summary": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。随着成长，他与朋友们共同面对接连而来的危险与挑战。",
-      "summaryEn": "There is nothing special about Harry Potter - at least that's what his Aunt Petunia always says. On his 11th birthday, a letter of admittance to Hogwarts School of Witchcraft and Wizardry opens up a h",
-      "nextAirDate": "2026-12-25",
-      "season": 1,
-      "episode": 1,
-      "latestAirDate": "2026-12-25",
-      "rank": 4,
-      "trend": "new"
-    },
-    {
-      "tmdbId": 107113,
-      "title": "大楼里只有谋杀",
-      "titleEn": "Only Murders in the Building",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "year": "2021",
-      "releaseDate": "2021-08-31",
-      "poster": "https://image.tmdb.org/t/p/w500/sZo4XGjnbCVAnEE9KSFD0X5Go3d.jpg",
-      "rating": 8.4,
-      "genre": [
-        "Comedy",
-        "Mystery",
-        "Crime"
-      ],
-      "summary": "三名热衷于真实犯罪的陌生人因一桩离奇命案结识，组成播客搭档，凭借各自的观察与推理能力调查案件。随着一系列谋杀案接连发生，他们不断追寻真相，揭开隐藏在身边的秘密与谎言。",
-      "summaryEn": "Three strangers share an obsession with true crime and suddenly find themselves wrapped up in one.",
-      "nextAirDate": "2026-12-15",
-      "season": 6,
-      "episode": 2,
-      "latestAirDate": "2026-12-08",
-      "rank": 5,
       "trend": "new"
     },
     {
@@ -340,11 +293,11 @@
       ],
       "summary": "1258年，高丽反击蒙古入侵将近三十年，战败迫在眉睫，高丽皇帝下令寻回观音宝珠。一支精锐部队夜别抄离开江都，踏上寻找这最后希望的冒险之旅。他们越过满目疮痍的土地和白头大干，同时得躲避蒙古军的追击。抵达内陆后，他们目睹了高丽被战争蹂躏后的惨状，随即便遭到蒙古最凶残部队的追杀。",
       "summaryEn": "In 1258, with defeat looming after nearly three decades of war against the Mongols, Goryeo's emperor orders the Sacred Jewel of Avalokitesvara retrieved. An elite Yabyeolcho unit leaves Gangdo to find",
-      "nextAirDate": "2026-12-13",
+      "nextAirDate": "2026-12-19",
       "season": 1,
-      "episode": 3,
-      "latestAirDate": "2026-12-12",
-      "rank": 6,
+      "episode": 4,
+      "latestAirDate": "2026-12-13",
+      "rank": 4,
       "trend": "new"
     },
     {
@@ -368,57 +321,103 @@
       "season": 1,
       "episode": 6,
       "latestAirDate": "2026-12-10",
+      "rank": 6,
+      "trend": "new"
+    },
+    {
+      "tmdbId": 73223,
+      "title": "黑色五叶草",
+      "titleEn": "Black Clover",
+      "originalLanguage": "ja",
+      "originCountry": [
+        "JP"
+      ],
+      "year": "2017",
+      "releaseDate": "2017-10-03",
+      "poster": "https://image.tmdb.org/t/p/w500/6BOecDN3uz2RAmn3BaCyg4Nh5A0.jpg",
+      "rating": 8.5,
+      "genre": [
+        "Animation"
+      ],
+      "summary": "两个孤儿一起长大，情同手足，却为争夺这个世界最高的魔法等级“魔法帝”的称号成为了对手。",
+      "summaryEn": "Asta and Yuno are two orphans who want the same thing: to become the Wizard King. Locked in a friendly rivalry, they work hard towards their goal. While Yuno excels at magic, Asta has a problem uncomm",
+      "nextAirDate": "2026-12-19",
+      "season": 2,
+      "episode": 11,
+      "latestAirDate": "2026-12-12",
       "rank": 7,
       "trend": "new"
     },
     {
-      "tmdbId": 250670,
-      "title": "贵族高中：我们之间的鸿沟",
-      "titleEn": "Maxton Hall – The World Between Us",
-      "originalLanguage": "de",
-      "originCountry": [
-        "DE"
-      ],
-      "year": "2024",
-      "releaseDate": "2024-05-09",
-      "poster": "https://image.tmdb.org/t/p/w500/wwbkgshCd8uKslOG5iEyI4gPQMg.jpg",
-      "rating": 8.3,
-      "genre": [
-        "Drama"
-      ],
-      "summary": "改编自德国作家莫娜·卡斯滕的《拯救你》三部曲。出身普通家庭的奖学金生鲁比·贝尔进入贵族私立学校马克斯顿霍尔就读，一心希望考入牛津大学。一次意外让她撞破豪门继承人詹姆斯·博福特的秘密，两人因此产生交集。尽管身份悬殊，他们却逐渐陷入爱情。",
-      "summaryEn": "When Ruby unwittingly witnesses an explosive secret at Maxton Hall private school, the arrogant millionaire heir James Beaufort has to deal with the quick-witted scholarship student for better or wors",
-      "nextAirDate": "2026-12-16",
-      "season": 3,
-      "episode": 2,
-      "latestAirDate": "2026-12-09",
-      "rank": 8,
-      "trend": "new"
-    },
-    {
-      "tmdbId": 153312,
-      "title": "塔尔萨之王",
-      "titleEn": "Tulsa King",
+      "tmdbId": 224377,
+      "title": "哈利·波特",
+      "titleEn": "Harry Potter",
       "originalLanguage": "en",
       "originCountry": [
         "US"
       ],
-      "year": "2022",
-      "releaseDate": "2022-11-13",
-      "poster": "https://image.tmdb.org/t/p/w500/7kIKWlPZraQNQTHrUZWKEZft9hp.jpg",
-      "rating": 8.32,
-      "genre": [
-        "Crime",
-        "Drama",
-        "Comedy"
+      "year": "2026",
+      "releaseDate": "2026-12-25",
+      "poster": "https://image.tmdb.org/t/p/w500/dqPKf8Ox9YGaeDIo7M9CKDbpQ1L.jpg",
+      "rating": 0,
+      "genre": [],
+      "summary": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。随着成长，他与朋友们共同面对接连而来的危险与挑战。",
+      "summaryEn": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。随着成长，他与朋友们共同面对接连而来的危险与挑战。",
+      "nextAirDate": "2026-12-25",
+      "season": 1,
+      "episode": 1,
+      "latestAirDate": "2026-12-25",
+      "rank": 8,
+      "trend": "new"
+    },
+    {
+      "tmdbId": 336108,
+      "title": "骗世同盟",
+      "titleEn": "Grifters",
+      "originalLanguage": "pt",
+      "originCountry": [
+        "BR"
       ],
-      "summary": "纽约黑手党头目德怀特·曼弗雷迪服刑25年后获释，却被组织放逐至俄克拉何马州塔尔萨。他逐步招募一群意想不到的伙伴，在这座陌生城市建立自己的犯罪帝国。",
-      "summaryEn": "New York mafia capo Dwight \"The General\" Manfredi is released from prison after 25 years and exiled by his boss to set up shop in Tulsa, Oklahoma. Realizing that his mob family may not have his best i",
-      "nextAirDate": "2026-12-18",
-      "season": 4,
-      "episode": 9,
-      "latestAirDate": "2026-12-11",
+      "year": "2026",
+      "releaseDate": "2026-12-09",
+      "poster": "https://image.tmdb.org/t/p/w500/pAl63daEmh67C66aXSQMMGWt93E.jpg",
+      "rating": 5.875,
+      "genre": [
+        "Drama",
+        "Crime"
+      ],
+      "summary": "身无分文又深陷家庭债务的加布里埃尔受够了这样的日子，于是忍不住想和一帮薅客朋友同流合污，靠网络诈骗过上奢华的生活。",
+      "summaryEn": "Tired of being broke and buried in family debt, Gabriel is tempted to fall in with his grifter friends, who commit online scams and live the high life.",
+      "season": 1,
+      "episode": 8,
+      "latestAirDate": "2026-12-09",
       "rank": 9,
+      "trend": "new"
+    },
+    {
+      "tmdbId": 107113,
+      "title": "大楼里只有谋杀",
+      "titleEn": "Only Murders in the Building",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "year": "2021",
+      "releaseDate": "2021-08-31",
+      "poster": "https://image.tmdb.org/t/p/w500/sZo4XGjnbCVAnEE9KSFD0X5Go3d.jpg",
+      "rating": 8.386,
+      "genre": [
+        "Comedy",
+        "Mystery",
+        "Crime"
+      ],
+      "summary": "三名热衷于真实犯罪的陌生人因一桩离奇命案结识，组成播客搭档，凭借各自的观察与推理能力调查案件。随着一系列谋杀案接连发生，他们不断追寻真相，揭开隐藏在身边的秘密与谎言。",
+      "summaryEn": "Three strangers share an obsession with true crime and suddenly find themselves wrapped up in one.",
+      "nextAirDate": "2026-12-15",
+      "season": 6,
+      "episode": 2,
+      "latestAirDate": "2026-12-08",
+      "rank": 10,
       "trend": "new"
     }
   ],

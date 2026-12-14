@@ -1,119 +1,80 @@
 {
-  "updated": "2026-12-13",
-  "weekStart": "2026-12-07",
+  "updated": "2026-12-14",
+  "weekStart": "2026-12-14",
   "cap": 25,
   "sections": {
     "movies.json.releasedThisWeek": [
       "1515392",
       "1623160",
       "1408207",
+      "1609560",
       "1625106",
+      "1532610",
       "1391239",
       "748681",
-      "1165366",
-      "1195803",
-      "1071640",
-      "1379537",
-      "940009",
-      "1078446",
-      "1546991",
-      "1452168",
-      "1335881",
-      "1839745",
-      "1301248",
-      "1299329",
-      "1519780",
-      "1376400",
-      "1137888",
-      "1591961",
-      "1588626",
-      "1853966"
+      "1165366"
     ],
     "movies.json.nowPlaying": [
-      "1301248",
       "1195803",
-      "1379537",
       "1078446",
+      "1379537",
       "940009",
       "1452168",
       "1299329",
-      "1071640",
+      "1301248",
       "1400940",
       "1137888",
       "1300968",
       "1653298",
       "791523",
       "1437511",
-      "1402181",
-      "1376400",
       "1241803",
-      "1538497",
-      "1100099",
-      "1280115",
-      "1400336",
-      "1457866",
-      "1316427",
-      "1595124",
-      "1765072",
-      "1255833",
-      "1153576",
-      "1562642",
-      "1551025",
-      "1480665"
+      "1538497"
+    ],
+    "tv.json.premieresThisWeek": [
+      "233970"
     ],
     "tv.json.ongoing": [
+      "66732",
       "330613",
-      "220542",
-      "85077",
-      "79744",
-      "124364",
-      "84773",
-      "290856",
-      "279246",
-      "1413"
+      "124364"
     ],
     "coming.json.next30Days": [
       "movie:1003596",
       "movie:1170608",
       "movie:1389765",
       "movie:1260649",
+      "movie:1300926",
       "movie:1421903",
       "tv:337372",
       "tv:224377",
-      "tv:284200",
       "tv:233970",
-      "tv:283220",
-      "movie:1300926",
+      "tv:296551",
       "tv:248172",
-      "tv:248334"
-    ],
-    "tv.json.premieresThisWeek": [
-      "284200",
-      "233970",
-      "256726"
+      "tv:326902"
     ]
   },
   "failures": {},
   "delta": {
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "bySection": {
       "movies.json.releasedThisWeek": 0,
-      "movies.json.nowPlaying": 2,
-      "tv.json.ongoing": 1,
-      "coming.json.next30Days": 1,
-      "tv.json.premieresThisWeek": 2
+      "movies.json.nowPlaying": 0,
+      "tv.json.premieresThisWeek": 0,
+      "tv.json.ongoing": 0,
+      "coming.json.next30Days": 0
     },
-    "total": 6
+    "total": 0
   },
   "prevCounts": {
-    "weekStart": "2026-12-07",
-    "date": "2026-12-13",
+    "weekStart": "2026-12-14",
+    "date": "2026-12-14",
     "totals": {
-      "movies.json.releasedThisWeek": 24,
-      "movies.json.nowPlaying": 30,
-      "tv.json.ongoing": 9,
-      "coming.json.next30Days": 13,
-      "tv.json.premieresThisWeek": 3
+      "movies.json.releasedThisWeek": 9,
+      "movies.json.nowPlaying": 15,
+      "tv.json.premieresThisWeek": 1,
+      "tv.json.ongoing": 3,
+      "coming.json.next30Days": 12
     }
   }
 }
