@@ -1,80 +1,84 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "weekStart": "2026-12-14",
   "cap": 25,
   "sections": {
     "movies.json.releasedThisWeek": [
-      "1515392",
-      "1623160",
       "1408207",
-      "1609560",
-      "1625106",
       "1532610",
       "1391239",
+      "1165366",
       "748681",
-      "1165366"
+      "1609560",
+      "1170608",
+      "1515392",
+      "1623160",
+      "1625106"
     ],
     "movies.json.nowPlaying": [
       "1195803",
-      "1078446",
-      "1379537",
-      "940009",
-      "1452168",
-      "1299329",
-      "1301248",
+      "1071640",
+      "1546991",
+      "1839745",
+      "1335881",
       "1400940",
-      "1137888",
+      "1301248",
       "1300968",
+      "1137888",
+      "1299329",
       "1653298",
       "791523",
       "1437511",
       "1241803",
-      "1538497"
+      "1538497",
+      "1078446",
+      "1379537",
+      "940009",
+      "1452168"
     ],
     "tv.json.premieresThisWeek": [
+      "284200",
       "233970"
     ],
     "tv.json.ongoing": [
-      "66732",
       "330613",
-      "124364"
+      "79744",
+      "124364",
+      "66732"
     ],
     "coming.json.next30Days": [
-      "movie:1003596",
-      "movie:1170608",
-      "movie:1389765",
       "movie:1260649",
       "movie:1300926",
       "movie:1421903",
-      "tv:337372",
       "tv:224377",
-      "tv:233970",
+      "tv:284200",
+      "tv:326902",
       "tv:296551",
-      "tv:248172",
-      "tv:326902"
+      "tv:233970",
+      "tv:248172"
     ]
   },
   "failures": {},
   "delta": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "bySection": {
-      "movies.json.releasedThisWeek": 0,
-      "movies.json.nowPlaying": 0,
-      "tv.json.premieresThisWeek": 0,
-      "tv.json.ongoing": 0,
+      "movies.json.releasedThisWeek": 1,
+      "movies.json.nowPlaying": 4,
+      "tv.json.premieresThisWeek": 1,
+      "tv.json.ongoing": 1,
       "coming.json.next30Days": 0
     },
-    "total": 0
+    "total": 7
   },
   "prevCounts": {
     "weekStart": "2026-12-14",
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "totals": {
-      "movies.json.releasedThisWeek": 9,
-      "movies.json.nowPlaying": 15,
-      "tv.json.premieresThisWeek": 1,
-      "tv.json.ongoing": 3,
-      "coming.json.next30Days": 12
+      "movies.json.releasedThisWeek": 10,
+      "movies.json.nowPlaying": 19,
+      "tv.json.premieresThisWeek": 2,
+      "tv.json.ongoing": 4,
+      "coming.json.next30Days": 9
     }
   }
 }
