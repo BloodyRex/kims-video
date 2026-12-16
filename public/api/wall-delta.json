@@ -1,5 +1,85 @@
 {
-  "updated": "2026-12-15",
-  "count": 0,
-  "movies": []
+  "updated": "2026-12-16",
+  "count": 5,
+  "movies": [
+    {
+      "tmdbId": 1147572,
+      "mediaType": "movie",
+      "title": "纳尼亚传奇：魔法师的外甥",
+      "titleEn": "Narnia: The Magician's Nephew",
+      "year": "2027",
+      "releaseDate": "2027-02-10",
+      "poster": "https://image.tmdb.org/t/p/w500/95bqgrAWf0LLHtEFKRn5eSuIID3.jpg",
+      "rating": 0,
+      "genre": [
+        "Fantasy",
+        "Adventure",
+        "Family"
+      ],
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "tmdbId": 1145110,
+      "mediaType": "movie",
+      "title": "国王",
+      "titleEn": "King",
+      "year": "2026",
+      "releaseDate": "2026-12-24",
+      "poster": "https://image.tmdb.org/t/p/w500/74fHULlTBMGGLusfFBVAkMAZbce.jpg",
+      "rating": 0,
+      "genre": [
+        "Action",
+        "Thriller"
+      ],
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "tmdbId": 459592,
+      "mediaType": "movie",
+      "title": "昼颜",
+      "titleEn": "昼顔",
+      "year": "2017",
+      "releaseDate": "2017-06-10",
+      "poster": "https://image.tmdb.org/t/p/w342/eNj2LDQ3yvIy5zWRX28BE2llsos.jpg",
+      "rating": 5.5,
+      "genre": [
+        "剧情",
+        "爱情"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "tmdbId": 625976,
+      "mediaType": "movie",
+      "title": "火口的两人",
+      "titleEn": "火口のふたり",
+      "year": "2019",
+      "releaseDate": "2019-08-23",
+      "poster": "https://image.tmdb.org/t/p/w342/9ay1f9Gn6oScCAUipUZRnMLaeFF.jpg",
+      "rating": 6.6,
+      "genre": [
+        "剧情",
+        "爱情"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "tmdbId": 658006,
+      "mediaType": "movie",
+      "title": "爱情人偶",
+      "titleEn": "ロマンスドール",
+      "year": "2020",
+      "releaseDate": "2020-01-24",
+      "poster": "https://image.tmdb.org/t/p/w342/68tDy1xSJcT3kFpKimenuVVHqzJ.jpg",
+      "rating": 7.1,
+      "genre": [
+        "爱情",
+        "剧情"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-16"
+    }
+  ]
 }
