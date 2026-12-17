@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { Icons } from "./Icons";
 import { fetchMovieByTmdbId } from "../services/api";
 import { useLocale } from "../i18n";
-import { toggleFavorite, listFavorites } from "../utils/personalStore";
+import { setFavoriteStatus, removeFavorite, listFavorites } from "../utils/personalStore";
 import { posterUrl } from "../utils/poster";
 import { useMovieDetail } from "../hooks/useMovieDetail";
 
@@ -174,50 +175,131 @@ export function makeEntry(item, type) {
   };
 }
 
-/* 收藏态用金色描边星，未收藏灰色；点击调用数据层 toggleFavorite */
+/* 收藏两态（Rex 2026-12-17）：想看 / 喜欢。点按钮弹出小菜单选择状态；再点可改或取消。
+   同一作品只属于一种状态（互斥）；收藏只作个人标记，不参与 AI 推荐。 */
 export function FavoriteButton({ entry, size = "w-5 h-5" }) {
-  const { locale } = useLocale();
-  const [isFav, setIsFav] = useState(false);
+  const { t } = useLocale();
+  const [status, setStatus] = useState(null); // null | "want" | "like"
   const [mounted, setMounted] = useState(false);
+  const [menu, setMenu] = useState(null); // { left, top, up, width } | null
+  const btnRef = useRef(null);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
         const favs = await listFavorites();
-        if (!cancelled) setIsFav(favs.some((f) => f.id === entry.id));
+        const hit = favs.find((f) => f.id === entry.id);
+        if (!cancelled) setStatus(hit ? (hit.status === "want" ? "want" : "like") : null);
       } catch (_) {}
       setMounted(true);
     })();
     return () => { cancelled = true; };
   }, [entry.id]);
 
-  const onClick = async (e) => {
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e) => { if (e.key === "Escape") setMenu(null); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menu]);
+
+  const openMenu = (e) => {
     e.stopPropagation();
-    const now = await toggleFavorite(entry);
-    setIsFav(now);
+    e.preventDefault();
+    if (menu) { setMenu(null); return; }
+    const r = btnRef.current?.getBoundingClientRect();
+    if (!r) return;
+    const MENU_W = 132;
+    const left = Math.min(Math.max(8, r.left), window.innerWidth - MENU_W - 8);
+    const below = r.bottom + 6;
+    const up = below + 130 > window.innerHeight - 8;
+    setMenu({ left, top: up ? Math.max(8, r.top - 6) : below, up, width: MENU_W });
+  };
+
+  const choose = async (next) => {
+    setMenu(null);
+    if (next === "remove") {
+      await removeFavorite(entry.id);
+      setStatus(null);
+      return;
+    }
+    const res = await setFavoriteStatus(entry, next);
+    setStatus(res || null);
   };
 
   if (!mounted) return null;
 
-  const label = locale === "zh" ? (isFav ? "已收藏，点击取消" : "收藏") : isFav ? "Favorited, click to remove" : "Favorite";
+  const label = status === "want" ? t("fav.status.want") : status === "like" ? t("fav.status.like") : t("fav.none");
+  const btnBg = status === "like" ? "bg-[#ff00ff]" : status === "want" ? "bg-[#ffd700]" : "bg-white hover:bg-[#fff3b0]";
+  const starStyle = status === "like"
+    ? { fill: "#fff", stroke: "#fff", strokeWidth: 2 }
+    : status === "want"
+      ? { fill: "#000", stroke: "#000", strokeWidth: 2 }
+      : { fill: "none", stroke: "#6b7280", strokeWidth: 2.2 };
+
+  const itemCls = "w-full text-left px-2.5 py-1.5 text-[11px] font-black flex items-center gap-1.5 hover:bg-white/15 transition-colors";
 
   return (
-    <button
-      onClick={onClick}
-      className={`flex items-center justify-center ${size} border-2 border-black transition-all flex-shrink-0 ${isFav ? "bg-[#ffd700]" : "bg-white hover:bg-[#fff3b0]"}`}
-      title={label}
-      aria-label={label}
-    >
-      <Icons.Star
-        className="w-3 h-3"
-        style={
-          isFav
-            ? { fill: "#000", stroke: "#000", strokeWidth: 2 }
-            : { fill: "none", stroke: "#6b7280", strokeWidth: 2.2 }
-        }
-      />
-    </button>
+    <>
+      <button
+        ref={btnRef}
+        type="button"
+        onClick={openMenu}
+        className={`flex items-center justify-center ${size} border-2 border-black transition-all flex-shrink-0 ${btnBg}`}
+        title={label}
+        aria-label={label}
+        aria-haspopup="menu"
+        aria-expanded={menu ? "true" : "false"}
+      >
+        <Icons.Star className="w-3 h-3" style={starStyle} />
+      </button>
+      {menu && createPortal(
+        <>
+          <div
+            className="fixed inset-0 z-[9998]"
+            onClick={(e) => { e.stopPropagation(); setMenu(null); }}
+            onContextMenu={(e) => { e.preventDefault(); setMenu(null); }}
+          />
+          <div
+            role="menu"
+            className="fixed z-[9999] bg-black border-2 border-[#ffff00] shadow-[4px_4px_0_0_#ff00ff] text-white py-1"
+            style={{ left: menu.left, top: menu.top, width: menu.width, transform: menu.up ? "translateY(-100%)" : undefined }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              role="menuitemradio"
+              aria-checked={status === "want" ? "true" : "false"}
+              className={`${itemCls} ${status === "want" ? "text-[#ffd700]" : ""}`}
+              onClick={() => choose("want")}
+            >
+              <span>★</span> {t("fav.want")}
+            </button>
+            <button
+              type="button"
+              role="menuitemradio"
+              aria-checked={status === "like" ? "true" : "false"}
+              className={`${itemCls} ${status === "like" ? "text-[#ff00ff]" : ""}`}
+              onClick={() => choose("like")}
+            >
+              <span>♥</span> {t("fav.like")}
+            </button>
+            {status && (
+              <button
+                type="button"
+                role="menuitem"
+                className={`${itemCls} text-gray-300 border-t border-white/15 mt-1 pt-2`}
+                onClick={() => choose("remove")}
+              >
+                <span>✕</span> {t("fav.remove")}
+              </button>
+            )}
+          </div>
+        </>,
+        document.body
+      )}
+    </>
   );
 }
 

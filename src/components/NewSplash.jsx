@@ -23,7 +23,7 @@ const CARDS = [
     h: "/entry/ai-search-h.png",
     v: "/entry/ai-search-v.png",
     badgeBg: "bg-[#ff00ff]",
-    shadowColor: "#ff00ff",
+    shadowColor: "#ffff00",
     accent: "text-[#ffffff]",
     to: null, // handled by onEnterAI
   },
@@ -38,7 +38,7 @@ const CARDS = [
     h: "/entry/discover-h.png",
     v: "/entry/discover-v.png",
     badgeBg: "bg-[#00ffff]",
-    shadowColor: "#ff00ff",
+    shadowColor: "#ffff00",
     accent: "text-[#ffffff]",
     to: "/discover",
   },
@@ -53,7 +53,7 @@ const CARDS = [
     h: "/entry/intelligence-h.png",
     v: "/entry/intelligence-v.png",
     badgeBg: "bg-[#ffff00]",
-    shadowColor: "#ffff00",
+    shadowColor: "#ffffff",
     accent: "text-[#ffffff]",
     to: "/intelligence",
   },
@@ -68,7 +68,7 @@ const CARDS = [
     h: "/entry/wall-h.png",
     v: "/entry/wall-v.png",
     badgeBg: "bg-[#00dd00]",
-    shadowColor: "#ffff00",
+    shadowColor: "#ffffff",
     accent: "text-[#ffffff]",
     to: "/wall",
   },
@@ -111,7 +111,7 @@ const NewSplash = ({ onEnterAI }) => {
   const renderCard = (card, index) => {
     const inner = (
       <div
-        className="group relative h-[280px] border-4 border-white overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 bg-[#111]"
+        className="group relative h-[280px] border-4 border-[#ff00ff] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 bg-[#111]"
         style={{ boxShadow: `12px 12px 0 0 ${card.shadowColor}` }}
       >
         {/* Landscape (desktop) — 本地横屏图 */}

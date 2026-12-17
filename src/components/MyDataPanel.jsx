@@ -18,7 +18,7 @@ import {
 import { createRemoteMigrationCode, fetchRemoteMigrationCode } from "../services/migrationApi";
 import { IntelDetailModal } from "./Cards";
 import PixelAvatar from "./PixelAvatar";
-import { analyzeStylePreference, rankStyles, overallLevel, overallXpLevel, siteLevelFromUser, SITE_LEVEL_XP, gameStartForSiteLevel } from "../utils/stylePreference";
+import { siteLevelFromUser, SITE_LEVEL_XP, gameStartForSiteLevel } from "../utils/stylePreference";
 import { classifyGenre, categoryToStyle } from "../utils/discoverGenre";
 
 /**
@@ -322,26 +322,13 @@ const MyDataPanel = () => {
 
   const favCount = favs.length;
   const recoCount = recos.length;
-
-  const stylePref = useMemo(() => {
-    try {
-      return analyzeStylePreference({ searches, favorites: favs, recos });
-    } catch (e) {
-      return {
-        style: "sci-fi",
-        scores: {},
-        evidence: [],
-        deduped: 0,
-        totalSamples: 0,
-        fallback: true,
-        reason: "error:" + (e && e.message ? e.message : e),
-      };
-    }
-  }, [searches, favs, recos]);
-
-  const rankedStyles = useMemo(() => rankStyles(stylePref.scores), [stylePref]);
+  // 收藏两态（Rex 2026-12-17）：想看 / 喜欢（旧数据无 status 时按「喜欢」处理，listFavorites 已兜底）
+  const wantFavs = favs.filter((f) => f.status === "want");
+  const likeFavs = favs.filter((f) => f.status !== "want");
+  const [openFavGroups, setOpenFavGroups] = useState({ want: true, like: true });
 
   // 网站等级（1–10）：由收藏/搜索/推荐历史算出，直接作为游戏内生物的起始等级
+  // （Rex 2026-12-17：去掉像素头像风格分析，只保留等级；两种收藏状态都计入）
   const siteLv = useMemo(() => {
     try {
       return siteLevelFromUser({ searches, favorites: favs, recos });
@@ -352,25 +339,20 @@ const MyDataPanel = () => {
   const gameLevel = urlLevel ? Math.max(1, Math.min(10, urlLevel)) : siteLv.level;
   // 网站等级 → 游戏开局：10 档压缩到 5 个生物阶段，满级从第 5 阶段满能量开局
   const gameStart = useMemo(() => gameStartForSiteLevel(gameLevel), [gameLevel]);
-  const styleDebugOpen =
-    typeof window !== "undefined" && /[?&]pxdebug=1/.test(window.location.search);
 
-  const favTile = useMemo(
-      () => (
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 sm:gap-3">
-          {favs.map((f) => (
-            <FavoriteCard
-              key={f.id}
-              fav={f}
-              removeLabel={t("panel.favs.remove")}
-              onOpen={() => setDetailFav(f)}
-              onRemove={(id) => removeFavorite(id)}
-            />
-          ))}
-        </div>
-      ),
-      [favs, t]
-    );
+  const renderFavGrid = (list) => (
+    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 sm:gap-3">
+      {list.map((f) => (
+        <FavoriteCard
+          key={f.id}
+          fav={f}
+          removeLabel={t("panel.favs.remove")}
+          onOpen={() => setDetailFav(f)}
+          onRemove={(id) => removeFavorite(id)}
+        />
+      ))}
+    </div>
+  );
 
   return (
     <section
@@ -418,7 +400,34 @@ const MyDataPanel = () => {
                 }>{favCount === 0 ? (
                   <p className="py-6 text-center text-xs sm:text-sm text-gray-200 font-bold">{t("panel.favs.empty")}</p>
                 ) : (
-                  favTile
+                  <div className="space-y-4">
+                    {[["want", t("panel.favs.want"), wantFavs], ["like", t("panel.favs.like"), likeFavs]].map(([key, label, list]) => {
+                      const open = openFavGroups[key];
+                      return (
+                        <div key={key}>
+                          <button
+                            type="button"
+                            aria-expanded={open ? "true" : "false"}
+                            onClick={() => setOpenFavGroups((prev) => ({ ...prev, [key]: !prev[key] }))}
+                            className="w-full flex items-center justify-between gap-2 border-2 border-[#ffff00]/70 bg-black text-white px-2 py-1.5 mb-2 hover:bg-[#ffff00]/10 transition-colors"
+                          >
+                            <span className="flex items-center gap-2 text-xs sm:text-sm font-black tracking-wider pixel-font">
+                              <span className={`inline-flex transition-transform ${open ? "rotate-90" : ""}`}>
+                                <Icons.ChevronRight className="w-4 h-4" />
+                              </span>
+                              {label}
+                            </span>
+                            <span className="text-[10px] sm:text-xs font-black text-[#00ffff] bg-black border-2 border-[#00ffff] px-2 py-0.5 whitespace-nowrap">
+                              {t("panel.favs.count", { n: list.length })}
+                            </span>
+                          </button>
+                          {open && (list.length === 0 ? (
+                            <p className="py-3 text-center text-[11px] text-gray-300 font-bold">{t("panel.favs.group.empty")}</p>
+                          ) : renderFavGrid(list))}
+                        </div>
+                      );
+                    })}
+                  </div>
                 )}
               </PixelSection>
 
@@ -530,11 +539,9 @@ const MyDataPanel = () => {
               }
             >
               <PixelAvatar
-                styleHint={stylePref.style}
                 level={gameLevel}
                 startStage={gameStart.stage}
                 startEnergy={gameStart.energy}
-                debug={styleDebugOpen}
               />
             </PixelSection>
 

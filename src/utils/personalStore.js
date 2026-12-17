@@ -405,9 +405,51 @@ export async function listFavorites() {
   try {
     const rows = await getAll(STORE_FAVS);
     rows.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
-    return rows;
+    // 「想看 / 喜欢」两态（Rex 2026-12-17）：旧记录没有 status 字段，统一兜底为「喜欢」
+    return rows.map((f) => ({ ...f, status: f.status === "want" ? "want" : "like" }));
   } catch (_) {
     return [];
+  }
+}
+
+/**
+ * 设置收藏状态："want"（想看）| "like"（喜欢）。
+ * 同一作品只属于一种状态（互斥）；不存在则新增。返回写入后的状态，失败返回 null。
+ * 永不抛错。收藏只作个人标记，不参与 AI 推荐。
+ */
+export async function setFavoriteStatus(entry, status) {
+  try {
+    if (!entry || !entry.id) return null;
+    if (status !== "want" && status !== "like") return null;
+    const existing = await getAll(STORE_FAVS);
+    const prev = existing.find((f) => f.id === entry.id);
+    const now = Date.now();
+    if (prev) {
+      await withStore(STORE_FAVS, "readwrite", (s) =>
+        s.put({ ...prev, ...entry, status, addedAt: prev.addedAt || now, updatedAt: now })
+      );
+      emit();
+      return status;
+    }
+    if (existing.length >= MAX_FAVS) {
+      // 容量保护：删掉加入最早的一条再写入
+      const oldest = existing.reduce(
+        (min, f) => ((f.addedAt || 0) < (min.addedAt || 0) ? f : min),
+        existing[0]
+      );
+      await withStore(STORE_FAVS, "readwrite", (s) => {
+        s.delete(oldest.id);
+        s.put({ ...entry, status, addedAt: now });
+      });
+    } else {
+      await withStore(STORE_FAVS, "readwrite", (s) =>
+        s.put({ ...entry, status, addedAt: entry.addedAt || now })
+      );
+    }
+    emit();
+    return status;
+  } catch (_) {
+    return null;
   }
 }
 
@@ -854,6 +896,7 @@ export const personalStore = {
   clearSearches,
   listFavorites,
   toggleFavorite,
+  setFavoriteStatus,
   removeFavorite,
   clearFavorites,
   getMeta,
