@@ -81,11 +81,15 @@ async function handleIntelDigest(env) {
   }));
 
   try {
-    const [nowPlaying, upcoming, _dayTrending, weekTrending] = await Promise.all([
+    const [nowPlaying, upcoming, _dayTrending, weekTrending, tvOnAir, tvAiringToday] = await Promise.all([
       intelFetchTMDB(token, "/movie/now_playing", { region: "US" }),
       intelFetchTMDB(token, "/movie/upcoming"),
       intelFetchTMDB(token, "/trending/all/day"),
       intelFetchTMDB(token, "/trending/all/week"),
+      // 2026-12-17 (Rex): 每日摘要必须同时覆盖剧集 —— 之前只喂电影侧的数字/榜单，
+      // AI 只能写成电影摘要。补 /tv/on_the_air + /tv/airing_today 两个剧集源。
+      intelFetchTMDB(token, "/tv/on_the_air"),
+      intelFetchTMDB(token, "/tv/airing_today"),
     ]);
     dayTrending = _dayTrending || [];
     const todayMovies = nowPlaying.filter(m => m.release_date === today).length;
@@ -93,8 +97,19 @@ async function handleIntelDigest(env) {
     const weekUpcoming = upcoming.filter(m => m.release_date && m.release_date >= today).slice(0, 5).map(m => m.title || m.name);
     // Rex 2026-08-24: the digest must cover BOTH movies and TV — trending/all
     // payloads already carry tv entries (media_type), surface them explicitly.
+    // 2026-12-17: split them properly — the old prompt fed the UNFILTERED
+    // dayTrending/weekTrending into "Top trending movies", so TV shows got
+    // reported as movies ("埃什夫·泰克 影视双榜登顶").
+    const tTitle = (x) => x.title || x.name || "";
+    const dayTrendingMovies = dayTrending.filter(m => m.media_type !== "tv");
     const dayTrendingTv = dayTrending.filter(m => m.media_type === "tv").slice(0, 5);
-    const weekTrendingTv = weekTrending.filter(m => m.media_type === "tv").slice(0, 5);
+    const weekTrendingMovies = weekTrending.filter(m => m.media_type !== "tv").slice(0, 8);
+    const weekTrendingTv = weekTrending.filter(m => m.media_type === "tv").slice(0, 8);
+    // TV-side stats: what is airing / premiering today, and what is on the air this week.
+    const airingToday = tvAiringToday || [];
+    const tvAiringTitles = airingToday.slice(0, 8).map(tTitle);
+    const tvPremiereToday = airingToday.filter(s => s.first_air_date === today).length;
+    const tvOnAirTitles = (tvOnAir || []).slice(0, 8).map(tTitle);
 
     // 2026-11-07: 排片要跟邮件里的排片日历同源。以前 Upcoming 只来自 TMDB
     // /movie/upcoming（影评站的条状数据），coming.json 的档期完全不在 AI 的输入里，
@@ -109,31 +124,37 @@ async function handleIntelDigest(env) {
 
     const prompt = `Today is ${today}. Summarize today's entertainment news in a digest covering BOTH movies and TV series.
 
-Stats: ${todayMovies} movies released today, ${weekMovies} new movies this week.
-Top trending movies today: ${dayTrending.slice(0, 5).map(m => m.title || m.name).join(", ")}.
-Top trending TV today: ${dayTrendingTv.map(m => m.title || m.name).join(", ") || "none"}.
-Top trending movies this week: ${weekTrending.slice(0, 8).map(m => m.title || m.name).join(", ")}.
-Top trending TV this week: ${weekTrendingTv.map(m => m.title || m.name).join(", ") || "none"}.
+Movie stats: ${todayMovies} movies released today, ${weekMovies} new movies this week.
+TV stats: ${airingToday.length} TV series airing today (${tvPremiereToday} premiering today), ${(tvOnAir || []).length} series on the air this week.
+Top trending movies today: ${dayTrendingMovies.slice(0, 5).map(tTitle).join(", ") || "none"}.
+Top trending TV today: ${dayTrendingTv.map(tTitle).join(", ") || "none"}.
+Top trending movies this week: ${weekTrendingMovies.map(tTitle).join(", ") || "none"}.
+Top trending TV this week: ${weekTrendingTv.map(tTitle).join(", ") || "none"}.
+TV series airing today: ${tvAiringTitles.join(", ") || "none"}.
+TV series on the air this week: ${tvOnAirTitles.join(", ") || "none"}.
 Upcoming releases already in our calendar (title（MM-DD）): ${upcomingTitles.join(", ") || "none"}.
 
 Rules — these are hard constraints, violations get rejected:
 1. The summary must be ONE paragraph and must stand alone.
-2. Each highlight must add information the summary does NOT already state. Never repeat, restate, or paraphrase a summary sentence as a highlight.
-3. Do NOT claim there is nothing upcoming/待映 when the Upcoming list above is non-empty. If it is non-empty, either ignore upcoming or name the closest date.
-4. Only use titles and dates given above — never invent releases, dates, or numbers.
-5. 3-4 highlights, each ≤ 30 Chinese characters.
+2. The summary MUST cover BOTH film and TV: name at least one movie AND at least one TV series from the lists above. Naming a TV series is mandatory whenever the TV lists are non-empty, even if movie news is bigger.
+3. The headline must reflect the whole day, not just movies: when a TV series appears in the trending lists, name or allude to it too — a movie-only headline is rejected.
+4. Each highlight must add information the summary does NOT already state. Never repeat, restate, or paraphrase a summary sentence as a highlight. When the TV lists are non-empty, at least one highlight must be about a TV series.
+5. Do NOT claim there is nothing upcoming/待映 when the Upcoming list above is non-empty. If it is non-empty, either ignore upcoming or name the closest date.
+6. Only use titles and dates given above — never invent releases, dates, or numbers. Never call a TV series a movie.
+7. 3-4 highlights, each ≤ 30 Chinese characters.
+8. When you quote release numbers, quote BOTH sides (e.g. "今日无新片上映、N 部剧集更新/开播").
 
 Return JSON only:
 {
-  "headline": "One punchy headline in Chinese (max 30 chars)",
+  "headline": "One punchy headline in Chinese (max 30 chars), covering both movies and TV",
   "headlineEn": "Same headline in English",
-  "summary": "One paragraph summary in Chinese (max 150 chars), must mention both a movie and a TV highlight",
+  "summary": "One paragraph summary in Chinese (max 150 chars), must name at least one movie and at least one TV series",
   "summaryEn": "Same summary in English",
   "topTrends": [{ "rank": 1, "title": "...(in Chinese)", "titleEn": "...(same in English)", "category": "movie" }],
   "industryHighlights": [{ "text": "short highlight in Chinese", "en": "same in English" }]
 }
 
-Top 3-5 trends (mix movies and TV by heat).`;
+Top 3-5 trends (mix movies and TV by heat; include at least one TV when TV lists are non-empty).`;
 
     // Retry up to 4 attempts (DeepSeek occasionally returns empty/5xx — live
         // 2026-08-27: ~50% first-attempt success; 4 tries → ~94%). Music endpoint

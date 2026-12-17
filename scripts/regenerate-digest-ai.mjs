@@ -75,16 +75,18 @@ Data:
 ${stats || "(no stats available)"}
 
 Rules — hard constraints:
-1. Each highlight must add information the summary does NOT already state. Never repeat or paraphrase a summary sentence as a highlight.
-2. Do NOT claim there is nothing upcoming/待映 when 排片日历档期 above is non-empty.
-3. Only use titles and dates given above — never invent releases, dates, or numbers.
-4. 3-4 highlights, each ≤ 30 Chinese characters.
+1. The summary MUST cover BOTH film and TV: name at least one movie AND at least one TV series from the data above (TV is mandatory whenever 本周新剧首播/热播剧/待播剧 is non-empty).
+2. The headline must reflect the whole day, not just movies — when a TV series is listed above, name or allude to it too.
+3. Each highlight must add information the summary does NOT already state. Never repeat or paraphrase a summary sentence as a highlight. At least one highlight must be about a TV series when TV data is present.
+4. Do NOT claim there is nothing upcoming/待映 when 排片日历档期 above is non-empty.
+5. Only use titles and dates given above — never invent releases, dates, or numbers. Never call a TV series a movie.
+6. 3-4 highlights, each ≤ 30 Chinese characters.
 
 Return JSON only:
 {
-  "headline": "One punchy headline in Chinese (max 30 chars)",
+  "headline": "One punchy headline in Chinese (max 30 chars), covering both movies and TV",
   "headlineEn": "Same headline in English",
-  "summary": "One paragraph summary in Chinese (max 150 chars), must mention both a movie and a TV highlight",
+  "summary": "One paragraph summary in Chinese (max 150 chars), must name at least one movie and at least one TV series",
   "summaryEn": "Same summary in English",
   "industryHighlights": [{ "text": "short highlight in Chinese", "en": "same in English" }]
 }`;

@@ -757,11 +757,25 @@ async function handleIntelMovies(env) {
   // played US theatres but are still in theatrical rotation at home.
   const recentMerged = [...nowPlayingRaw];
   const recentIds = new Set(nowPlayingRaw.map(m => m.id));
+  const recentById = new Map(nowPlayingRaw.map(m => [m.id, m]));
   // CN-theatrical ids: these get a relaxed popularity floor (domestic CN hits
   // like 牛来 have low global popularity but are genuinely in CN theatres).
   const cnPoolIds = new Set();
   for (const m of cnPlayingRaw) {
-    if (!recentIds.has(m.id)) { recentIds.add(m.id); cnPoolIds.add(m.id); recentMerged.push(m); }
+    if (!recentIds.has(m.id)) {
+      recentIds.add(m.id); cnPoolIds.add(m.id); recentMerged.push(m);
+    } else {
+      // 同一部片同时出现在美区(US)与 CN 区 now_playing 列表里时，release_date 取两者中
+      // 较早的一个 (Rex 2026-12-17)。下游 week/nowPlaying 的预筛都用这条 release_date，
+      // 真分桶仍由 intelPickCnReleaseDate 的 CN 日二次判定；如果沿用较晚的美区日期
+      // （例：复仇者联盟5 美区 12-18 / CN 12-16，今天 12-17），weekCandidates 的
+      // `<= today` 会判否、upcoming 池也没有它，它掉进 nowPlayingCandidates 后又被
+      // CN 日 12-16（落在本周窗口内）挤出 nowPlaying（要求 < weekAgo）→ 三个栏目全空。
+      const us = recentById.get(m.id);
+      if (us && m.release_date && (!us.release_date || m.release_date < us.release_date)) {
+        us.release_date = m.release_date;
+      }
+    }
   }
   for (const m of releasedRaw) {
     if (!recentIds.has(m.id)) { recentIds.add(m.id); recentMerged.push(m); }
