@@ -1683,7 +1683,7 @@ export default function FestivalCalendarPage() {
       {/* 每日摘要订阅 —— 与其他页面保持一致 (Rex 2026-12-17) */}
       <SubscribeSection locale={locale} />
 
-      <div className="fixed bottom-[116px] sm:bottom-[128px] right-3 sm:right-4 z-40 flex flex-col gap-2">
+      <div className="fixed bottom-[116px] sm:bottom-[120px] right-3 sm:right-4 z-40 flex flex-col gap-2">
         <InstallAppButton locale={locale} />
         <button
           onClick={toggleLocale}

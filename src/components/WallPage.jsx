@@ -689,7 +689,7 @@ const WallPage = () => {
       <SubscribeSection locale={locale} />
 
       {/* Lang floating button — same as Discover/Intelligence */}
-      <div className="fixed bottom-[116px] sm:bottom-[128px] right-3 sm:right-4 z-40 flex flex-col gap-2">
+      <div className="fixed bottom-[116px] sm:bottom-[120px] right-3 sm:right-4 z-40 flex flex-col gap-2">
         <InstallAppButton locale={locale} />
         <button
           onClick={toggleLocale}

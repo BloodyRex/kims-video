@@ -3,6 +3,9 @@ import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./App.css";
 import personalStore from "./utils/personalStore";
+// PWA 安装提示尽早挂监听（beforeinstallprompt 每会话只派发一次，组件挂载前也可能触发）
+import { initInstallPrompt } from "./utils/pwaInstall";
+initInstallPrompt();
 
 // 持久化存储默认对所有用户开启：启动时静默请求一次，页面上不再出现开关。
 // 浏览器可能拒绝（未满足参与度启发式），失败静默降级，数据仍照常写入 IndexedDB。
