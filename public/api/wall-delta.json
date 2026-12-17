@@ -1,20 +1,36 @@
 {
   "updated": "2026-12-17",
-  "count": 1,
+  "count": 2,
   "movies": [
     {
-      "tmdbId": 1620662,
+      "tmdbId": 1559982,
       "mediaType": "movie",
-      "title": "叫我冠军队",
-      "titleEn": "The Champs",
+      "title": "人生来点甜",
+      "titleEn": "Give Me Some Sugah",
       "year": "2026",
-      "releaseDate": "2026-12-15",
-      "poster": "https://image.tmdb.org/t/p/w500/yeejjq0swfwzg87k5cdh44TRdSk.jpg",
-      "rating": 6.5,
+      "releaseDate": "2026-12-16",
+      "poster": "https://image.tmdb.org/t/p/w500/vMKcxhnR9ZLpJZLADFsFA7D6TP8.jpg",
+      "rating": 8,
       "genre": [
-        "Comedy",
         "Drama"
       ],
+      "firstSeen": "2026-12-17"
+    },
+    {
+      "tmdbId": 472269,
+      "mediaType": "movie",
+      "title": "负鼠",
+      "titleEn": "Possum",
+      "year": "2018",
+      "releaseDate": "2018-10-26",
+      "poster": "https://image.tmdb.org/t/p/w342/5QOFKSpE7KacBriU95fxG6hmmvr.jpg",
+      "rating": 6.17,
+      "genre": [
+        "剧情",
+        "恐怖",
+        "惊悚"
+      ],
+      "source": "rec",
       "firstSeen": "2026-12-17"
     }
   ]
