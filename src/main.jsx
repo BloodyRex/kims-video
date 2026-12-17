@@ -41,11 +41,11 @@ Promise.race([
 if ("serviceWorker" in navigator && import.meta.env.PROD) {
   window.addEventListener("load", () => {
     const base = import.meta.env.BASE_URL || "/";
-    // ?v=2 bypasses the old /sw.js HTTP cache once (Cloudflare Pages serves
+    // ?v=3 bypasses the old /sw.js HTTP cache once (Cloudflare Pages serves
     // sw.js with max-age=14400); updateViaCache:"none" keeps future updates
-    // from being delayed by that cache.
+    // from being delayed by that cache. 2026-12-17: v3 = 去掉导航 3.5s 超时（误报离线）。
     navigator.serviceWorker
-      .register(`${base}sw.js?v=2`, { updateViaCache: "none" })
+      .register(`${base}sw.js?v=3`, { updateViaCache: "none" })
       .then((reg) => reg.update().catch(() => {}))
       .catch(() => {});
   });

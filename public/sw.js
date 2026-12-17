@@ -12,10 +12,10 @@
  *  - only Vite hashed /assets/* and static images are cached;
  *  - cache name is bumped to v2; activate deletes every older cache.
  *
- * Registered as /sw.js?v=2 with { updateViaCache: "none" } so the old
+ * Registered as /sw.js?v=3 with { updateViaCache: "none" } so the old
  * 4-hour HTTP cache on /sw.js cannot delay this migration.
  */
-const CACHE = "kims-shell-v2";
+const CACHE = "kims-shell-v3";
 const CORE = [
   "/manifest.webmanifest",
   "/favicon.svg",
@@ -80,13 +80,14 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   // Navigations: always go to the network; never serve a cached app shell.
+  // 2026-12-17 (Rex): 旧版这里带了 3.5s AbortController 超时 —— 中国大陆/移动网络
+  // 首次进入常常 >3.5s，结果被当成"离线"直接吐 OFFLINE 页（网站看起来打不开）。
+  // 现在不加超时：等网络自己返回/失败，只有真的网络错误才回退离线页。
   if (req.mode === "navigate") {
     event.respondWith(
       (async () => {
-        const ac = new AbortController();
-        const timer = setTimeout(() => ac.abort(), 3500);
         try {
-          return await fetch(req, { cache: "no-store", signal: ac.signal });
+          return await fetch(req, { cache: "no-store" });
         } catch (_) {
           return new Response(OFFLINE_HTML, {
             status: 200,
@@ -95,8 +96,6 @@ self.addEventListener("fetch", (event) => {
               "Cache-Control": "no-store",
             },
           });
-        } finally {
-          clearTimeout(timer);
         }
       })()
     );
