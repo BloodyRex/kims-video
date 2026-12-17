@@ -8,6 +8,7 @@ import WallDetailView from "./WallDetailView";
 import DetailOverlay from "./DetailOverlay";
 import SiteFooter from "./SiteFooter";
 import SubscribeSection from "./SubscribeSection";
+import InstallAppButton from "./InstallAppButton";
 
 const LANG_BUTTON_STYLE = {
   fontFamily: "'Press Start 2P', 'Courier New', Courier, monospace",
@@ -688,7 +689,8 @@ const WallPage = () => {
       <SubscribeSection locale={locale} />
 
       {/* Lang floating button — same as Discover/Intelligence */}
-      <div className="fixed bottom-[116px] sm:bottom-[128px] right-3 sm:right-4 z-40">
+      <div className="fixed bottom-[116px] sm:bottom-[128px] right-3 sm:right-4 z-40 flex flex-col gap-2">
+        <InstallAppButton locale={locale} />
         <button
           onClick={toggleLocale}
           className="w-7 h-7 sm:w-8 sm:h-8 bg-[#ff00ff] border-2 border-black text-black flex items-center justify-center hover:bg-black hover:text-[#ff00ff] transition-colors font-black text-[10px] sm:text-xs shadow-[2px_2px_0_0_#000] active:translate-y-0.5 active:shadow-none"

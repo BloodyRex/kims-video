@@ -8,6 +8,8 @@ import DetailOverlay from "./DetailOverlay";
 import { setSocialMeta } from "../services/seo";
 import { CITY_ZH, COUNTRY_ZH, SECTION_ZH, VENUE_ZH, glossSourceLabel } from "./festivalGlossary.js";
 import SiteFooter from "./SiteFooter";
+import SubscribeSection from "./SubscribeSection";
+import InstallAppButton from "./InstallAppButton";
 
 /**
  * FESTIVAL CALENDAR / 全球电影节排片日历
@@ -1678,7 +1680,11 @@ export default function FestivalCalendarPage() {
         </main>
       </div>
 
+      {/* 每日摘要订阅 —— 与其他页面保持一致 (Rex 2026-12-17) */}
+      <SubscribeSection locale={locale} />
+
       <div className="fixed bottom-[116px] sm:bottom-[128px] right-3 sm:right-4 z-40 flex flex-col gap-2">
+        <InstallAppButton locale={locale} />
         <button
           onClick={toggleLocale}
           className="w-7 h-7 sm:w-8 sm:h-8 bg-[#ff00ff] border-2 border-black text-black flex items-center justify-center hover:bg-black hover:text-[#ff00ff] transition-colors font-black text-[10px] sm:text-xs shadow-[2px_2px_0_0_#000] active:translate-y-0.5 active:shadow-none"
