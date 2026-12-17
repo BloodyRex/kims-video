@@ -68,14 +68,15 @@ export function favoriteRemoveHandler(fav, onRemove) {
   };
 }
 
-/* 收藏卡片：可点开的详情按钮 + 平级的取消收藏按钮 + 分类切换按钮（Rex 2026-12-17）。
+/* 收藏卡片：可点开的详情按钮 + 平级的取消收藏按钮 + 分类切换按钮（Rex 2026-12-17 简化版）。
    所有按钮必须是详情按钮的兄弟节点 —— 放进详情按钮内部会连带触发详情。
    防误触：点一次 ✕ 只进入待确认态（显示 ✓ / ✕），再点 ✓ 才真正删除。
-   分类图标固定：想看 = 五角星 ★，喜欢 = 爱心 ♥（左上角状态角标；右下角按钮 = 一键移到另一类）。 */
+   左上角图标 = 目标分类（点击即切换）：「想看」组里的卡片显示红心 ♥ → 点了变喜欢；
+   「喜欢」组里的卡片显示黄星 ★ → 点了变想看。 */
 export function FavoriteCard({ fav, removeLabel, onOpen, onRemove, onMove, moveLabel }) {
   const poster = posterProxy(fav.poster || "");
   const [pending, setPending] = useState(false);
-  const isLike = fav.status !== "want";
+  const isLike = fav.status !== "want"; // 当前状态：喜欢（true）/ 想看（false）
   const targetLabel = moveLabel || (isLike ? "移到想看" : "移到喜欢");
 
   const handleRemove = () => {
@@ -105,16 +106,7 @@ export function FavoriteCard({ fav, removeLabel, onOpen, onRemove, onMove, moveL
           <div className="text-[9px] text-gray-200 font-mono">{fav.year || ""}</div>
         </div>
       </button>
-      {/* 状态角标：想看 ★ / 喜欢 ♥ */}
-      <span
-        aria-hidden="true"
-        className={`absolute top-1 left-1 w-6 h-6 border-2 border-black flex items-center justify-center pointer-events-none ${isLike ? "bg-[#ff00ff] text-white" : "bg-[#ffd700] text-black"}`}
-      >
-        {isLike
-          ? <Icons.Heart className="w-3.5 h-3.5" style={{ fill: "currentColor", stroke: "currentColor", strokeWidth: 2 }} />
-          : <Icons.Star className="w-3.5 h-3.5" style={{ fill: "currentColor", stroke: "currentColor", strokeWidth: 2 }} />}
-      </span>
-      {/* 一键切换到另一分类 */}
+      {/* 左上角：目标分类图标，点击一键切换（想看 → ♥ 喜欢；喜欢 → ★ 想看） */}
       {onMove && (
         <button
           type="button"
@@ -124,12 +116,11 @@ export function FavoriteCard({ fav, removeLabel, onOpen, onRemove, onMove, moveL
           }}
           aria-label={targetLabel}
           title={targetLabel}
-          className="absolute bottom-1 right-1 h-6 px-1 bg-black/85 border-2 border-white text-white text-[10px] font-black leading-none flex items-center gap-0.5 hover:bg-[#ff00ff] hover:text-white transition-colors"
+          className="absolute top-1 left-1 w-6 h-6 bg-black/85 border-2 border-white flex items-center justify-center hover:bg-[#ff00ff] transition-colors"
         >
-          <span aria-hidden="true">→</span>
           {isLike
-            ? <Icons.Star className="w-3 h-3" style={{ fill: "#ffff00", stroke: "#ffff00", strokeWidth: 2 }} />
-            : <Icons.Heart className="w-3 h-3" style={{ fill: "#ff00ff", stroke: "#ff00ff", strokeWidth: 2 }} />}
+            ? <Icons.Star className="w-3.5 h-3.5" style={{ fill: "#ffff00", stroke: "#ffff00", strokeWidth: 2 }} />
+            : <Icons.Heart className="w-3.5 h-3.5" style={{ fill: "#ff1f4b", stroke: "#ff1f4b", strokeWidth: 2 }} />}
         </button>
       )}
       {!pending ? (
