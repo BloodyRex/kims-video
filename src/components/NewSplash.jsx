@@ -111,7 +111,7 @@ const NewSplash = ({ onEnterAI }) => {
   const renderCard = (card, index) => {
     const inner = (
       <div
-        className="group relative h-[280px] border-4 border-[#00ffff] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 bg-[#111]"
+        className="group relative h-[280px] border-4 border-white overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 bg-[#111]"
         style={{ boxShadow: `12px 12px 0 0 ${card.shadowColor}` }}
       >
         {/* Landscape (desktop) — 本地横屏图 */}

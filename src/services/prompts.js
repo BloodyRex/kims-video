@@ -396,6 +396,28 @@ export const buildRecommendationPrompt = (primaryMovie, secondaryMovie, answersT
   const popularEnd = d.popular;
   const hiddenEnd = popularEnd + d.hidden;
   const contEnd = hiddenEnd + d.controversial;
+  // 类型软约束（Rex 2026-12-17）：输入是电影则尽量推电影、输入是剧集则尽量推剧集
+  const kindOfType = (m) => {
+    const s = String(m?.type || "").toLowerCase();
+    if (!s) return "";
+    if (s.includes("剧") || s.includes("tv") || s.includes("series") || s.includes("show")) return "tv";
+    if (s.includes("电影") || s.includes("movie") || s.includes("film")) return "movie";
+    return "";
+  };
+  const pk = kindOfType(primaryMovie);
+  const sk = kindOfType(secondaryMovie);
+  const mixedKind = Boolean(pk && secondaryMovie?.title && sk && sk !== pk);
+  const sameKind = pk && (secondaryMovie?.title ? sk === pk : true) ? pk : "";
+  const typeHintEn = mixedKind
+    ? "\nType preference (soft): the user's two reference works are one movie and one TV series — mixing both is fine.\n"
+    : sameKind
+      ? `\nType preference (soft): the user's reference work is a ${sameKind === "tv" ? "TV series" : "movie"}; the recommendations should be mostly ${sameKind === "tv" ? "TV series" : "movies"} (at most 1 exception).\n`
+      : "";
+  const typeHintZh = mixedKind
+    ? "\n类型倾向（软约束）：用户的两部参考作品分别是电影和剧集，推荐可兼顾两种类型。\n"
+    : sameKind
+      ? `\n类型倾向（软约束）：用户的参考作品是${sameKind === "tv" ? "剧集" : "电影"}，推荐结果请尽量以${sameKind === "tv" ? "剧集" : "电影"}为主（最多允许 1 部例外）。\n`
+      : "";
   if (locale === "en") {
     return `## LANGUAGE CONSTRAINT: ENGLISH ONLY
 
@@ -410,6 +432,11 @@ ${answersText}
 
 Based on the above, recommend exactly ${d.total} films/TV shows for this user. Output the recommendations directly, each with matching taste tags.
 
+Preference requirements (important):
+- The "User preference Q&A results" above are explicit user preferences and must be reflected: every reason must name the 1-2 user selections it satisfies
+- Each recommendation's matchedTags must include the user preference keywords it hits
+- A dimension the user marked "Doesn't matter" is not a constraint — use your judgment there
+${typeHintEn}
 Division rules:
 - #${want(1, popularEnd)}: High-rated, well-known popular hits
 - #${want(popularEnd + 1, hiddenEnd)}: Must be niche/indie/cult works that still match preferences
@@ -443,6 +470,11 @@ ${answersText}
 
 综合以上信息，为该用户推荐恰好 ${d.total} 部影视作品。直接输出推荐结果，每部附带匹配的影视标签。
 
+偏好使用要求（重要）：
+- 上面的「用户偏好问答结果」是用户的明确偏好，必须在推荐中体现：每条推荐的 reason 都要点出它对应的 1~2 条用户选择
+- 每条推荐的 matchedTags 要包含它命中的用户偏好关键词
+- 某维度用户选择为「无所谓」时，该维度不构成约束，可自由发挥
+${typeHintZh}
 分流规则：
 - 第 ${want(1, popularEnd)} 部：高评分、高知名度的大众热门
 - 第 ${want(popularEnd + 1, hiddenEnd)} 部：同样满足偏好，但必须是冷门/小众/独立/邪典

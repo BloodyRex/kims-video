@@ -116,18 +116,18 @@ export function useMovieEngine() {
       }).catch(() => {});
     }
     if (type === "primary") {
-      setPrimaryMovie({ title: movie.title, year: movie.year, tmdbId: movie.tmdbId || null });
+      setPrimaryMovie({ title: movie.title, year: movie.year, tmdbId: movie.tmdbId || null, type: movie.type || "" });
       setShowPrimaryDropdown(false);
     } else {
-      setSecondaryMovie({ title: movie.title, year: movie.year, tmdbId: movie.tmdbId || null });
+      setSecondaryMovie({ title: movie.title, year: movie.year, tmdbId: movie.tmdbId || null, type: movie.type || "" });
       setShowSecondaryDropdown(false);
     }
     verifyMovieTmdbId(movie.title, movie.year, locale).then((result) => {
       if (result?.tmdbId) {
         if (type === "primary") {
-          setPrimaryMovie((prev) => ({ ...prev, tmdbId: result.tmdbId }));
+          setPrimaryMovie((prev) => ({ ...prev, tmdbId: result.tmdbId, type: prev.type || result.type || "" }));
         } else {
-          setSecondaryMovie((prev) => ({ ...prev, tmdbId: result.tmdbId }));
+          setSecondaryMovie((prev) => ({ ...prev, tmdbId: result.tmdbId, type: prev.type || result.type || "" }));
         }
       }
     });
