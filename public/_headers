@@ -4,7 +4,7 @@
 # 和这条叠加成 "max-age=300, … max-age=0, …"，边缘仍然不缓存 —— 所以 /*.json 那条
 # 已删除（全仓 JSON 都在 /api 下，* splat 覆盖嵌套的 /api/festivals/*.json）。
 /api/*.json
-  Cache-Control: public, max-age=300, must-revalidate
+  Cache-Control: public, max-age=300
 
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
