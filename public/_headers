@@ -1,3 +1,8 @@
+# 每日管线写入的静态数据（一天一更）：让 Cloudflare 边缘缓存 5 分钟，避免每次访问
+# 都跨洋回源验证（之前落到 /*.json 规则 → max-age=0 → cf-cache-status: DYNAMIC）。
+/api/*.json
+  Cache-Control: public, max-age=300, must-revalidate
+
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
 /*.html
