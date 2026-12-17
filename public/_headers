@@ -1,5 +1,8 @@
 # 每日管线写入的静态数据（一天一更）：让 Cloudflare 边缘缓存 5 分钟，避免每次访问
-# 都跨洋回源验证（之前落到 /*.json 规则 → max-age=0 → cf-cache-status: DYNAMIC）。
+# 都跨洋回源验证（原 /*.json 规则是 max-age=0 → cf-cache-status: DYNAMIC）。
+# ⚠️ Pages 的 _headers 是「所有匹配规则相加」而不是先匹配者胜：原 /*.json 规则会
+# 和这条叠加成 "max-age=300, … max-age=0, …"，边缘仍然不缓存 —— 所以 /*.json 那条
+# 已删除（全仓 JSON 都在 /api 下，* splat 覆盖嵌套的 /api/festivals/*.json）。
 /api/*.json
   Cache-Control: public, max-age=300, must-revalidate
 
@@ -43,8 +46,6 @@
   Cache-Control: public, max-age=31536000, immutable
 /*.css
   Cache-Control: public, max-age=31536000, immutable
-/*.json
-  Cache-Control: public, max-age=0, must-revalidate
 /*.png
   Cache-Control: public, max-age=31536000, immutable
 /*.svg
