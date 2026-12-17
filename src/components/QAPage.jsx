@@ -3,8 +3,10 @@ import { useLocale } from "../i18n";
 
 const QAPage = ({ questions, currentQIndex, onAnswer }) => {
   const { locale } = useLocale();
-  const currentQ = questions[currentQIndex];
-  const progress = (currentQIndex / questions.length) * 100;
+  // 防御：索引越界时回落到第一题，避免 undefined 崩溃（正常流程由 engine 重置索引）
+  const idx = questions.length ? Math.min(Math.max(currentQIndex, 0), questions.length - 1) : 0;
+  const currentQ = questions[idx] || { text: "", options: [] };
+  const progress = (idx / questions.length) * 100;
   const isSimple = !currentQ.type || currentQ.type === "simple";
 
   const displayLabels = currentQ.options?.length > 0
@@ -56,7 +58,7 @@ const QAPage = ({ questions, currentQIndex, onAnswer }) => {
         <div className="flex justify-between text-white mb-2 font-mono uppercase text-sm pixel-font">
           <span>{isSimple ? "QUICK SCAN..." : "DEEP SCAN..."}</span>
           <span>
-            LVL {currentQIndex + 1} / {questions.length}
+            LVL {idx + 1} / {questions.length}
           </span>
         </div>
         <div className="w-full bg-gray-800 h-4 border-2 border-gray-600 p-0.5">
@@ -71,9 +73,9 @@ const QAPage = ({ questions, currentQIndex, onAnswer }) => {
       </div>
 
       <div className="bg-white border-8 border-black p-8 md:p-12 shadow-[16px_16px_0_0_#00ffff] relative">
-        {/* 大号水印 Q编号 */}
-        <div className="absolute top-4 left-4 text-[#ff00ff] font-black text-6xl opacity-20 pointer-events-none select-none transform -rotate-12">
-          Q{currentQIndex + 1}
+        {/* 大号水印 Q编号 —— z-30 压在问题框（z-10）上层，避免被遮挡 (Rex 2026-12-17) */}
+        <div className="absolute top-4 left-4 text-[#ff00ff] font-black text-6xl opacity-20 pointer-events-none select-none transform -rotate-12 z-30">
+          Q{idx + 1}
         </div>
 
         {/* 标签 */}

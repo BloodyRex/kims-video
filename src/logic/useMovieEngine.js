@@ -145,6 +145,11 @@ export function useMovieEngine() {
 
     setError("");
     setStep("loading_questions");
+    // Reset QA state for a fresh session (fixes bug where stale currentQIndex
+    // from a previous session caused the QA page to jump to the last question)
+    setCurrentQIndex(0);
+    setUserAnswers([]);
+    setQuestions([]);
 
     try {
       const responseText = await generateAIContent(

@@ -27,7 +27,7 @@ import { classifyGenre, categoryToStyle } from "../utils/discoverGenre";
  * 设计口径（Rex）：
  *  - 持久化存储对所有用户默认开启，页面上不再出现开关按钮；
  *  - 不再走 footer 入口，直接内嵌在主页最下方，沿用主页大按钮框的边框 / 硬阴影 / 像素字；
- *  - 顺序固定：我收藏的卡片 → 我的推荐历史 → 存储概览 → 一左一右「转移数据 / 清除数据」；
+ *  - 顺序固定：我收藏的卡片 → 我的推荐历史 → 像素游戏 → 存储概览 → 一左一右「转移数据 / 清除数据」；
  *  - 转移 = 二选一弹框（生成迁移码 / 粘贴导入），清除 = 确认 + 返回。
  */
 
@@ -407,30 +407,6 @@ const MyDataPanel = () => {
           </div>
         ) : (
           <>
-            {/* 0. 像素游戏（P0，主要展示内容，置顶） */}
-            <PixelSection
-              icon={<Icons.User className="w-4 h-4" />}
-              title={t("pixel.avatar.title")}
-              right={
-                <span className="text-[10px] sm:text-xs font-black text-[#ffff00] bg-black border-2 border-[#ffff00] px-2 py-0.5 whitespace-nowrap">
-                  Lv.{urlLevel ? gameLevel : siteLv.level}
-                  {urlLevel
-                    ? " · 调试"
-                    : siteLv.need
-                    ? ` · ${Math.round(siteLv.current)}/${siteLv.need}`
-                    : " · MAX"}
-                </span>
-              }
-            >
-              <PixelAvatar
-                styleHint={stylePref.style}
-                level={gameLevel}
-                startStage={gameStart.stage}
-                startEnergy={gameStart.energy}
-                debug={styleDebugOpen}
-              />
-            </PixelSection>
-
             {/* 1. 我收藏的卡片 */}
             <PixelSection
                 icon={<Icons.Star className="w-4 h-4" fill="#ffff00" stroke="#ffff00" />}
@@ -538,7 +514,31 @@ const MyDataPanel = () => {
               )}
             </PixelSection>
 
-            {/* 3. 存储概览 */}
+            {/* 3. 像素游戏（Rex 2026-12-17：下移到存储概览上方） */}
+            <PixelSection
+              icon={<Icons.User className="w-4 h-4" />}
+              title={t("pixel.avatar.title")}
+              right={
+                <span className="text-[10px] sm:text-xs font-black text-[#ffff00] bg-black border-2 border-[#ffff00] px-2 py-0.5 whitespace-nowrap">
+                  Lv.{urlLevel ? gameLevel : siteLv.level}
+                  {urlLevel
+                    ? " · 调试"
+                    : siteLv.need
+                    ? ` · ${Math.round(siteLv.current)}/${siteLv.need}`
+                    : " · MAX"}
+                </span>
+              }
+            >
+              <PixelAvatar
+                styleHint={stylePref.style}
+                level={gameLevel}
+                startStage={gameStart.stage}
+                startEnergy={gameStart.energy}
+                debug={styleDebugOpen}
+              />
+            </PixelSection>
+
+            {/* 4. 存储概览 */}
             <PixelSection icon={<Icons.Target className="w-4 h-4" />} title={t("mydata.stats.title")}><div className="grid grid-cols-2 gap-3 sm:gap-4">
                 <div className="border-4 border-black bg-[#111] p-2 sm:p-3 shadow-[2px_2px_0_0_#00ffff] sm:shadow-[3px_3px_0_0_#00ffff] w-full">
                   <div className="text-xs sm:text-lg font-black text-white">{favCount}</div>
@@ -634,11 +634,7 @@ const MyDataPanel = () => {
                         readOnly
                         value={code}
                         rows={4}
-                        className={`w-full bg-black border-2 p-2 resize-none break-all ${
-                          /^[A-Z0-9]{10}$/.test(code)
-                            ? "text-[#00ffff] border-[#00ffff] text-3xl font-mono leading-tight"
-                            : "text-[10px] font-mono text-[#00ffff] border-[#00ffff] p-2 break-all"
-                        }`}
+                        className="w-full bg-black border-2 p-2 resize-none break-all text-[10px] font-mono leading-relaxed text-[#00ffff] border-[#00ffff]"
                       />
                       <div className="flex items-center justify-between gap-2 mt-2">
                         <span className="text-[9px] text-gray-200 font-mono">

@@ -111,7 +111,7 @@ const NewSplash = ({ onEnterAI }) => {
   const renderCard = (card, index) => {
     const inner = (
       <div
-        className="group relative h-[280px] border-8 border-black overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 bg-[#111]"
+        className="group relative h-[280px] border-8 border-[#00ffff] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 bg-[#111]"
         style={{ boxShadow: `12px 12px 0 0 ${card.shadowColor}` }}
       >
         {/* Landscape (desktop) — 本地横屏图 */}
@@ -141,7 +141,7 @@ const NewSplash = ({ onEnterAI }) => {
           </div>
 
           <div className="min-w-0 mt-[28px]">
-            {/* 固定双语搭配；break-words 强制英文单词按字符边界换行，匹配容器宽度 */}<h3 className="text-[clamp(17px,5.6vw,36px)] md:text-[clamp(17px,2.9vw,36px)] font-black uppercase tracking-tight leading-tight pixel-font text-white drop-shadow-[3px_3px_0_#ff00ff] whitespace-normal break-words">
+            {/* 固定双语搭配；break-words 强制英文单词按字符边界换行，匹配容器宽度。字号对齐 SEC.05 My Data（text-2xl sm:text-3xl md:text-4xl）(Rex 2026-12-17) */}<h3 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight leading-tight pixel-font text-white drop-shadow-[3px_3px_0_#ff00ff] whitespace-normal break-words">
               {card.title}
             </h3>
             <h4 className={`text-sm md:text-base font-bold mb-3 text-[#00ffff]`}>
@@ -197,7 +197,7 @@ const NewSplash = ({ onEnterAI }) => {
       >
         <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-between">
           <div className="min-w-0 mt-[20px]">
-            <h3 className="text-[clamp(17px,5.6vw,36px)] md:text-[clamp(17px,2.9vw,36px)] font-black uppercase tracking-tight leading-tight pixel-font text-white drop-shadow-[3px_3px_0_#ff00ff] whitespace-normal break-words">
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight leading-tight pixel-font text-white drop-shadow-[3px_3px_0_#ff00ff] whitespace-normal break-words">
               {FESTIVAL_ENTRY.title}
             </h3>
             <h4 className="text-sm md:text-base font-bold text-[#00ffff] mb-3">
