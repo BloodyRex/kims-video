@@ -133,7 +133,7 @@ Pick 3-4 dimensions from:
 2. Pacing preference (feature: pacing)
 3. Genre preference (feature: genre)
 4. Theme inclination (feature: theme)
-type="deep", 4-5 options, last must be "Doesn't matter"`;
+type="deep", 3-4 concrete options + last must be "Doesn't matter" (multi-select; options must be mutually exclusive)`;
 
     const oneMovieConfig = `Case: 1 film
 
@@ -148,7 +148,7 @@ Pick 3-4 dimensions from:
 2. Pacing preference (feature: pacing)
 3. Genre preference (feature: genre)
 4. Theme inclination (feature: theme)
-type="deep", 4-5 options, last must be "Doesn't matter"`;
+type="deep", 3-4 concrete options + last must be "Doesn't matter" (multi-select; options must be mutually exclusive)`;
 
     const step2QuestionCount = secondaryMovie?.title
       ? `Input: 2 films
@@ -209,6 +209,13 @@ Output strict JSON format:
   "questionCount": 8
 }
 
+─── Option writing rules (mandatory) ───
+- Option count: simple = 2 concrete options + "Doesn't matter"; deep = 3-4 concrete options + "Doesn't matter"
+- Options must be mutually exclusive concrete values on the same dimension (e.g. pacing: Slow burn / Balanced / Fast-paced)
+- Each option max 5 words; value only, no full sentence, no "you", no "prefer/lean toward", never restate the question
+- Do NOT use vague options like "Other" or "None of the above" ("Doesn't matter" already covers that)
+- deep questions are MULTI-SELECT in the UI: every option must stand alone and combine with any other option, no overlap
+
 Each question must include: text, type, feature, options
 No generic movie psychology test questions.
 Questions must target the input films specifically.
@@ -243,7 +250,7 @@ feature 建议值：intersection_rhythm / intersection_genre / intersection_worl
 2. 节奏偏好（feature: pacing）
 3. 类型偏好（feature: genre）
 4. 主题倾向（feature: theme）
-type="deep"，4~5个选项，最后一个必须是"无所谓"`;
+type="deep"，3~4 个实质选项 + 最后一个必须是"无所谓"（前端是多选，选项之间必须互相排斥）`;
 
   const oneMovieConfig = `情况：1部影片
 
@@ -258,7 +265,7 @@ feature 建议值：direction
 2. 节奏偏好（feature: pacing）
 3. 类型偏好（feature: genre）
 4. 主题倾向（feature: theme）
-type="deep"，4~5个选项，最后一个必须是"无所谓"`;
+type="deep"，3~4 个实质选项 + 最后一个必须是"无所谓"（前端是多选，选项之间必须互相排斥）`;
 
   const step2QuestionCount = secondaryMovie?.title
     ? `输入2部影片：
@@ -307,6 +314,13 @@ ${secondaryMovie?.title ? twoMovieConfig : oneMovieConfig}
   ],
   "questionCount": 8
 }
+
+─── 选项写法规则（必须遵守）───
+- 每题选项数量：simple 题 = 2 个实质选项 + "无所谓"；deep 题 = 3~4 个实质选项 + "无所谓"
+- 选项必须是同一维度上互相排斥、互不重叠的具体取值（例：节奏 → 慢节奏铺垫 / 中等节奏 / 快节奏推进）
+- 每个选项不超过 10 个汉字，只写取值；不写完整句子，不带"你"，不加"更偏向/更喜欢"等修饰，不重复题干
+- 禁止使用「其他」「以上都不是」这类模糊选项（"无所谓"已承担该角色）
+- deep 题在页面上是**多选**：每个选项必须能独立成立、可两两组合，互不包含
 
 每个问题必须包含：text, type, feature, options
 禁止生成通用影视心理测试。

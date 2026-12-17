@@ -1,6 +1,14 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useLocale } from "../i18n";
 
+/**
+ * QAPage — AI 推荐问答页。
+ *
+ * 题型：
+ *  - simple（快速扫描）：三选一横排按钮，点一下直接进下一题。
+ *  - deep（深度探测）：**多选**（Rex 2026-12-17）——选项带勾选框，可勾多个，
+ *    「无所谓」与其他选项互斥；勾完点「确认」提交，答案按选项原始顺序用「、」拼接。
+ */
 const QAPage = ({ questions, currentQIndex, onAnswer }) => {
   const { locale } = useLocale();
   // 防御：索引越界时回落到第一题，避免 undefined 崩溃（正常流程由 engine 重置索引）
@@ -8,6 +16,12 @@ const QAPage = ({ questions, currentQIndex, onAnswer }) => {
   const currentQ = questions[idx] || { text: "", options: [] };
   const progress = (idx / questions.length) * 100;
   const isSimple = !currentQ.type || currentQ.type === "simple";
+
+  const [selected, setSelected] = useState([]);
+  // 换题即清空勾选
+  useEffect(() => {
+    setSelected([]);
+  }, [idx, questions]);
 
   const displayLabels = currentQ.options?.length > 0
     ? [...currentQ.options]
@@ -50,6 +64,26 @@ const QAPage = ({ questions, currentQIndex, onAnswer }) => {
     label,
     ...deepColors[i % deepColors.length],
   }));
+
+  // 「无所谓 / Doesn't matter」作为互斥项（通常为最后一个选项）
+  const noneIdx = displayLabels.reduce((acc, label, i) => (
+    /^(无所谓|都行|随意|doesn['’]?t matter|no preference|any)$/i.test(String(label).trim()) ? i : acc
+  ), -1);
+
+  const toggleOption = (label, i) => {
+    setSelected((prev) => {
+      const has = prev.includes(label);
+      if (i === noneIdx) return has ? [] : [label]; // 互斥项：只留它自己
+      const next = has ? prev.filter((x) => x !== label) : [...prev, label];
+      return noneIdx >= 0 ? next.filter((x) => x !== displayLabels[noneIdx]) : next;
+    });
+  };
+
+  const confirmMulti = () => {
+    const ordered = displayLabels.filter((l) => selected.includes(l)); // 保持选项原始顺序
+    if (!ordered.length) return;
+    onAnswer(ordered.join(locale === "en" ? ", " : "、"));
+  };
 
   return (
     <div className="max-w-3xl mx-auto">
@@ -114,18 +148,49 @@ const QAPage = ({ questions, currentQIndex, onAnswer }) => {
             ))}
           </div>
         ) : (
-          /* 深度题：纵向列表 */
-          <div className="flex flex-col gap-3 relative z-10">
-            {deepOpts.map((opt, idx) => (
-              <button
-                key={idx}
-                onClick={() => onAnswer(opt.label)}
-                className={`w-full text-left px-6 py-4 border-4 border-black text-black font-black ${opt.bg} ${opt.hover} ${locale === "en" ? "text-xs" : "text-base uppercase"} shadow-[6px_6px_0_0_#000] hover:translate-y-1 hover:shadow-[2px_2px_0_0_#000] active:translate-y-2 active:shadow-none transition-all flex items-center justify-between group`}
-              >
-                <span>{opt.label}</span>
-                <span className="w-5 h-5 border-2 border-black bg-white group-hover:bg-black transition-colors flex-shrink-0"></span>
-              </button>
-            ))}
+          /* 深度题：多选列表 + 确认按钮 */
+          <div className="relative z-10">
+            <p className="mb-3 text-[11px] sm:text-xs font-black uppercase tracking-wider pixel-font text-black">
+              {locale === "en" ? "▸ Select one or more, then confirm" : "▸ 可多选，选好后点「确认」"}
+            </p>
+            <div className="flex flex-col gap-3">
+              {deepOpts.map((opt, idx2) => {
+                const checked = selected.includes(opt.label);
+                const isNone = idx2 === noneIdx;
+                return (
+                  <button
+                    key={idx2}
+                    type="button"
+                    aria-pressed={checked}
+                    onClick={() => toggleOption(opt.label, idx2)}
+                    className={`w-full text-left px-6 py-4 border-4 border-black text-black font-black ${opt.bg} ${opt.hover} ${locale === "en" ? "text-xs" : "text-base"} shadow-[6px_6px_0_0_#000] hover:translate-y-1 hover:shadow-[2px_2px_0_0_#000] active:translate-y-2 active:shadow-none transition-all flex items-center justify-between gap-4 group ${checked ? "outline outline-4 outline-black -outline-offset-4" : ""}`}
+                  >
+                    <span className={isNone ? "opacity-80" : ""}>{opt.label}</span>
+                    <span
+                      className={`w-6 h-6 border-2 border-black flex items-center justify-center flex-shrink-0 font-black text-sm leading-none ${
+                        checked ? "bg-black text-[#ffff00]" : "bg-white text-transparent"
+                      }`}
+                    >
+                      ✓
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              onClick={confirmMulti}
+              disabled={selected.length === 0}
+              className={`mt-5 w-full py-4 border-4 border-black font-black uppercase tracking-wider pixel-font transition-all ${
+                selected.length === 0
+                  ? "bg-gray-200 text-gray-500 cursor-not-allowed shadow-none"
+                  : "bg-black text-[#ffff00] shadow-[6px_6px_0_0_#00ffff] hover:translate-y-1 hover:shadow-[3px_3px_0_0_#00ffff] active:translate-y-2 active:shadow-none"
+              } ${locale === "en" ? "text-xs sm:text-sm" : "text-sm sm:text-base"}`}
+            >
+              {locale === "en"
+                ? `Confirm${selected.length ? ` (${selected.length})` : ""}`
+                : `确认${selected.length ? `（已选 ${selected.length} 项）` : ""}`}
+            </button>
           </div>
         )}
       </div>
