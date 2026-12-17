@@ -9,6 +9,7 @@ import {
   listFavorites,
   listSearches,
   removeFavorite,
+  setFavoriteStatus,
   deleteReco,
   createMigrationCode,
   importMigrationCode,
@@ -67,12 +68,15 @@ export function favoriteRemoveHandler(fav, onRemove) {
   };
 }
 
-/* 收藏卡片：可点开的详情按钮 + 平级的取消收藏按钮。
-   两个按钮必须是兄弟节点 —— 若把 ✕ 放进详情按钮内部，点击 ✕ 会同时冒泡触发详情。
-   防误触：点一次 ✕ 只进入待确认态（显示 ✓ / ✕），再点 ✓ 才真正删除。 */
-export function FavoriteCard({ fav, removeLabel, onOpen, onRemove }) {
+/* 收藏卡片：可点开的详情按钮 + 平级的取消收藏按钮 + 分类切换按钮（Rex 2026-12-17）。
+   所有按钮必须是详情按钮的兄弟节点 —— 放进详情按钮内部会连带触发详情。
+   防误触：点一次 ✕ 只进入待确认态（显示 ✓ / ✕），再点 ✓ 才真正删除。
+   分类图标固定：想看 = 五角星 ★，喜欢 = 爱心 ♥（左上角状态角标；右下角按钮 = 一键移到另一类）。 */
+export function FavoriteCard({ fav, removeLabel, onOpen, onRemove, onMove, moveLabel }) {
   const poster = posterProxy(fav.poster || "");
   const [pending, setPending] = useState(false);
+  const isLike = fav.status !== "want";
+  const targetLabel = moveLabel || (isLike ? "移到想看" : "移到喜欢");
 
   const handleRemove = () => {
     setPending(false);
@@ -101,6 +105,33 @@ export function FavoriteCard({ fav, removeLabel, onOpen, onRemove }) {
           <div className="text-[9px] text-gray-200 font-mono">{fav.year || ""}</div>
         </div>
       </button>
+      {/* 状态角标：想看 ★ / 喜欢 ♥ */}
+      <span
+        aria-hidden="true"
+        className={`absolute top-1 left-1 w-6 h-6 border-2 border-black flex items-center justify-center pointer-events-none ${isLike ? "bg-[#ff00ff] text-white" : "bg-[#ffd700] text-black"}`}
+      >
+        {isLike
+          ? <Icons.Heart className="w-3.5 h-3.5" style={{ fill: "currentColor", stroke: "currentColor", strokeWidth: 2 }} />
+          : <Icons.Star className="w-3.5 h-3.5" style={{ fill: "currentColor", stroke: "currentColor", strokeWidth: 2 }} />}
+      </span>
+      {/* 一键切换到另一分类 */}
+      {onMove && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onMove();
+          }}
+          aria-label={targetLabel}
+          title={targetLabel}
+          className="absolute bottom-1 right-1 h-6 px-1 bg-black/85 border-2 border-white text-white text-[10px] font-black leading-none flex items-center gap-0.5 hover:bg-[#ff00ff] hover:text-white transition-colors"
+        >
+          <span aria-hidden="true">→</span>
+          {isLike
+            ? <Icons.Star className="w-3 h-3" style={{ fill: "#ffff00", stroke: "#ffff00", strokeWidth: 2 }} />
+            : <Icons.Heart className="w-3 h-3" style={{ fill: "#ff00ff", stroke: "#ff00ff", strokeWidth: 2 }} />}
+        </button>
+      )}
       {!pending ? (
         <button
           type="button"
@@ -347,8 +378,10 @@ const MyDataPanel = () => {
           key={f.id}
           fav={f}
           removeLabel={t("panel.favs.remove")}
+          moveLabel={f.status === "want" ? t("fav.moveTo.like") : t("fav.moveTo.want")}
           onOpen={() => setDetailFav(f)}
           onRemove={(id) => removeFavorite(id)}
+          onMove={() => setFavoriteStatus(f, f.status === "want" ? "like" : "want")}
         />
       ))}
     </div>
@@ -415,7 +448,11 @@ const MyDataPanel = () => {
                               <span className={`inline-flex transition-transform ${open ? "rotate-90" : ""}`}>
                                 <Icons.ChevronRight className="w-4 h-4" />
                               </span>
-                              {label}
+                              {/* 分类固定图标：想看 ★ / 喜欢 ♥；窄屏文字放不下时只留图标 */}
+                              {key === "want"
+                                ? <Icons.Star className="w-4 h-4" style={{ fill: "#ffd700", stroke: "#ffd700", strokeWidth: 2 }} />
+                                : <Icons.Heart className="w-4 h-4" style={{ fill: "#ff00ff", stroke: "#ff00ff", strokeWidth: 2 }} />}
+                              <span className="hidden sm:inline">{label}</span>
                             </span>
                             <span className="text-[10px] sm:text-xs font-black text-[#00ffff] bg-black border-2 border-[#00ffff] px-2 py-0.5 whitespace-nowrap">
                               {t("panel.favs.count", { n: list.length })}

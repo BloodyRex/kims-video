@@ -232,11 +232,10 @@ export function FavoriteButton({ entry, size = "w-5 h-5" }) {
 
   const label = status === "want" ? t("fav.status.want") : status === "like" ? t("fav.status.like") : t("fav.none");
   const btnBg = status === "like" ? "bg-[#ff00ff]" : status === "want" ? "bg-[#ffd700]" : "bg-white hover:bg-[#fff3b0]";
-  const starStyle = status === "like"
-    ? { fill: "#fff", stroke: "#fff", strokeWidth: 2 }
-    : status === "want"
-      ? { fill: "#000", stroke: "#000", strokeWidth: 2 }
-      : { fill: "none", stroke: "#6b7280", strokeWidth: 2.2 };
+  // 图标固定：想看 = 五角星，喜欢 = 爱心（Rex 2026-12-17）
+  const starStyle = status === "want"
+    ? { fill: "#000", stroke: "#000", strokeWidth: 2 }
+    : { fill: "none", stroke: "#6b7280", strokeWidth: 2.2 };
 
   const itemCls = "w-full text-left px-2.5 py-1.5 text-[11px] font-black flex items-center gap-1.5 hover:bg-white/15 transition-colors";
 
@@ -252,7 +251,9 @@ export function FavoriteButton({ entry, size = "w-5 h-5" }) {
         aria-haspopup="menu"
         aria-expanded={menu ? "true" : "false"}
       >
-        <Icons.Star className="w-3 h-3" style={starStyle} />
+        {status === "like"
+          ? <Icons.Heart className="w-3 h-3" style={{ fill: "#fff", stroke: "#fff", strokeWidth: 2 }} />
+          : <Icons.Star className="w-3 h-3" style={starStyle} />}
       </button>
       {menu && createPortal(
         <>
@@ -274,7 +275,7 @@ export function FavoriteButton({ entry, size = "w-5 h-5" }) {
               className={`${itemCls} ${status === "want" ? "text-[#ffd700]" : ""}`}
               onClick={() => choose("want")}
             >
-              <span>★</span> {t("fav.want")}
+              <Icons.Star className="w-3 h-3" style={{ fill: status === "want" ? "currentColor" : "none" }} /> {t("fav.want")}
             </button>
             <button
               type="button"
@@ -283,7 +284,7 @@ export function FavoriteButton({ entry, size = "w-5 h-5" }) {
               className={`${itemCls} ${status === "like" ? "text-[#ff00ff]" : ""}`}
               onClick={() => choose("like")}
             >
-              <span>♥</span> {t("fav.like")}
+              <Icons.Heart className="w-3 h-3" style={{ fill: status === "like" ? "currentColor" : "none" }} /> {t("fav.like")}
             </button>
             {status && (
               <button
