@@ -1,12 +1,12 @@
 {
- "at": "2026-12-17T00:52:08Z",
+ "at": "2026-12-17T07:05:34Z",
  "proxy": false,
  "force": false,
  "editions": [
   {
    "slug": "biff-2026",
    "due": true,
-   "reason": "age 361min ≥ 360min",
+   "reason": "age 373min ≥ 360min",
    "status": "SCHEDULE_LIVE",
    "parsed": {
     "films": 254,
@@ -25,7 +25,7 @@
   {
    "slug": "idfa-2026",
    "due": true,
-   "reason": "age 31108min ≥ 360min",
+   "reason": "age 31481min ≥ 360min",
    "status": "SCHEDULE_LIVE",
    "parsed": {
     "films": 260,
@@ -54,7 +54,7 @@
   {
    "slug": "bfi-2026",
    "due": true,
-   "reason": "age 361min ≥ 360min",
+   "reason": "age 373min ≥ 360min",
    "status": "SCHEDULE_LIVE",
    "parsed": {
     "films": 242,
@@ -73,7 +73,7 @@
   {
    "slug": "hkiff-cinefan-2026",
    "due": true,
-   "reason": "age 361min ≥ 360min",
+   "reason": "age 373min ≥ 360min",
    "status": "SCREENING_LIVE",
    "parsed": {
     "films": 37,
@@ -94,7 +94,7 @@
   {
    "slug": "venice-2026",
    "due": true,
-   "reason": "age 1013min ≥ 360min",
+   "reason": "age 1387min ≥ 360min",
    "status": "SCHEDULE_LIVE",
    "parsed": {
     "films": 0,
@@ -119,7 +119,7 @@
   {
    "slug": "cannes-2026",
    "due": true,
-   "reason": "age 360min ≥ 180min",
+   "reason": "age 373min ≥ 180min",
    "status": "PROGRAM_RELEASED",
    "parsed": {
     "films": 150,
@@ -140,7 +140,7 @@
   {
    "slug": "iffr-2026",
    "due": true,
-   "reason": "age 34515min ≥ 180min",
+   "reason": "age 34889min ≥ 180min",
    "status": "PROGRAM_RELEASED",
    "action": "fetch failed",
    "error": "iffr feed yielded 0 films (parse warnings: feed fetch failed: HTTP 403; feed parse failed: Unexpected end of JSON input)"
