@@ -781,12 +781,19 @@ async function handleIntelMovies(env) {
     if (!recentIds.has(m.id)) { recentIds.add(m.id); recentMerged.push(m); }
   }
 
-  // ── This week: CN theatrical date in [weekAgo, today] ──
-  // US release_date is only a pre-filter (expanded by 3d on both sides because
-  // CN theatrical dates often lead/lag US by a few days); the definitive bucket
-  // decision uses the CN release date (intelPickCnReleaseDate, type 2/3).
+  // ── 本周窗口 (规则固定 2026-12-17, Rex) ──
+  // 「本周上映」= 上映日落在本自然周（周一~周日）的所有片子，含今天之后的周内档期：
+  // 例：周四(12-17)看《沙丘3》min(美区 12-18, CN 12-19)=12-18，虽在明天但仍属本周 →
+  // 归「本周上映」而不是「即将上映」。下周及以后才算「即将上映」：选进本周候选、
+  // 但 CN 修正日 > 本周日的，会挪去 upcoming（weekLater），不再掉进空隙。
+  const _dow = new Date(today + "T12:00:00Z").getUTCDay();           // 0=周日 … 6=周六
+  const weekEnd = new Date(Date.parse(today + "T12:00:00Z") + ((7 - _dow) % 7) * 86400000).toISOString().slice(0, 10);
+
+  // ── This week 预筛: release_date in [weekBack 日前, 本周日] ──
+  // US release_date 只是预筛（CN 档期常比 US 早/晚几天）；最终分桶用 CN 上映日
+  // (intelPickCnReleaseDate, type 2/3)。同片美区/CN 双列时已取较早的日期。
   const weekCandidates = recentMerged
-      .filter(m => m.release_date && m.release_date >= intelDaysAgo(cfg.movie.weekBack) && m.release_date <= today)
+      .filter(m => m.release_date && m.release_date >= intelDaysAgo(cfg.movie.weekBack) && m.release_date <= weekEnd)
       // CN-pool entries skip the zh filter entirely: region=CN list endpoint returns
       // EN title/overview for every film (probed), so zh-filtering would kill all of
       // them; the detail fetch below restores zh titles.
@@ -800,10 +807,16 @@ async function handleIntelMovies(env) {
       ? intelFetchZhDetails(intelNormalizeMovie(m), token)
       : intelPickCnReleaseDate(intelNormalizeMovie(m), token))
   )).filter(Boolean);
-  // Bucket by CN date: [weekAgo, today] → this week; earlier → now playing
-  const weekM = weekNormalized.filter(m => m.releaseDate && m.releaseDate >= weekAgo && m.releaseDate <= today);
+  // Bucket by CN date: [weekAgo, 本周日] → 本周上映; < weekAgo → now playing;
+  // > 本周日 → upcoming（weekLater），避免「两栏都不收」的空隙。
+  const weekM = weekNormalized.filter(m => m.releaseDate && m.releaseDate >= weekAgo && m.releaseDate <= weekEnd);
   // Overflow: CN date in [ninetyDaysAgo, weekAgo) — still in theatrical rotation
   const weekOverflow = weekNormalized.filter(m => m.releaseDate && m.releaseDate >= ninetyDaysAgo && m.releaseDate < weekAgo);
+  // CN 上映日已排到下周或更晚（本周已在美区/CN 区在映列表出现）→ 归即将上映
+  // weekNormalized 里的条目已经是 intelNormalizeMovie 的输出，直接补 daysUntil 即可
+  const weekLater = weekNormalized
+    .filter(m => m.releaseDate && m.releaseDate > weekEnd)
+    .map(m => ({ ...m, daysUntil: Math.max(0, intelDaysUntil(m.releaseDate, today)) }));
   const weekIds = new Set(weekSelected.map(m => m.id));
 
   // Upcoming: release_date >= today, popularity floor 15, scored (pop + zh bonus), cap 15
@@ -812,10 +825,14 @@ async function handleIntelMovies(env) {
     .filter(m => !weekIds.has(m.id))
     .filter(intelRatingOk);
   const upcomingSelected = intelSelectScored(upcomingCandidates, 15);
-  const upcoming = upcomingSelected.map(m => {
+  const _upcomingBase = upcomingSelected.map(m => {
       const days = intelDaysUntil(m.release_date, today);
       return { ...intelNormalizeMovie(m), daysUntil: Math.max(0, days) };
     });
+  // weekLater 前置（档期最近、且没有它就会被本周/即将两栏同时漏掉），再按 tmdbId 去重并封顶 15
+  const upcoming = [...weekLater, ..._upcomingBase]
+    .filter((x, i, arr) => arr.findIndex(y => y.tmdbId === x.tmdbId) === i)
+    .slice(0, 15);
 
   // ── Now playing quality gate (2026-08-27, Rex): composite popularity+rating ──
   // 原纯 popularity>=25 门槛忽略口碑，把高评分小众佳作（如 Hadestown:
