@@ -1,8 +1,8 @@
 {
  "editions": {
   "biff-2026": {
-   "lastFetchedAt": "2026-12-17T23:00:32Z",
-   "lastVerifiedAt": "2026-12-17T23:00:32Z",
+   "lastFetchedAt": "2026-12-18T08:04:52Z",
+   "lastVerifiedAt": "2026-12-18T08:04:52Z",
    "lastChangedAt": "2026-11-10T11:40:04Z",
    "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
@@ -35,15 +35,15 @@
     "films": 260,
     "screenings": 261
    },
-   "failCount": 50,
+   "failCount": 51,
    "lastError": "schedule covers only 5/11 days",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-18T02:05:52Z"
+   "lastAttemptAt": "2026-12-18T08:04:52Z"
   },
   "bfi-2026": {
-   "lastFetchedAt": "2026-12-17T23:00:42Z",
-   "lastVerifiedAt": "2026-12-17T23:00:42Z",
+   "lastFetchedAt": "2026-12-18T08:05:05Z",
+   "lastVerifiedAt": "2026-12-18T08:05:05Z",
    "lastChangedAt": "2026-10-19T00:07:40Z",
    "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
@@ -62,8 +62,8 @@
    "collapsed": 0
   },
   "hkiff-cinefan-2026": {
-   "lastFetchedAt": "2026-12-17T23:00:42Z",
-   "lastVerifiedAt": "2026-12-17T23:00:42Z",
+   "lastFetchedAt": "2026-12-18T08:05:05Z",
+   "lastVerifiedAt": "2026-12-18T08:05:05Z",
    "lastChangedAt": "2026-12-15T16:58:58Z",
    "lastStatus": "SCREENING_LIVE",
    "statusDetail": {
@@ -96,11 +96,11 @@
     "films": 347,
     "screenings": 350
    },
-   "failCount": 7,
-   "lastError": "schedule covers only 0/11 days | regression: entries 0 vs previous 350 (<50%)",
+   "failCount": 8,
+   "lastError": "all official sources failed | 11 official schedule page(s) failed: date=2026-09-01, date=2026-09-02, date=2026-09-03, date=2026-09-04, date=2026-09-05 | schedule covers only 0/11 days",
    "changesLastRun": 132,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-18T02:05:52Z"
+   "lastAttemptAt": "2026-12-18T08:04:52Z"
   },
   "iffr-2026": {
    "lastFetchedAt": "2026-12-17T23:05:10Z",
@@ -117,15 +117,15 @@
     "films": 496,
     "screenings": 0
    },
-   "failCount": 1,
+   "failCount": 2,
    "lastError": "iffr feed yielded 0 films (parse warnings: feed fetch failed: HTTP 403; feed parse failed: Unexpected end of JSON input)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-18T02:05:52Z"
+   "lastAttemptAt": "2026-12-18T08:04:52Z"
   },
   "cannes-2026": {
-   "lastFetchedAt": "2026-12-18T02:06:17Z",
-   "lastVerifiedAt": "2026-12-18T02:06:17Z",
+   "lastFetchedAt": "2026-12-18T08:12:22Z",
+   "lastVerifiedAt": "2026-12-18T08:12:22Z",
    "lastChangedAt": "2026-10-11T04:47:16Z",
    "lastStatus": "PROGRAM_RELEASED",
    "statusDetail": {
@@ -144,5 +144,5 @@
    "collapsed": 0
   }
  },
- "updated": "2026-12-18T02:05:52Z"
+ "updated": "2026-12-18T08:04:52Z"
 }
