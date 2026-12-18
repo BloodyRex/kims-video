@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-18T14:56:11Z",
- "today": "2026-12-18",
+ "updated": "2026-12-18T19:39:45Z",
+ "today": "2026-12-19",
  "scopeNote": {
   "zh": "只收录已核实官方来源的电影节；尚未公布排片会明确标注状态，而不是留空。",
   "en": "Only festivals with verified official sources. Unannounced schedules are labelled, never left blank."
@@ -9,11 +9,11 @@
   "festivals": 7,
   "blocked": 0,
   "liveToday": 1,
-  "screeningsToday": 0,
+  "screeningsToday": 3,
   "eventsToday": 0,
   "upcoming": 0,
   "changes7d": 1000,
-  "venuesToday": 0
+  "venuesToday": 1
  },
  "festivals": [
   {
@@ -69,7 +69,7 @@
     "guestVisits": 312
    },
    "today": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "screenings": 0,
     "events": 0,
     "entries": 0,
@@ -170,7 +170,7 @@
    ],
    "fetchedAt": "2026-12-18T14:56:11Z",
    "lastVerifiedAt": "2026-12-18T14:56:11Z",
-   "dataAgeMinutes": 2,
+   "dataAgeMinutes": 289,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -256,7 +256,7 @@
    ],
    "fetchedAt": "2026-11-25T10:24:06Z",
    "lastVerifiedAt": "2026-11-25T10:24:06Z",
-   "dataAgeMinutes": 33394,
+   "dataAgeMinutes": 33681,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -459,7 +459,7 @@
    ],
    "fetchedAt": "2026-12-18T14:56:22Z",
    "lastVerifiedAt": "2026-12-18T14:56:22Z",
-   "dataAgeMinutes": 2,
+   "dataAgeMinutes": 289,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -519,15 +519,61 @@
     "guestVisits": 15
    },
    "today": {
-    "date": "2026-12-18",
-    "screenings": 0,
+    "date": "2026-12-19",
+    "screenings": 3,
     "events": 0,
-    "entries": 0,
-    "venues": 0,
-    "guestVisits": 0,
-    "items": []
+    "entries": 3,
+    "venues": 1,
+    "guestVisits": 1,
+    "items": [
+     {
+      "id": "hkiff-cinefan-2026-20261219-202612191400",
+      "kind": "SCREENING",
+      "time": "14:00",
+      "title": "Amour",
+      "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+      "section": "Anatomy of Violence: Michael Haneke",
+      "grade": null,
+      "subtitle": null,
+      "qa": true,
+      "ticketStatus": "Full House",
+      "ticketUrl": null,
+      "eventUrl": "https://cinefan.hkiff.org.hk/movie/amour-26",
+      "officialUrl": "https://cinefan.hkiff.org.hk/movie/amour-26"
+     },
+     {
+      "id": "hkiff-cinefan-2026-20261219-202612191745",
+      "kind": "SCREENING",
+      "time": "17:45",
+      "title": "Aferim!",
+      "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+      "section": "The Biting Ironies of the Romanian New Wave",
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": "https://www.urbtix.hk/event-detail/15764/",
+      "eventUrl": "https://cinefan.hkiff.org.hk/movie/aferim-26",
+      "officialUrl": "https://cinefan.hkiff.org.hk/movie/aferim-26"
+     },
+     {
+      "id": "hkiff-cinefan-2026-20261219-202612192000",
+      "kind": "SCREENING",
+      "time": "20:00",
+      "title": "If I Want to Whistle, I Whistle",
+      "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+      "section": "The Biting Ironies of the Romanian New Wave",
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": "https://www.urbtix.hk/event-detail/15764/",
+      "eventUrl": "https://cinefan.hkiff.org.hk/movie/if-i-want-to-whistle-i-whistle-26",
+      "officialUrl": "https://cinefan.hkiff.org.hk/movie/if-i-want-to-whistle-i-whistle-26"
+     }
+    ]
    },
-   "nextScreeningDate": "2026-12-19",
+   "nextScreeningDate": "2026-12-20",
    "sources": [
     {
      "kind": "SCHEDULE",
@@ -844,7 +890,7 @@
    ],
    "fetchedAt": "2026-12-18T14:56:22Z",
    "lastVerifiedAt": "2026-12-18T14:56:22Z",
-   "dataAgeMinutes": 2,
+   "dataAgeMinutes": 289,
    "changes7d": 188,
    "dataSource": "official"
   },
@@ -1014,7 +1060,7 @@
    ],
    "fetchedAt": "2026-12-16T07:58:45.534Z",
    "lastVerifiedAt": "2026-12-16T07:58:45.534Z",
-   "dataAgeMinutes": 3300,
+   "dataAgeMinutes": 3586,
    "changes7d": 812,
    "dataSource": "official"
   },
@@ -1091,7 +1137,7 @@
      "url": "https://www.festival-cannes.com/en/the-selection/",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-18T14:56:59Z"
+     "fetchedAt": "2026-12-18T19:40:13Z"
     },
     {
      "kind": "PROGRAMME",
@@ -1099,7 +1145,7 @@
      "url": "https://www.festival-cannes.com/en/f/",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-18T14:56:59Z"
+     "fetchedAt": "2026-12-18T19:40:13Z"
     },
     {
      "kind": "OFFICIAL_SITE",
@@ -1107,12 +1153,12 @@
      "url": "https://www.festival-cannes.com/en/",
      "ok": true,
      "httpStatus": null,
-     "fetchedAt": "2026-12-18T14:56:59Z"
+     "fetchedAt": "2026-12-18T19:40:13Z"
     }
    ],
-   "fetchedAt": "2026-12-18T14:56:59Z",
-   "lastVerifiedAt": "2026-12-18T14:56:59Z",
-   "dataAgeMinutes": 1,
+   "fetchedAt": "2026-12-18T19:40:13Z",
+   "lastVerifiedAt": "2026-12-18T19:40:13Z",
+   "dataAgeMinutes": 5,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1202,7 +1248,7 @@
    ],
    "fetchedAt": "2026-12-17T23:05:10Z",
    "lastVerifiedAt": "2026-12-17T23:05:10Z",
-   "dataAgeMinutes": 953,
+   "dataAgeMinutes": 1240,
    "changes7d": 0,
    "dataSource": "official"
   }
