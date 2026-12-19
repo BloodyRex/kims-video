@@ -107,9 +107,11 @@ export const resetSeo = (locale = "zh") => {
   manageHreflang("https://bloodyrex.xyz/");
 };
 
+export const DEFAULT_SHARE_IMAGE = "https://bloodyrex.xyz/og-image.png";
+
 // 详情页/列表页的社交与搜索结果标题必须与可见标题一致：
 // 仅改 document.title 会在 OG/Twitter 卡片与搜索结果里留下旧标题，故统一在此写入。
-export const setSocialMeta = ({ title, description, url, type = "website" } = {}) => {
+export const setSocialMeta = ({ title, description, url, image, type = "website" } = {}) => {
   const upsertMeta = (attr, key, content) => {
     if (!content) return;
     let el = document.head.querySelector(`meta[${attr}="${key}"]`);
@@ -137,6 +139,10 @@ export const setSocialMeta = ({ title, description, url, type = "website" } = {}
     if (url !== window.location.href) setCanonical(url);
   }
   upsertMeta("property", "og:type", type);
+  upsertMeta("property", "og:site_name", "Kim's Video");
+  const ogImage = image || DEFAULT_SHARE_IMAGE;
+  upsertMeta("property", "og:image", ogImage);
+  upsertMeta("name", "twitter:image", ogImage);
   upsertMeta("name", "twitter:card", "summary_large_image");
 };
 

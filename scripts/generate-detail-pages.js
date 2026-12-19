@@ -84,11 +84,15 @@ function buildDetailPage(pair, genreName) {
 `  <meta property="og:url" content="${SITE}${pagePath}" />\n` +
 '  <meta property="og:type" content="website" />\n' +
 '  <meta property="og:site_name" content="Kim\'s Video" />\n' +
+`  <meta property="og:image" content="${SITE}/og-image.png" />\n` +
+'  <meta property="og:image:width" content="1200" />\n' +
+'  <meta property="og:image:height" content="630" />\n' +
 '\n' +
 '  <!-- Twitter Card -->\n' +
-'  <meta name="twitter:card" content="summary" />\n' +
+'  <meta name="twitter:card" content="summary_large_image" />\n' +
 `  <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />\n` +
 `  <meta name="twitter:description" content="${escapeHtml(desc)}" />\n` +
+`  <meta name="twitter:image" content="${SITE}/og-image.png" />\n` +
 '\n' +
 '  <!-- hreflang -->\n' +
 `  <link rel="alternate" hreflang="zh" href="${SITE}${pagePath}?lang=zh" />\n` +

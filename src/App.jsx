@@ -549,7 +549,8 @@ function ShareButtonWrapper() {
   const { pathname } = useLocation();
   // No floating buttons on the entry portal(s) — clean full-bleed card pages.
   // /entry = 4-card test portal; /recommend = legacy engine home.
-  if (pathname === ENTRY_ROUTE || pathname === "/entry") return null;
+  // Also hide on /admin (back office) and /my-data (personal data page).
+  if (pathname === ENTRY_ROUTE || pathname === "/entry" || pathname === "/admin" || pathname === "/my-data") return null;
   return <ShareButton locale={locale} />;
 }
 
