@@ -53,7 +53,7 @@
 | 01:28 | `intelligence-daily.yml` 流水线：拉取全部情报数据 → 写静态 JSON → 提交 → 部署 Pages |
 | 06:28 | `digest-backup.yml` 调用 Worker `/intelligence/send-digest` → Resend 向全部订阅者发当日邮件（主力） |
 | 06:35 | digest worker Cron `35 22 * * *` 兜底再发一次，KV `digestStatus` 幂等，已发则跳过 |
-| 每 30 分钟（:07/:37） | `festival-daily.yml` 抓电影节排片，脚本按站点状态节流，无变化不 commit |
+| 每 30 分钟（:07/:37） | Cloudflare Worker cron（`kims-video-discover`，`7,37 * * * *`）调 GitHub `workflow_dispatch` 触发 `festival-daily.yml` 抓电影节排片（2026-12-19 起替代被 GitHub 节流的 Actions schedule），脚本按站点状态节流，无变化不 commit |
 | 全天 | 用户使用 AI 推荐 / 浏览情报 / 影视墙 / 电影节日历 / 社区精选 / 我的数据 |
 
 ---
@@ -86,7 +86,7 @@ SPA 路由修复：`public/_redirects` = `/* /index.html 200` + index.html 内 s
 
 **① 首页（AI 推荐引擎）**：输入 1-2 部参考片 → DeepSeek 渐进式问答（5-8 题，动态生成，测试不同电影特征）→ 输出 **5 个推荐 = 2 热门 + 2 冷门 + 1 惊喜**（结构化 JSON schema 输出）。支持：任意单张替换（记录已展示标题避免重复）、URL 分享（含详情路由）、PNG 截图下载（dom-to-image-more）、每部电影独立详情页（TMDB 双语数据）。AI 输出经 `repairRecommendationFields` 用 TMDB 校验/修复字段。
 
-**② 情报中心**：7 个 tab——总览 / 本周热榜 / 即将上映 / 电影 / 剧集 / 音乐 / 搜索。数据全部来自 `public/api/*.json` 静态快照（零实时 API 调用）。电影 tab 内：本周上映 / 即将上映 / 热映中；剧集 tab 内：本周首播 / 即将播出 / 热播中（带 S/E 追踪）；音乐 tab 内：热门趋势 / 编辑推荐 / 隐藏宝石 / 环球音乐。搜索 tab 为本地全文搜索。
+**② 情报中心**：5 个 tab——总览 / 电影 / 剧集 / 音乐 / 搜索（2026-12-19 实况，旧「本周热榜 / 即将上映」独立 tab 已并入电影/剧集子标签）。数据全部来自 `public/api/*.json` 静态快照（零实时 API 调用）。电影 tab 内：本周上映 / 即将上映 / 热映中；剧集 tab 内：本周首播 / 即将播出 / 热播中（带 S/E 追踪）；音乐 tab 内：热门趋势 / 编辑推荐 / 隐藏宝石 / 环球音乐。搜索 tab 为本地全文搜索。`weekly.json` 现仅作为 pipeline `buildWall` 的剧集趋势源消费（前端不读），其 `music: []` 为 worker 固定返回（设计如此，音乐本周榜由前端直接读 `music.json` 排序）。
 
 **③ 影视墙**：按上映日期降序累积的电影墙（数据 `public/api/wall.json`），每页 24 张。筛选：
 - 状态：已上线 / 未上线
@@ -263,7 +263,7 @@ tasks 顺序（刻意设计）：**movies → tv → coming → weekly → hidde
 
 **digest-backup.yml**（22:28 UTC）：curl 调 `/intelligence/send-digest`（Bearer DIGEST_SECRET），非 200 报警。digest worker 自身 Cron（22:35 UTC）再兜底一次，KV 幂等。
 
-**festival-daily.yml**：每 30 分钟（:07/:37）+ 手动触发 → `scripts/festivals/run.mjs` 按站点状态节流抓取 → 写 `data/festivals/` + `public/api/festivals*.json` → 有变化才 commit/push。
+**festival-daily.yml**：由 Cloudflare Worker `kims-video-discover` 的 cron `7,37 * * * *` 调 GitHub API `workflow_dispatch` 触发（2026-12-19 起；GitHub 免费 schedule 高频 cron 实测被节流到 4~6 小时一次，已删除其 `schedule`），也可手动触发 → `scripts/festivals/run.mjs` 按站点状态节流抓取 → 写 `data/festivals/` + `public/api/festivals*.json` → 有变化才 commit/push。Worker 侧需 secret `FESTIVAL_DISPATCH_TOKEN`（GitHub token，Actions:write；由 `deploy-worker.yml` 从同名 GitHub secret 同步）。
 
 **set-authorization.yml**：手动触发，改电影节详情文件的授权状态（granted / testing / takedown），配合 `scripts/festivals/set-authorization.mjs`。
 
@@ -287,7 +287,7 @@ tasks 顺序（刻意设计）：**movies → tv → coming → weekly → hidde
 
 ## 10. 部署与运维
 
-**Secrets**：`deploy-worker.yml` 每次部署自动同步到对应 Worker：`TMDB_API_READ_ACCESS_TOKEN`（discover / intel / digest）、`DEEPSEEK_API_KEY`（intel / digest）、`LASTFM_API_KEY`（intel）、`RESEND_API_KEY`（digest）、`DIGEST_SECRET`（digest）。**需在 Cloudflare 后台手动维护**（非 GitHub secret）：`ADMIN_PASSWORD`（kims-video-admin，曾于 2026-08-07 丢失，需确认已重设）、`GITHUB_TOKEN`（admin）、`ARK_API_KEY`（wall，未设置时 `/api/wall/gen` 返回 501）。GitHub Secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`、`TMDB_API_READ_ACCESS_TOKEN`、`DEEPSEEK_API_KEY`、`RESEND_API_KEY`、`DIGEST_SECRET`、`LASTFM_API_KEY`。本地 wrangler 运维需另外 `wrangler login` 或配置带 Workers Scripts / Pages / KV（/R2）权限的 `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`；KV 命令加 `--remote`。
+**Secrets**：`deploy-worker.yml` 每次部署自动同步到对应 Worker：`TMDB_API_READ_ACCESS_TOKEN`（discover / intel / digest）、`DEEPSEEK_API_KEY`（intel / digest）、`FESTIVAL_DISPATCH_TOKEN`（discover，Worker cron 触发电影节 workflow 用）、`RESEND_API_KEY`（digest）、`DIGEST_SECRET`（digest）。（2026-12-19：`LASTFM_API_KEY` 已不再同步 —— intel worker 不引用它，音乐管线走 ListenBrainz + GitHub secret `LISTENBRAINZ_TOKEN`。）**需在 Cloudflare 后台/本地写入维护**（非 GitHub secret）：`ADMIN_PASSWORD`（kims-video-admin，2026-12-19 已重设并验证 `/admin/login` 200）、`GITHUB_TOKEN`（admin，`/admin/set-authorization` 用，2026-12-19 已写入）、`ARK_API_KEY`（wall，壁纸生图暂停中，未设时 `/api/wall/gen` 返回 501）。GitHub Secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`、`TMDB_API_READ_ACCESS_TOKEN`、`DEEPSEEK_API_KEY`、`RESEND_API_KEY`、`DIGEST_SECRET`、`LASTFM_API_KEY`（legacy）、`LISTENBRAINZ_TOKEN`、`FESTIVAL_DISPATCH_TOKEN`。本地 wrangler 运维需另外 `wrangler login` 或配置带 Workers Scripts / Pages / KV（/R2）权限的 `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`；KV 命令加 `--remote`。**边缘缓存**：`/api/*.json` 目前只靠浏览器 `max-age=300`（`cf-cache-status: DYNAMIC`），可在 Cloudflare 后台 Caching → Cache Rules 加规则「URI Path starts with `/api/` 且 ends with `.json` → Eligible for cache，Edge TTL 5 分钟，Browser TTL 5 分钟」获得边缘缓存（2026-12-19 待加：当前 API Token 缺 Zone Cache Rules 权限）。
 
 **本地开发**：`npm run dev`（vite proxy 转发 /api 到 api.bloodyrex.xyz，*.json 直读本地）。**构建**：`npm run build`（prebuild 生成 sitemap，postbuild 生成类型页/详情页）。**验证套路**：`for f in workers/*.js; do node --check "$f" || exit 1; done && node --check scripts/fetch-intelligence-data.js && npx vite build`（Windows 下 `hermes verify` 需 `--skip-start`，start 阶段会挂起）。
 
