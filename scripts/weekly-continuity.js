@@ -40,6 +40,12 @@ export const WEEKLY_SCOPE = {
 
 export const WEEKLY_LOCK_FILE = "weekly-lock.json";
 
+// Sections that carry last week's published items across the week boundary when
+// the new week starts with an empty fresh list (upstream data source down).
+// Scoped to music picks (2026-12-19): its upstream can be down for days and an
+// album from last week is still valid inside the 30-day release window.
+const CROSS_WEEK_CARRY = new Set(["music.json.picks"]);
+
 /** Stable identity for a content item (movies/tv use tmdbId, albums use mbid). */
 export function itemKey(item) {
   if (!item || typeof item !== "object") return null;
@@ -157,14 +163,16 @@ export async function applyWeeklyContinuity({
   }
 
   const wk = weekStart(today);
+  const prevWeekStart = state && typeof state === "object" ? state.weekStart : null;
+  const isNewWeek = !prevWeekStart || prevWeekStart !== wk;
   let st = state && typeof state === "object" ? { ...state } : {};
   st.sections = { ...(st.sections || {}) };
   st.failures = { ...(st.failures || {}) };
 
   // New week → reset: this run's fresh list becomes the locked set.
-  if (!st.weekStart || st.weekStart !== wk) {
-    if (st.weekStart && st.weekStart !== wk) {
-      console.log(`↻ weekly-lock — 新的一周开始 (${st.weekStart} → ${wk})：上周累计已重置`);
+  if (isNewWeek) {
+    if (prevWeekStart && prevWeekStart !== wk) {
+      console.log(`↻ weekly-lock — 新的一周开始 (${prevWeekStart} → ${wk})：上周累计已重置`);
     }
     st = { updated: today, weekStart: wk, cap, sections: {}, failures: {} };
   }
@@ -187,6 +195,21 @@ export async function applyWeeklyContinuity({
       // section, so re-enabling starts a clean week from that day.
       if (st.sections[lockKey]) { delete st.sections[lockKey]; changed = true; }
       report.push({ section, disabled: true, total: freshList.length });
+      continue;
+    }
+
+    // Empty-fresh fallback across the week boundary (2026-12-19): on Monday the
+    // lock resets to empty; if today's fresh selection is empty too (upstream
+    // down), carry last week's published items as this week's locked set instead
+    // of blanking the section (previously: Monday reset → 0 picks until source
+    // recovers, e.g. Last.fm outage 2026-12-02 → music empty from 12-07).
+    if (isNewWeek && CROSS_WEEK_CARRY.has(lockKey) && !freshList.length && prevList.length) {
+      const carriedIds = prevList.map(itemKey).filter(Boolean);
+      st.sections[lockKey] = carriedIds;
+      fresh[section] = prevList;
+      changed = true;
+      console.log(`⚠ weekly-lock — ${lockKey}: 新一周首日数据为空 → 沿用上周 ${prevList.length} 条（新候选恢复后增量合并）`);
+      report.push({ section: lockKey, carried: prevList.length, crossWeekFallback: true, emptyFallback: true, total: prevList.length, cap: sectionCap });
       continue;
     }
 

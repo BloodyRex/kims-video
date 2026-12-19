@@ -55,6 +55,22 @@ function daysOld(dateStr) {
   return Math.floor((Date.now() - d.getTime()) / 86400000);
 }
 
+// ── Last.fm failure diagnostics (2026-12-19) ──
+// Last.fm failures used to be swallowed silently (return null / [] with no log).
+// After the API key stopped working on 2026-12-02 the pipeline produced 0
+// candidates for 12 days with no warning anywhere. Log the first few failures
+// with HTTP status + error body, then summarize; never log the API key itself.
+const lfmDiag = { keyMissing: false, calls: 0, failures: 0, warned: 0, lastError: "" };
+function noteLfmFailure(kind, status, body) {
+  lfmDiag.failures++;
+  const snippet = String(body || "").replace(/\s+/g, " ").slice(0, 160);
+  lfmDiag.lastError = `${kind} → HTTP ${status}: ${snippet}`;
+  if (lfmDiag.warned < 3) {
+    lfmDiag.warned++;
+    console.warn(`[LFM] ${kind} failed — HTTP ${status}: ${snippet}`);
+  }
+}
+
 // ── MusicBrainz: fetch releases in date range (paginated) ──
 async function fetchMBReleases(config) {
   const dateFrom = daysAgo(config.releaseWindowDays);
@@ -183,7 +199,8 @@ function scoreAndRankArtists(releases) {
 
 // ── Last.fm: fetch artist info (listeners, playcount, tags) ──
 async function fetchArtistInfo(artistName) {
-  if (!process.env.LASTFM_API_KEY) return null;
+  if (!process.env.LASTFM_API_KEY) { lfmDiag.keyMissing = true; return null; }
+  lfmDiag.calls++;
   try {
     const url = new URL("https://ws.audioscrobbler.com/2.0/");
     url.searchParams.set("method", "artist.getinfo");
@@ -194,8 +211,16 @@ async function fetchArtistInfo(artistName) {
     const res = await fetch(url.toString(), {
       headers: { "User-Agent": "KimVideo-Pipeline/1.0" },
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      const body = await res.text().catch(() => "");
+      noteLfmFailure(`artist.getinfo "${artistName}"`, res.status, body);
+      return null;
+    }
     const data = await res.json();
+    if (data?.error) {
+      noteLfmFailure(`artist.getinfo "${artistName}"`, res.status, `${data.error}: ${data.message || ""}`);
+      return null;
+    }
     if (data?.artist?.stats) {
       return {
         listeners: parseInt(data.artist.stats.listeners) || 0,
@@ -205,13 +230,15 @@ async function fetchArtistInfo(artistName) {
     }
     return null;
   } catch (e) {
+    noteLfmFailure(`artist.getinfo "${artistName}"`, "network", e.message);
     return null;
   }
 }
 
 // ── Last.fm: fetch album info (listeners, playcount, tags) ──
 async function fetchAlbumInfo(artist, album) {
-  if (!process.env.LASTFM_API_KEY) return null;
+  if (!process.env.LASTFM_API_KEY) { lfmDiag.keyMissing = true; return null; }
+  lfmDiag.calls++;
   try {
     const url = new URL("https://ws.audioscrobbler.com/2.0/");
     url.searchParams.set("method", "album.getinfo");
@@ -223,8 +250,16 @@ async function fetchAlbumInfo(artist, album) {
     const res = await fetch(url.toString(), {
       headers: { "User-Agent": "KimVideo-Pipeline/1.0" },
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      const body = await res.text().catch(() => "");
+      noteLfmFailure(`album.getinfo "${artist} / ${album}"`, res.status, body);
+      return null;
+    }
     const data = await res.json();
+    if (data?.error) {
+      noteLfmFailure(`album.getinfo "${artist} / ${album}"`, res.status, `${data.error}: ${data.message || ""}`);
+      return null;
+    }
     if (data?.album) {
       return {
         listeners: parseInt(data.album.listeners) || 0,
@@ -234,6 +269,7 @@ async function fetchAlbumInfo(artist, album) {
     }
     return null;
   } catch (e) {
+    noteLfmFailure(`album.getinfo "${artist} / ${album}"`, "network", e.message);
     return null;
   }
 }
@@ -256,7 +292,7 @@ async function fetchItunesCover(artist, album) {
 
 // ── Last.fm: fetch top albums by genre tag (charts) ──
 async function fetchCharts(config) {
-  if (!process.env.LASTFM_API_KEY) return [];
+  if (!process.env.LASTFM_API_KEY) { lfmDiag.keyMissing = true; return []; }
   const seen = new Set();
   const all = [];
 
@@ -270,11 +306,20 @@ async function fetchCharts(config) {
       url.searchParams.set("api_key", process.env.LASTFM_API_KEY);
       url.searchParams.set("format", "json");
 
+      lfmDiag.calls++;
       const res = await fetch(url.toString(), {
         headers: { "User-Agent": "KimVideo-Pipeline/1.0" },
       });
-      if (!res.ok) continue;
+      if (!res.ok) {
+        const body = await res.text().catch(() => "");
+        noteLfmFailure(`tag.gettopalbums "${tag}"`, res.status, body);
+        continue;
+      }
       const data = await res.json();
+      if (data?.error) {
+        noteLfmFailure(`tag.gettopalbums "${tag}"`, res.status, `${data.error}: ${data.message || ""}`);
+        continue;
+      }
       if (data?.albums?.album) {
         for (const a of data.albums.album) {
           const key = (a.name + "|||" + (a.artist?.name || "")).toLowerCase();
@@ -302,7 +347,7 @@ async function fetchCharts(config) {
         }
       }
     } catch (e) {
-      // skip tag on error
+      noteLfmFailure(`tag.gettopalbums "${tag}"`, "network", e.message);
     }
   }
 
@@ -323,7 +368,11 @@ function scoreCandidate(artistListeners, albumListeners, releaseDaysOld) {
 // ── Main orchestrator ──
 export async function collectMusicCandidates(config) {
   const startTime = Date.now();
-  const stats = { mbRaw: 0, afterFilter: 0, artistsChecked: 0, afterArtistFilter: 0, albumEnriched: 0, chartItems: 0, totalCandidates: 0, sentToWorker: 0 };
+  const stats = { mbRaw: 0, afterFilter: 0, artistsChecked: 0, afterArtistFilter: 0, albumEnriched: 0, chartItems: 0, totalCandidates: 0, sentToWorker: 0, lfmFallback: false, lfmCalls: 0, lfmFailures: 0, lfmLastError: "" };
+  lfmDiag.keyMissing = false; lfmDiag.calls = 0; lfmDiag.failures = 0; lfmDiag.warned = 0; lfmDiag.lastError = "";
+  if (!process.env.LASTFM_API_KEY) {
+    console.warn("[LFM] LASTFM_API_KEY not set — Last.fm enrichment disabled, falling back to MusicBrainz-only candidates");
+  }
 
   // ── Phase 1: Fetch MusicBrainz releases (30 days) ──
   console.log("[MB] Fetching releases (last 30 days)...");
@@ -380,47 +429,83 @@ export async function collectMusicCandidates(config) {
 
   // ── Phase 4: Build MB candidates with artist data ──
   const mbCandidates = [];
+  // Last.fm unavailable (key missing/revoked or API down): before 2026-12-19 this
+  // silently produced 0 candidates. Degrade to a MusicBrainz-only pool ranked by
+  // the MB artist score (release count / multi-country / official release) so the
+  // music board never goes blank.
+  const lfmAvailable = artistResults.size > 0;
+  stats.lfmFallback = !lfmAvailable;
+  stats.lfmCalls = lfmDiag.calls;
+  stats.lfmFailures = lfmDiag.failures;
+  stats.lfmLastError = lfmDiag.lastError;
 
-  for (const release of deduped) {
-    const key = release.artist.toLowerCase().trim();
-    const ad = artistResults.get(key);
-    if (!ad) continue;
+  if (lfmAvailable) {
+    for (const release of deduped) {
+      const key = release.artist.toLowerCase().trim();
+      const ad = artistResults.get(key);
+      if (!ad) continue;
 
-    // Skip very obscure artists
-    if (ad.listeners < config.minArtistListeners) continue;
+      // Skip very obscure artists
+      if (ad.listeners < config.minArtistListeners) continue;
 
-    // Find the best release per artist (prefer Album over EP, earliest date)
-    const existingIdx = mbCandidates.findIndex(c => c.artist.toLowerCase().trim() === key);
-    if (existingIdx >= 0) {
-      const existing = mbCandidates[existingIdx];
-      // Prefer Album over EP
-      if (release.primaryType === "Album" && existing.type === "EP") {
-        mbCandidates[existingIdx] = buildCandidate(release, ad);
+      // Find the best release per artist (prefer Album over EP, earliest date)
+      const existingIdx = mbCandidates.findIndex(c => c.artist.toLowerCase().trim() === key);
+      if (existingIdx >= 0) {
+        const existing = mbCandidates[existingIdx];
+        // Prefer Album over EP
+        if (release.primaryType === "Album" && existing.type === "EP") {
+          mbCandidates[existingIdx] = buildCandidate(release, ad);
+        }
+        continue;
       }
-      continue;
-    }
 
-    mbCandidates.push(buildCandidate(release, ad));
+      mbCandidates.push(buildCandidate(release, ad));
+    }
+    stats.afterArtistFilter = mbCandidates.length;
+    console.log(`[MB] After artist popularity filter (≥${config.minArtistListeners} listeners): ${stats.afterArtistFilter}`);
+  } else {
+    console.warn(
+      `[LFM] Last.fm unavailable (calls=${lfmDiag.calls}, failures=${lfmDiag.failures}${lfmDiag.lastError ? `, last=${lfmDiag.lastError}` : ""}) — using MusicBrainz-only fallback pool`
+    );
+    const artistScoreMap = new Map(rankedArtists.map(a => [a.name.toLowerCase().trim(), a.score]));
+    for (const release of deduped) {
+      const key = release.artist.toLowerCase().trim();
+      if (!key) continue;
+      const mbScore = artistScoreMap.get(key) || 0;
+      const ad = { listeners: 0, playcount: 0, tags: [], mbArtistScore: mbScore };
+      const existingIdx = mbCandidates.findIndex(c => c.artist.toLowerCase().trim() === key);
+      if (existingIdx >= 0) {
+        if (release.primaryType === "Album" && mbCandidates[existingIdx].type === "EP") {
+          mbCandidates[existingIdx] = buildCandidate(release, ad);
+        }
+        continue;
+      }
+      mbCandidates.push(buildCandidate(release, ad));
+    }
+    stats.afterArtistFilter = mbCandidates.length;
+    console.log(`[MB] Fallback pool (no Last.fm popularity filter): ${stats.afterArtistFilter}`);
   }
 
-  stats.afterArtistFilter = mbCandidates.length;
-  console.log(`[MB] After artist popularity filter (≥${config.minArtistListeners} listeners): ${stats.afterArtistFilter}`);
-
-  // Sort MB candidates by artist listeners descending, take top for album enrichment
-  mbCandidates.sort((a, b) => b.artistListeners - a.artistListeners);
+  // Sort MB candidates by artist listeners descending (fallback: by MB artist score),
+  // take top for album enrichment
+  mbCandidates.sort((a, b) =>
+    (b.artistListeners - a.artistListeners) || ((b.mbArtistScore || 0) - (a.mbArtistScore || 0))
+  );
   const topForEnrich = mbCandidates.slice(0, config.albumEnrichLimit);
 
   // ── Phase 5: Enrich top albums with album.getinfo ──
   console.log("[LFM] Enriching top albums...");
   for (let i = 0; i < topForEnrich.length; i++) {
     const c = topForEnrich[i];
-    const info = await fetchAlbumInfo(c.artist, c.title);
-    if (info) {
-      c.albumListeners = info.listeners;
-      c.albumPlaycount = info.playcount;
-      c.lfmTags = info.tags;
-      c.genres = info.tags.map(t => intelGenreZH([t])).filter(Boolean).slice(0, 5);
-      c.genresEn = info.tags.slice(0, 5);
+    if (lfmAvailable) {
+      const info = await fetchAlbumInfo(c.artist, c.title);
+      if (info) {
+        c.albumListeners = info.listeners;
+        c.albumPlaycount = info.playcount;
+        c.lfmTags = info.tags;
+        c.genres = info.tags.map(t => intelGenreZH([t])).filter(Boolean).slice(0, 5);
+        c.genresEn = info.tags.slice(0, 5);
+      }
     }
     // Cover art fallback chain: MusicBrainz/CoverArtArchive → iTunes Search.
     // (2026-08-23: 12/15 live picks had no cover — CAA misses most releases.)
@@ -433,8 +518,13 @@ export async function collectMusicCandidates(config) {
   console.log(`[LFM] Albums enriched: ${stats.albumEnriched}`);
 
   // ── Phase 6: Fetch Last.fm charts ──
-  console.log("[LFM] Fetching genre charts...");
-  const chartItems = await fetchCharts(config);
+  let chartItems = [];
+  if (!lfmAvailable && lfmDiag.failures > 0) {
+    console.warn("[LFM] Skipping genre charts — Last.fm is failing in this run");
+  } else {
+    console.log("[LFM] Fetching genre charts...");
+    chartItems = await fetchCharts(config);
+  }
   stats.chartItems = chartItems.length;
   console.log(`[LFM] Chart items: ${stats.chartItems}`);
 
@@ -476,6 +566,12 @@ export async function collectMusicCandidates(config) {
   for (const c of allCandidates) {
     const rd = daysOld(c.releaseDate);
     const scored = scoreCandidate(c.artistListeners, c.albumListeners, rd);
+    if (!c.artistListeners && !c.albumListeners && typeof c.mbArtistScore === "number") {
+      // MB-only fallback: no Last.fm listener data — use the MB artist score
+      // (0..100) scaled into the same 0..40 artist weight; album term stays 0.
+      scored.breakdown.artist = Math.min(40, (c.mbArtistScore / 100) * 40);
+      scored.total = scored.breakdown.artist + scored.breakdown.freshness;
+    }
     c.score = scored.total;
     c.scoreBreakdown = scored.breakdown;
     c.daysOld = rd;
@@ -485,6 +581,9 @@ export async function collectMusicCandidates(config) {
   allCandidates.sort((a, b) => b.score - a.score);
   const topCandidates = allCandidates.slice(0, config.candidateLimitForAI);
   stats.sentToWorker = topCandidates.length;
+  if (!stats.sentToWorker) {
+    console.warn("[MUSIC] No candidates available — check the [LFM]/[MB] logs above");
+  }
 
   const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
   console.log(`[DONE] ${stats.totalCandidates} total candidates, ${stats.sentToWorker} sent to AI. ${elapsed}s`);
@@ -512,6 +611,7 @@ function buildCandidate(release, artistData) {
     artistPlaycount: artistData.playcount || 0,
     albumListeners: 0,
     albumPlaycount: 0,
+    ...(typeof artistData.mbArtistScore === "number" ? { mbArtistScore: artistData.mbArtistScore } : {}),
     score: 0,
     scoreBreakdown: { artist: 0, album: 0, freshness: 0 },
   };

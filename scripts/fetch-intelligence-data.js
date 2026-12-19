@@ -1076,10 +1076,19 @@ async function main() {
     // Write music.json (same format as before — frontend unaffected)
     writeFileSync(join(API_DIR, "music.json"), JSON.stringify(musicData, null, 2), "utf8");
     console.log(`OK music.json — AI ${picksCount} picks → 发布 ${musicData.picks?.length || 0} 条`);
+    // Health guard (2026-12-19): surface an empty music board in the Actions UI
+    // instead of silently committing picks: [] for days (Last.fm outage Dec 2026).
+    if (!topCandidates.length) {
+      console.log(`::warning title=music candidates empty::音乐候选为 0（Last.fm failures=${musicStats.lfmFailures || 0}, fallback=${musicStats.lfmFallback ? "on" : "off"}）— 检查 LASTFM_API_KEY 与上游数据源`);
+    }
+    if (!(musicData.picks?.length || 0)) {
+      console.log("::warning title=music.json empty::music.json 发布 0 条 — 情报页音乐栏将为空，请检查音乐管线日志");
+    }
     anyChange = true;
     console.log(`[MUSIC] Done in $((Date.now() - musicStart) / 1000)s`);
   } catch (e) {
     console.error(`FAIL music pipeline: ${e.message}`);
+    console.log(`::warning title=music pipeline failed::${String(e.message || "").replace(/\s+/g, " ").slice(0, 200)}`);
     // Don't set exit code — music pipeline failure shouldn't block commit of other data
   }
 
