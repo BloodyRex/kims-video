@@ -306,6 +306,44 @@ export default {
 
   // ── Nightly: purge expired personal-data migration blobs from R2 ──
   async scheduled(event, env, ctx) {
+    const cron = String(event?.cron || "");
+    // ── 30-min Festival dispatch (2026-12-19): GitHub Actions `schedule` for a
+    // high-frequency cron on a public repo gets heavily throttled (observed 3–6h
+    // gaps instead of 30 min), so this Worker cron dispatches festival-daily.yml
+    // via workflow_dispatch. Requires FESTIVAL_DISPATCH_TOKEN (GitHub PAT/OAuth
+    // with Actions:write) — no-op with a log line when the secret is absent.
+    if (cron === "7,37 * * * *") {
+      const token = env.FESTIVAL_DISPATCH_TOKEN;
+      if (!token) {
+        console.log("festival-dispatch skipped: FESTIVAL_DISPATCH_TOKEN not configured");
+        return;
+      }
+      try {
+        const resp = await fetch(
+          "https://api.github.com/repos/BloodyRex/kims-video/actions/workflows/festival-daily.yml/dispatches",
+          {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${token}`,
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "User-Agent": "KimVideo-FestivalCron/1.0",
+            },
+            body: JSON.stringify({ ref: "main" }),
+          }
+        );
+        if (resp.ok) {
+          console.log("festival-dispatch: 204 dispatched");
+        } else {
+          const body = await resp.text().catch(() => "");
+          console.warn("festival-dispatch failed:", resp.status, body.slice(0, 200));
+        }
+      } catch (e) {
+        console.warn("festival-dispatch error:", e && e.message);
+      }
+      return;
+    }
+    // ── Nightly: purge expired personal-data migration blobs from R2 ──
     try {
       const purged = await migratePurgeExpired(env);
       console.log("scheduled migrate-purge:", JSON.stringify(purged));

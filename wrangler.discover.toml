@@ -4,9 +4,13 @@ main = "workers/discover.js"
 compatibility_date = "2024-12-01"
 workers_dev = false
 
-# Nightly: purge expired personal-data migration blobs (06:45 Beijing = 22:45 UTC)
+# Crons:
+#   "45 22 * * *"  → Nightly: purge expired personal-data migration blobs (06:45 Beijing)
+#   "7,37 * * * *" → every 30 min: workflow_dispatch festival-daily.yml (2026-12-19:
+#                    GitHub Actions high-freq schedule was throttled to 3–6h gaps;
+#                    requires FESTIVAL_DISPATCH_TOKEN secret on this worker)
 [triggers]
-crons = ["45 22 * * *"]
+crons = ["7,37 * * * *", "45 22 * * *"]
 
 [[kv_namespaces]]
 binding = "DISCOVER_KV"

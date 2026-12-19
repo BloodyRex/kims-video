@@ -5,13 +5,15 @@ name: Festival Calendar Pipeline
 # 因此本 workflow 每 30 分钟触发一次，脚本决定这次到底抓不抓（不做无谓请求）。
 # 无变化时不 commit、不 push → 不触发 Pages 重新部署。
 
+# 触发方式（2026-12-19 起）：每 30 分钟由 Cloudflare Worker cron 触发
+#   kims-video-discover（wrangler.discover.toml crons "7,37 * * * *"）调用 GitHub API
+#   workflow_dispatch 分发本 workflow。原因：GitHub Actions 免费 schedule 对高频 cron
+#   节流严重（实测 30 分钟 cron 变成 3–6 小时一次）。保留 workflow_dispatch 供上者调用。
 on:
   push:
     paths:
       - ".github/workflows/festival-daily.yml"
       - "scripts/festivals/**"
-  schedule:
-    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -29,7 +31,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Fetch official festival data (throttled per edition)
         run: node scripts/festivals/run.mjs
@@ -75,7 +77,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Self-check alert collector
         run: node scripts/festivals/collect-festival-alerts.mjs --check

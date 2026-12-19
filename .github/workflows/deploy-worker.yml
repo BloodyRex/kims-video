@@ -76,11 +76,13 @@ jobs:
       - name: Set worker secrets
         run: |
           echo "${{ secrets.TMDB_API_READ_ACCESS_TOKEN }}" | npx wrangler secret put TMDB_API_READ_ACCESS_TOKEN --name kims-video-discover
+          echo "${{ secrets.FESTIVAL_DISPATCH_TOKEN }}" | npx wrangler secret put FESTIVAL_DISPATCH_TOKEN --name kims-video-discover
           echo "${{ secrets.TMDB_API_READ_ACCESS_TOKEN }}" | npx wrangler secret put TMDB_API_READ_ACCESS_TOKEN --name kims-video-intel
           echo "${{ secrets.TMDB_API_READ_ACCESS_TOKEN }}" | npx wrangler secret put TMDB_API_READ_ACCESS_TOKEN --name kims-video-digest
           echo "${{ secrets.DEEPSEEK_API_KEY }}" | npx wrangler secret put DEEPSEEK_API_KEY --name kims-video-intel
           echo "${{ secrets.DEEPSEEK_API_KEY }}" | npx wrangler secret put DEEPSEEK_API_KEY --name kims-video-digest
-          echo "${{ secrets.LASTFM_API_KEY }}" | npx wrangler secret put LASTFM_API_KEY --name kims-video-intel
+          # LASTFM_API_KEY sync removed 2026-12-19 — kims-video-intel no longer references it
+          # (music popularity moved to ListenBrainz in the daily pipeline).
           echo "${{ secrets.RESEND_API_KEY }}" | npx wrangler secret put RESEND_API_KEY --name kims-video-digest
           echo "${{ secrets.DIGEST_SECRET }}" | npx wrangler secret put DIGEST_SECRET --name kims-video-digest
         shell: bash
