@@ -85,6 +85,21 @@
       "tv:248172"
     ],
     "music.json.picks": [
+      "26a4bed0-c04e-4558-bb1d-1510a42e6fe8",
+      "8b87884a-a908-4dc3-b56a-43e686e8bc75",
+      "e05cdad0-4f2e-4def-b435-c15e594b6067",
+      "d8b0d6c8-2a1c-4f9b-ae8b-7be13a03a02d",
+      "5d6f4759-426a-472b-93d8-c00cf637a3d4",
+      "fb2925cf-dae6-4dbd-aeef-ecb0b2192386",
+      "6b820531-303e-4990-8c09-e8cbc181b6ff",
+      "669e99b3-e7b4-4f2c-9a05-7d8e306b98b1",
+      "5bfcbfc5-f76e-4a19-8b54-98e847c7ebeb",
+      "cc1e94a9-9145-4c79-a0f1-15696fb782ba",
+      "a909ad0c-ddf2-45b0-a040-726491522217",
+      "36e5eab9-9ef5-4332-9c3b-43ca19867624",
+      "dde8d957-3134-4bf2-894f-b5edfca19af4",
+      "2d534224-fe69-4c98-830c-4d63c9eb2f7c",
+      "944007fa-1755-4fa5-96c4-dbffd419249b",
       "d916c8d1-3ea9-4de1-aaf3-f85f96fe802e",
       "12bcd70e-9c61-4e5c-b364-0aee233faec1",
       "3f43478e-84a9-4877-b8cf-3bf113711c35",
@@ -109,11 +124,11 @@
       "movies.json.releasedThisWeek": 0,
       "movies.json.nowPlaying": 0,
       "tv.json.premieresThisWeek": 0,
-      "tv.json.ongoing": 1,
+      "tv.json.ongoing": 0,
       "coming.json.next30Days": 0,
       "music.json.picks": 15
     },
-    "total": 16
+    "total": 15
   },
   "prevCounts": {
     "weekStart": "2026-12-14",
@@ -124,7 +139,7 @@
       "tv.json.premieresThisWeek": 4,
       "tv.json.ongoing": 9,
       "coming.json.next30Days": 12,
-      "music.json.picks": 15
+      "music.json.picks": 30
     }
   }
 }
