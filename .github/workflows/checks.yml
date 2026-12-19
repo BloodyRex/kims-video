@@ -1,0 +1,39 @@
+name: Checks (syntax + unit tests)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "workers/**"
+      - "scripts/**"
+      - "config/**"
+      - "tests/**"
+      - "package.json"
+      - "wrangler*.toml"
+      - ".github/workflows/checks.yml"
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Syntax check all workers and scripts
+        run: |
+          for f in workers/*.js scripts/*.js scripts/*.mjs config/*.js; do
+            node --check "$f" || exit 1
+          done
+          echo "syntax OK"
+      - name: Unit tests (node:test)
+        run: node --test tests/unit/weekly-continuity.test.mjs tests/unit/repo-consistency.test.mjs
