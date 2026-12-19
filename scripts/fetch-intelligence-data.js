@@ -1079,7 +1079,7 @@ async function main() {
     // Health guard (2026-12-19): surface an empty music board in the Actions UI
     // instead of silently committing picks: [] for days (Last.fm outage Dec 2026).
     if (!topCandidates.length) {
-      console.log(`::warning title=music candidates empty::音乐候选为 0（Last.fm failures=${musicStats.lfmFailures || 0}, fallback=${musicStats.lfmFallback ? "on" : "off"}）— 检查 LASTFM_API_KEY 与上游数据源`);
+      console.log(`::warning title=music candidates empty::音乐候选为 0（source=${musicStats.popularitySource || "-"}, LB failures=${musicStats.lbFailures || 0}, Last.fm failures=${musicStats.lfmFailures || 0}）— 检查 LISTENBRAINZ_TOKEN / LASTFM_API_KEY 与上游数据源`);
     }
     if (!(musicData.picks?.length || 0)) {
       console.log("::warning title=music.json empty::music.json 发布 0 条 — 情报页音乐栏将为空，请检查音乐管线日志");

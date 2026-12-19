@@ -24,6 +24,9 @@ export const INTELLIGENCE_CONFIG = {
   mbPages: 3,
   mbPageSize: 100,
   minArtistListeners: 500,
+  // ListenBrainz total_user_count scale differs from Last.fm listeners (2026-12-19):
+  // primary popularity source is ListenBrainz (Last.fm API now returns error 33 Pro Required).
+  minListenBrainzListeners: 50,
   artistCheckLimit: 80,
   albumEnrichLimit: 40,
   candidateLimitForAI: 18,

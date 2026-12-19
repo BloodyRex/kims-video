@@ -116,6 +116,8 @@ async function fetchMBReleases(config) {
       primaryType: r["release-group"]?.["primary-type"] || "",
       secondaryTypes: r["release-group"]?.["secondary-types"] || [],
       tags: (r["release-group"]?.tags || []).map(t => t.name).slice(0, 5),
+      artistMbid: r["artist-credit"]?.[0]?.artist?.id || "",
+      releaseGroupMbid: r["release-group"]?.id || "",
       _regional: !!regional,
     }));
     allReleases.push(...mapped);
@@ -176,9 +178,10 @@ function scoreAndRankArtists(releases) {
   for (const r of releases) {
     const key = r.artist.toLowerCase().trim();
     if (!artistMap.has(key)) {
-      artistMap.set(key, { name: r.artist, releaseCount: 0, countries: new Set(), hasOfficial: false, _regional: false });
+      artistMap.set(key, { name: r.artist, mbid: r.artistMbid || "", releaseCount: 0, countries: new Set(), hasOfficial: false, _regional: false });
     }
     const a = artistMap.get(key);
+    if (!a.mbid && r.artistMbid) a.mbid = r.artistMbid;
     a.releaseCount++;
     if (r.country) a.countries.add(r.country);
     if (r.status === "Official") a.hasOfficial = true;
@@ -195,6 +198,78 @@ function scoreAndRankArtists(releases) {
 
   scored.sort((a, b) => b.score - a.score);
   return scored;
+}
+
+// ── ListenBrainz popularity (primary source since 2026-12-19) ──
+// Last.fm started returning 403 error 33 (Pro Required) on 2026-12-02. ListenBrainz
+// (same MetaBrainz family, free) exposes bulk popularity endpoints keyed by MBID:
+//   POST /1/popularity/artist        → total_user_count (= listeners) / total_listen_count (= playcount)
+//   POST /1/popularity/release-group → same for albums
+// Optional LISTENBRAINZ_TOKEN (user token) is sent when set — anonymous requests
+// occasionally get 401 anti-scraper responses. Failure logs mirror lfmDiag.
+const lbDiag = { calls: 0, failures: 0, lastError: "", tokenUsed: false };
+function noteLbFailure(kind, status, body) {
+  lbDiag.failures++;
+  const snippet = String(body || "").replace(/\s+/g, " ").slice(0, 160);
+  lbDiag.lastError = `${kind} → HTTP ${status}: ${snippet}`;
+  if (lbDiag.failures <= 3) console.warn(`[LB] ${kind} failed — HTTP ${status}: ${snippet}`);
+}
+async function lbPost(path, payload) {
+  lbDiag.calls++;
+  const token = process.env.LISTENBRAINZ_TOKEN;
+  lbDiag.tokenUsed = !!token;
+  const headers = { "Content-Type": "application/json", "User-Agent": "KimVideo-Pipeline/1.0" };
+  if (token) headers.Authorization = `Token ${token}`;
+  try {
+    const res = await fetch(`https://api.listenbrainz.org${path}`, {
+      method: "POST", headers, body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const body = await res.text().catch(() => "");
+      noteLbFailure(path, res.status, body);
+      return null;
+    }
+    return await res.json();
+  } catch (e) {
+    noteLbFailure(path, "network", e.message);
+    return null;
+  }
+}
+async function fetchListenBrainzArtistStats(mbids) {
+  const out = new Map();
+  const uniq = [...new Set(mbids.filter(Boolean))];
+  for (let i = 0; i < uniq.length; i += 50) {
+    const chunk = uniq.slice(i, i + 50);
+    const data = await lbPost("/1/popularity/artist", { artist_mbids: chunk, inc: "total_listen_count,total_user_count" });
+    if (Array.isArray(data)) {
+      for (const row of data) {
+        if (!row?.artist_mbid) continue;
+        out.set(row.artist_mbid, {
+          listeners: Number(row.total_user_count) || 0,
+          playcount: Number(row.total_listen_count) || 0,
+        });
+      }
+    }
+  }
+  return out;
+}
+async function fetchListenBrainzReleaseGroupStats(mbids) {
+  const out = new Map();
+  const uniq = [...new Set(mbids.filter(Boolean))];
+  for (let i = 0; i < uniq.length; i += 50) {
+    const chunk = uniq.slice(i, i + 50);
+    const data = await lbPost("/1/popularity/release-group", { release_group_mbids: chunk, inc: "total_listen_count,total_user_count" });
+    if (Array.isArray(data)) {
+      for (const row of data) {
+        if (!row?.release_group_mbid) continue;
+        out.set(row.release_group_mbid, {
+          listeners: Number(row.total_user_count) || 0,
+          playcount: Number(row.total_listen_count) || 0,
+        });
+      }
+    }
+  }
+  return out;
 }
 
 // ── Last.fm: fetch artist info (listeners, playcount, tags) ──
@@ -368,8 +443,9 @@ function scoreCandidate(artistListeners, albumListeners, releaseDaysOld) {
 // ── Main orchestrator ──
 export async function collectMusicCandidates(config) {
   const startTime = Date.now();
-  const stats = { mbRaw: 0, afterFilter: 0, artistsChecked: 0, afterArtistFilter: 0, albumEnriched: 0, chartItems: 0, totalCandidates: 0, sentToWorker: 0, lfmFallback: false, lfmCalls: 0, lfmFailures: 0, lfmLastError: "" };
+  const stats = { mbRaw: 0, afterFilter: 0, artistsChecked: 0, afterArtistFilter: 0, albumEnriched: 0, chartItems: 0, totalCandidates: 0, sentToWorker: 0, popularitySource: "", lbCalls: 0, lbFailures: 0, lbLastError: "", lbTokenUsed: false, lfmFallback: false, lfmCalls: 0, lfmFailures: 0, lfmLastError: "" };
   lfmDiag.keyMissing = false; lfmDiag.calls = 0; lfmDiag.failures = 0; lfmDiag.warned = 0; lfmDiag.lastError = "";
+  lbDiag.calls = 0; lbDiag.failures = 0; lbDiag.lastError = ""; lbDiag.tokenUsed = false;
   if (!process.env.LASTFM_API_KEY) {
     console.warn("[LFM] LASTFM_API_KEY not set — Last.fm enrichment disabled, falling back to MusicBrainz-only candidates");
   }
@@ -406,47 +482,77 @@ export async function collectMusicCandidates(config) {
   ];
   console.log(`[MB] Top artists to check: ${topArtists.length} (main ${Math.min(rankedMain.length, mainSlots)} + regional ${Math.min(rankedRegion.length, config.regionalArtistReserve || 0)})`);
 
-  // ── Phase 3: Fetch Last.fm artist info (batched) ──
-  console.log("[LFM] Fetching artist info...");
+  // ── Phase 3: Popularity data ──
+  // Primary: ListenBrainz bulk popularity by artist MBID (free, MBID-native).
+  // Legacy fallback: Last.fm artist.getinfo (now 403 error 33 Pro Required).
+  // Last resort: no popularity data → MusicBrainz-only pool (Phase 4 else-branch).
   const artistResults = new Map();
+  let popularitySource = "musicbrainz-only";
 
-  for (let i = 0; i < topArtists.length; i += 5) {
-    const batch = topArtists.slice(i, i + 5);
-    const results = await Promise.allSettled(
-      batch.map(a => fetchArtistInfo(a.name))
-    );
-    batch.forEach((a, idx) => {
-      const r = results[idx];
-      if (r.status === "fulfilled" && r.value) {
-        artistResults.set(a.name.toLowerCase().trim(), r.value);
-      }
-    });
-    if (i + 5 < topArtists.length) await sleep(500);
+  const lbArtistMbids = topArtists.map(a => a.mbid).filter(Boolean);
+  let lbStats = new Map();
+  if (lbArtistMbids.length) {
+    console.log(`[LB] Fetching artist popularity for ${lbArtistMbids.length} artists (token=${process.env.LISTENBRAINZ_TOKEN ? "yes" : "no"})...`);
+    lbStats = await fetchListenBrainzArtistStats(lbArtistMbids);
   }
+  for (const a of topArtists) {
+    const st = a.mbid ? lbStats.get(a.mbid) : null;
+    if (st) {
+      artistResults.set(a.name.toLowerCase().trim(), { listeners: st.listeners, playcount: st.playcount, tags: [] });
+    }
+  }
+  if (artistResults.size > 0) {
+    popularitySource = "listenbrainz";
+    console.log(`[LB] Artist data obtained: ${artistResults.size}/${topArtists.length}`);
+  } else {
+    console.log("[LFM] Fetching artist info (legacy fallback)...");
+    for (let i = 0; i < topArtists.length; i += 5) {
+      const batch = topArtists.slice(i, i + 5);
+      const results = await Promise.allSettled(
+        batch.map(a => fetchArtistInfo(a.name))
+      );
+      batch.forEach((a, idx) => {
+        const r = results[idx];
+        if (r.status === "fulfilled" && r.value) {
+          artistResults.set(a.name.toLowerCase().trim(), r.value);
+        }
+      });
+      if (i + 5 < topArtists.length) await sleep(500);
+    }
+    if (artistResults.size > 0) popularitySource = "lastfm";
+    console.log(`[LFM] Artist data obtained: ${artistResults.size}`);
+  }
+  const lastfmAvailable = popularitySource === "lastfm";
+  stats.popularitySource = popularitySource;
 
   stats.artistsChecked = artistResults.size;
-  console.log(`[LFM] Artist data obtained: ${stats.artistsChecked}`);
+  stats.lbCalls = lbDiag.calls;
+  stats.lbFailures = lbDiag.failures;
+  stats.lbLastError = lbDiag.lastError;
+  stats.lbTokenUsed = lbDiag.tokenUsed;
 
   // ── Phase 4: Build MB candidates with artist data ──
   const mbCandidates = [];
-  // Last.fm unavailable (key missing/revoked or API down): before 2026-12-19 this
-  // silently produced 0 candidates. Degrade to a MusicBrainz-only pool ranked by
-  // the MB artist score (release count / multi-country / official release) so the
-  // music board never goes blank.
-  const lfmAvailable = artistResults.size > 0;
-  stats.lfmFallback = !lfmAvailable;
+  // No popularity data at all: before 2026-12-19 this silently produced 0 candidates.
+  // Degrade to a MusicBrainz-only pool ranked by the MB artist score (release count /
+  // multi-country / official release) so the music board never goes blank.
+  const hasPopularity = artistResults.size > 0;
+  const minListeners = popularitySource === "listenbrainz"
+    ? (config.minListenBrainzListeners ?? 50)
+    : config.minArtistListeners;
+  stats.lfmFallback = !hasPopularity;
   stats.lfmCalls = lfmDiag.calls;
   stats.lfmFailures = lfmDiag.failures;
   stats.lfmLastError = lfmDiag.lastError;
 
-  if (lfmAvailable) {
+  if (hasPopularity) {
     for (const release of deduped) {
       const key = release.artist.toLowerCase().trim();
       const ad = artistResults.get(key);
       if (!ad) continue;
 
       // Skip very obscure artists
-      if (ad.listeners < config.minArtistListeners) continue;
+      if (ad.listeners < minListeners) continue;
 
       // Find the best release per artist (prefer Album over EP, earliest date)
       const existingIdx = mbCandidates.findIndex(c => c.artist.toLowerCase().trim() === key);
@@ -462,10 +568,10 @@ export async function collectMusicCandidates(config) {
       mbCandidates.push(buildCandidate(release, ad));
     }
     stats.afterArtistFilter = mbCandidates.length;
-    console.log(`[MB] After artist popularity filter (≥${config.minArtistListeners} listeners): ${stats.afterArtistFilter}`);
+    console.log(`[MB] After artist popularity filter (source=${popularitySource}, ≥${minListeners} listeners): ${stats.afterArtistFilter}`);
   } else {
     console.warn(
-      `[LFM] Last.fm unavailable (calls=${lfmDiag.calls}, failures=${lfmDiag.failures}${lfmDiag.lastError ? `, last=${lfmDiag.lastError}` : ""}) — using MusicBrainz-only fallback pool`
+      `[LB] ListenBrainz unavailable (calls=${lbDiag.calls}, failures=${lbDiag.failures}${lbDiag.lastError ? `, last=${lbDiag.lastError}` : ""}); [LFM] Last.fm unavailable (calls=${lfmDiag.calls}, failures=${lfmDiag.failures}${lfmDiag.lastError ? `, last=${lfmDiag.lastError}` : ""}) — using MusicBrainz-only fallback pool`
     );
     const artistScoreMap = new Map(rankedArtists.map(a => [a.name.toLowerCase().trim(), a.score]));
     for (const release of deduped) {
@@ -493,11 +599,17 @@ export async function collectMusicCandidates(config) {
   );
   const topForEnrich = mbCandidates.slice(0, config.albumEnrichLimit);
 
-  // ── Phase 5: Enrich top albums with album.getinfo ──
-  console.log("[LFM] Enriching top albums...");
+  // ── Phase 5: Enrich top albums (Last.fm album.getinfo or ListenBrainz release-group stats) ──
+  let lbAlbumStats = new Map();
+  if (!lastfmAvailable && popularitySource === "listenbrainz") {
+    console.log("[LB] Enriching top albums (release-group popularity)...");
+    lbAlbumStats = await fetchListenBrainzReleaseGroupStats(topForEnrich.map(c => c.releaseGroupMbid));
+  } else if (lastfmAvailable) {
+    console.log("[LFM] Enriching top albums...");
+  }
   for (let i = 0; i < topForEnrich.length; i++) {
     const c = topForEnrich[i];
-    if (lfmAvailable) {
+    if (lastfmAvailable) {
       const info = await fetchAlbumInfo(c.artist, c.title);
       if (info) {
         c.albumListeners = info.listeners;
@@ -505,6 +617,12 @@ export async function collectMusicCandidates(config) {
         c.lfmTags = info.tags;
         c.genres = info.tags.map(t => intelGenreZH([t])).filter(Boolean).slice(0, 5);
         c.genresEn = info.tags.slice(0, 5);
+      }
+    } else if (lbAlbumStats.size) {
+      const st = c.releaseGroupMbid ? lbAlbumStats.get(c.releaseGroupMbid) : null;
+      if (st) {
+        c.albumListeners = st.listeners;
+        c.albumPlaycount = st.playcount;
       }
     }
     // Cover art fallback chain: MusicBrainz/CoverArtArchive → iTunes Search.
@@ -515,12 +633,13 @@ export async function collectMusicCandidates(config) {
     await sleep(300); // throttle
   }
   stats.albumEnriched = topForEnrich.length;
-  console.log(`[LFM] Albums enriched: ${stats.albumEnriched}`);
+  console.log(`[ALBUM] Enriched: ${stats.albumEnriched}`);
 
-  // ── Phase 6: Fetch Last.fm charts ──
+  // ── Phase 6: Last.fm genre charts (only when the legacy Last.fm path is active) ──
   let chartItems = [];
-  if (!lfmAvailable && lfmDiag.failures > 0) {
-    console.warn("[LFM] Skipping genre charts — Last.fm is failing in this run");
+  if (!lastfmAvailable) {
+    if (lfmDiag.failures > 0) console.warn("[LFM] Skipping genre charts — Last.fm is failing in this run");
+    else console.log(`[LFM] Genre charts skipped (popularity source: ${popularitySource})`);
   } else {
     console.log("[LFM] Fetching genre charts...");
     chartItems = await fetchCharts(config);
@@ -581,8 +700,12 @@ export async function collectMusicCandidates(config) {
   allCandidates.sort((a, b) => b.score - a.score);
   const topCandidates = allCandidates.slice(0, config.candidateLimitForAI);
   stats.sentToWorker = topCandidates.length;
+  stats.lbCalls = lbDiag.calls;
+  stats.lbFailures = lbDiag.failures;
+  stats.lbLastError = lbDiag.lastError;
+  stats.lbTokenUsed = lbDiag.tokenUsed;
   if (!stats.sentToWorker) {
-    console.warn("[MUSIC] No candidates available — check the [LFM]/[MB] logs above");
+    console.warn("[MUSIC] No candidates available — check the [LB]/[LFM]/[MB] logs above");
   }
 
   const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
@@ -593,6 +716,7 @@ export async function collectMusicCandidates(config) {
 
 // ── Build candidate object from MB release + artist data ──
 function buildCandidate(release, artistData) {
+  const tags = (artistData.tags && artistData.tags.length) ? artistData.tags : (release.tags || []);
   return {
     id: `mb-${release.mbid}`,
     mbid: release.mbid,
@@ -602,9 +726,9 @@ function buildCandidate(release, artistData) {
     year: release.releaseDate ? release.releaseDate.slice(0, 4) : "",
     type: release.primaryType === "EP" ? "EP" : "Album",
     country: release.country || "",
-    genres: [],
-    genresEn: [],
-    lfmTags: artistData.tags || [],
+    genres: tags.map(t => intelGenreZH([t])).filter(Boolean).slice(0, 5),
+    genresEn: tags.slice(0, 5),
+    lfmTags: tags,
     cover: release.cover || "",
     source: "musicbrainz",
     artistListeners: artistData.listeners || 0,
@@ -612,6 +736,8 @@ function buildCandidate(release, artistData) {
     albumListeners: 0,
     albumPlaycount: 0,
     ...(typeof artistData.mbArtistScore === "number" ? { mbArtistScore: artistData.mbArtistScore } : {}),
+    ...(release.artistMbid ? { artistMbid: release.artistMbid } : {}),
+    ...(release.releaseGroupMbid ? { releaseGroupMbid: release.releaseGroupMbid } : {}),
     score: 0,
     scoreBreakdown: { artist: 0, album: 0, freshness: 0 },
   };
@@ -619,6 +745,6 @@ function buildCandidate(release, artistData) {
 
 // ── Strip debug fields for Worker payload ──
 export function stripDebugFields(c) {
-  const { filterReason, daysOld, mbArtistScore, ...rest } = c;
+  const { filterReason, daysOld, mbArtistScore, artistMbid, releaseGroupMbid, ...rest } = c;
   return rest;
 }
