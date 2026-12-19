@@ -95,7 +95,7 @@ SPA 路由修复：`public/_redirects` = `/* /index.html 200` + index.html 内 s
 
 **④ 社区精选（Curated Picks）**：预配置推荐对画廊（`src/data/discover.json`），按类型/主题分类；用户可上传缩略图、点赞（存 KV）；推荐对一键跳转首页自动载入两部电影。
 
-**⑤ 电影节日历（Festivals）**：5 个 tab——今天 / 本周 / 月历 / 电影节库 / 变更记录，另有 `/:slug` 电影节详情页。数据来自 `public/api/festivals.json` + `public/api/festivals/<slug>.json` + `festival-changes.json`，由 `scripts/festivals/*` 抓取 7 个官方来源（BIFF 釜山、BFI 伦敦、Cannes、HKIFF、IDFA、IFFR、Venice）后生成；状态机（SCREENING_LIVE / SCHEDULE_LIVE / PROGRAM_RELEASED / CONFIRMED / SCHEDULE_PENDING / CHANGED / CANCELLED）+ 授权门禁（`FESTIVALS_AUTHORIZATION_GATE`，CI 强开）控制详情文件能否上线。
+**⑤ 电影节日历（Festivals）**：5 个 tab——今天 / 本周 / 月历 / 电影节库 / 变更记录，另有 `/:slug` 电影节详情页。数据来自 `public/api/festivals.json` + `public/api/festivals/<slug>.json` + `festival-changes.json`，由 `scripts/festivals/*` 抓取 11 个官方来源（BIFF 釜山、BFI 伦敦、Cannes、HKIFF、IDFA、IFFR、Venice，2026-12-19 新增上海国际电影节 SIFF、迦太基电影节 JCC、莱萨尔克电影节 Les Arcs、东京世界电影节 WFFT）后生成；状态机（SCREENING_LIVE / SCHEDULE_LIVE / PROGRAM_RELEASED / CONFIRMED / SCHEDULE_PENDING / CHANGED / CANCELLED）+ 授权门禁（`FESTIVALS_AUTHORIZATION_GATE`，CI 强开）控制详情文件能否上线。
 
 **⑥ 我的数据（My Data）**：收藏（**两态：想看 ★ 金 `#ffd700` / 喜欢 ♥ 品红 `#ff00ff`**，`personalStore.setFavoriteStatus(entry,'want'|'like')`，旧记录无 status 兜底为 `like`）、AI 搜索历史、推荐记录全部存浏览器本地（`src/utils/personalStore.js`）；支持口令加密导出 JSON / 导入合并、生成跨设备迁移码（走 discover worker 的 `/migrate/*`，R2 `migrate/` 前缀，定时 purge）。首页内嵌 `MyDataPanel` 与独立页 `MyDataPage` 共享同一套逻辑，改一处必须同步另一处。收藏两态**不参与推荐**（不碰 prompt / 排除列表）。
 
@@ -301,7 +301,7 @@ tasks 顺序（刻意设计）：**movies → tv → coming → weekly → hidde
 - **PWA**：manifest + SW v3 + 浮动安装按钮已上线（见 §4.2 ⑦）。
 - **音乐管线容错**：2026-12-19 起主热度源改为 **ListenBrainz**（免费，GitHub secret `LISTENBRAINZ_TOKEN` 可选 user token；`POST /1/popularity/artist` 批量查听众数），Last.fm 因 error 33（Pro Required）降为 legacy fallback，再无数据则走 MusicBrainz-only 候选池 + 跨周沿用 + Actions warning（见 §6.6）；当日实测 65/65 艺人拿到热度、29 个候选、18 条送 AI。
 - 影视墙卡片复用首页 TMDB 详情视图（README 已标注）。
-- 电影节日历已接入 7 站（BIFF / BFI / Cannes / HKIFF / IDFA / IFFR / Venice），新增站点需在 `data/festivals/registry.json` 登记并在 `scripts/festivals/adapters/` 补 adapter。
+- 电影节日历已接入 11 站（BIFF / BFI / Cannes / HKIFF / IDFA / IFFR / Venice / SIFF / JCC / Les Arcs / WFFT）。新增四站要点（2026-12-19）：SIFF 走 `/page/paipian` 内联 `paipiandataUrl` → 官方 JSON feed（从 URL 动态取，日期无年份按届次补全；备用 Excel `/schedule/paipianexportcn`）；JCC 单页 `/en/page/projections` 340 张 `.projection-card`（data-* 属性）；Les Arcs 无公开 JSON，走 `/en/guide` 121 个影片页的 Screenings 区块（约 122 请求/次，需浏览器 UA + ≥0.8s 间隔 + 429/5xx 退避，站点对非浏览器 UA 会 429）；WFFT 单页静态排期（12 天 / 89 场 + 35 活动）。新增站点需在 `data/festivals/registry.json` 登记并在 `scripts/festivals/adapters/` 补 adapter + 在 `run.mjs` 的 `ADAPTERS` 注册。
 - 文档基线：本手册更新于 2026-12-19（同步 `poster-proxy` 30 天缓存、Secrets 实际同步关系、PWA、剧集墙、音乐容错）。
 
 ---

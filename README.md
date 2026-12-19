@@ -93,7 +93,7 @@ workers/                          # 6 个 Worker 源码：router + discover / in
 wrangler.toml                     # router（[[services]] 绑定 5 个子 worker）
 wrangler.{discover,intel,digest,admin,wall}.toml
 config/                           # intelligence.config.js（抓取源与开关）、壁纸主题/尺寸
-scripts/                          # fetch-intelligence-data.js、music-pipeline.js、festivals/*（7 站 adapter）
+scripts/                          # fetch-intelligence-data.js、music-pipeline.js、festivals/*（11 站 adapter）
 data/festivals/                   # registry / snapshots / changes / raw 快照
 public/api/                       # 线上消费的静态 JSON 快照
 public/entry/                     # 开屏四图（横/竖屏）
@@ -135,7 +135,7 @@ npm run build        # prebuild 生成 sitemap，postbuild 生成类型页/详�
 | 后端 | Cloudflare Workers ×6（ESM + Service Bindings） |
 | 存储 | Cloudflare KV + 边缘缓存 + 仓库静态 JSON |
 | AI | DeepSeek Chat（推荐问答 / 摘要 / 翻译） |
-| 数据 | TMDB v4 · MusicBrainz · ListenBrainz · 电影节官方站点（BIFF 釜山、BFI、Cannes、HKIFF、IDFA、IFFR、Venice） |
+| 数据 | TMDB v4 · MusicBrainz · ListenBrainz · 电影节官方站点（BIFF 釜山、BFI、Cannes、HKIFF、IDFA、IFFR、Venice、SIFF 上海、JCC 迦太基、Les Arcs、WFFT 东京） |
 | 邮件 | Resend（`digest@bloodyrex.xyz`） |
 | 部署 | Cloudflare Pages + GitHub Actions |
 
