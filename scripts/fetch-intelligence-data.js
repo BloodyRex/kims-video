@@ -448,6 +448,7 @@ async function main() {
       console.log(`OK ${task.file} — ${changed ? "NEW DATA" : "unchanged"}`);
     } catch (e) {
       console.error(`FAIL ${task.file}: ${e.message}`);
+      console.log(`::warning title=pipeline task failed::${task.file} — ${String(e.message || "").replace(/\s+/g, " ").slice(0, 180)}（本次保留昨日文件，其余数据继续提交）`);
       failCount++;
       // Don't set exit code — non-critical endpoint failure shouldn't block commit
     }
@@ -1085,7 +1086,7 @@ async function main() {
       console.log("::warning title=music.json empty::music.json 发布 0 条 — 情报页音乐栏将为空，请检查音乐管线日志");
     }
     anyChange = true;
-    console.log(`[MUSIC] Done in $((Date.now() - musicStart) / 1000)s`);
+    console.log(`[MUSIC] Done in ${((Date.now() - musicStart) / 1000).toFixed(1)}s`);
   } catch (e) {
     console.error(`FAIL music pipeline: ${e.message}`);
     console.log(`::warning title=music pipeline failed::${String(e.message || "").replace(/\s+/g, " ").slice(0, 200)}`);

@@ -88,18 +88,27 @@ async function fetchMBReleases(config) {
     const url = `https://musicbrainz.org/ws/2/release?${qp.toString()}`;
 
     let data = null;
-    for (let attempt = 0; attempt < 3; attempt++) {
+    const MAX_ATTEMPTS = 4; // 2026-12-19: 503s were dropped after 1 try (lost whole 100-item pages)
+    for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
       try {
         const res = await fetch(url, {
           headers: { "User-Agent": process.env.MUSICBRAINZ_USER_AGENT || "BloodyRex-Intelligence/1.0 (rexhr@yahoo.com)" },
         });
         if (res.ok) { data = await res.json(); break; }
-        if (res.status === 429) { await sleep(2000); continue; }
+        // Retry transient upstream errors (429 + 5xx + 408) with linear backoff.
+        if (res.status === 429 || res.status === 408 || res.status >= 500) {
+          if (attempt < MAX_ATTEMPTS - 1) {
+            const waitMs = 2000 * (attempt + 1);
+            console.warn(`MB page ${page}${regional ? " (regional)" : ""} ${res.status} — retry ${attempt + 1}/${MAX_ATTEMPTS - 1} in ${waitMs}ms`);
+            await sleep(waitMs);
+            continue;
+          }
+        }
         console.warn(`MB page ${page}${regional ? " (regional)" : ""} fail: ${res.status}`);
         break;
       } catch (e) {
-        console.warn(`MB page ${page} error:`, e.message);
-        await sleep(2000);
+        console.warn(`MB page ${page}${regional ? " (regional)" : ""} error:`, e.message);
+        if (attempt < MAX_ATTEMPTS - 1) await sleep(2000 * (attempt + 1));
       }
     }
 
