@@ -45,9 +45,28 @@ export function normalize({ festival, edition, raw }) {
   }
 
   // ── Venues ──
+  // Venue id = slugify(name) when that is unique; non-Latin names (e.g. Chinese cinema
+  // halls, whose slugify collapses to "" / bare digits) get a deterministic short hash
+  // suffix so different venues never share an id. ASCII-unique venues are unchanged.
   const venueByName = new Map();
+  const venueIdOwner = new Map();
+  const hashId = (s) => {
+    let h = 0;
+    for (let i = 0; i < String(s).length; i++) h = (h * 31 + String(s).charCodeAt(i)) >>> 0;
+    return h.toString(36).slice(0, 6);
+  };
   const ensureVenue = (name) => {
-    if (!venueByName.has(name)) venueByName.set(name, { id: slugify(name), name });
+    if (!venueByName.has(name)) {
+      const base = slugify(name);
+      let id = base || `venue-${hashId(name)}`;
+      if (venueIdOwner.has(id) && venueIdOwner.get(id) !== name) {
+        id = `${base || "venue"}-${hashId(name)}`;
+        let n = 2;
+        while (venueIdOwner.has(id) && venueIdOwner.get(id) !== name) id = `${base || "venue"}-${hashId(name)}-${n++}`;
+      }
+      venueIdOwner.set(id, name);
+      venueByName.set(name, { id, name });
+    }
     return venueByName.get(name);
   };
 

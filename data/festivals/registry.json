@@ -364,6 +364,121 @@
                   }
                 }
               ]
+            },
+            {
+              "id": "siff",
+              "slug": "siff-2026",
+              "name": { "zh": "上海国际电影节", "en": "Shanghai International Film Festival" },
+              "city": "Shanghai",
+              "country": "China",
+              "countryCode": "CN",
+              "region": "ASIA",
+              "types": ["FEATURE", "DOCUMENTARY", "ANIMATION", "SHORT", "CLASSIC"],
+              "officialUrl": "https://www.siff.com/",
+              "adapter": "siff",
+              "authorization": "testing",
+              "editions": [
+                {
+                  "id": "siff-2026",
+                  "year": 2026,
+                  "startDate": "2026-06-12",
+                  "endDate": "2026-06-28",
+                  "timezone": "Asia/Shanghai",
+                  "officialUrl": "https://www.siff.com/page/paipian",
+                  "sources": [
+                    { "kind": "SCHEDULE", "label": "Official screening schedule (/page/paipian → paipiandataUrl JSON feed)", "url": "https://www.siff.com/page/paipian" },
+                    { "kind": "SCHEDULE", "label": "Official schedule Excel export", "url": "https://www.siff.com/schedule/paipianexportcn" },
+                    { "kind": "OFFICIAL_SITE", "label": "SIFF official site", "url": "https://www.siff.com/" }
+                  ],
+                  "fetch": { "farHours": 24, "nearDays": 30, "nearHours": 6, "liveMinutes": 30 }
+                }
+              ]
+            },
+            {
+              "id": "jcc",
+              "slug": "jcc-2026",
+              "name": { "zh": "迦太基电影节", "en": "Carthage Film Festival (JCC)" },
+              "city": "Tunis",
+              "country": "Tunisia",
+              "countryCode": "TN",
+              "region": "AFRICA",
+              "types": ["FEATURE", "DOCUMENTARY", "ANIMATION", "SHORT"],
+              "officialUrl": "https://jcc.tn/en/home",
+              "adapter": "jcc",
+              "authorization": "testing",
+              "editions": [
+                {
+                  "id": "jcc-2026",
+                  "year": 2026,
+                  "startDate": "2026-12-12",
+                  "endDate": "2026-12-19",
+                  "timezone": "Africa/Tunis",
+                  "officialUrl": "https://jcc.tn/en/page/projections",
+                  "sources": [
+                    { "kind": "SCHEDULE", "label": "Official screenings (all projections)", "url": "https://jcc.tn/en/page/projections" },
+                    { "kind": "PROGRAMME", "label": "Official films list", "url": "https://jcc.tn/en/films" },
+                    { "kind": "OFFICIAL_SITE", "label": "JCC official site", "url": "https://jcc.tn/en/home" }
+                  ],
+                  "fetch": { "farHours": 24, "nearDays": 30, "nearHours": 6, "liveMinutes": 30 }
+                }
+              ]
+            },
+            {
+              "id": "lesarcs",
+              "slug": "lesarcs-2026",
+              "name": { "zh": "莱萨尔克电影节", "en": "Les Arcs Film Festival" },
+              "city": "Bourg-Saint-Maurice / Les Arcs",
+              "country": "France",
+              "countryCode": "FR",
+              "region": "EUROPE",
+              "types": ["FEATURE", "DOCUMENTARY", "ANIMATION", "SHORT"],
+              "officialUrl": "https://lesarcs-filmfest.com/en/",
+              "adapter": "lesarcs",
+              "authorization": "testing",
+              "editions": [
+                {
+                  "id": "lesarcs-2026",
+                  "year": 2026,
+                  "startDate": "2026-12-12",
+                  "endDate": "2026-12-19",
+                  "timezone": "Europe/Paris",
+                  "officialUrl": "https://lesarcs-filmfest.com/en/guide",
+                  "sources": [
+                    { "kind": "PROGRAMME", "label": "Official all-films guide", "url": "https://lesarcs-filmfest.com/en/guide" },
+                    { "kind": "SCHEDULE", "label": "Official film pages — Screenings (one page per film)", "url": "https://lesarcs-filmfest.com/en/guide" },
+                    { "kind": "OFFICIAL_SITE", "label": "Les Arcs Film Festival official site", "url": "https://lesarcs-filmfest.com/en/" }
+                  ],
+                  "fetch": { "farHours": 24, "nearDays": 30, "nearHours": 6, "liveMinutes": 30 }
+                }
+              ]
+            },
+            {
+              "id": "wfft",
+              "slug": "wfft-2026",
+              "name": { "zh": "东京世界电影节（欧亚国际电影节）", "en": "World Film Festival in Tokyo" },
+              "city": "Tokyo",
+              "country": "Japan",
+              "countryCode": "JP",
+              "region": "ASIA",
+              "types": ["FEATURE", "DOCUMENTARY", "ANIMATION", "SHORT"],
+              "officialUrl": "https://eurasia-film.com/world-film-festival-tokyo-2026-en.html",
+              "adapter": "wfft",
+              "authorization": "testing",
+              "editions": [
+                {
+                  "id": "wfft-2026",
+                  "year": 2026,
+                  "startDate": "2026-12-15",
+                  "endDate": "2026-12-26",
+                  "timezone": "Asia/Tokyo",
+                  "officialUrl": "https://eurasia-film.com/schedule-en.html",
+                  "sources": [
+                    { "kind": "SCHEDULE", "label": "Official schedule (all days)", "url": "https://eurasia-film.com/schedule-en.html" },
+                    { "kind": "OFFICIAL_SITE", "label": "World Film Festival in Tokyo official site", "url": "https://eurasia-film.com/world-film-festival-tokyo-2026-en.html" }
+                  ],
+                  "fetch": { "farHours": 24, "nearDays": 30, "nearHours": 6, "liveMinutes": 30 }
+                }
+              ]
             }
           ]
         }

@@ -29,6 +29,10 @@ import * as hkiff from "./adapters/hkiff.mjs";
 import * as venice from "./adapters/venice.mjs";
 import * as cannes from "./adapters/cannes.mjs";
 import * as iffr from "./adapters/iffr.mjs";
+import * as siff from "./adapters/siff.mjs";
+import * as jcc from "./adapters/jcc.mjs";
+import * as lesarcs from "./adapters/lesarcs.mjs";
+import * as wfft from "./adapters/wfft.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..", "..");
@@ -38,7 +42,7 @@ const SNAPS_DIR = join(DATA_DIR, "snapshots");
 const API_DIR = join(ROOT, "public", "api");
 const API_FEST_DIR = join(API_DIR, "festivals");
 
-const ADAPTERS = { biff, idfa, bfi, hkiff, venice, cannes, iffr };
+const ADAPTERS = { biff, idfa, bfi, hkiff, venice, cannes, iffr, siff, jcc, lesarcs, wfft };
 const CHANGES_MAX = 1000;
 
 const args = process.argv.slice(2);

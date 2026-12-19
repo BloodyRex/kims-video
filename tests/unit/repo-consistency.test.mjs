@@ -58,3 +58,17 @@ test("workflows use Node 24 consistently", () => {
     assert.ok(!/node-version:\s*20\b/.test(yml), `${f} still pins Node 20 (deprecated on Actions runners)`);
   }
 });
+
+test("festival registry: all adapter modules exist and the 4 new festivals are registered", () => {
+  const reg = JSON.parse(read("data/festivals/registry.json"));
+  assert.ok(Array.isArray(reg.festivals) && reg.festivals.length === 11, `expected 11 festivals, got ${reg.festivals?.length}`);
+  for (const f of reg.festivals) {
+    if (f.adapter) assert.ok(existsSync(join(root, "scripts/festivals/adapters", `${f.adapter}.mjs`)), `missing adapter module ${f.adapter}.mjs`);
+    for (const e of f.editions || []) {
+      assert.ok(e.startDate && e.endDate && e.startDate <= e.endDate, `bad dates on ${e.id}`);
+    }
+  }
+  for (const id of ["siff", "jcc", "lesarcs", "wfft"]) {
+    assert.ok(reg.festivals.some((f) => f.id === id), `registry missing festival ${id}`);
+  }
+});
