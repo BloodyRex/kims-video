@@ -97,7 +97,9 @@ SPA 路由修复：`public/_redirects` = `/* /index.html 200` + index.html 内 s
 
 **⑤ 电影节日历（Festivals）**：5 个 tab——今天 / 本周 / 月历 / 电影节库 / 变更记录，另有 `/:slug` 电影节详情页。数据来自 `public/api/festivals.json` + `public/api/festivals/<slug>.json` + `festival-changes.json`，由 `scripts/festivals/*` 抓取 7 个官方来源（BIFF 釜山、BFI 伦敦、Cannes、HKIFF、IDFA、IFFR、Venice）后生成；状态机（SCREENING_LIVE / SCHEDULE_LIVE / PROGRAM_RELEASED / CONFIRMED / SCHEDULE_PENDING / CHANGED / CANCELLED）+ 授权门禁（`FESTIVALS_AUTHORIZATION_GATE`，CI 强开）控制详情文件能否上线。
 
-**⑥ 我的数据（My Data）**：收藏、AI 搜索历史、推荐记录全部存浏览器本地（`src/utils/personalStore.js`）；支持口令加密导出 JSON / 导入合并、生成跨设备迁移码（走 discover worker 的 `/migrate/*`，R2 `migrate/` 前缀，定时 purge）。首页内嵌 `MyDataPanel` 与独立页 `MyDataPage` 共享同一套逻辑，改一处必须同步另一处。
+**⑥ 我的数据（My Data）**：收藏（**两态：想看 ★ 金 `#ffd700` / 喜欢 ♥ 品红 `#ff00ff`**，`personalStore.setFavoriteStatus(entry,'want'|'like')`，旧记录无 status 兜底为 `like`）、AI 搜索历史、推荐记录全部存浏览器本地（`src/utils/personalStore.js`）；支持口令加密导出 JSON / 导入合并、生成跨设备迁移码（走 discover worker 的 `/migrate/*`，R2 `migrate/` 前缀，定时 purge）。首页内嵌 `MyDataPanel` 与独立页 `MyDataPage` 共享同一套逻辑，改一处必须同步另一处。收藏两态**不参与推荐**（不碰 prompt / 排除列表）。
+
+**⑦ PWA 与安装入口**：`public/manifest.webmanifest` + Service Worker（`public/sw.js`，缓存名 `kims-shell-v3`；导航网络优先、不设超时，断网才回退离线页；仅缓存 Vite 哈希 `/assets/*` 与静态图片；注册 `/sw.js?v=3` 且 `updateViaCache:"none"`）。`InstallAppButton` 用 `src/utils/pwaInstall.js` 模块级单例捕获 `beforeinstallprompt`，浮动在语言切换按钮上方（三按钮间距统一 8px）。图标由 `scripts/generate-pwa-icons.py` 从 `public/favicon.svg` 生成（pwa-192/512 + maskable 独立出图 + apple-touch-icon）。**改 `sw.js` 或 SW 引用的静态资源必须同步 bump `?v=N`**。
 
 ### 4.3 设计风格
 
@@ -131,7 +133,7 @@ JSON-LD（WebSite + SearchAction + 详情页）、OG 标签、hreflang（zh/en/x
 
 | 端点 | 方法 | 功能 |
 |---|---|---|
-| `/poster-proxy` | GET | 代理 TMDB/CoverArtArchive 图片（国内网络可达），Cache API 缓存 1 天；**邮件海报必须走它** |
+| `/poster-proxy` | GET | 代理 TMDB/CoverArtArchive 图片（国内网络可达），Cache API + 响应头 `Cache-Control: public, max-age=2592000`（**30 天**，2026-12-17 起由 1 天提升）；**邮件海报必须走它** |
 | `/intelligence/{overview,movies,tv,music,coming,weekly,digest,debug}` | GET | 情报数据生成（流水线调用，输出静态 JSON） |
 | `/intelligence/hidden-gems` | GET/POST | GET=legacy（自抓 now_playing）；POST=**v2：流水线把当天 movies.json/tv.json 作为 body 传入**，AI 双池精选（见 6.5） |
 | `/intelligence/music/v2` | POST | 音乐 AI 精选（流水线传候选） |
@@ -209,7 +211,13 @@ JSON-LD（WebSite + SearchAction + 详情页）、OG 标签、hreflang（zh/en/x
 
 ### 6.6 音乐 pipeline（Node.js 侧，无子请求限制）
 
-MusicBrainz 近 30 天新发行（3 页×100）→ Last.fm 歌手热度过滤（listeners≥500，`intelFilterByArtistPopularity`）→ 候选 18 条 → POST `/intelligence/music/v2` AI 精选 15 条（4 分类：热门趋势/编辑推荐/隐藏宝石/环球音乐，带 highlight 与 listeners）。
+MusicBrainz 近 30 天新发行（3 页×100 + 区域页）→ Last.fm 歌手热度过滤（listeners≥500，`intelFilterByArtistPopularity`）→ 候选 18 条 → POST `/intelligence/music/v2` AI 精选 15 条（4 分类：热门趋势/编辑推荐/隐藏宝石/环球音乐，带 highlight 与 listeners）。
+
+**Last.fm 容错（2026-12-19 起）**：
+- Last.fm 失败不再静默：`fetchArtistInfo/fetchAlbumInfo/fetchCharts` 首次失败打印 HTTP 状态 + 错误体（最多 3 条），结束时汇总 `calls/failures/last error`，写入 `candidate-debug.json` 的 `stats.lfm*`。
+- **Last.fm 不可用降级**：`artistsChecked==0` 时不再输出 0 候选，改用 MusicBrainz-only 候选池（按 MB 艺人分：发行数 / 多国 / 官方发行，0-100）排序取 18 条送 AI，跳过 album.getinfo（保留 iTunes 封面兜底）。
+- **跨周沿用**：新一周首日候选为空时，`weekly-continuity.js` 对 `music.json.picks` 沿用上周 picks 不归零（`CROSS_WEEK_CARRY`），新候选恢复后增量合并。
+- **健康守卫**：管线结束若候选为 0 或 `music.json` 发布 0 条，在 Actions UI 输出 `::warning title=music candidates empty / music.json empty`。
 
 ### 6.7 每日邮件 digest（fetchDigestData + renderDigestHtml，零 TMDB 调用）
 
@@ -272,7 +280,7 @@ tasks 顺序（刻意设计）：**movies → tv → coming → weekly → hidde
 
 ## 10. 部署与运维
 
-**Secrets（Cloudflare，全部手动或 workflow）**：`TMDB_API_READ_ACCESS_TOKEN`、`RESEND_API_KEY`、`DIGEST_SECRET`、`DEEPSEEK_API_KEY`（手动）、`ADMIN_PASSWORD`（手动）、`LASTFM_API_KEY`（手动）。GitHub Secrets：上述 + `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`。
+**Secrets**：`deploy-worker.yml` 每次部署自动同步到对应 Worker：`TMDB_API_READ_ACCESS_TOKEN`（discover / intel / digest）、`DEEPSEEK_API_KEY`（intel / digest）、`LASTFM_API_KEY`（intel）、`RESEND_API_KEY`（digest）、`DIGEST_SECRET`（digest）。**需在 Cloudflare 后台手动维护**（非 GitHub secret）：`ADMIN_PASSWORD`（kims-video-admin，曾于 2026-08-07 丢失，需确认已重设）、`GITHUB_TOKEN`（admin）、`ARK_API_KEY`（wall，未设置时 `/api/wall/gen` 返回 501）。GitHub Secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`、`TMDB_API_READ_ACCESS_TOKEN`、`DEEPSEEK_API_KEY`、`RESEND_API_KEY`、`DIGEST_SECRET`、`LASTFM_API_KEY`。本地 wrangler 运维需另外 `wrangler login` 或配置带 Workers Scripts / Pages / KV（/R2）权限的 `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`；KV 命令加 `--remote`。
 
 **本地开发**：`npm run dev`（vite proxy 转发 /api 到 api.bloodyrex.xyz，*.json 直读本地）。**构建**：`npm run build`（prebuild 生成 sitemap，postbuild 生成类型页/详情页）。**验证套路**：`for f in workers/*.js; do node --check "$f" || exit 1; done && node --check scripts/fetch-intelligence-data.js && npx vite build`（Windows 下 `hermes verify` 需 `--skip-start`，start 阶段会挂起）。
 
@@ -282,9 +290,12 @@ tasks 顺序（刻意设计）：**movies → tv → coming → weekly → hidde
 
 ## 11. 现状与待办
 
-- **剧集墙**：`public/api/tvwall.json` / `tvwall-delta.json` 已随流水线生成（按首播日期累积，S/E 追踪），前端入口尚在 Wall 页内按需扩展。
+- **剧集墙已上线**（2026-12-08 起）：Wall 页支持电影墙 / 剧集墙模式切换（模式同步到 URL），剧集墙带类型筛选行、按首播日期累积与 S/E 追踪；数据 `public/api/tvwall.json`（约 165 部）/ `tvwall-delta.json`，与 `wall.json` 同流水线生成。
+- **PWA**：manifest + SW v3 + 浮动安装按钮已上线（见 §4.2 ⑦）。
+- **音乐管线容错**：Last.fm 失效时走 MusicBrainz-only 降级 + 跨周沿用 + Actions warning（见 §6.6）；`LASTFM_API_KEY` 失效期间音乐栏目仍会出候选，但热度排序质量低于正常路径，key 恢复后自动回到原路径。
 - 影视墙卡片复用首页 TMDB 详情视图（README 已标注）。
 - 电影节日历已接入 7 站（BIFF / BFI / Cannes / HKIFF / IDFA / IFFR / Venice），新增站点需在 `data/festivals/registry.json` 登记并在 `scripts/festivals/adapters/` 补 adapter。
+- 文档基线：本手册更新于 2026-12-19（同步 `poster-proxy` 30 天缓存、Secrets 实际同步关系、PWA、剧集墙、音乐容错）。
 
 ---
 
