@@ -60,7 +60,7 @@
 
 ## 3. 技术栈
 
-React 18 + react-router-dom 7 + Vite 6 + Tailwind CSS 4（前端）；Cloudflare Workers ×6（router + discover/intel/digest/admin/wall，均为自包含机械切片，ESM）；DeepSeek（deepseek-v4-flash）；TMDB / MusicBrainz / Last.fm；Resend；Cloudflare KV + R2；GitHub Actions（6 个 workflow：deploy-frontend / deploy-worker / intelligence-daily / festival-daily / digest-backup / set-authorization）；Wrangler 4 部署。
+React 18 + react-router-dom 7 + Vite 6 + Tailwind CSS 4（前端，2026-12-19 起 vendor 拆包）；Cloudflare Workers ×6（router + discover/intel/digest/admin/wall，均为自包含机械切片，ESM）；DeepSeek（deepseek-v4-flash）；TMDB / MusicBrainz / ListenBrainz（音乐主热度源，Last.fm 为 legacy）；Resend；Cloudflare KV + R2；GitHub Actions（7 个 workflow：deploy-frontend / deploy-worker / intelligence-daily / festival-daily / digest-backup / set-authorization / checks，checks = node --check + `node --test tests/unit` 单测）；Wrangler 4 部署。
 
 ---
 
