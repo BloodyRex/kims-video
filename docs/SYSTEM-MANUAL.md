@@ -214,6 +214,7 @@ JSON-LD（WebSite + SearchAction + 详情页）、OG 标签、hreflang（zh/en/x
 MusicBrainz 近 30 天新发行（3 页×100 + 区域页）→ Last.fm 歌手热度过滤（listeners≥500，`intelFilterByArtistPopularity`）→ 候选 18 条 → POST `/intelligence/music/v2` AI 精选 15 条（4 分类：热门趋势/编辑推荐/隐藏宝石/环球音乐，带 highlight 与 listeners）。
 
 **Last.fm 容错（2026-12-19 起）**：
+- **根因记录（2026-12-19 Actions 日志实测）**：2026-12-02 起 Last.fm `artist.getinfo` / `tag.gettopalbums` 返回 `HTTP 403 {"error":33,"message":"Pro Required - The owner of this API key must have an active Pro subscription to call this method"}` —— key 并未失效，而是该 API 方法要求 Last.fm Pro 订阅；单纯更换免费 key 也绕不过，需 Pro 订阅或改用其他热度数据源（如 ListenBrainz）。
 - Last.fm 失败不再静默：`fetchArtistInfo/fetchAlbumInfo/fetchCharts` 首次失败打印 HTTP 状态 + 错误体（最多 3 条），结束时汇总 `calls/failures/last error`，写入 `candidate-debug.json` 的 `stats.lfm*`。
 - **Last.fm 不可用降级**：`artistsChecked==0` 时不再输出 0 候选，改用 MusicBrainz-only 候选池（按 MB 艺人分：发行数 / 多国 / 官方发行，0-100）排序取 18 条送 AI，跳过 album.getinfo（保留 iTunes 封面兜底）。
 - **跨周沿用**：新一周首日候选为空时，`weekly-continuity.js` 对 `music.json.picks` 沿用上周 picks 不归零（`CROSS_WEEK_CARRY`），新候选恢复后增量合并。
@@ -292,7 +293,7 @@ tasks 顺序（刻意设计）：**movies → tv → coming → weekly → hidde
 
 - **剧集墙已上线**（2026-12-08 起）：Wall 页支持电影墙 / 剧集墙模式切换（模式同步到 URL），剧集墙带类型筛选行、按首播日期累积与 S/E 追踪；数据 `public/api/tvwall.json`（约 165 部）/ `tvwall-delta.json`，与 `wall.json` 同流水线生成。
 - **PWA**：manifest + SW v3 + 浮动安装按钮已上线（见 §4.2 ⑦）。
-- **音乐管线容错**：Last.fm 失效时走 MusicBrainz-only 降级 + 跨周沿用 + Actions warning（见 §6.6）；`LASTFM_API_KEY` 失效期间音乐栏目仍会出候选，但热度排序质量低于正常路径，key 恢复后自动回到原路径。
+- **音乐管线容错**：Last.fm 返回 error 33（Pro Required）期间走 MusicBrainz-only 降级 + 跨周沿用 + Actions warning（见 §6.6）；音乐栏目仍会出候选（2026-12-19 实测恢复 15 条 picks），但热度排序质量低于正常路径，Last.fm Pro 恢复后自动回到原路径。
 - 影视墙卡片复用首页 TMDB 详情视图（README 已标注）。
 - 电影节日历已接入 7 站（BIFF / BFI / Cannes / HKIFF / IDFA / IFFR / Venice），新增站点需在 `data/festivals/registry.json` 登记并在 `scripts/festivals/adapters/` 补 adapter。
 - 文档基线：本手册更新于 2026-12-19（同步 `poster-proxy` 30 天缓存、Secrets 实际同步关系、PWA、剧集墙、音乐容错）。
