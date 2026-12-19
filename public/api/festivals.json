@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-19T10:07:53Z",
+ "updated": "2026-12-19T10:09:45Z",
  "today": "2026-12-19",
  "scopeNote": {
   "zh": "只收录已核实官方来源的电影节；尚未公布排片会明确标注状态，而不是留空。",
   "en": "Only festivals with verified official sources. Unannounced schedules are labelled, never left blank."
  },
  "stats": {
-  "festivals": 7,
+  "festivals": 11,
   "blocked": 0,
-  "liveToday": 1,
-  "screeningsToday": 3,
-  "eventsToday": 0,
+  "liveToday": 4,
+  "screeningsToday": 38,
+  "eventsToday": 4,
   "upcoming": 0,
-  "changes7d": 953,
-  "venuesToday": 1
+  "changes7d": 957,
+  "venuesToday": 12
  },
  "festivals": [
   {
@@ -170,7 +170,7 @@
    ],
    "fetchedAt": "2026-12-19T09:07:58Z",
    "lastVerifiedAt": "2026-12-19T09:07:58Z",
-   "dataAgeMinutes": 60,
+   "dataAgeMinutes": 62,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -256,7 +256,7 @@
    ],
    "fetchedAt": "2026-11-25T10:24:06Z",
    "lastVerifiedAt": "2026-11-25T10:24:06Z",
-   "dataAgeMinutes": 34544,
+   "dataAgeMinutes": 34546,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -459,7 +459,7 @@
    ],
    "fetchedAt": "2026-12-19T09:08:11Z",
    "lastVerifiedAt": "2026-12-19T09:08:11Z",
-   "dataAgeMinutes": 60,
+   "dataAgeMinutes": 62,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -890,7 +890,7 @@
    ],
    "fetchedAt": "2026-12-19T09:08:11Z",
    "lastVerifiedAt": "2026-12-19T09:08:11Z",
-   "dataAgeMinutes": 60,
+   "dataAgeMinutes": 62,
    "changes7d": 188,
    "dataSource": "official"
   },
@@ -1060,7 +1060,7 @@
    ],
    "fetchedAt": "2026-12-16T07:58:45.534Z",
    "lastVerifiedAt": "2026-12-16T07:58:45.534Z",
-   "dataAgeMinutes": 4450,
+   "dataAgeMinutes": 4451,
    "changes7d": 765,
    "dataSource": "official"
   },
@@ -1158,7 +1158,7 @@
    ],
    "fetchedAt": "2026-12-18T23:34:20Z",
    "lastVerifiedAt": "2026-12-18T23:34:20Z",
-   "dataAgeMinutes": 634,
+   "dataAgeMinutes": 635,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1248,8 +1248,965 @@
    ],
    "fetchedAt": "2026-12-17T23:05:10Z",
    "lastVerifiedAt": "2026-12-17T23:05:10Z",
-   "dataAgeMinutes": 2103,
+   "dataAgeMinutes": 2105,
    "changes7d": 0,
+   "dataSource": "official"
+  },
+  {
+   "slug": "siff-2026",
+   "festivalId": "siff",
+   "name": {
+    "zh": "上海国际电影节",
+    "en": "Shanghai International Film Festival"
+   },
+   "city": "Shanghai",
+   "country": "China",
+   "countryCode": "CN",
+   "region": "ASIA",
+   "types": [
+    "FEATURE",
+    "DOCUMENTARY",
+    "ANIMATION",
+    "SHORT",
+    "CLASSIC"
+   ],
+   "authorization": "testing",
+   "year": 2026,
+   "startDate": "2026-06-12",
+   "endDate": "2026-06-28",
+   "dayCount": 17,
+   "timezone": "Asia/Shanghai",
+   "officialUrl": "https://www.siff.com/",
+   "lifecycle": "ENDED",
+   "archive": {
+    "archived": true,
+    "archivedAt": "2026-06-28",
+    "dataEndDate": "2026-06-28"
+   },
+   "status": "SCHEDULE_LIVE",
+   "statusDetail": {
+    "dates": "CONFIRMED",
+    "programme": "RELEASED",
+    "schedule": "LIVE"
+   },
+   "statusNote": {
+    "zh": null,
+    "en": null
+   },
+   "stats": {
+    "films": 388,
+    "filmsTotal": 388,
+    "screenings": 1677,
+    "events": 0,
+    "pending": 0,
+    "entries": 1677,
+    "venues": 60,
+    "sections": 50,
+    "days": 17,
+    "guestVisits": 0
+   },
+   "today": {
+    "date": "2026-12-19",
+    "screenings": 0,
+    "events": 0,
+    "entries": 0,
+    "venues": 0,
+    "guestVisits": 0,
+    "items": []
+   },
+   "nextScreeningDate": null,
+   "sources": [
+    {
+     "kind": "SCHEDULE",
+     "label": "Official schedule page (/page/paipian)",
+     "url": "https://www.siff.com/page/paipian",
+     "ok": true,
+     "httpStatus": 200,
+     "fetchedAt": "2026-12-19T09:40:28Z"
+    },
+    {
+     "kind": "SCHEDULE",
+     "label": "Official schedule JSON feed (linked from /page/paipian)",
+     "url": "https://www.siff.com/files/2026/cndata-20260603-001.json",
+     "ok": true,
+     "httpStatus": 200,
+     "fetchedAt": "2026-12-19T09:40:28Z"
+    },
+    {
+     "kind": "OFFICIAL_SITE",
+     "label": "SIFF official site",
+     "url": "https://www.siff.com/",
+     "ok": true,
+     "httpStatus": null,
+     "fetchedAt": "2026-12-19T09:40:28Z"
+    }
+   ],
+   "fetchedAt": "2026-12-19T09:40:28Z",
+   "lastVerifiedAt": "2026-12-19T09:40:28Z",
+   "dataAgeMinutes": 29,
+   "changes7d": 1,
+   "dataSource": "official"
+  },
+  {
+   "slug": "jcc-2026",
+   "festivalId": "jcc",
+   "name": {
+    "zh": "迦太基电影节",
+    "en": "Carthage Film Festival (JCC)"
+   },
+   "city": "Tunis",
+   "country": "Tunisia",
+   "countryCode": "TN",
+   "region": "AFRICA",
+   "types": [
+    "FEATURE",
+    "DOCUMENTARY",
+    "ANIMATION",
+    "SHORT"
+   ],
+   "authorization": "testing",
+   "year": 2026,
+   "startDate": "2026-12-12",
+   "endDate": "2026-12-19",
+   "dayCount": 8,
+   "timezone": "Africa/Tunis",
+   "officialUrl": "https://jcc.tn/en/home",
+   "lifecycle": "LIVE",
+   "archive": {
+    "archived": false,
+    "archivedAt": null,
+    "dataEndDate": "2026-12-19"
+   },
+   "status": "SCREENING_LIVE",
+   "statusDetail": {
+    "dates": "CONFIRMED",
+    "programme": "RELEASED",
+    "schedule": "LIVE"
+   },
+   "statusNote": {
+    "zh": null,
+    "en": null
+   },
+   "stats": {
+    "films": 168,
+    "filmsTotal": 168,
+    "screenings": 340,
+    "events": 0,
+    "pending": 0,
+    "entries": 340,
+    "venues": 15,
+    "sections": 21,
+    "days": 7,
+    "guestVisits": 0
+   },
+   "today": {
+    "date": "2026-12-19",
+    "screenings": 24,
+    "events": 0,
+    "entries": 24,
+    "venues": 9,
+    "guestVisits": 0,
+    "items": [
+     {
+      "id": "jcc-2026-20261219-p317",
+      "kind": "SCREENING",
+      "time": "14:00",
+      "title": "LA PERRA / LA CHIENNE",
+      "venueName": "4TH ART",
+      "section": "FENÊTRE SUR LE CINÉMA DU MONDE",
+      "grade": null,
+      "subtitle": "Anglais",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p318",
+      "kind": "SCREENING",
+      "time": "14:00",
+      "title": "KAFR KASSEM",
+      "venueName": "LE RIO",
+      "section": "JCC Pays Tribute to Palestine",
+      "grade": null,
+      "subtitle": "Anglais",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p319",
+      "kind": "SCREENING",
+      "time": "14:30",
+      "title": "A DAY IN THE LIFE OF JO: CHAPTER PHAEDRA",
+      "venueName": "ABC",
+      "section": "FENÊTRE SUR LE CINÉMA DU MONDE",
+      "grade": null,
+      "subtitle": "Anglais",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p320",
+      "kind": "SCREENING",
+      "time": "15:00",
+      "title": "THE VILLAGE NEXT TO PARADISE",
+      "venueName": "INSTITUT FRANÇAIS DE TUNISIE",
+      "section": "Focus on East African Cinema",
+      "grade": null,
+      "subtitle": "Anglais",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p321",
+      "kind": "SCREENING",
+      "time": "15:30",
+      "title": "MALIKA",
+      "venueName": "L'AGORA",
+      "section": "FENÊTRE SUR LE CINÉMA DU MONDE",
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p322",
+      "kind": "SCREENING",
+      "time": "16:00",
+      "title": "SERPENTI / SNAKE",
+      "venueName": "ALHAMBRA ZEPHYR",
+      "section": "CINÉMA ITALIEN",
+      "grade": null,
+      "subtitle": "Anglais",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p323",
+      "kind": "SCREENING",
+      "time": "16:00",
+      "title": "CONGO BOY",
+      "venueName": "CINEMADART",
+      "section": "COMPÉTITION OFFICIELLE DES LONGS MÉTRAGES DE FICTION",
+      "grade": null,
+      "subtitle": "Français",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p325",
+      "kind": "SCREENING",
+      "time": "16:00",
+      "title": "THE BRINK OF DREAMS",
+      "venueName": "COLISÉE",
+      "section": "Egypt as Guest of Honour",
+      "grade": null,
+      "subtitle": "Anglais",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p324",
+      "kind": "SCREENING",
+      "time": "16:00",
+      "title": "KOKURŌJŌ / THE SAMURAI AND THE PRISONER",
+      "venueName": "IBN RACHIQ",
+      "section": "FENÊTRE SUR LE CINÉMA DU MONDE",
+      "grade": null,
+      "subtitle": "Anglais",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p326",
+      "kind": "SCREENING",
+      "time": "16:30",
+      "title": "ALI ZAOUA, PRINCE DE LA RUE",
+      "venueName": "LE RIO",
+      "section": "CARTHAGE, EN HÉRITAGE",
+      "grade": null,
+      "subtitle": "Français",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p327",
+      "kind": "SCREENING",
+      "time": "17:30",
+      "title": "TINIHĀRU / ELEPHANTS IN THE FOG",
+      "venueName": "ABC",
+      "section": "FENÊTRE SUR LE CINÉMA DU MONDE",
+      "grade": null,
+      "subtitle": "Anglais",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p328",
+      "kind": "SCREENING",
+      "time": "18:00",
+      "title": "I SEE BUILDINGS FALL LIKE LIGHTNING",
+      "venueName": "4TH ART",
+      "section": "FENÊTRE SUR LE CINÉMA DU MONDE",
+      "grade": null,
+      "subtitle": "Anglais",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p329",
+      "kind": "SCREENING",
+      "time": "19:00",
+      "title": "KURTULUŞ / SALVATION",
+      "venueName": "ALHAMBRA ZEPHYR",
+      "section": "FENÊTRE SUR LE CINÉMA DU MONDE",
+      "grade": null,
+      "subtitle": "Anglais",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p333",
+      "kind": "SCREENING",
+      "time": "19:00",
+      "title": "JENIN, JENIN",
+      "venueName": "CINEMADART",
+      "section": "JCC Pays Tribute to Palestine",
+      "grade": null,
+      "subtitle": "Anglais",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p334",
+      "kind": "SCREENING",
+      "time": "19:00",
+      "title": "LE MONDE",
+      "venueName": "CINEMADART",
+      "section": "JCC Pays Tribute to Palestine",
+      "grade": null,
+      "subtitle": "Anglais",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p332",
+      "kind": "SCREENING",
+      "time": "19:00",
+      "title": "THE PEOPLE AND THE NILE",
+      "venueName": "COLISÉE",
+      "section": "Egypt as Guest of Honour",
+      "grade": null,
+      "subtitle": "Anglais",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p330",
+      "kind": "SCREENING",
+      "time": "19:00",
+      "title": "ARRESTED MEMORY",
+      "venueName": "IBN RACHIQ",
+      "section": "FENÊTRE SUR LE CINÉMA DU MONDE",
+      "grade": null,
+      "subtitle": "Anglais",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p331",
+      "kind": "SCREENING",
+      "time": "19:00",
+      "title": "ENOUGH IS ENOUGH / TROP C'EST TROP",
+      "venueName": "L'AGORA",
+      "section": "COMPÉTITION OFFICIELLE DES LONGS MÉTRAGES DOCUMENTAIRES",
+      "grade": null,
+      "subtitle": "Français",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p335",
+      "kind": "SCREENING",
+      "time": "19:30",
+      "title": "CAIRO 30",
+      "venueName": "LE RIO",
+      "section": "Egypt as Guest of Honour",
+      "grade": null,
+      "subtitle": "Anglais",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p336",
+      "kind": "SCREENING",
+      "time": "20:30",
+      "title": "FURIES",
+      "venueName": "4TH ART",
+      "section": "FENÊTRE SUR LE CINÉMA DU MONDE",
+      "grade": null,
+      "subtitle": "Français",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p337",
+      "kind": "SCREENING",
+      "time": "20:30",
+      "title": "THE SECOND WIFE",
+      "venueName": "ABC",
+      "section": "Egypt as Guest of Honour",
+      "grade": null,
+      "subtitle": "Anglais",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p338",
+      "kind": "SCREENING",
+      "time": "21:00",
+      "title": "THE LOST CHILDREN OF TUAM",
+      "venueName": "L'AGORA",
+      "section": "COMPÉTITION OFFICIELLE NOUVELLES VISIONS",
+      "grade": null,
+      "subtitle": "Anglais",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p339",
+      "kind": "SCREENING",
+      "time": "21:15",
+      "title": "NOWHERE TO LAY MY EYES",
+      "venueName": "CINEMADART",
+      "section": "COMPÉTITION OFFICIELLE NOUVELLES VISIONS",
+      "grade": null,
+      "subtitle": "Anglais",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     },
+     {
+      "id": "jcc-2026-20261219-p340",
+      "kind": "SCREENING",
+      "time": "21:30",
+      "title": "SILENCE... ON TOURNE",
+      "venueName": "ALHAMBRA ZEPHYR",
+      "section": "Egypt as Guest of Honour",
+      "grade": null,
+      "subtitle": "Français",
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://jcc.tn/en/page/projections"
+     }
+    ]
+   },
+   "nextScreeningDate": null,
+   "sources": [
+    {
+     "kind": "SCHEDULE",
+     "label": "Official screenings (all projections, server-rendered)",
+     "url": "https://jcc.tn/en/page/projections",
+     "ok": true,
+     "httpStatus": 200,
+     "fetchedAt": "2026-12-19T09:40:35Z"
+    },
+    {
+     "kind": "PROGRAMME",
+     "label": "Official films list",
+     "url": "https://jcc.tn/en/films",
+     "ok": true,
+     "httpStatus": null,
+     "fetchedAt": "2026-12-19T09:40:35Z"
+    },
+    {
+     "kind": "OFFICIAL_SITE",
+     "label": "JCC official site",
+     "url": "https://jcc.tn/en/home",
+     "ok": true,
+     "httpStatus": null,
+     "fetchedAt": "2026-12-19T09:40:35Z"
+    }
+   ],
+   "fetchedAt": "2026-12-19T09:40:35Z",
+   "lastVerifiedAt": "2026-12-19T09:40:35Z",
+   "dataAgeMinutes": 29,
+   "changes7d": 1,
+   "dataSource": "official"
+  },
+  {
+   "slug": "lesarcs-2026",
+   "festivalId": "lesarcs",
+   "name": {
+    "zh": "莱萨尔克电影节",
+    "en": "Les Arcs Film Festival"
+   },
+   "city": "Bourg-Saint-Maurice / Les Arcs",
+   "country": "France",
+   "countryCode": "FR",
+   "region": "EUROPE",
+   "types": [
+    "FEATURE",
+    "DOCUMENTARY",
+    "ANIMATION",
+    "SHORT"
+   ],
+   "authorization": "testing",
+   "year": 2026,
+   "startDate": "2026-12-12",
+   "endDate": "2026-12-19",
+   "dayCount": 8,
+   "timezone": "Europe/Paris",
+   "officialUrl": "https://lesarcs-filmfest.com/en/",
+   "lifecycle": "LIVE",
+   "archive": {
+    "archived": false,
+    "archivedAt": null,
+    "dataEndDate": "2026-12-19"
+   },
+   "status": "SCREENING_LIVE",
+   "statusDetail": {
+    "dates": "CONFIRMED",
+    "programme": "RELEASED",
+    "schedule": "LIVE"
+   },
+   "statusNote": {
+    "zh": null,
+    "en": null
+   },
+   "stats": {
+    "films": 114,
+    "filmsTotal": 114,
+    "screenings": 155,
+    "events": 0,
+    "pending": 0,
+    "entries": 155,
+    "venues": 5,
+    "sections": 11,
+    "days": 8,
+    "guestVisits": 61
+   },
+   "today": {
+    "date": "2026-12-19",
+    "screenings": 6,
+    "events": 0,
+    "entries": 6,
+    "venues": 1,
+    "guestVisits": 0,
+    "items": [
+     {
+      "id": "lesarcs-2026-20261219-f10-la-sc-ne",
+      "kind": "SCREENING",
+      "time": "11:00",
+      "title": "Black money for white nights",
+      "venueName": "La Scène",
+      "section": "Official Competition",
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://lesarcs-filmfest.com/en/guide/film/black-money-for-white-nights"
+     },
+     {
+      "id": "lesarcs-2026-20261219-f23-la-sc-ne",
+      "kind": "SCREENING",
+      "time": "14:00",
+      "title": "Daughters of the Late Colonel",
+      "venueName": "La Scène",
+      "section": "Short films competition",
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://lesarcs-filmfest.com/en/guide/film/daughters-of-the-late-colonel"
+     },
+     {
+      "id": "lesarcs-2026-20261219-f107-la-sc-ne",
+      "kind": "SCREENING",
+      "time": "14:00",
+      "title": "Viva",
+      "venueName": "La Scène",
+      "section": "Official Competition",
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://lesarcs-filmfest.com/en/guide/film/viva"
+     },
+     {
+      "id": "lesarcs-2026-20261219-f82-la-sc-ne",
+      "kind": "SCREENING",
+      "time": "17:00",
+      "title": "Poursuite",
+      "venueName": "La Scène",
+      "section": "Official Competition",
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://lesarcs-filmfest.com/en/guide/film/prosecution"
+     },
+     {
+      "id": "lesarcs-2026-20261219-f13-la-sc-ne",
+      "kind": "SCREENING",
+      "time": "20:00",
+      "title": "Brace your heart",
+      "venueName": "La Scène",
+      "section": "Official Competition",
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://lesarcs-filmfest.com/en/guide/film/brace-your-heart"
+     },
+     {
+      "id": "lesarcs-2026-20261219-f85-la-sc-ne",
+      "kind": "SCREENING",
+      "time": "20:00",
+      "title": "Sandy Fannies",
+      "venueName": "La Scène",
+      "section": "Short films competition",
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://lesarcs-filmfest.com/en/guide/film/sandy-fannies"
+     }
+    ]
+   },
+   "nextScreeningDate": null,
+   "sources": [
+    {
+     "kind": "PROGRAMME",
+     "label": "Official all-films guide",
+     "url": "https://lesarcs-filmfest.com/en/guide",
+     "ok": true,
+     "httpStatus": 200,
+     "fetchedAt": "2026-12-19T10:02:00Z"
+    },
+    {
+     "kind": "SCHEDULE",
+     "label": "Official film pages — Screenings (121 pages)",
+     "url": "https://lesarcs-filmfest.com/en/guide",
+     "ok": true,
+     "httpStatus": 200,
+     "fetchedAt": "2026-12-19T10:02:00Z"
+    },
+    {
+     "kind": "OFFICIAL_SITE",
+     "label": "Les Arcs Film Festival official site",
+     "url": "https://lesarcs-filmfest.com/",
+     "ok": true,
+     "httpStatus": null,
+     "fetchedAt": "2026-12-19T10:02:00Z"
+    }
+   ],
+   "fetchedAt": "2026-12-19T10:02:00Z",
+   "lastVerifiedAt": "2026-12-19T10:02:00Z",
+   "dataAgeMinutes": 8,
+   "changes7d": 1,
+   "dataSource": "official"
+  },
+  {
+   "slug": "wfft-2026",
+   "festivalId": "wfft",
+   "name": {
+    "zh": "东京世界电影节（欧亚国际电影节）",
+    "en": "World Film Festival in Tokyo"
+   },
+   "city": "Tokyo",
+   "country": "Japan",
+   "countryCode": "JP",
+   "region": "ASIA",
+   "types": [
+    "FEATURE",
+    "DOCUMENTARY",
+    "ANIMATION",
+    "SHORT"
+   ],
+   "authorization": "testing",
+   "year": 2026,
+   "startDate": "2026-12-15",
+   "endDate": "2026-12-26",
+   "dayCount": 12,
+   "timezone": "Asia/Tokyo",
+   "officialUrl": "https://eurasia-film.com/world-film-festival-tokyo-2026-en.html",
+   "lifecycle": "LIVE",
+   "archive": {
+    "archived": false,
+    "archivedAt": null,
+    "dataEndDate": "2026-12-26"
+   },
+   "status": "SCREENING_LIVE",
+   "statusDetail": {
+    "dates": "CONFIRMED",
+    "programme": "RELEASED",
+    "schedule": "LIVE"
+   },
+   "statusNote": {
+    "zh": null,
+    "en": null
+   },
+   "stats": {
+    "films": 49,
+    "filmsTotal": 49,
+    "screenings": 89,
+    "events": 35,
+    "pending": 0,
+    "entries": 124,
+    "venues": 3,
+    "sections": 15,
+    "days": 12,
+    "guestVisits": 0
+   },
+   "today": {
+    "date": "2026-12-19",
+    "screenings": 5,
+    "events": 4,
+    "entries": 9,
+    "venues": 1,
+    "guestVisits": 0,
+    "items": [
+     {
+      "id": "wfft-2026-20261219-r60-kimono-dress-fashion-sho",
+      "kind": "EVENT",
+      "time": "12:00",
+      "title": "Kimono Dress Fashion Show Workshop (¥40,000, incl. appearing in the stage show + coaching)",
+      "venueName": "Sasazuka BBS Theater",
+      "section": null,
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261219-r61",
+      "kind": "SCREENING",
+      "time": "16:15",
+      "title": "Tainted Love",
+      "venueName": "Sasazuka BBS Theater",
+      "section": null,
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261219-r62",
+      "kind": "SCREENING",
+      "time": "16:32",
+      "title": "FLOWER BLOOM",
+      "venueName": "Sasazuka BBS Theater",
+      "section": null,
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261219-r63-talk-rena-masuyama-direc",
+      "kind": "EVENT",
+      "time": "18:30",
+      "title": "Talk (Rena Masuyama × Director Romina Caruana, attending in person from Italy)",
+      "venueName": "Sasazuka BBS Theater",
+      "section": null,
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261219-r64",
+      "kind": "SCREENING",
+      "time": "19:00",
+      "title": "TANABATA",
+      "venueName": "Sasazuka BBS Theater",
+      "section": null,
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261219-r65",
+      "kind": "SCREENING",
+      "time": "19:20",
+      "title": "Talking Stick",
+      "venueName": "Sasazuka BBS Theater",
+      "section": null,
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261219-r66",
+      "kind": "SCREENING",
+      "time": "19:38",
+      "title": "Don't Kill Yourself",
+      "venueName": "Sasazuka BBS Theater",
+      "section": null,
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261219-r67-online-talk-q-a-with-dir",
+      "kind": "EVENT",
+      "time": "21:03",
+      "title": "Online talk & Q&A with director Gustavo Monjeau (via Zoom from Argentina, with interpreter)",
+      "venueName": "Sasazuka BBS Theater",
+      "section": null,
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261219-r68-performance-butoh-satoru",
+      "kind": "EVENT",
+      "time": "21:25",
+      "title": "Performance: Butoh (Satoru Ugajin)",
+      "venueName": "Sasazuka BBS Theater",
+      "section": null,
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     }
+    ]
+   },
+   "nextScreeningDate": "2026-12-20",
+   "sources": [
+    {
+     "kind": "SCHEDULE",
+     "label": "Official schedule (all days, static HTML)",
+     "url": "https://eurasia-film.com/schedule-en.html",
+     "ok": true,
+     "httpStatus": 200,
+     "fetchedAt": "2026-12-19T09:40:39Z"
+    },
+    {
+     "kind": "OFFICIAL_SITE",
+     "label": "World Film Festival in Tokyo official site",
+     "url": "https://eurasia-film.com/world-film-festival-tokyo-2026-en.html",
+     "ok": true,
+     "httpStatus": null,
+     "fetchedAt": "2026-12-19T09:40:39Z"
+    }
+   ],
+   "fetchedAt": "2026-12-19T09:40:39Z",
+   "lastVerifiedAt": "2026-12-19T09:40:39Z",
+   "dataAgeMinutes": 29,
+   "changes7d": 1,
    "dataSource": "official"
   }
  ],
@@ -1925,108 +2882,136 @@
    ]
   },
   "2026-12-12": {
-   "screenings": 3,
+   "screenings": 18,
    "events": 0,
    "festivals": [
-    "hkiff-cinefan-2026"
+    "hkiff-cinefan-2026",
+    "jcc-2026",
+    "lesarcs-2026"
    ]
   },
   "2026-12-13": {
-   "screenings": 3,
+   "screenings": 64,
    "events": 0,
    "festivals": [
-    "hkiff-cinefan-2026"
+    "hkiff-cinefan-2026",
+    "jcc-2026",
+    "lesarcs-2026"
    ]
   },
   "2026-12-14": {
-   "screenings": 0,
+   "screenings": 80,
    "events": 0,
    "festivals": [
-    "hkiff-cinefan-2026"
+    "hkiff-cinefan-2026",
+    "jcc-2026",
+    "lesarcs-2026"
    ]
   },
   "2026-12-15": {
-   "screenings": 0,
-   "events": 0,
+   "screenings": 107,
+   "events": 15,
    "festivals": [
-    "hkiff-cinefan-2026"
+    "hkiff-cinefan-2026",
+    "jcc-2026",
+    "lesarcs-2026",
+    "wfft-2026"
    ]
   },
   "2026-12-16": {
-   "screenings": 0,
-   "events": 0,
+   "screenings": 94,
+   "events": 2,
    "festivals": [
-    "hkiff-cinefan-2026"
+    "hkiff-cinefan-2026",
+    "jcc-2026",
+    "lesarcs-2026",
+    "wfft-2026"
    ]
   },
   "2026-12-17": {
-   "screenings": 0,
-   "events": 0,
+   "screenings": 79,
+   "events": 2,
    "festivals": [
-    "hkiff-cinefan-2026"
+    "hkiff-cinefan-2026",
+    "jcc-2026",
+    "lesarcs-2026",
+    "wfft-2026"
    ]
   },
   "2026-12-18": {
-   "screenings": 0,
+   "screenings": 68,
    "events": 0,
    "festivals": [
-    "hkiff-cinefan-2026"
+    "hkiff-cinefan-2026",
+    "jcc-2026",
+    "lesarcs-2026",
+    "wfft-2026"
    ]
   },
   "2026-12-19": {
-   "screenings": 3,
-   "events": 0,
+   "screenings": 38,
+   "events": 4,
    "festivals": [
-    "hkiff-cinefan-2026"
+    "hkiff-cinefan-2026",
+    "jcc-2026",
+    "lesarcs-2026",
+    "wfft-2026"
    ]
   },
   "2026-12-20": {
-   "screenings": 3,
-   "events": 0,
+   "screenings": 14,
+   "events": 2,
    "festivals": [
-    "hkiff-cinefan-2026"
+    "hkiff-cinefan-2026",
+    "wfft-2026"
    ]
   },
   "2026-12-21": {
-   "screenings": 0,
-   "events": 0,
+   "screenings": 8,
+   "events": 1,
    "festivals": [
-    "hkiff-cinefan-2026"
+    "hkiff-cinefan-2026",
+    "wfft-2026"
    ]
   },
   "2026-12-22": {
-   "screenings": 0,
+   "screenings": 6,
    "events": 0,
    "festivals": [
-    "hkiff-cinefan-2026"
+    "hkiff-cinefan-2026",
+    "wfft-2026"
    ]
   },
   "2026-12-23": {
-   "screenings": 0,
-   "events": 0,
+   "screenings": 6,
+   "events": 1,
    "festivals": [
-    "hkiff-cinefan-2026"
+    "hkiff-cinefan-2026",
+    "wfft-2026"
    ]
   },
   "2026-12-24": {
-   "screenings": 0,
+   "screenings": 7,
    "events": 0,
    "festivals": [
-    "hkiff-cinefan-2026"
+    "hkiff-cinefan-2026",
+    "wfft-2026"
    ]
   },
   "2026-12-25": {
-   "screenings": 0,
-   "events": 0,
+   "screenings": 7,
+   "events": 6,
    "festivals": [
-    "hkiff-cinefan-2026"
+    "hkiff-cinefan-2026",
+    "wfft-2026"
    ]
   },
   "2026-12-26": {
    "screenings": 2,
-   "events": 0,
+   "events": 2,
    "festivals": [
-    "hkiff-cinefan-2026"
+    "hkiff-cinefan-2026",
+    "wfft-2026"
    ]
   },
   "2026-12-27": {
@@ -2713,6 +3698,125 @@
    "events": 0,
    "festivals": [
     "iffr-2026"
+   ]
+  },
+  "2026-06-12": {
+   "screenings": 130,
+   "events": 0,
+   "festivals": [
+    "siff-2026"
+   ]
+  },
+  "2026-06-13": {
+   "screenings": 170,
+   "events": 0,
+   "festivals": [
+    "siff-2026"
+   ]
+  },
+  "2026-06-14": {
+   "screenings": 168,
+   "events": 0,
+   "festivals": [
+    "siff-2026"
+   ]
+  },
+  "2026-06-15": {
+   "screenings": 134,
+   "events": 0,
+   "festivals": [
+    "siff-2026"
+   ]
+  },
+  "2026-06-16": {
+   "screenings": 151,
+   "events": 0,
+   "festivals": [
+    "siff-2026"
+   ]
+  },
+  "2026-06-17": {
+   "screenings": 149,
+   "events": 0,
+   "festivals": [
+    "siff-2026"
+   ]
+  },
+  "2026-06-18": {
+   "screenings": 163,
+   "events": 0,
+   "festivals": [
+    "siff-2026"
+   ]
+  },
+  "2026-06-19": {
+   "screenings": 198,
+   "events": 0,
+   "festivals": [
+    "siff-2026"
+   ]
+  },
+  "2026-06-20": {
+   "screenings": 190,
+   "events": 0,
+   "festivals": [
+    "siff-2026"
+   ]
+  },
+  "2026-06-21": {
+   "screenings": 184,
+   "events": 0,
+   "festivals": [
+    "siff-2026"
+   ]
+  },
+  "2026-06-22": {
+   "screenings": 3,
+   "events": 0,
+   "festivals": [
+    "siff-2026"
+   ]
+  },
+  "2026-06-23": {
+   "screenings": 2,
+   "events": 0,
+   "festivals": [
+    "siff-2026"
+   ]
+  },
+  "2026-06-24": {
+   "screenings": 3,
+   "events": 0,
+   "festivals": [
+    "siff-2026"
+   ]
+  },
+  "2026-06-25": {
+   "screenings": 4,
+   "events": 0,
+   "festivals": [
+    "siff-2026"
+   ]
+  },
+  "2026-06-26": {
+   "screenings": 4,
+   "events": 0,
+   "festivals": [
+    "siff-2026"
+   ]
+  },
+  "2026-06-27": {
+   "screenings": 11,
+   "events": 0,
+   "festivals": [
+    "siff-2026"
+   ]
+  },
+  "2026-06-28": {
+   "screenings": 13,
+   "events": 0,
+   "festivals": [
+    "siff-2026"
    ]
   }
  }

@@ -143,7 +143,87 @@
    "changesLastRun": 0,
    "collapsed": 0,
    "lastAttemptAt": "2026-12-19T10:07:53Z"
+  },
+  "siff-2026": {
+   "lastFetchedAt": "2026-12-19T09:40:28Z",
+   "lastVerifiedAt": "2026-12-19T09:40:28Z",
+   "lastChangedAt": "2026-12-19T09:40:28Z",
+   "lastStatus": "SCHEDULE_LIVE",
+   "statusDetail": {
+    "dates": "CONFIRMED",
+    "programme": "RELEASED",
+    "schedule": "LIVE"
+   },
+   "lifecycle": "ENDED",
+   "counts": {
+    "films": 388,
+    "screenings": 1677
+   },
+   "failCount": 0,
+   "lastError": null,
+   "changesLastRun": 1,
+   "collapsed": 0
+  },
+  "jcc-2026": {
+   "lastFetchedAt": "2026-12-19T09:40:35Z",
+   "lastVerifiedAt": "2026-12-19T09:40:35Z",
+   "lastChangedAt": "2026-12-19T09:40:35Z",
+   "lastStatus": "SCREENING_LIVE",
+   "statusDetail": {
+    "dates": "CONFIRMED",
+    "programme": "RELEASED",
+    "schedule": "LIVE"
+   },
+   "lifecycle": "LIVE",
+   "counts": {
+    "films": 168,
+    "screenings": 340
+   },
+   "failCount": 0,
+   "lastError": null,
+   "changesLastRun": 1,
+   "collapsed": 0
+  },
+  "lesarcs-2026": {
+   "lastFetchedAt": "2026-12-19T10:02:00Z",
+   "lastVerifiedAt": "2026-12-19T10:02:00Z",
+   "lastChangedAt": "2026-12-19T10:02:00Z",
+   "lastStatus": "SCREENING_LIVE",
+   "statusDetail": {
+    "dates": "CONFIRMED",
+    "programme": "RELEASED",
+    "schedule": "LIVE"
+   },
+   "lifecycle": "LIVE",
+   "counts": {
+    "films": 114,
+    "screenings": 155
+   },
+   "failCount": 0,
+   "lastError": null,
+   "changesLastRun": 1,
+   "collapsed": 0
+  },
+  "wfft-2026": {
+   "lastFetchedAt": "2026-12-19T09:40:39Z",
+   "lastVerifiedAt": "2026-12-19T09:40:39Z",
+   "lastChangedAt": "2026-12-19T09:40:39Z",
+   "lastStatus": "SCREENING_LIVE",
+   "statusDetail": {
+    "dates": "CONFIRMED",
+    "programme": "RELEASED",
+    "schedule": "LIVE"
+   },
+   "lifecycle": "LIVE",
+   "counts": {
+    "films": 49,
+    "screenings": 89
+   },
+   "failCount": 0,
+   "lastError": null,
+   "changesLastRun": 1,
+   "collapsed": 0
   }
  },
- "updated": "2026-12-19T10:07:53Z"
+ "updated": "2026-12-19T10:02:00Z"
 }

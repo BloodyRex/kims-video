@@ -1,6 +1,110 @@
 {
  "changes": [
   {
+   "id": "lesarcs-2026-INIT-EDITION-lesarcs-2026-2026-12-19T10:02:00Z",
+   "at": "2026-12-19T10:02:00Z",
+   "slug": "lesarcs-2026",
+   "festivalId": "lesarcs",
+   "kind": "INIT",
+   "entity": "EDITION",
+   "ref": "lesarcs-2026",
+   "label": "Les Arcs Film Festival 2026",
+   "fields": [
+    {
+     "field": "entries",
+     "from": null,
+     "to": "155",
+     "fieldLabel": "entries"
+    },
+    {
+     "field": "films",
+     "from": null,
+     "to": "114",
+     "fieldLabel": "films"
+    }
+   ],
+   "sourceUrl": "https://lesarcs-filmfest.com/en/guide",
+   "sourceLabel": "Les Arcs Film Festival"
+  },
+  {
+   "id": "wfft-2026-INIT-EDITION-wfft-2026-2026-12-19T09:40:39Z",
+   "at": "2026-12-19T09:40:39Z",
+   "slug": "wfft-2026",
+   "festivalId": "wfft",
+   "kind": "INIT",
+   "entity": "EDITION",
+   "ref": "wfft-2026",
+   "label": "World Film Festival in Tokyo 2026",
+   "fields": [
+    {
+     "field": "entries",
+     "from": null,
+     "to": "124",
+     "fieldLabel": "entries"
+    },
+    {
+     "field": "films",
+     "from": null,
+     "to": "49",
+     "fieldLabel": "films"
+    }
+   ],
+   "sourceUrl": "https://eurasia-film.com/schedule-en.html",
+   "sourceLabel": "World Film Festival in Tokyo"
+  },
+  {
+   "id": "jcc-2026-INIT-EDITION-jcc-2026-2026-12-19T09:40:35Z",
+   "at": "2026-12-19T09:40:35Z",
+   "slug": "jcc-2026",
+   "festivalId": "jcc",
+   "kind": "INIT",
+   "entity": "EDITION",
+   "ref": "jcc-2026",
+   "label": "Carthage Film Festival (JCC) 2026",
+   "fields": [
+    {
+     "field": "entries",
+     "from": null,
+     "to": "340",
+     "fieldLabel": "entries"
+    },
+    {
+     "field": "films",
+     "from": null,
+     "to": "168",
+     "fieldLabel": "films"
+    }
+   ],
+   "sourceUrl": "https://jcc.tn/en/page/projections",
+   "sourceLabel": "Carthage Film Festival (JCC)"
+  },
+  {
+   "id": "siff-2026-INIT-EDITION-siff-2026-2026-12-19T09:40:28Z",
+   "at": "2026-12-19T09:40:28Z",
+   "slug": "siff-2026",
+   "festivalId": "siff",
+   "kind": "INIT",
+   "entity": "EDITION",
+   "ref": "siff-2026",
+   "label": "Shanghai International Film Festival 2026",
+   "fields": [
+    {
+     "field": "entries",
+     "from": null,
+     "to": "1677",
+     "fieldLabel": "entries"
+    },
+    {
+     "field": "films",
+     "from": null,
+     "to": "388",
+     "fieldLabel": "films"
+    }
+   ],
+   "sourceUrl": "https://www.siff.com/page/paipian",
+   "sourceLabel": "Shanghai International Film Festival"
+  },
+  {
    "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260904-fb-astra-1-0900-2026-12-16T07:58:09Z",
    "at": "2026-12-16T07:58:09Z",
    "slug": "venice-2026",
@@ -19919,87 +20023,7 @@
    ],
    "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/flesh-impact-2026-09-07-14-30",
    "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-halayon-wild-asparagus-2026-09-07-14-30-2026-12-12T09:23:08Z",
-   "at": "2026-12-12T09:23:08Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-halayon-wild-asparagus-2026-09-07-14-30",
-   "label": "Halayon (Wild Asparagus) — 2026-09-07 14:30 · Sala Grande",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Halayon (Wild Asparagus)",
-     "to": "They’re Here",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/halayon-wild-asparagus-2026-09-07-14-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-they%E2%80%99re-here-2026-09-07-14-30-2026-12-12T09:23:08Z",
-   "at": "2026-12-12T09:23:08Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-they%E2%80%99re-here-2026-09-07-14-30",
-   "label": "They’re Here — 2026-09-07 14:30 · Sala Grande",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "They’re Here",
-     "to": "Cul-de-sac",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/they%E2%80%99re-here-2026-09-07-14-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-difficult-bride-2026-09-07-16-30-2026-12-12T09:23:08Z",
-   "at": "2026-12-12T09:23:08Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-difficult-bride-2026-09-07-16-30",
-   "label": "The Difficult Bride — 2026-09-07 16:30 · Astra 2",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "The Difficult Bride",
-     "to": "Boatbuilders",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/difficult-bride-2026-09-07-16-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-boatbuilders-2026-09-07-16-30-2026-12-12T09:23:08Z",
-   "at": "2026-12-12T09:23:08Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-boatbuilders-2026-09-07-16-30",
-   "label": "Boatbuilders — 2026-09-07 16:30 · Sala Corinto",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Boatbuilders",
-     "to": "Une femme aujourd'hui",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/boatbuilders-2026-09-07-16-30",
-   "sourceLabel": "Venice International Film Festival"
   }
  ],
- "updated": "2026-12-16T07:58:09Z"
+ "updated": "2026-12-19T10:02:00Z"
 }
