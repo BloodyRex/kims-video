@@ -1,6 +1,46 @@
 {
  "changes": [
   {
+   "id": "lesarcs-2026-STATUS-EDITION-lesarcs-2026-2026-12-20T05:07:55Z",
+   "at": "2026-12-20T05:07:55Z",
+   "slug": "lesarcs-2026",
+   "festivalId": "lesarcs",
+   "kind": "STATUS",
+   "entity": "EDITION",
+   "ref": "lesarcs-2026",
+   "label": "Les Arcs Film Festival 2026",
+   "fields": [
+    {
+     "field": "status",
+     "from": "SCREENING_LIVE",
+     "to": "SCHEDULE_LIVE",
+     "fieldLabel": "届次状态"
+    }
+   ],
+   "sourceUrl": "https://lesarcs-filmfest.com/en/guide",
+   "sourceLabel": "Les Arcs Film Festival"
+  },
+  {
+   "id": "jcc-2026-STATUS-EDITION-jcc-2026-2026-12-20T05:07:55Z",
+   "at": "2026-12-20T05:07:55Z",
+   "slug": "jcc-2026",
+   "festivalId": "jcc",
+   "kind": "STATUS",
+   "entity": "EDITION",
+   "ref": "jcc-2026",
+   "label": "Carthage Film Festival (JCC) 2026",
+   "fields": [
+    {
+     "field": "status",
+     "from": "SCREENING_LIVE",
+     "to": "SCHEDULE_LIVE",
+     "fieldLabel": "届次状态"
+    }
+   ],
+   "sourceUrl": "https://jcc.tn/en/page/projections",
+   "sourceLabel": "Carthage Film Festival (JCC)"
+  },
+  {
    "id": "lesarcs-2026-INIT-EDITION-lesarcs-2026-2026-12-19T10:02:00Z",
    "at": "2026-12-19T10:02:00Z",
    "slug": "lesarcs-2026",
@@ -19983,47 +20023,7 @@
    ],
    "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/road-jericho-2026-09-06-17-00",
    "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-cul-de-sac-2026-09-07-14-30-2026-12-12T09:23:08Z",
-   "at": "2026-12-12T09:23:08Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-cul-de-sac-2026-09-07-14-30",
-   "label": "Cul-de-sac — 2026-09-07 14:30 · Astra 1",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Cul-de-sac",
-     "to": "Flesh Impact",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/cul-de-sac-2026-09-07-14-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-flesh-impact-2026-09-07-14-30-2026-12-12T09:23:08Z",
-   "at": "2026-12-12T09:23:08Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-flesh-impact-2026-09-07-14-30",
-   "label": "Flesh Impact — 2026-09-07 14:30 · Sala Grande",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Flesh Impact",
-     "to": "Halayon (Wild Asparagus)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/flesh-impact-2026-09-07-14-30",
-   "sourceLabel": "Venice International Film Festival"
   }
  ],
- "updated": "2026-12-19T10:02:00Z"
+ "updated": "2026-12-20T05:07:55Z"
 }

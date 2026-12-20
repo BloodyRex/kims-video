@@ -35,11 +35,11 @@
     "films": 260,
     "screenings": 261
    },
-   "failCount": 96,
+   "failCount": 97,
    "lastError": "schedule covers only 5/11 days",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-20T04:37:54Z"
+   "lastAttemptAt": "2026-12-20T05:07:55Z"
   },
   "bfi-2026": {
    "lastFetchedAt": "2026-12-20T04:38:05Z",
@@ -96,11 +96,11 @@
     "films": 347,
     "screenings": 350
    },
-   "failCount": 53,
+   "failCount": 54,
    "lastError": "schedule covers only 0/11 days | regression: entries 0 vs previous 350 (<50%)",
    "changesLastRun": 132,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-20T04:37:54Z"
+   "lastAttemptAt": "2026-12-20T05:07:55Z"
   },
   "iffr-2026": {
    "lastFetchedAt": "2026-12-17T23:05:10Z",
@@ -117,11 +117,11 @@
     "films": 496,
     "screenings": 0
    },
-   "failCount": 47,
+   "failCount": 48,
    "lastError": "iffr feed yielded 0 films (parse warnings: feed fetch failed: HTTP 403; feed parse failed: Unexpected end of JSON input)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-20T04:37:54Z"
+   "lastAttemptAt": "2026-12-20T05:07:55Z"
   },
   "cannes-2026": {
    "lastFetchedAt": "2026-12-18T23:34:20Z",
@@ -138,15 +138,15 @@
     "films": 150,
     "screenings": 0
    },
-   "failCount": 41,
+   "failCount": 42,
    "lastError": "cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-20T04:37:54Z"
+   "lastAttemptAt": "2026-12-20T05:07:55Z"
   },
   "siff-2026": {
-   "lastFetchedAt": "2026-12-19T22:38:18Z",
-   "lastVerifiedAt": "2026-12-19T22:38:18Z",
+   "lastFetchedAt": "2026-12-20T05:08:16Z",
+   "lastVerifiedAt": "2026-12-20T05:08:16Z",
    "lastChangedAt": "2026-12-19T09:40:28Z",
    "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
@@ -165,43 +165,43 @@
    "collapsed": 0
   },
   "jcc-2026": {
-   "lastFetchedAt": "2026-12-19T22:38:20Z",
-   "lastVerifiedAt": "2026-12-19T22:38:20Z",
-   "lastChangedAt": "2026-12-19T09:40:35Z",
-   "lastStatus": "SCREENING_LIVE",
+   "lastFetchedAt": "2026-12-20T05:08:19Z",
+   "lastVerifiedAt": "2026-12-20T05:08:19Z",
+   "lastChangedAt": "2026-12-20T05:07:55Z",
+   "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
     "dates": "CONFIRMED",
     "programme": "RELEASED",
     "schedule": "LIVE"
    },
-   "lifecycle": "LIVE",
+   "lifecycle": "ENDED",
    "counts": {
     "films": 168,
     "screenings": 340
    },
    "failCount": 0,
    "lastError": null,
-   "changesLastRun": 0,
+   "changesLastRun": 1,
    "collapsed": 0
   },
   "lesarcs-2026": {
-   "lastFetchedAt": "2026-12-19T22:38:22Z",
-   "lastVerifiedAt": "2026-12-19T22:38:22Z",
-   "lastChangedAt": "2026-12-19T10:02:00Z",
-   "lastStatus": "SCREENING_LIVE",
+   "lastFetchedAt": "2026-12-20T05:08:20Z",
+   "lastVerifiedAt": "2026-12-20T05:08:20Z",
+   "lastChangedAt": "2026-12-20T05:07:55Z",
+   "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
     "dates": "CONFIRMED",
     "programme": "RELEASED",
     "schedule": "LIVE"
    },
-   "lifecycle": "LIVE",
+   "lifecycle": "ENDED",
    "counts": {
     "films": 114,
     "screenings": 155
    },
    "failCount": 0,
    "lastError": null,
-   "changesLastRun": 0,
+   "changesLastRun": 1,
    "collapsed": 0
   },
   "wfft-2026": {
@@ -225,5 +225,5 @@
    "collapsed": 0
   }
  },
- "updated": "2026-12-20T04:37:54Z"
+ "updated": "2026-12-20T05:07:55Z"
 }
