@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T15:50:28Z",
- "today": "2026-12-20",
+ "updated": "2026-12-20T16:07:57Z",
+ "today": "2026-12-21",
  "scopeNote": {
   "zh": "只收录已核实官方来源的电影节；尚未公布排片会明确标注状态，而不是留空。",
   "en": "Only festivals with verified official sources. Unannounced schedules are labelled, never left blank."
@@ -9,11 +9,11 @@
   "festivals": 11,
   "blocked": 0,
   "liveToday": 2,
-  "screeningsToday": 11,
+  "screeningsToday": 8,
   "eventsToday": 1,
   "upcoming": 0,
   "changes7d": 703,
-  "venuesToday": 2
+  "venuesToday": 1
  },
  "festivals": [
   {
@@ -170,7 +170,7 @@
    ],
    "fetchedAt": "2026-12-20T10:38:06Z",
    "lastVerifiedAt": "2026-12-20T10:38:06Z",
-   "dataAgeMinutes": 313,
+   "dataAgeMinutes": 330,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -256,7 +256,7 @@
    ],
    "fetchedAt": "2026-11-25T10:24:06Z",
    "lastVerifiedAt": "2026-11-25T10:24:06Z",
-   "dataAgeMinutes": 36327,
+   "dataAgeMinutes": 36344,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -459,7 +459,7 @@
    ],
    "fetchedAt": "2026-12-20T10:38:18Z",
    "lastVerifiedAt": "2026-12-20T10:38:18Z",
-   "dataAgeMinutes": 313,
+   "dataAgeMinutes": 330,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -519,59 +519,13 @@
     "guestVisits": 15
    },
    "today": {
-    "date": "2026-12-20",
-    "screenings": 3,
+    "date": "2026-12-21",
+    "screenings": 0,
     "events": 0,
-    "entries": 3,
-    "venues": 1,
-    "guestVisits": 1,
-    "items": [
-     {
-      "id": "hkiff-cinefan-2026-20261220-202612201330",
-      "kind": "SCREENING",
-      "time": "13:30",
-      "title": "The Vanishing",
-      "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
-      "section": "Back to the Screen",
-      "grade": null,
-      "subtitle": null,
-      "qa": true,
-      "ticketStatus": "Full House",
-      "ticketUrl": null,
-      "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-vanishing-26",
-      "officialUrl": "https://cinefan.hkiff.org.hk/movie/the-vanishing-26"
-     },
-     {
-      "id": "hkiff-cinefan-2026-20261220-202612201615",
-      "kind": "SCREENING",
-      "time": "16:15",
-      "title": "Thesis",
-      "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
-      "section": "Back to the Screen",
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": "Full House",
-      "ticketUrl": null,
-      "eventUrl": "https://cinefan.hkiff.org.hk/movie/thesis-26",
-      "officialUrl": "https://cinefan.hkiff.org.hk/movie/thesis-26"
-     },
-     {
-      "id": "hkiff-cinefan-2026-20261220-202612201900",
-      "kind": "SCREENING",
-      "time": "19:00",
-      "title": "The Autobiography of Nicolae Ceaușescu",
-      "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
-      "section": "The Biting Ironies of the Romanian New Wave",
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": "https://www.urbtix.hk/event-detail/15764/",
-      "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-autobiography-of-nicolae-ceausescu-26",
-      "officialUrl": "https://cinefan.hkiff.org.hk/movie/the-autobiography-of-nicolae-ceausescu-26"
-     }
-    ]
+    "entries": 0,
+    "venues": 0,
+    "guestVisits": 0,
+    "items": []
    },
    "nextScreeningDate": "2026-12-26",
    "sources": [
@@ -890,7 +844,7 @@
    ],
    "fetchedAt": "2026-12-20T10:38:18Z",
    "lastVerifiedAt": "2026-12-20T10:38:18Z",
-   "dataAgeMinutes": 313,
+   "dataAgeMinutes": 330,
    "changes7d": 188,
    "dataSource": "official"
   },
@@ -1060,7 +1014,7 @@
    ],
    "fetchedAt": "2026-12-16T07:58:45.534Z",
    "lastVerifiedAt": "2026-12-16T07:58:45.534Z",
-   "dataAgeMinutes": 6232,
+   "dataAgeMinutes": 6250,
    "changes7d": 509,
    "dataSource": "official"
   },
@@ -1158,7 +1112,7 @@
    ],
    "fetchedAt": "2026-12-18T23:34:20Z",
    "lastVerifiedAt": "2026-12-18T23:34:20Z",
-   "dataAgeMinutes": 2417,
+   "dataAgeMinutes": 2434,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1248,7 +1202,7 @@
    ],
    "fetchedAt": "2026-12-17T23:05:10Z",
    "lastVerifiedAt": "2026-12-17T23:05:10Z",
-   "dataAgeMinutes": 3886,
+   "dataAgeMinutes": 3903,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1306,7 +1260,7 @@
     "guestVisits": 0
    },
    "today": {
-    "date": "2026-12-20",
+    "date": "2026-12-21",
     "screenings": 0,
     "events": 0,
     "entries": 0,
@@ -1343,7 +1297,7 @@
    ],
    "fetchedAt": "2026-12-20T11:38:15Z",
    "lastVerifiedAt": "2026-12-20T11:38:15Z",
-   "dataAgeMinutes": 253,
+   "dataAgeMinutes": 270,
    "changes7d": 1,
    "dataSource": "official"
   },
@@ -1437,7 +1391,7 @@
    ],
    "fetchedAt": "2026-12-20T11:38:17Z",
    "lastVerifiedAt": "2026-12-20T11:38:17Z",
-   "dataAgeMinutes": 253,
+   "dataAgeMinutes": 270,
    "changes7d": 2,
    "dataSource": "official"
   },
@@ -1531,7 +1485,7 @@
    ],
    "fetchedAt": "2026-12-20T11:38:18Z",
    "lastVerifiedAt": "2026-12-20T11:38:18Z",
-   "dataAgeMinutes": 253,
+   "dataAgeMinutes": 270,
    "changes7d": 2,
    "dataSource": "official"
   },
@@ -1753,7 +1707,7 @@
    ],
    "fetchedAt": "2026-12-20T15:50:50Z",
    "lastVerifiedAt": "2026-12-20T15:50:50Z",
-   "dataAgeMinutes": 0,
+   "dataAgeMinutes": 18,
    "changes7d": 1,
    "dataSource": "official"
   }
