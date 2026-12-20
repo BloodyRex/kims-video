@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T14:37:52Z",
+ "updated": "2026-12-20T15:07:52Z",
  "today": "2026-12-20",
  "scopeNote": {
   "zh": "只收录已核实官方来源的电影节；尚未公布排片会明确标注状态，而不是留空。",
@@ -9,10 +9,10 @@
   "festivals": 11,
   "blocked": 0,
   "liveToday": 2,
-  "screeningsToday": 14,
-  "eventsToday": 2,
+  "screeningsToday": 11,
+  "eventsToday": 1,
   "upcoming": 0,
-  "changes7d": 851,
+  "changes7d": 703,
   "venuesToday": 2
  },
  "festivals": [
@@ -69,7 +69,7 @@
     "guestVisits": 312
    },
    "today": {
-    "date": "2026-12-20",
+    "date": "2026-12-21",
     "screenings": 0,
     "events": 0,
     "entries": 0,
@@ -170,7 +170,7 @@
    ],
    "fetchedAt": "2026-12-20T10:38:06Z",
    "lastVerifiedAt": "2026-12-20T10:38:06Z",
-   "dataAgeMinutes": 240,
+   "dataAgeMinutes": 270,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -256,7 +256,7 @@
    ],
    "fetchedAt": "2026-11-25T10:24:06Z",
    "lastVerifiedAt": "2026-11-25T10:24:06Z",
-   "dataAgeMinutes": 36254,
+   "dataAgeMinutes": 36284,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -459,7 +459,7 @@
    ],
    "fetchedAt": "2026-12-20T10:38:18Z",
    "lastVerifiedAt": "2026-12-20T10:38:18Z",
-   "dataAgeMinutes": 240,
+   "dataAgeMinutes": 270,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -890,7 +890,7 @@
    ],
    "fetchedAt": "2026-12-20T10:38:18Z",
    "lastVerifiedAt": "2026-12-20T10:38:18Z",
-   "dataAgeMinutes": 240,
+   "dataAgeMinutes": 270,
    "changes7d": 188,
    "dataSource": "official"
   },
@@ -1060,8 +1060,8 @@
    ],
    "fetchedAt": "2026-12-16T07:58:45.534Z",
    "lastVerifiedAt": "2026-12-16T07:58:45.534Z",
-   "dataAgeMinutes": 6159,
-   "changes7d": 657,
+   "dataAgeMinutes": 6190,
+   "changes7d": 509,
    "dataSource": "official"
   },
   {
@@ -1158,7 +1158,7 @@
    ],
    "fetchedAt": "2026-12-18T23:34:20Z",
    "lastVerifiedAt": "2026-12-18T23:34:20Z",
-   "dataAgeMinutes": 2344,
+   "dataAgeMinutes": 2374,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1248,7 +1248,7 @@
    ],
    "fetchedAt": "2026-12-17T23:05:10Z",
    "lastVerifiedAt": "2026-12-17T23:05:10Z",
-   "dataAgeMinutes": 3813,
+   "dataAgeMinutes": 3843,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1343,7 +1343,7 @@
    ],
    "fetchedAt": "2026-12-20T11:38:15Z",
    "lastVerifiedAt": "2026-12-20T11:38:15Z",
-   "dataAgeMinutes": 180,
+   "dataAgeMinutes": 210,
    "changes7d": 1,
    "dataSource": "official"
   },
@@ -1437,7 +1437,7 @@
    ],
    "fetchedAt": "2026-12-20T11:38:17Z",
    "lastVerifiedAt": "2026-12-20T11:38:17Z",
-   "dataAgeMinutes": 180,
+   "dataAgeMinutes": 210,
    "changes7d": 2,
    "dataSource": "official"
   },
@@ -1531,7 +1531,7 @@
    ],
    "fetchedAt": "2026-12-20T11:38:18Z",
    "lastVerifiedAt": "2026-12-20T11:38:18Z",
-   "dataAgeMinutes": 180,
+   "dataAgeMinutes": 210,
    "changes7d": 2,
    "dataSource": "official"
   },
@@ -1588,20 +1588,20 @@
     "guestVisits": 0
    },
    "today": {
-    "date": "2026-12-20",
-    "screenings": 11,
-    "events": 2,
-    "entries": 13,
+    "date": "2026-12-21",
+    "screenings": 8,
+    "events": 1,
+    "entries": 9,
     "venues": 1,
     "guestVisits": 0,
     "items": [
      {
-      "id": "wfft-2026-20261220-r69-enjoy-wearing-kimono-dre",
-      "kind": "EVENT",
-      "time": "09:00",
-      "title": "Enjoy Wearing Kimono (dressing experience + photo shoot) — women only, reservation required / ¥15,000 incl. full kimono rental, fitting & photos / capacity 3",
+      "id": "wfft-2026-20261221-r82",
+      "kind": "SCREENING",
+      "time": "19:00",
+      "title": "Nobody Barks",
       "venueName": "Sasazuka BBS Theater",
-      "section": null,
+      "section": "Busan International Short Film Festival Grand Prix",
       "grade": null,
       "subtitle": null,
       "qa": false,
@@ -1611,39 +1611,9 @@
       "officialUrl": "https://eurasia-film.com/schedule-en.html"
      },
      {
-      "id": "wfft-2026-20261220-r70",
+      "id": "wfft-2026-20261221-r83",
       "kind": "SCREENING",
-      "time": "12:30",
-      "title": "“Gondhal”",
-      "venueName": "Sasazuka BBS Theater",
-      "section": null,
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261220-r71",
-      "kind": "SCREENING",
-      "time": "15:00",
-      "title": "Wasai",
-      "venueName": "Sasazuka BBS Theater",
-      "section": null,
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261220-r72",
-      "kind": "SCREENING",
-      "time": "15:14",
+      "time": "19:23",
       "title": "Talking Stick",
       "venueName": "Sasazuka BBS Theater",
       "section": null,
@@ -1656,12 +1626,12 @@
       "officialUrl": "https://eurasia-film.com/schedule-en.html"
      },
      {
-      "id": "wfft-2026-20261220-r73",
+      "id": "wfft-2026-20261221-r84",
       "kind": "SCREENING",
-      "time": "15:32",
-      "title": "Forever Yours",
+      "time": "19:41",
+      "title": "KHALED'S SONG",
       "venueName": "Sasazuka BBS Theater",
-      "section": "International Premiere",
+      "section": "An immigrant’s story",
       "grade": null,
       "subtitle": null,
       "qa": false,
@@ -1671,54 +1641,9 @@
       "officialUrl": "https://eurasia-film.com/schedule-en.html"
      },
      {
-      "id": "wfft-2026-20261220-r74-forever-yours-online-q-a",
-      "kind": "EVENT",
-      "time": "15:46",
-      "title": "Forever Yours — online Q&A (dir. Liz Lugo, producer Darwin Reina / 22:46 the previous day, local time)",
-      "venueName": "Sasazuka BBS Theater",
-      "section": null,
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261220-r75",
+      "id": "wfft-2026-20261221-r85",
       "kind": "SCREENING",
-      "time": "16:18",
-      "title": "The Dedication",
-      "venueName": "Sasazuka BBS Theater",
-      "section": null,
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261220-r76",
-      "kind": "SCREENING",
-      "time": "16:58",
-      "title": "Tsukiterasu",
-      "venueName": "Sasazuka BBS Theater",
-      "section": "Vertical drama",
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261220-r77",
-      "kind": "SCREENING",
-      "time": "17:16",
+      "time": "20:01",
       "title": "TANABATA",
       "venueName": "Sasazuka BBS Theater",
       "section": null,
@@ -1731,10 +1656,25 @@
       "officialUrl": "https://eurasia-film.com/schedule-en.html"
      },
      {
-      "id": "wfft-2026-20261220-r78",
+      "id": "wfft-2026-20261221-r86",
       "kind": "SCREENING",
-      "time": "17:36",
-      "title": "Kyōdai",
+      "time": "20:21",
+      "title": "Loynes",
+      "venueName": "Sasazuka BBS Theater",
+      "section": "Cannes Directors' Fortnight",
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261221-r87",
+      "kind": "SCREENING",
+      "time": "20:49",
+      "title": "THE LEAP",
       "venueName": "Sasazuka BBS Theater",
       "section": null,
       "grade": null,
@@ -1746,10 +1686,25 @@
       "officialUrl": "https://eurasia-film.com/schedule-en.html"
      },
      {
-      "id": "wfft-2026-20261220-r79",
+      "id": "wfft-2026-20261221-r88",
       "kind": "SCREENING",
-      "time": "17:46",
-      "title": "BROTHERS",
+      "time": "21:07",
+      "title": "A BED STORY",
+      "venueName": "Sasazuka BBS Theater",
+      "section": "Vertical film / also screens Dec 21",
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261221-r89-a-bed-story-online-talk-",
+      "kind": "EVENT",
+      "time": "21:15",
+      "title": "A BED STORY — online talk (director Claudio Recenti, approx. 20 min)",
       "venueName": "Sasazuka BBS Theater",
       "section": null,
       "grade": null,
@@ -1761,27 +1716,12 @@
       "officialUrl": "https://eurasia-film.com/schedule-en.html"
      },
      {
-      "id": "wfft-2026-20261220-r80",
+      "id": "wfft-2026-20261221-r90",
       "kind": "SCREENING",
-      "time": "17:59",
-      "title": "A GOLDEN CHANCE",
+      "time": "21:41",
+      "title": "Tsukiterasu",
       "venueName": "Sasazuka BBS Theater",
-      "section": null,
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261220-r81",
-      "kind": "SCREENING",
-      "time": "18:17",
-      "title": "FLOATING IN THE SAND",
-      "venueName": "Sasazuka BBS Theater",
-      "section": null,
+      "section": "Vertical drama",
       "grade": null,
       "subtitle": null,
       "qa": false,
@@ -1792,7 +1732,7 @@
      }
     ]
    },
-   "nextScreeningDate": "2026-12-21",
+   "nextScreeningDate": "2026-12-22",
    "sources": [
     {
      "kind": "SCHEDULE",
@@ -1813,7 +1753,7 @@
    ],
    "fetchedAt": "2026-12-20T14:38:13Z",
    "lastVerifiedAt": "2026-12-20T14:38:13Z",
-   "dataAgeMinutes": 0,
+   "dataAgeMinutes": 30,
    "changes7d": 1,
    "dataSource": "official"
   }
