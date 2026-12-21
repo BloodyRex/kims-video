@@ -216,7 +216,8 @@ export default function MusicWallAdminPanel({ token, locale }) {
                     <span className={status === "ok" ? "text-green-700 font-black" : "text-orange-700 font-black"}>{status.toUpperCase()}</span>
                     {" · "}{zh ? "最近尝试" : "last attempt"}: {fmtTime(info?.lastAttemptAt, locale)}
                     {" · "}{zh ? "最近成功" : "last success"}: {fmtTime(info?.lastSuccessAt, locale)}
-                    {" · "}{zh ? "条目" : "items"}: {info?.itemCount ?? 0}
+                    {" · "}{zh ? "本次采集" : "items"}: {info?.itemCount ?? 0}
+                    {" · "}{zh ? "累计作品" : "total works"}: {info?.totalWorks ?? info?.workCount ?? 0}
                   </div>
                   {info?.errors?.length ? <div className="text-[10px] text-red-600 font-bold mt-1 break-words">{info.errors[0].slice(0, 200)}</div> : null}
                 </div>
