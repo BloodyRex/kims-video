@@ -2057,7 +2057,7 @@ async function searchTMDBList(query, token, language) {
   language = language || "zh-CN";
   const clean = String(query || "").replace(/[《》「」『』【】]/g, "").trim();
   if (!clean || clean.length < 2) return [];
-  const cacheKey = "suggest-v2-" + clean + "-" + language;
+  const cacheKey = "suggest-v3-" + clean + "-" + language;
   return withCache(cacheKey, async () => {
     const searchType = async (type) => {
       const nameF = type === "movie" ? "title" : "name";
@@ -2115,8 +2115,16 @@ async function searchTMDBList(query, token, language) {
       }, 86400);
       if (!cr) continue;
       const works = new Map();
+      const isSelfAppearance = (c) => {
+        const ch = String(c?.character || "").trim().toLowerCase();
+        if (!ch) return true;
+        if (/(^|\b)(self|himself|herself|themselves|themself)(\b|$)/.test(ch)) return true;
+        if (/本人|自己/.test(ch)) return true;
+        return Array.isArray(c?.genre_ids) && c.genre_ids.includes(10767); // talk shows
+      };
       for (const c of cr.cast || []) {
-        if (c?.media_type) works.set(`${c.media_type}:${c.id}`, { c, type: c.media_type === "movie" ? "movie" : "tv", asDirector: false });
+        if (!c?.media_type || isSelfAppearance(c)) continue;
+        works.set(`${c.media_type}:${c.id}`, { c, type: c.media_type === "movie" ? "movie" : "tv", asDirector: false });
       }
       for (const c of cr.crew || []) {
         if (c?.department === "Directing" || ["Director", "Creator", "Series Director"].includes(c?.job)) {
@@ -2124,7 +2132,7 @@ async function searchTMDBList(query, token, language) {
         }
       }
       [...works.values()]
-        .sort((a, b) => (b.c.popularity || 0) - (a.c.popularity || 0))
+        .sort((a, b) => (Number(b.asDirector) - Number(a.asDirector)) || ((b.c.popularity || 0) - (a.c.popularity || 0)))
         .forEach((w) => push(w.c, w.type, w.asDirector ? (p.name || "") : ""));
     }
     for (const m of mres) push(m, "movie");
