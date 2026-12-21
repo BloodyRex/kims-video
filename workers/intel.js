@@ -2057,7 +2057,7 @@ async function searchTMDBList(query, token, language) {
   language = language || "zh-CN";
   const clean = String(query || "").replace(/[《》「」『』【】]/g, "").trim();
   if (!clean || clean.length < 2) return [];
-  const cacheKey = "suggest-" + clean + "-" + language;
+  const cacheKey = "suggest-v2-" + clean + "-" + language;
   return withCache(cacheKey, async () => {
     const searchType = async (type) => {
       const nameF = type === "movie" ? "title" : "name";
@@ -2069,7 +2069,17 @@ async function searchTMDBList(query, token, language) {
       const d = await res.json();
       return (d?.results || []).slice(0, 5);
     };
-    const [mres, tres] = await Promise.all([searchType("movie"), searchType("tv")]);
+    const headers = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
+    const searchPerson = async () => {
+      try {
+        const params = new URLSearchParams({ query: clean, include_adult: "false", language });
+        const res = await fetch(`https://api.themoviedb.org/3/search/person?${params}`, { headers });
+        if (!res.ok) return [];
+        const d = await res.json();
+        return Array.isArray(d?.results) ? d.results : [];
+      } catch (e) { return []; }
+    };
+    const [mres, tres, pres] = await Promise.all([searchType("movie"), searchType("tv"), searchPerson()]);
     const items = [];
     const seen = new Set();
     const push = (m, type, directorName = "") => {
@@ -2086,58 +2096,46 @@ async function searchTMDBList(query, token, language) {
       const tLabel = type === "movie" ? (language.startsWith("zh") ? "电影" : "Movie") : (language.startsWith("zh") ? "剧集" : "TV Series");
       items.push({ title, year, tmdbId: m.id || null, originalTitle: m[origF] || "", type: tLabel, director: directorName });
     };
+    // People first (2026-12-22): if the query IS a director / actor / creator
+    // name, their notable works should lead the suggestions (same capability as
+    // the page search boxes). Title-only queries skip this entirely.
+    const normName = (s) => String(s || "").toLowerCase().replace(/[\s·.\-_'’]/g, "");
+    const qn = normName(clean);
+    const matchedPeople = (pres || [])
+      .filter((p) => {
+        const ns = [normName(p.name), normName(p.original_name)].filter(Boolean);
+        return ns.some((n) => n.includes(qn) || qn.includes(n));
+      })
+      .sort((a, b) => (b.popularity || 0) - (a.popularity || 0))
+      .slice(0, 2);
+    for (const p of matchedPeople) {
+      const cr = await withCache(`person-credits-${p.id}-${language}`, async () => {
+        const r = await fetch(`https://api.themoviedb.org/3/person/${p.id}/combined_credits?language=${language}`, { headers });
+        return r.ok ? r.json() : null;
+      }, 86400);
+      if (!cr) continue;
+      const works = new Map();
+      for (const c of cr.cast || []) {
+        if (c?.media_type) works.set(`${c.media_type}:${c.id}`, { c, type: c.media_type === "movie" ? "movie" : "tv", asDirector: false });
+      }
+      for (const c of cr.crew || []) {
+        if (c?.department === "Directing" || ["Director", "Creator", "Series Director"].includes(c?.job)) {
+          if (c?.media_type) works.set(`${c.media_type}:${c.id}`, { c, type: c.media_type === "movie" ? "movie" : "tv", asDirector: true });
+        }
+      }
+      [...works.values()]
+        .sort((a, b) => (b.c.popularity || 0) - (a.c.popularity || 0))
+        .forEach((w) => push(w.c, w.type, w.asDirector ? (p.name || "") : ""));
+    }
     for (const m of mres) push(m, "movie");
     for (const m of tres) push(m, "tv");
-    // People fallback (2026-12-22): title search short on results → also resolve
-    // director / actor / creator names into their notable works for the AI
-    // recommendation input dropdowns (same capability as page search boxes).
-    if (items.length < 5) {
-      try {
-        const pParams = new URLSearchParams({ query: clean, include_adult: "false", language });
-        const pres = await fetch(`https://api.themoviedb.org/3/search/person?${pParams}`, { headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" } });
-        if (pres.ok) {
-          const pd = await pres.json();
-          const normName = (s) => String(s || "").toLowerCase().replace(/[\s·.\-_'’]/g, "");
-          const qn = normName(clean);
-          const rawPeople = pd?.results || [];
-          const matchedPeople = rawPeople.filter((p) => {
-            const ns = [normName(p.name), normName(p.original_name)].filter(Boolean);
-            return ns.some((n) => n.includes(qn) || qn.includes(n));
-          });
-          const pickedPeople = (matchedPeople.length ? matchedPeople : rawPeople).slice(0, 2);
-          for (const p of pickedPeople) {
-            const cr = await withCache(`person-credits-${p.id}-${language}`, async () => {
-              const r = await fetch(`https://api.themoviedb.org/3/person/${p.id}/combined_credits?language=${language}`, { headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" } });
-              return r.ok ? r.json() : null;
-            }, 86400);
-            if (!cr) continue;
-            const works = new Map();
-            for (const c of cr.cast || []) {
-              const t = c?.media_type === "movie" ? "movie" : "tv";
-              if (c?.id != null && c.media_type) works.set(`${t}:${c.id}`, { c, type: t, asDirector: false });
-            }
-            for (const c of cr.crew || []) {
-              if (c?.department === "Directing" || ["Director", "Creator", "Series Director"].includes(c?.job)) {
-                const t = c?.media_type === "movie" ? "movie" : "tv";
-                if (c?.id != null && c.media_type) works.set(`${t}:${c.id}`, { c, type: t, asDirector: true });
-              }
-            }
-            const sorted = [...works.values()].sort((a, b) => (b.c.popularity || 0) - (a.c.popularity || 0));
-            for (const w of sorted) {
-              if (items.length >= 5) break;
-              push(w.c, w.type, w.asDirector ? (p.name || "") : "");
-            }
-          }
-        }
-      } catch (e) { /* people fallback is best-effort */ }
-    }
     const top = items.slice(0, 5);
     await Promise.all(top.map(async (it) => {
       if (!it.tmdbId) return;
       const type = it.type === "电影" || it.type === "Movie" ? "movie" : "tv";
       try {
         const cr = await withCache(`${it.tmdbId}-${type}-credits-${language}`, async () => {
-          const c = await fetch(`https://api.themoviedb.org/3/${type}/${it.tmdbId}/credits?language=${language}`, { headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" } });
+          const c = await fetch(`https://api.themoviedb.org/3/${type}/${it.tmdbId}/credits?language=${language}`, { headers });
           return c.ok ? c.json() : { crew: [] };
         });
         if (cr?.crew) {
@@ -2146,7 +2144,6 @@ async function searchTMDBList(query, token, language) {
         }
       } catch (e) {}
     }));
-    if (!top.length) return []; // withCache treats [] as failure; return [] via outer? keep existing behavior
     return top;
   }, 21600);
 }
