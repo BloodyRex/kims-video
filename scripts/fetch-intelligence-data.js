@@ -370,7 +370,7 @@ async function main() {
             const prev = Array.isArray(oldData?.ongoing) ? oldData.ongoing.length : 0;
             const fresh = Array.isArray(d?.ongoing) ? d.ongoing.length : 0;
             if (prev > 0 && fresh === 0) return `ongoing came back EMPTY (yesterday ${prev})`;
-            if (prev >= 12 && fresh < prev * 0.5) return `ongoing shrank ${prev} → ${fresh} (>50%)`;
+            if (prev >= 4 && fresh < prev * 0.5) return `ongoing shrank ${prev} → ${fresh} (>50%)`;
           }
           return null;
         };
@@ -427,10 +427,11 @@ async function main() {
       // 50-subrequest budget and truncate ongoing (shipped 15 → 5 on 09-02, with
       // holes in S/E). Unlike a hard 0, this is a partial ablation that slipped
       // through the empty-guard above and got cemented into git/CDN all day.
-      // When ongoing shrinks by >50% vs yesterday (yesterday healthy >= 12),
+      // When ongoing shrinks by >50% vs yesterday (yesterday healthy >= 4 — lowered
+      // 2026-12-22 because the old-work gate can legitimately keep fewer shows),
       // keep yesterday's fuller set — better a slightly-stale full list than a
       // half-empty one.
-      if (task.file === "tv.json" && Array.isArray(oldData?.ongoing) && oldData.ongoing.length >= 12) {
+      if (task.file === "tv.json" && Array.isArray(oldData?.ongoing) && oldData.ongoing.length >= 4) {
         const fresh = Array.isArray(data.ongoing) ? data.ongoing.length : 0;
         if (fresh < oldData.ongoing.length * 0.5) {
           console.warn(`⚠ GUARD ${task.file}: ongoing shrank ${oldData.ongoing.length} → ${fresh} (>50%, suspect cold-cache budget truncation) — keeping yesterday's ${oldData.ongoing.length} items`);
