@@ -242,7 +242,7 @@ const ResultsPage = ({
               <path d="M12 20h9" />
               <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
             </svg>
-            {locale === "en" ? "PUBLISH" : "发布到发现页"}
+            {locale === "en" ? "SHARE TO WALL" : "发布到社区墙"}
           </button>
         </div>
       </div>
@@ -255,21 +255,21 @@ const ResultsPage = ({
               <div className="text-center py-4">
                 <div className="text-4xl mb-3">🎉</div>
                 <h3 className="text-xl font-black pixel-font mb-2">{locale === "en" ? "Published!" : "发布成功！"}</h3>
-                <p className="text-sm text-gray-600 mb-4">{locale === "en" ? "Your picks are now on the Discover page." : "你的推荐已展示在发现页面。"}</p>
+                <p className="text-sm text-gray-600 mb-4">{locale === "en" ? "Your picks are now on the Community Wall." : "你的推荐已展示在社区墙。"}</p>
                 <a
-                  href="/discover"
+                  href="/wall?type=community"
                   className="inline-block bg-[#ffff00] border-4 border-black px-6 py-2 font-black text-sm pixel-font uppercase shadow-[4px_4px_0_0_#000] hover:translate-y-0.5 transition-all"
                 >
-                  {locale === "en" ? "VIEW DISCOVER →" : "查看发现页 →"}
+                  {locale === "en" ? "VIEW COMMUNITY WALL →" : "查看社区墙 →"}
                 </a>
               </div>
             ) : (
               <>
-                <h3 className="text-lg font-black pixel-font uppercase mb-4">{locale === "en" ? "Share to Discover" : "分享到发现页面"}</h3>
+                <h3 className="text-lg font-black pixel-font uppercase mb-4">{locale === "en" ? "Share to Community Wall" : "分享到社区墙"}</h3>
                 <p className="text-sm text-gray-600 mb-4">
                   {locale === "en"
-                    ? "Show your recommendations on the public Discover page so others can find great movies too."
-                    : "将你的推荐结果展示在公开的发现页面，让更多影迷看到。"}
+                    ? "Show your recommendations on the public Community Wall so others can find great movies too."
+                    : "将你的推荐结果展示在公开的社区墙，让更多影迷看到。"}
                 </p>
                 <label className="block text-sm font-bold mb-2">
                   {locale === "en" ? "Your name (optional)" : "推荐人名称（选填）"}

@@ -7,7 +7,7 @@ import ResultsPage from "./components/ResultsPage";
 import MovieDetail from "./components/MovieDetail";
 import SaveContent from "./components/SaveContent";
 import SplashPage from "./components/SplashPage";
-import DiscoverPage from "./components/DiscoverPage";
+import MusicWallPage from "./components/MusicWallPage";
 import IntelligencePage from "./components/IntelligencePage";
 import WallPage from "./components/WallPage";
 import EntryPage from "./components/EntryPage";
@@ -17,22 +17,13 @@ import MyDataPage from "./components/MyDataPage";
 import FestivalCalendarPage from "./components/FestivalCalendarPage";
 import InstallAppButton from "./components/InstallAppButton";
 
-// Force import DiscoverComponents to prevent tree-shaking
-import {
-  DailyPickCard,
-  PairCard,
-  PairDetailOverlay,
-  DailyPickDetailOverlay,
-  UserResultCard,
-  PosterModal,
-} from "./components/DiscoverComponents";
 import domtoimage from "dom-to-image-more";
 import { fetchMovieByTmdbId } from "./services/api";
 import { loadResultsFromCache } from "./utils/cache";
 import { updateUrl } from "./utils/url";
 import { updateSeo, updateStructuredData, resetSeo, injectStructuredData } from "./services/seo";
 import { useMovieEngine } from "./logic/useMovieEngine";
-import { BrowserRouter, Routes, Route, Link, useLocation, useNavigationType } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, Navigate, useLocation, useNavigationType } from "react-router-dom";
 import { LocaleProvider, useLocale } from "./i18n";
 import ShareButton from "./components/ShareButton";
 import SiteFooter from "./components/SiteFooter";
@@ -139,9 +130,13 @@ function ScrollManager() {
         <Routes>
                           <Route path="/search" element={<NewHomePage />} />
                           <Route path="/" element={<NewHomePage />} />
-                          <Route path="/discover" element={<DiscoverPage />} />
-                          <Route path="/discover/" element={<DiscoverPage />} />
-                          <Route path="/discover/*" element={<DiscoverPage />} />
+                          {/* Former community Discover page → Music Wall test page (reserved) */}
+                          <Route path="/music-wall" element={<MusicWallPage />} />
+                          <Route path="/music-wall/" element={<MusicWallPage />} />
+                          <Route path="/music-wall/*" element={<MusicWallPage />} />
+                          <Route path="/discover" element={<Navigate to="/music-wall" replace />} />
+                          <Route path="/discover/" element={<Navigate to="/music-wall" replace />} />
+                          <Route path="/discover/*" element={<Navigate to="/music-wall" replace />} />
                           <Route path="/admin" element={<AdminPage />} />
                           <Route path="/intelligence" element={<IntelligencePage />} />
                           <Route path="/intelligence/movies" element={<IntelligencePage />} />
@@ -464,12 +459,12 @@ function AppContent() {
             {/* Entry buttons */}
             <div className="mt-6 mb-4 flex flex-col sm:flex-row gap-3">
               <Link
-                to="/discover"
+                to="/music-wall"
                 className="flex-1 block border-4 border-black px-4 py-3 shadow-[6px_6px_0_0_rgba(0,0,0,1)] hover:translate-y-0.5 hover:shadow-[3px_3px_0_0_rgba(0,0,0,1)] active:translate-y-1 active:shadow-none transition-all text-center group relative overflow-hidden bg-gradient-to-r from-[#ff00ff] via-[#ffff00] to-[#00ffff] flow-gradient"
               >
                 <span className={`font-black pixel-font uppercase tracking-wider flex items-center justify-center gap-2 text-black relative z-10 ${locale === "en" ? "text-xs" : "text-sm"}`}>
-                  <span className="text-base">🎬</span>
-                  {locale === "zh" ? "社区发现" : "CURATED PICKS"}
+                  <span className="text-base">🎵</span>
+                  {locale === "zh" ? "音乐墙" : "MUSIC WALL"}
                 </span>
               </Link>
               <Link

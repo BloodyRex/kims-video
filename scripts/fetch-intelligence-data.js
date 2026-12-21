@@ -612,11 +612,11 @@ async function main() {
     const tvIn30 = comingData.next30Days.filter(i => i.mediaType === "tv").length;
     console.log(`OK coming.json — local merge: ${comingData.next7Days.length} in 7d / ${comingData.next30Days.length} in 30d（剧集 ${tvIn30}）(${comingChanged ? "NEW DATA" : "unchanged"})`);
 
-    // ── discover-daily.json: mirror of overview.editorsPicks for the Discover page ──
-    // The Discover top row shows the same fixed-6 daily picks as Intelligence 总览.
+    // ── discover-daily.json: daily editor's picks (fixed 6) for the Community Wall ──
+    // The 社区墙 tab on WallPage shows the same fixed-6 daily picks as Intelligence 总览.
     // Read from the JUST-WRITTEN overview.json (the fetch-loop's `data` variable is
     // out of scope here — that bug silently skipped this file on 2026-08-23).
-    // DiscoverPage falls back to /api/overview.json client-side if missing.
+    // Community Wall / Intelligence read discover-daily.json; falls back to overview client-side if missing.
     const ovDaily = JSON.parse(readFileSync(join(API_DIR, "overview.json"), "utf8"));
     if (ovDaily?.editorsPicks?.length) {
       writeFileSync(

@@ -20,7 +20,6 @@ function buildEntries() {
 
   const entries = [
     { loc: `${SITE}/`, changefreq: "daily", priority: "1.0", lastmod: today },
-    { loc: `${SITE}/discover/`, changefreq: "daily", priority: "0.9", lastmod: today },
     { loc: `${SITE}/intelligence`, changefreq: "daily", priority: "0.9", lastmod: today },
     { loc: `${SITE}/wall/`, changefreq: "daily", priority: "0.8", lastmod: today },
     // Festival Calendar — 入口页（其 canonical 为 /festivals，week/month/all/changes 均归一到它，故不重复收录）

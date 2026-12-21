@@ -28,19 +28,19 @@ const CARDS = [
     to: null, // handled by onEnterAI
   },
   {
-    id: "discover",
-    targetStep: "discover",
-    title: "Discover",
-    subtitleZh: "社区发现",
-    descZh: "编辑与社区精选的电影合辑、专题盘点。",
-    descEn: "Hand-picked collections and editor's choices.",
-    bgImg: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=80",
-    h: "/entry/discover-h.png",
-    v: "/entry/discover-v.png",
-    badgeBg: "bg-[#00ffff]",
+    id: "movie-wall",
+    targetStep: "wall",
+    title: "Movie Wall",
+    subtitleZh: "影视墙",
+    descZh: "电影墙、剧集墙与社区墙——每日收录新片、热剧与社区 AI 推荐。",
+    descEn: "Movie, TV & community walls — new films, trending shows and community AI picks.",
+    bgImg: "https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=1200&q=80",
+    h: "/entry/wall-h.png",
+    v: "/entry/wall-v.png",
+    badgeBg: "bg-[#00dd00]",
     shadowColor: "#ffff00",
     accent: "text-[#ffffff]",
-    to: "/discover",
+    to: "/wall",
   },
   {
     id: "intelligence",
@@ -58,19 +58,20 @@ const CARDS = [
     to: "/intelligence",
   },
   {
-    id: "movie-wall",
-    targetStep: "wall",
-    title: "Movie Wall",
-    subtitleZh: "影视墙",
-    descZh: "浏览你的电影收藏墙，按日期排布的影史长卷。",
-    descEn: "Your film collection, arranged by release date.",
-    bgImg: "https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=1200&q=80",
-    h: "/entry/wall-h.png",
-    v: "/entry/wall-v.png",
-    badgeBg: "bg-[#00dd00]",
+    id: "music-wall",
+    targetStep: "music-wall",
+    title: "Music Wall",
+    subtitleZh: "音乐墙",
+    descZh: "音乐墙测试页面，内容与交互即将上线。",
+    descEn: "A new Music Wall test page — coming soon.",
+    bgImg: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=80",
+    h: "/entry/discover-h.png",
+    v: "/entry/discover-v.png",
+    badgeBg: "bg-[#00ffff]",
     shadowColor: "#ffff00",
     accent: "text-[#ffffff]",
-    to: "/wall",
+    to: null, // coming soon — page construction is the next work item
+    soon: true,
   },
 ];
 
@@ -132,12 +133,17 @@ const NewSplash = ({ onEnterAI }) => {
         <div className="absolute inset-0 border-2 border-transparent group-hover:border-[#ffff00] transition-colors pointer-events-none z-10"></div>
 
         <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-start z-20">
-          <div className="flex justify-start items-start">
+          <div className="flex justify-between items-start gap-2">
             {/* Rex 2026-08-25: "ARCHIVE ENTRY" badge removed; the SEC.NN frame
                 moved here (top-left) as its replacement */}
             <span className="text-white font-mono text-xs bg-black/80 px-2 py-1 border border-white/40">
               SEC.0{index + 1}
             </span>
+            {card.soon && (
+              <span className="text-black font-black text-[9px] sm:text-[10px] bg-[#ffff00] px-2 py-1 border border-black">
+                {zh ? "即将上线 · COMING SOON" : "COMING SOON"}
+              </span>
+            )}
           </div>
 
           <div className="min-w-0 mt-[28px]">
@@ -160,6 +166,13 @@ const NewSplash = ({ onEnterAI }) => {
         <Link key={card.id} to={card.to} className="block">
           {inner}
         </Link>
+      );
+    }
+    if (card.soon) {
+      return (
+        <div key={card.id} className="block cursor-default">
+          {inner}
+        </div>
       );
     }
     return (

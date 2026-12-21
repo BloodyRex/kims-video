@@ -140,7 +140,7 @@ const NewHomePage = () => {
     return () => clearTimeout(timer);
   }, [secondaryMovie.title, showSecondaryDropdown]);
 
-  // URL param routing (deep links from /discover or shared results)
+  // URL param routing (deep links from old /discover/community wall or shared results)
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const sourceRaw = params.get("from");
@@ -313,12 +313,12 @@ const NewHomePage = () => {
             {/* Entry buttons — 3 sub-page shortcuts (还原旧版底部按钮) */}
             <div className="mt-6 mb-4 flex flex-col sm:flex-row gap-3">
               <Link
-                to="/discover"
+                to="/music-wall"
                 className="flex-1 block border-4 border-black px-4 py-3 shadow-[6px_6px_0_0_rgba(0,0,0,1)] hover:translate-y-0.5 hover:shadow-[3px_3px_0_0_rgba(0,0,0,1)] active:translate-y-1 active:shadow-none transition-all text-center group relative overflow-hidden bg-gradient-to-r from-[#ff00ff] via-[#ffff00] to-[#00ffff] flow-gradient"
               >
                 <span className={`font-black pixel-font uppercase tracking-wider flex items-center justify-center gap-2 text-black relative z-10 ${locale === "en" ? "text-xs" : "text-sm"} break-words min-w-0`}>
-                  <span className="text-base">🎬</span>
-                  {locale === "zh" ? "社区发现" : "CURATED PICKS"}
+                  <span className="text-base">🎵</span>
+                  {locale === "zh" ? "音乐墙" : "MUSIC WALL"}
                 </span>
               </Link>
               <Link

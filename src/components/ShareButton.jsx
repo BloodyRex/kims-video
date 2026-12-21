@@ -139,14 +139,14 @@ function getPageTitle(locale, pathname) {
   if (pathname.startsWith("/intelligence")) {
     return locale === "zh" ? "Kim's Video 每日影音情报" : "Kim's Video Daily Intelligence";
   }
-  if (pathname.startsWith("/discover")) {
-    return locale === "zh" ? "Kim's Video 社区发现" : "Kim's Video Community Discover";
+  if (pathname.startsWith("/music-wall")) {
+    return locale === "zh" ? "Kim's Video 音乐墙" : "Kim's Video Music Wall";
   }
   if (pathname.startsWith("/wall")) {
-    const isTv = new URLSearchParams(window.location.search).get("type") === "tv";
-    return locale === "zh"
-      ? (isTv ? "Kim's Video 剧集墙" : "Kim's Video 影视墙")
-      : (isTv ? "Kim's Video TV Wall" : "Kim's Video Movie Wall");
+    const type = new URLSearchParams(window.location.search).get("type");
+    if (type === "tv") return locale === "zh" ? "Kim's Video 剧集墙" : "Kim's Video TV Wall";
+    if (type === "community") return locale === "zh" ? "Kim's Video 社区墙" : "Kim's Video Community Wall";
+    return locale === "zh" ? "Kim's Video 影视墙" : "Kim's Video Movie Wall";
   }
   if (pathname.startsWith("/festivals")) {
     return locale === "zh" ? "Kim's Video 电影节日历" : "Kim's Video Festival Calendar";

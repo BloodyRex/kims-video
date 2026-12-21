@@ -5,6 +5,11 @@ import { useLocale } from "../i18n";
 import { GENRE_ZH, RatingBadge, FavoriteButton, makeEntry } from "./Cards";
 import { setCanonical } from "../services/seo";
 import { usePeopleSearch } from "../hooks/usePeopleSearch";
+import { useCommunityWallData } from "../hooks/useCommunityWallData";
+import { DailyPickCard } from "./DiscoverComponents/DailyPickCard";
+import { UserResultCard } from "./DiscoverComponents/UserResultCard";
+import { PosterModal } from "./DiscoverComponents/PosterModal";
+import { DailyPickDetailOverlay } from "./DiscoverComponents/DailyPickDetailOverlay";
 import WallDetailView from "./WallDetailView";
 import DetailOverlay from "./DetailOverlay";
 import SiteFooter from "./SiteFooter";
@@ -198,12 +203,12 @@ function TvWallCard({ show, locale, todayStr, todayTs, onOpen }) {
 // ── Main WallPage ──
 const WallPage = () => {
   const { t, locale, toggleLocale } = useLocale();
-  // Dual mode (2026-08-24): /wall = 🎬 movie wall (default), /wall?type=tv = 📺 TV wall.
-  // 2026-12-08: wallType derives from the URL (source of truth). The previous
-  // one-shot useState let the switcher change React state without touching the
-  // URL, so refresh/back/forward/shared links flipped to the other wall.
+  // Triple mode (2026-12-22): /wall = 🎬 movie wall (default), /wall?type=tv = 📺 TV wall,
+  // /wall?type=community = 👥 community wall (merged from the retired Discover page).
+  // URL is the source of truth so refresh/back/forward/shared links keep the tab.
   const [searchParams, setSearchParams] = useSearchParams();
-  const wallType = searchParams.get("type") === "tv" ? "tv" : "movie";
+  const typeParam = searchParams.get("type");
+  const wallType = typeParam === "tv" ? "tv" : typeParam === "community" ? "community" : "movie";
   const [tvData, setTvData] = useState(null);
   const [tvUpcoming, setTvUpcoming] = useState([]); // 即将上映 TV from intelligence tv.json
   const [data, setData] = useState(null);
@@ -214,6 +219,9 @@ const WallPage = () => {
   const [genreFilter, setGenreFilter] = useState("all"); // all | <genre> | other
   const [searchQuery, setSearchQuery] = useState(""); // title / director / cast search
   const people = usePeopleSearch(searchQuery);
+  const { dailyPicks, userResults, loadingResults, userPosterMap, handleLike } = useCommunityWallData();
+  const [detailPick, setDetailPick] = useState(null);
+  const [modalThumbnail, setModalThumbnail] = useState(null);
   const [page, setPage] = useState(1);
   const [detailItem, setDetailItem] = useState(null); // open WallDetailView when set
 
@@ -226,12 +234,14 @@ const WallPage = () => {
     setSearchQuery("");
     setPage(1);
     setDetailItem(null);
-    setSearchParams(next === "tv" ? { type: "tv" } : {}, { replace: true });
+    setDetailPick(null);
+    setModalThumbnail(null);
+    setSearchParams(next === "tv" ? { type: "tv" } : next === "community" ? { type: "community" } : {}, { replace: true });
   };
 
   // Reset per-wall UI state whenever the wall changes (switch button, browser
-  // back/forward, or a shared ?type=tv link). Keeps TV-only filters/search from
-  // leaking into the movie wall and clears any open detail overlay.
+  // back/forward, or a shared ?type=... link). Keeps per-tab filters/search from
+  // leaking into another wall and clears any open detail overlay.
   useEffect(() => {
     setStatusFilter("all");
     setGenreFilter("all");
@@ -239,6 +249,8 @@ const WallPage = () => {
     setSearchQuery("");
     setPage(1);
     setDetailItem(null);
+    setDetailPick(null);
+    setModalThumbnail(null);
   }, [wallType]);
 
   const { todayStr, todayTs } = useMemo(todayInfo, []);
@@ -276,10 +288,16 @@ const WallPage = () => {
     return () => { cancelled = true; };
   }, [wallType]);
 
+  // Community wall dataset — arrives via useCommunityWallData; nothing extra to fetch here.
   useEffect(() => {
+    if (wallType === "community") {
+      document.title = locale === "zh" ? "社区墙 | Community Wall | Kim's Video" : "Community Wall | Kim's Video";
+      setCanonical("https://bloodyrex.xyz/wall/?type=community");
+      return;
+    }
     document.title = locale === "zh"
       ? (wallType === "tv" ? "剧集墙 | TV Wall | Kim's Video" : "影视墙 | Movie Wall | Kim's Video")
-      : "Movie Wall | Kim's Video";
+      : (wallType === "tv" ? "TV Wall | Kim's Video" : "Movie Wall | Kim's Video");
     setCanonical(wallType === "tv" ? "https://bloodyrex.xyz/wall/?type=tv" : "https://bloodyrex.xyz/wall/");
   }, [locale, wallType]);
 
@@ -376,12 +394,44 @@ const WallPage = () => {
     });
   }, [data, statusFilter, genreFilter, sourceFilter, searchQuery, todayStr, people.hasMatch]);
 
+  // Community wall results: user-submitted AI recommendation picks (merged from
+  // the retired Discover page). Search supports title / director / actor via
+  // text haystack + people-search TMDB matches; genre matches the 9 common genres.
+  const communityFiltered = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase().replace(/[\u200B-\u200D\uFEFF]/g, "");
+    const fz = normGenre(genreFilter);
+    return userResults.filter((r) => {
+      if (genreFilter !== "all") {
+        const rg = normGenre(r.genre || "剧情");
+        if (genreFilter === "other") {
+          if (COMMON_ZH.includes(rg)) return false;
+        } else if (rg !== fz) {
+          return false;
+        }
+      }
+      if (q) {
+        const recs = r.recommendations || [];
+        const hay = [
+          r.contributorName || "",
+          ...(r.sourceMovies || []).flatMap((m) => [m.title || "", m.titleEn || ""]),
+          ...recs.flatMap((rec) => [rec.title || "", rec.titleEn || ""]),
+        ].join(" ").toLowerCase();
+        const personHit = recs.some((rec) =>
+          rec?.tmdbId != null && people.matchesAnyType(rec.tmdbId, [rec.title, rec.titleEn])
+        );
+        if (!hay.includes(q) && !personHit) return false;
+      }
+      return true;
+    });
+  }, [userResults, genreFilter, searchQuery, people.matchesAnyType]);
+
   // Reset to page 1 whenever filters change
   useEffect(() => { setPage(1); }, [statusFilter, genreFilter, sourceFilter, searchQuery, wallType]);
 
-  const totalPages = Math.max(1, Math.ceil((wallType === "tv" ? tvFiltered : filtered).length / PAGE_SIZE));
+  const activeList = wallType === "tv" ? tvFiltered : wallType === "community" ? communityFiltered : filtered;
+  const totalPages = Math.max(1, Math.ceil(activeList.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
-  const pageItems = (wallType === "tv" ? tvFiltered : filtered).slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const pageItems = activeList.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
   const zh = locale === "zh";
 
   // 2026-08-24: shrunk to match Discover page chips (text-[10px] sm:text-xs,
@@ -459,33 +509,123 @@ const WallPage = () => {
 
       {/* Title + wall type switcher */}
       <section className="max-w-4xl mx-auto px-2 max-sm:px-3 sm:px-4 pt-3 pb-4 text-center relative">
-        {/* Rex 2026-08-25: back to centered; zh keeps no space after emoji,
-            EN keeps a single space ("🎬 MOVIE WALL") */}
+        {/* Icons followed by a single ASCII space for every Chinese label (Rex
+            2026-12-22: unify 电影墙 / 剧集墙 / 社区墙 and the page title). */}
         <h2 className="text-xl sm:text-2xl font-black text-white drop-shadow-[3px_3px_0_#ff00ff] pixel-font">
-          {wallType === "tv" ? (zh ? "📺剧集墙" : "📺 TV WALL") : (zh ? "🎬影视墙" : "🎬 MOVIE WALL")}
+          {wallType === "tv"
+            ? (zh ? "📺 剧集墙" : "📺 TV WALL")
+            : wallType === "community"
+              ? (zh ? "👥 社区墙" : "👥 COMMUNITY WALL")
+              : (zh ? "🎬 影视墙" : "🎬 MOVIE WALL")}
         </h2>
         <p className="text-gray-300 text-sm max-w-xl mx-auto leading-relaxed mt-3">
           {wallType === "tv"
             ? (zh ? "按季追踪的剧集长卷——每季一张卡，按最新播出时间排布。" : "A per-season TV chronicle, arranged by latest air date.")
-            : t('wall.desc')}
+            : wallType === "community"
+              ? t('wall.community.desc')
+              : t('wall.desc')}
         </p>
-        {/* Wall switcher — 🎬 movies | 📺 TV; ?type=tv keeps the mode shareable.
-            Rex 2026-08-25: padding matched to Discover/Wall filter chips (px-2.5 py-1) */}
+        {/* Wall switcher — 🎬 电影墙 | 📺 剧集墙 | 👥 社区墙; ?type=... keeps mode shareable. */}
         <div className="inline-flex mt-4 border-2 border-black shadow-[3px_3px_0_0_#000] bg-white">
           <button
             onClick={() => switchWall("movie")}
             className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase transition-colors ${wallType === "movie" ? "bg-[#ff00ff] text-white" : "bg-white text-black hover:bg-gray-100"}`}>
-            🎬 {zh ? "电影墙" : "MOVIES"}
+            {zh ? "🎬 电影墙" : "🎬 MOVIES"}
           </button>
           <button
             onClick={() => switchWall("tv")}
             className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-l-2 border-black transition-colors ${wallType === "tv" ? "bg-[#00ffff] text-black" : "bg-white text-black hover:bg-gray-100"}`}>
-            📺 {zh ? "剧集墙" : "TV"}
+            {zh ? "📺 剧集墙" : "📺 TV"}
+          </button>
+          <button
+            onClick={() => switchWall("community")}
+            className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-l-2 border-black transition-colors ${wallType === "community" ? "bg-[#ffff00] text-black" : "bg-white text-black hover:bg-gray-100"}`}>
+            {zh ? "👥 社区墙" : "👥 COMMUNITY"}
           </button>
         </div>
       </section>
 
-      {loadError ? (
+      {/* Pinned row: today's 6 editor picks — fixed under the title/switcher,
+          shown once across every wall category (Rex 2026-12-22). */}
+      {dailyPicks.length > 0 && (
+        <section className="max-w-4xl mx-auto px-2 max-sm:px-3 sm:px-4 mb-5">
+          <div className="mb-2">
+            <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ffff00] border-2 border-[#ffff00] shadow-[4px_4px_0_0_#ff00ff] max-sm:text-[11px]">
+              {zh ? "★ 今日编辑精选" : "★ Today's Editor's Picks"}
+            </h3>
+          </div>
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 max-sm:gap-2">
+            {dailyPicks.map((p, i) => (
+              <DailyPickCard key={`${p.tmdbId}-${i}`} pick={p} locale={locale} onOpen={setDetailPick} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {wallType === "community" ? (
+        <>
+          {/* Community filter bar — search (title / director / actor) + genre chips.
+              The old 来自社区 toggle is gone: this wall is by definition community picks. */}
+          <div className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-4">
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <div className="relative">
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onCompositionEnd={(e) => setSearchQuery(e.target.value)}
+                  placeholder={zh ? "搜片名/导演/演员…" : "TITLE · DIRECTOR · CAST…"}
+                  className="w-40 sm:w-56 px-2.5 py-1 text-xs font-bold bg-white text-black border-2 border-black shadow-[2px_2px_0_0_#000] focus:border-[#ffff00] outline-none pixel-font placeholder:text-gray-400"
+                />
+                {searchQuery && (
+                  <button
+                    onClick={() => setSearchQuery("")}
+                    aria-label={zh ? "清除搜索" : "Clear search"}
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 text-[11px] font-black text-gray-500 hover:text-black leading-none"
+                  >×</button>
+                )}
+              </div>
+              <span className="ml-auto text-[10px] sm:text-xs text-gray-400 font-bold pixel-font">
+                {zh ? `共 ${communityFiltered.length} 份发现` : `${communityFiltered.length} FINDS`}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {genreBtn("all", zh ? "全部类型" : "ALL GENRES")}
+              {COMMON_GENRES.map((g) => genreBtn(g, genreLabel(g, locale)))}
+              {genreBtn("other", zh ? "其他" : "OTHER")}
+            </div>
+          </div>
+
+          {/* Community results grid */}
+          <div className="max-w-4xl mx-auto px-4 max-sm:px-3">
+            {loadingResults ? (
+              <p className="text-center text-gray-500 text-xs py-8">{zh ? "加载社区推荐..." : "Loading community..."}</p>
+            ) : communityFiltered.length === 0 ? (
+              <div className="text-center py-12">
+                <p className="text-4xl mb-3">👥</p>
+                <p className="text-gray-400 text-sm font-bold mb-2">{zh ? "暂无社区推荐" : "No community picks yet"}</p>
+                <p className="text-gray-500 text-xs mb-4">{zh ? "成为第一个分享 AI 推荐结果到社区墙的人！" : "Be the first to share your AI picks to the Community Wall!"}</p>
+                <Link to="/" className="inline-block px-6 py-2 text-xs font-black bg-[#ffff00] border-4 border-black pixel-font uppercase shadow-[4px_4px_0_0_#000] hover:translate-y-1 transition-all">
+                  {zh ? "获取你的推荐" : "GET YOUR PICKS"}
+                </Link>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-sm:gap-2">
+                {pageItems.map((r) => (
+                  <UserResultCard
+                    key={r.id}
+                    result={r}
+                    posterMap={userPosterMap}
+                    locale={locale}
+                    onLike={handleLike}
+                    onOpenPoster={(url) => setModalThumbnail(url)}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        </>
+      ) : loadError ? (
         <div className="max-w-4xl mx-auto px-4 py-16 text-center">
           <p className="text-4xl mb-3">🎬</p>
           <p className="text-gray-400 text-sm font-bold mb-2">{t('wall.error')}</p>
@@ -691,6 +831,15 @@ const WallPage = () => {
           )}
 
 
+      {/* Community wall CTA — same AI recommendation entry as the retired Discover page */}
+      {wallType === "community" && (
+        <div className="max-w-4xl mx-auto px-4 max-sm:px-3 pt-8 pb-4 text-center">
+          <Link to="/search" className="inline-block px-8 py-3 text-sm font-black pixel-font uppercase text-white bg-black border-4 border-[#ffff00] shadow-[6px_6px_0_0_#ff00ff] hover:translate-y-1 hover:shadow-[3px_3px_0_0_#ff00ff] transition-all">
+            {zh ? "← 获取属于你的 AI 推荐" : "← GET YOUR OWN AI PICKS"}
+          </Link>
+        </div>
+      )}
+
       <SubscribeSection locale={locale} />
 
       {/* Lang floating button — same as Discover/Intelligence */}
@@ -714,6 +863,8 @@ const WallPage = () => {
           <WallDetailView item={detailItem} locale={locale} onClose={() => setDetailItem(null)} />
         </DetailOverlay>
       )}
+      {detailPick && <DailyPickDetailOverlay pick={detailPick} locale={locale} onClose={() => setDetailPick(null)} />}
+      {modalThumbnail && <PosterModal thumbnail={modalThumbnail} onClose={() => setModalThumbnail(null)} />}
     </div>
   );
 };

@@ -116,6 +116,7 @@ const messages = {
 
     // ---- WallPage ----
     "wall.desc": "每日收录全球新片，按上线日期排布，累积成一面持续生长的电影墙。",
+    "wall.community.desc": "来自社区的 AI 推荐发现——影迷分享的推荐结果与今日编辑精选，都在这里。",
     "wall.loading": "正在加载影视墙...",
     "wall.error": "影视墙加载失败，请重试。",
     "wall.empty": "暂无符合条件的影片",
@@ -124,7 +125,7 @@ const messages = {
 
     // ---- Footer ----
     "footer.home": "AI 推荐",
-    "footer.discover": "社区发现",
+    "footer.music": "音乐墙",
     "footer.intel": "全球影音",
     "footer.wall": "影视墙",
     "footer.festivals": "电影节日历",
@@ -212,7 +213,7 @@ const messages = {
     "panel.subtitle": "我的数据",
     "panel.desc": "收藏、推荐历史都存在这台设备上，不需要账号；可随时迁移到另一台设备，或一键清除。",
     "panel.favs.title": "我收藏的卡片",
-    "panel.favs.empty": "还没有收藏。在影视墙、发现页或推荐结果里点星星即可收藏。",
+    "panel.favs.empty": "还没有收藏。在影视墙、社区墙或推荐结果里点星星即可收藏。",
     "panel.favs.remove": "取消收藏",
     "panel.favs.count": "{n} 张",
     "panel.favs.short": "收藏",
@@ -365,6 +366,7 @@ const messages = {
 
     // ---- WallPage ----
     "wall.desc": "New films collected daily, arranged by release date — a wall that keeps growing.",
+    "wall.community.desc": "AI picks shared by the community, plus today's editor's picks.",
     "wall.loading": "Loading the movie wall...",
     "wall.error": "Failed to load the wall. Please retry.",
     "wall.empty": "No films match your filters",
@@ -372,10 +374,10 @@ const messages = {
     "wall.next": "NEXT →",
 
     // ---- Footer ----
-    // EN labels mirror the four home-grid card TITLES (AI Search / Discover /
-    // Intelligence / Movie Wall) — only Intelligence abbreviates to Intel.
+    // EN labels mirror the four home-grid card TITLES (AI Search / Movie Wall /
+    // Intelligence / Music Wall) — only Intelligence abbreviates to Intel.
     "footer.home": "AI Search",
-    "footer.discover": "Discover",
+    "footer.music": "Music Wall",
     "footer.intel": "Intel",
     "footer.wall": "Movie Wall",
     "footer.festivals": "Festivals",
@@ -462,7 +464,7 @@ const messages = {
     "panel.subtitle": "My Data",
     "panel.desc": "Favorites and recommendation history live on this device — no account needed. Migrate to another device or wipe it in one click.",
     "panel.favs.title": "My Favorite Cards",
-    "panel.favs.empty": "No favorites yet. Tap the star on the wall, discover page or AI results to save one.",
+    "panel.favs.empty": "No favorites yet. Tap the star on the wall, Community Wall or AI results to save one.",
     "panel.favs.remove": "Remove favorite",
     "panel.favs.count": "{n} saved",
     "panel.favs.short": "Favorites",

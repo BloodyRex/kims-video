@@ -155,7 +155,7 @@ function buildDetailPage(pair, genreName) {
 '\n' +
 '      <p style="text-align:center;margin-top:24px;">\n' +
 '        <a href="/">← 返回首页开始你自己的推荐</a> ·\n' +
-'        <a href="/discover">浏览更多推荐</a>\n' +
+'        <a href="/wall?type=community">浏览更多推荐</a>\n' +
 '      </p>\n' +
 '\n' +
 '      <footer>\n' +

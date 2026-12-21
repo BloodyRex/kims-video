@@ -166,7 +166,7 @@ for (const genre of discover.genres) {
 
       <p style="text-align:center;margin-top:24px;">
         <a href="/">← 返回首页开始你自己的推荐</a> ·
-        <a href="/discover">浏览全部类型的推荐</a>
+        <a href="/wall?type=community">浏览全部类型的推荐</a>
       </p>
 
       <footer>

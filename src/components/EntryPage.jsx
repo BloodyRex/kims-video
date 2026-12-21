@@ -5,7 +5,7 @@ import { setCanonical } from "../services/seo";
 import SiteFooter from "./SiteFooter";
 
 /**
- * Entry page — full-viewport 4-card portal (AI Search / Discover / Intelligence / Wall).
+ * Entry page — full-viewport 4-card portal (AI Search / Music Wall / Intelligence / Wall).
  *
  * Layout: 2×2 grid filling the whole screen (desktop + mobile), no scrolling.
  * Each card shows its zh + en title overlaid on the image.
@@ -24,9 +24,9 @@ const CARDS = [
     zh: "AI 搜索", en: "AI SEARCH",
   },
   {
-    id: "discover", to: "/discover",
+    id: "music-wall", to: "/music-wall",
     h: "/entry/discover-h.png", v: "/entry/discover-v.png",
-    zh: "社区发现", en: "DISCOVER",
+    zh: "音乐墙", en: "MUSIC WALL",
   },
   {
     id: "intelligence", to: "/intelligence",

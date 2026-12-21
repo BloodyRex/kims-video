@@ -435,7 +435,7 @@ export function useMovieEngine() {
   const handleBackToResults = () => {
     const curParams = new URLSearchParams(window.location.search);
     if (curParams.get("discover") === "1") {
-      window.location.href = "/discover";
+      window.location.href = "/wall?type=community";
       return;
     }
     resetSeo(locale);

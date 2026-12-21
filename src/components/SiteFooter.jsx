@@ -5,7 +5,7 @@ import { useLocale } from "../i18n";
 /* 站点统一页脚：固定 6 个入口，当前页 aria-current="page" + cyan 高亮 */
 const FOOTER_LINKS = [
   { id: "home", key: "footer.home", to: "/search" },
-  { id: "discover", key: "footer.discover", to: "/discover" },
+  { id: "music", key: "footer.music", to: "/music-wall" },
   { id: "intel", key: "footer.intel", to: "/intelligence" },
   { id: "festivals", key: "footer.festivals", to: "/festivals" },
   { id: "wall", key: "footer.wall", to: "/wall" },
