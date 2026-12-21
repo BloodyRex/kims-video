@@ -1,13 +1,13 @@
 {
   "updated": "2026-12-22",
-  "updatedAt": "2026-12-21T19:00:06.495Z",
+  "updatedAt": "2026-12-21T23:44:17.267Z",
   "schemaVersion": 1,
   "stats": {
     "works": 89,
     "specials": 111,
-    "articles": 254,
+    "articles": 256,
     "newWorks": 0,
-    "updatedWorks": 80,
+    "updatedWorks": 79,
     "bySource": {
       "bandcamp": {
         "status": "stale",
@@ -27,7 +27,7 @@
       "stereogum": {
         "status": "ok",
         "itemCount": 40,
-        "workCount": 9
+        "workCount": 8
       }
     }
   },
@@ -247,7 +247,7 @@
           "url": "https://pitchfork.com/reviews/albums/xaviersobased-mo-control-aka-moken-trol-ep/",
           "publishedAt": "2026-12-21T05:00:00.000Z",
           "author": "Kieran Press-Reynolds",
-          "excerpt": "On a brief EP following his major label debut, the New York rapper revisits the unhinged sound of his early work with newfound ferocity and paranoia.",
+          "excerpt": "On a brief EP following his major-label debut, the New York rapper revisits the unhinged sound of his early work with newfound ferocity and paranoia.",
           "image": "https://media.pitchfork.com/photos/6b2582f30b097c804baab050/master/pass/xaviersobased%20Mo%20Control%20aka%20Moken%20Trol.jpg"
         }
       ],
@@ -5789,6 +5789,38 @@
   ],
   "articles": [
     {
+      "id": "art-stereogum-14j0nh7",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News",
+        "Chairlift",
+        "Patrick Wimberly"
+      ],
+      "title": "Chairlift’s Patrick Wimberly Announces New Digital Album Format ALBM",
+      "url": "https://stereogum.com/2575902/chairlifts-patrick-wimberly-announces-new-digital-album-format-albm/news/",
+      "publishedAt": "2026-12-21T21:58:10.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "The post Chairlift’s Patrick Wimberly Announces New Digital Album Format ALBM appeared first on Stereogum .",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/SnapInsta-Ai_4043548497285106258.jpg?w=564"
+    },
+    {
+      "id": "art-pitchfork-10fatu4",
+      "source": "pitchfork",
+      "sourceName": "Pitchfork",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News"
+      ],
+      "title": "The Waitresses’ Chris Butler: Gwen Stefani Ripped Off “Christmas Wrapping”",
+      "url": "https://pitchfork.com/story/the-waitresses-chris-butler-gwen-stefani-ripped-off-christmas-wrapping/",
+      "publishedAt": "2026-12-21T20:45:28.000Z",
+      "author": "Walden Green",
+      "excerpt": "The artists are currently in the midst of settlement talks around Stefani’s “Shake the Snow Globe”",
+      "image": "https://media.pitchfork.com/photos/6b298a29517cf966d608c5b9/master/pass/Chris-Butler-Gwen-Stefani.jpeg"
+    },
+    {
       "id": "art-stereogum-11zgzii",
       "source": "stereogum",
       "sourceName": "Stereogum",
@@ -6120,7 +6152,7 @@
       "url": "https://pitchfork.com/reviews/albums/xaviersobased-mo-control-aka-moken-trol-ep/",
       "publishedAt": "2026-12-21T05:00:00.000Z",
       "author": "Kieran Press-Reynolds",
-      "excerpt": "On a brief EP following his major label debut, the New York rapper revisits the unhinged sound of his early work with newfound ferocity and paranoia.",
+      "excerpt": "On a brief EP following his major-label debut, the New York rapper revisits the unhinged sound of his early work with newfound ferocity and paranoia.",
       "image": "https://media.pitchfork.com/photos/6b2582f30b097c804baab050/master/pass/xaviersobased%20Mo%20Control%20aka%20Moken%20Trol.jpg"
     },
     {
