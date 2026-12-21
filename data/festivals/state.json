@@ -35,11 +35,11 @@
     "films": 260,
     "screenings": 261
    },
-   "failCount": 134,
+   "failCount": 135,
    "lastError": "schedule covers only 5/11 days",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-21T00:08:09Z"
+   "lastAttemptAt": "2026-12-21T00:37:54Z"
   },
   "bfi-2026": {
    "lastFetchedAt": "2026-12-20T23:08:24Z",
@@ -96,11 +96,11 @@
     "films": 347,
     "screenings": 350
    },
-   "failCount": 91,
-   "lastError": "all official sources failed | 11 official schedule page(s) failed: date=2026-09-01, date=2026-09-02, date=2026-09-03, date=2026-09-04, date=2026-09-05 | schedule covers only 0/11 days",
+   "failCount": 92,
+   "lastError": "schedule covers only 0/11 days | regression: entries 0 vs previous 350 (<50%)",
    "changesLastRun": 132,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-21T00:08:09Z"
+   "lastAttemptAt": "2026-12-21T00:37:54Z"
   },
   "iffr-2026": {
    "lastFetchedAt": "2026-12-20T23:15:45Z",
@@ -137,15 +137,15 @@
     "films": 150,
     "screenings": 0
    },
-   "failCount": 79,
+   "failCount": 80,
    "lastError": "cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-21T00:08:09Z"
+   "lastAttemptAt": "2026-12-21T00:37:54Z"
   },
   "siff-2026": {
-   "lastFetchedAt": "2026-12-20T18:31:19Z",
-   "lastVerifiedAt": "2026-12-20T18:31:19Z",
+   "lastFetchedAt": "2026-12-21T00:38:21Z",
+   "lastVerifiedAt": "2026-12-21T00:38:21Z",
    "lastChangedAt": "2026-12-19T09:40:28Z",
    "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
@@ -164,8 +164,8 @@
    "collapsed": 0
   },
   "jcc-2026": {
-   "lastFetchedAt": "2026-12-20T18:31:21Z",
-   "lastVerifiedAt": "2026-12-20T18:31:21Z",
+   "lastFetchedAt": "2026-12-21T00:38:24Z",
+   "lastVerifiedAt": "2026-12-21T00:38:24Z",
    "lastChangedAt": "2026-12-20T05:07:55Z",
    "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
@@ -184,8 +184,8 @@
    "collapsed": 0
   },
   "lesarcs-2026": {
-   "lastFetchedAt": "2026-12-20T18:31:23Z",
-   "lastVerifiedAt": "2026-12-20T18:31:23Z",
+   "lastFetchedAt": "2026-12-21T00:38:26Z",
+   "lastVerifiedAt": "2026-12-21T00:38:26Z",
    "lastChangedAt": "2026-12-20T05:07:55Z",
    "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
@@ -204,8 +204,8 @@
    "collapsed": 0
   },
   "wfft-2026": {
-   "lastFetchedAt": "2026-12-20T23:38:11Z",
-   "lastVerifiedAt": "2026-12-20T23:38:11Z",
+   "lastFetchedAt": "2026-12-21T00:40:41Z",
+   "lastVerifiedAt": "2026-12-21T00:40:41Z",
    "lastChangedAt": "2026-12-19T09:40:39Z",
    "lastStatus": "SCREENING_LIVE",
    "statusDetail": {
@@ -224,5 +224,5 @@
    "collapsed": 0
   }
  },
- "updated": "2026-12-21T00:08:09Z"
+ "updated": "2026-12-21T00:37:54Z"
 }
