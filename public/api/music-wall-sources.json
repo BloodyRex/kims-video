@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T18:54:55.865Z",
+  "updated": "2026-12-21T19:00:06.495Z",
   "sources": {
     "bandcamp": {
       "id": "bandcamp",
@@ -8,13 +8,15 @@
       "feedUrls": [
         "https://daily.bandcamp.com/feed"
       ],
-      "status": "ok",
-      "lastAttemptAt": "2026-12-21T18:54:55.880Z",
+      "status": "stale",
+      "lastAttemptAt": "2026-12-21T19:00:06.511Z",
       "lastSuccessAt": "2026-12-21T18:54:55.880Z",
-      "itemCount": 39,
-      "workCount": 11,
-      "articleCount": 28,
-      "errors": [],
+      "itemCount": 0,
+      "workCount": 0,
+      "articleCount": 0,
+      "errors": [
+        "https://daily.bandcamp.com/feed — bot challenge HTML (Cloudflare)"
+      ],
       "usedSeed": false,
       "totalWorks": 11
     },
@@ -30,8 +32,8 @@
         "https://pitchfork.com/feed/feed-the-pitch/rss"
       ],
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T18:54:57.041Z",
-      "lastSuccessAt": "2026-12-21T18:54:57.041Z",
+      "lastAttemptAt": "2026-12-21T19:00:08.944Z",
+      "lastSuccessAt": "2026-12-21T19:00:08.944Z",
       "itemCount": 147,
       "workCount": 60,
       "articleCount": 87,
@@ -46,15 +48,13 @@
       "feedUrls": [
         "https://thequietus.com/feed/"
       ],
-      "status": "stale",
-      "lastAttemptAt": "2026-12-21T18:55:02.326Z",
-      "lastSuccessAt": "2026-12-22T02:30:00.000Z",
-      "itemCount": 0,
-      "workCount": 0,
-      "articleCount": 0,
-      "errors": [
-        "https://thequietus.com/feed/ — bot challenge HTML (Cloudflare)"
-      ],
+      "status": "ok",
+      "lastAttemptAt": "2026-12-21T19:00:10.756Z",
+      "lastSuccessAt": "2026-12-21T19:00:10.756Z",
+      "itemCount": 32,
+      "workCount": 11,
+      "articleCount": 18,
+      "errors": [],
       "usedSeed": false,
       "totalWorks": 11
     },
@@ -66,8 +66,8 @@
         "https://stereogum.com/feed"
       ],
       "status": "ok",
-      "lastAttemptAt": "2026-12-21T18:55:07.472Z",
-      "lastSuccessAt": "2026-12-21T18:55:07.472Z",
+      "lastAttemptAt": "2026-12-21T19:00:11.376Z",
+      "lastSuccessAt": "2026-12-21T19:00:11.376Z",
       "itemCount": 40,
       "workCount": 9,
       "articleCount": 31,
@@ -153,6 +153,13 @@
       "source": "quietus",
       "errors": [
         "https://thequietus.com/feed/ — bot challenge HTML (Cloudflare)"
+      ]
+    },
+    {
+      "at": "2026-12-21T19:00:06.495Z",
+      "source": "bandcamp",
+      "errors": [
+        "https://daily.bandcamp.com/feed — bot challenge HTML (Cloudflare)"
       ]
     }
   ]

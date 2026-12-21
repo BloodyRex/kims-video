@@ -37,10 +37,11 @@
     "tv.json.ongoing": [
       "153312",
       "45790",
+      "85077",
       "84773",
       "310818",
-      "81723",
       "213375",
+      "81723",
       "291507"
     ],
     "coming.json.next30Days": [
@@ -54,6 +55,20 @@
       "tv:306120"
     ],
     "music.json.picks": [
+      "8ade566a-620a-486f-87eb-492f778fada4",
+      "8aebf639-93e5-40c9-b142-2e8783e4774a",
+      "5a1243fd-f643-465a-915e-d8e9da80e8a9",
+      "b9000517-3fde-4c66-ad10-cabf21f28e36",
+      "66a37ca4-741a-4c50-a459-6524c04ef382",
+      "79f7d260-1f4b-41e7-9166-eab572479c8c",
+      "721c972a-a998-46d7-8a5c-28398aa8331d",
+      "38407684-3642-43b1-ab05-4551b6c20545",
+      "556f8862-776e-47a5-9a88-4bfff2be3d7f",
+      "04411f33-e9b9-4666-a855-d523f3efa2d3",
+      "1719cf06-6107-4027-8f7a-58989b877bff",
+      "832f79ff-619d-482f-8686-98d4f8e897f7",
+      "5883b160-8ad2-4b70-abc4-e50f42fc3725",
+      "b00a7c66-8e1f-4e3b-b75d-ad88c33ffdd8",
       "2e1ea163-a227-49c7-810a-f3f67aede05f",
       "1d6c8183-0f42-4f67-be8e-8529b744ef32",
       "39d57a18-c0cb-4108-9ab7-84c7f0b4e935",
@@ -71,7 +86,6 @@
       "9ab77363-fc44-4f28-9989-df714ee8b598",
       "74aaac6c-f65d-4522-878f-fe1a49488ea7",
       "46cc282b-7136-4b81-8175-ebc881a5aff2",
-      "721c972a-a998-46d7-8a5c-28398aa8331d",
       "0dcfa5ab-2970-4418-998d-6941a2baabcf",
       "c86e9f5f-8242-44ea-942d-86d405196a56",
       "acbf01b1-6d6b-4eef-a118-b4386e923f3a",
@@ -90,11 +104,11 @@
       "movies.json.releasedThisWeek": 0,
       "movies.json.nowPlaying": 0,
       "tv.json.premieresThisWeek": 0,
-      "tv.json.ongoing": 5,
+      "tv.json.ongoing": 1,
       "coming.json.next30Days": 0,
-      "music.json.picks": 12
+      "music.json.picks": 13
     },
-    "total": 17
+    "total": 14
   },
   "prevCounts": {
     "weekStart": "2026-12-21",
@@ -103,9 +117,9 @@
       "movies.json.releasedThisWeek": 8,
       "movies.json.nowPlaying": 15,
       "tv.json.premieresThisWeek": 2,
-      "tv.json.ongoing": 7,
+      "tv.json.ongoing": 8,
       "coming.json.next30Days": 8,
-      "music.json.picks": 27
+      "music.json.picks": 40
     }
   }
 }
