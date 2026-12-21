@@ -93,6 +93,17 @@ export function IntelDetailModal({ item, type, locale, onClose }) {
                   {zh ? `${daysToRelease}天后上映` : `IN ${daysToRelease}D`}
                 </span>
               ))}
+              {!isMusic && item.reRelease === true && (
+                <span className="bg-[#ffff00] text-black px-2 py-1 font-black text-xs border-2 border-black leading-none"
+                  title={zh ? "老片重映" : "Re-release"}>
+                  {zh ? "重映" : "RE-RELEASE"}
+                </span>
+              )}
+              {isTV && item.season != null && item.episode != null && (
+                <span className="bg-black text-[#00ffff] px-2 py-1 font-black text-xs border-2 border-[#00ffff] leading-none">
+                  S{item.season}E{item.episode}
+                </span>
+              )}
               <StarRating score={item.rating} max={10} />
               <AIScoreBadge score={item.aiScore} confidence={item.confidence} />
               {!isMusic && enriched.director && (
@@ -152,7 +163,15 @@ export function IntelDetailModal({ item, type, locale, onClose }) {
             {/* Release date line */}
             {!isMusic && item.releaseDate && (
               <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-gray-500 font-bold">
-                <span>{zh ? `上映日期：${item.releaseDate}` : `Release: ${item.releaseDate}`}</span>
+                <span>{isTV
+                  ? (zh ? `首播日期：${item.releaseDate}` : `Premiered: ${item.releaseDate}`)
+                  : (zh ? `上映日期：${item.releaseDate}` : `Release: ${item.releaseDate}`)}</span>
+                {item.originalReleaseDate && item.reRelease === true && (
+                  <span>{zh ? `原上映：${item.originalReleaseDate}` : `Original release: ${item.originalReleaseDate}`}</span>
+                )}
+                {isTV && item.latestAirDate && (
+                  <span>{zh ? `最新更新：${item.latestAirDate}` : `Latest episode: ${item.latestAirDate}`}</span>
+                )}
               </div>
             )}
           </div>

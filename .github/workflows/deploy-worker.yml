@@ -9,6 +9,8 @@ on:
       # 壁纸主题/尺寸由构建期 JSON 导入进 bundle，配置变更必须触发重新部署
       - "config/wallpaper-themes.json"
       - "config/wallpaper-sizes.json"
+      # Intel Worker imports the shared old-work policy (old movies/TV gate)
+      - "config/old-work-policy.js"
       # Worker 直接 import 的壁纸辅助函数会被打包进 wall-worker bundle
       - "scripts/wall-worker-helpers.mjs"
     branches: [main]

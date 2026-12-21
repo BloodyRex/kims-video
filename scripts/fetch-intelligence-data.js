@@ -16,6 +16,11 @@ import {
   WEEKLY_SCOPE,
   itemKey,
 } from "./weekly-continuity.js";
+import {
+  isTvRecommendable,
+  isOldMovie,
+} from "../config/old-work-policy.js";
+import { applyOldWorkPolicy } from "./old-work-filter.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -78,10 +83,12 @@ function filterChineseContent(data, fileName = "") {
     // Digest topTrends are small tags (title only, no summary/overview) — never
     // content-filter them, or every digest ships with empty trend tags
     if (key === "topTrends") continue;
-    // TV ongoing: also check latest season is within 6 months
+    // TV ongoing: old-work policy (2026-12-22). Old series must have aired a
+    // recent episode (latestAirDate within the window); missing latestAirDate
+    // is NO LONGER a free pass — stale shows with detail gaps used to leak in.
     if (key === "ongoing") {
-      const sixMonthsAgo = new Date(Date.now() - 180 * 86400000).toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
-      data[key] = val.filter(item => !item.latestAirDate || item.latestAirDate >= sixMonthsAgo);
+      const ref = data.updated || beijingDate();
+      data[key] = val.filter(item => isTvRecommendable(item, ref));
       continue;
     }
     
@@ -211,7 +218,7 @@ async function buildFestivalFilms() {
 
 // Shape a resolved festival film into an Intelligence movie card.
 function festivalToMovieCard(m) {
-  return {
+  const card = {
     tmdbId: m.tmdbId,
     title: m.title || "",
     titleEn: m.titleEn || "",
@@ -227,6 +234,13 @@ function festivalToMovieCard(m) {
     festival: m.festival || "",
     section: m.section || "",
   };
+  // Old festival titles are classic/revival screenings in the current edition
+  // → mark reRelease so they are kept and carry an explicit 重映 label.
+  if (isOldMovie(card, beijingDate())) {
+    card.reRelease = true;
+    if (card.releaseDate) card.originalReleaseDate = card.releaseDate;
+  }
+  return card;
 }
 
 // Merge resolved festival films into the static movies.json feed (Intelligence
@@ -307,6 +321,14 @@ async function main() {
         oldData = JSON.parse(readFileSync(filePath, "utf8"));
       } catch {}
     }
+    // Sanitize yesterday's file too: guards/weekly-lock/previous-carry must not
+    // resurrect stale old works that today's policy no longer allows.
+    if (oldData) {
+      const oldPolicy = applyOldWorkPolicy(oldData, task.file, oldData.updated || beijingDate());
+      if (oldPolicy.removed || oldPolicy.tagged) {
+        console.log(`· old-work policy (previous ${task.file}) — 移除 ${oldPolicy.removed} 条失效老作品，标记 ${oldPolicy.tagged} 条`);
+      }
+    }
     try {
       let data;
       // Hidden gems: POST this run's movies/tv intelligence so the Worker curates
@@ -381,6 +403,12 @@ async function main() {
       // Universal filter: all content items must have Chinese title + summary
       filterChineseContent(data, task.file);
 
+      // Old-work policy (2026-12-22): drop stale old movies/series, stamp flags.
+      const freshPolicy = applyOldWorkPolicy(data, task.file, data.updated || beijingDate());
+      if (freshPolicy.removed || freshPolicy.tagged) {
+        console.log(`· old-work policy (${task.file}) — 移除 ${freshPolicy.removed} 条失效老作品，标记 ${freshPolicy.tagged} 条重映/老剧新更`);
+      }
+
       // ── Sanity guard (2026-08-24): a poisoned edge-cache entry once served
       // on_the_air=[] for hours, so tv.json landed with ongoing=0 and the
       // 热播中 section went blank site-wide. If a section that is NEVER
@@ -427,6 +455,24 @@ async function main() {
         });
         weeklyState = res.state;
         data = res.data;
+        // Post-merge old-work guard: a carried/locked item must not bypass the
+        // policy. Prune stale ids from the lock so tomorrow cannot carry them.
+        const mergedPolicy = applyOldWorkPolicy(data, task.file, data.updated || beijingDate());
+        if (mergedPolicy.removed || mergedPolicy.tagged) {
+          console.log(`· old-work policy (${task.file}, post-weekly) — 移除 ${mergedPolicy.removed} 条失效老作品，标记 ${mergedPolicy.tagged} 条`);
+        }
+        for (const section of WEEKLY_SCOPE[task.file] || []) {
+          const lockKey = `${task.file}.${section}`;
+          const lockedIds = weeklyState?.sections?.[lockKey];
+          if (!Array.isArray(lockedIds)) continue;
+          const alive = new Set((data[section] || []).map(itemKey).filter(Boolean));
+          const kept = lockedIds.filter(k => alive.has(k));
+          if (kept.length !== lockedIds.length) {
+            weeklyState.sections[lockKey] = kept;
+            anyChange = true;
+            console.log(`· weekly-lock — ${lockKey}: 清理 ${lockedIds.length - kept.length} 条失效/老作品锁定项`);
+          }
+        }
         if (res.changed) anyChange = true;
         for (const r of res.report) {
           if (r.disabled) { console.log(`· weekly-lock — ${r.section}: 已停用（按每日规则）`); continue; }
@@ -497,6 +543,10 @@ async function main() {
     const comingPath = join(API_DIR, "coming.json");
     let oldComing = null;
     if (existsSync(comingPath)) { try { oldComing = JSON.parse(readFileSync(comingPath, "utf8")); } catch {} }
+    if (oldComing) applyOldWorkPolicy(oldComing, "coming.json", oldComing.updated || todayStr);
+    // Old-work policy on the locally built calendar (upcoming dates are usually
+    // new works, but a stale/old entry must not slip through the merge).
+    applyOldWorkPolicy(comingData, "coming.json", todayStr);
 
     // ── Weekly continuity for the release calendar (只锁 next30Days) ──
     if (weeklyEnabled) {
@@ -513,6 +563,7 @@ async function main() {
         });
         weeklyState = res.state;
         comingData = res.data;
+        applyOldWorkPolicy(comingData, "coming.json", todayStr);
         if (res.changed) anyChange = true;
         for (const r of res.report) {
           if (r.emptyFallback) { console.log(`· weekly-lock — ${r.section}: 今日数据为空 → 沿用本周锁定 ${r.carried} 条`); continue; }

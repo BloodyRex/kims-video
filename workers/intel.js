@@ -5,6 +5,30 @@
 // 逐字节切片，逻辑零改动。digest / 音乐管线留给后续 Phase。
 // ═══════════════════════════════════════════════════════════════════
 
+import {
+  OLD_WORK_POLICY,
+  isMovieAllowed,
+  isTvRecommendable,
+  isOldSeries,
+  shiftYmd,
+  todayCN,
+} from "../config/old-work-policy.js";
+
+// Tag classic / re-release titles that TMDB still lists in now_playing: their
+// raw release_date is the original (old) date, so downstream old-movie policy
+// would drop them unless they are explicitly marked as a recent re-release.
+function intelMarkNowPlayingReReleases(list, today) {
+  const oldCutoff = shiftYmd(today, -OLD_WORK_POLICY.movieOldDays);
+  for (const m of list || []) {
+    const rd = String(m?.release_date || "").slice(0, 10);
+    if (rd && rd < oldCutoff) {
+      m._reRelease = true;
+      m._originalReleaseDate = m._originalReleaseDate || rd;
+    }
+  }
+  return list;
+}
+
 async function searchTMDB(title, year, type, token, language) {
   language = language || "zh-CN"; const dateF = type === "movie" ? "release_date" : "first_air_date"; const nameF = type === "movie" ? "title" : "name"; const origF = type === "movie" ? "original_title" : "original_name";
   const clean = title.replace(/[《》「」『』【】]/g, "").trim();
@@ -248,6 +272,16 @@ function intelNormalizeMovie(m, type) {
     else if (m.episode_number) item.episode = m.episode_number;
     if (m.last_episode_to_air?.air_date) item.latestAirDate = m.last_episode_to_air.air_date;
     else if (m.next_episode_to_air?.air_date) item.latestAirDate = m.next_episode_to_air.air_date;
+    // Old series that survived the recent-update gate get an explicit flag so
+    // cards can present them as 老剧新更 with S/E (Rex 2026-12-22).
+    if (isOldSeries(item, todayCN())) item.oldSeries = true;
+  } else {
+    // Re-release flag survives normalization (raw `_reRelease` from now_playing
+    // or an already-flagged normalized item).
+    if (m._reRelease || m.reRelease) item.reRelease = true;
+    if (m._originalReleaseDate || m.originalReleaseDate) {
+      item.originalReleaseDate = m._originalReleaseDate || m.originalReleaseDate;
+    }
   }
   return item;
 }
@@ -501,6 +535,13 @@ async function handleIntelOverview(env) {
     group("trending", () => intelFetchTMDB(token, "/trending/movie/week")),
     group("tvOnAir", () => intelFetchPages(token, "/tv/on_the_air", {}, 2)),
   ]);
+  // Old titles in now_playing are theatrical re-releases → mark them so they
+  // stay eligible and carry an explicit 重映 flag.
+  intelMarkNowPlayingReReleases(nowPlaying, today);
+  const ninetyDaysAgoOv = intelDaysAgo(90);
+  const reReleaseIds = new Set(
+    nowPlaying.filter(m => m?._reRelease && m?.release_date && m.release_date <= today).map(m => String(m.id))
+  );
   let todayMB = [];
   try {
     todayMB = await intelFetchMusicBrainz(today) || [];
@@ -607,6 +648,11 @@ async function handleIntelOverview(env) {
   const gemPool = nowPlaying.filter((m) => {
     if (ovRate(m) < 7.5) return false;
     if (gemCoolSet.has(ovGid(m))) return false; // recently picked — rotate out
+    // Current theatrical window only; old titles that TMDB still lists in
+    // now_playing were tagged as recent re-releases above and stay eligible.
+    const rd = String(m.release_date || "").slice(0, 10);
+    if (!rd || rd > today) return false;
+    if (rd < ninetyDaysAgoOv && !m._reRelease) return false;
     return ovZh(m);
   }).filter((m) => {
     // "hidden" = low popularity RELATIVE to the released pool (bottom 60%)
@@ -614,9 +660,22 @@ async function handleIntelOverview(env) {
     return rank < 0 || rank >= Math.floor(popSorted.length * 0.4);
   });
   const weekIds6 = new Set(weekSelected.map(m => ovGid(m)));
+  const oldMovieCutoff = shiftYmd(today, -OLD_WORK_POLICY.movieOldDays);
   const trendPool = (trending || []).filter(intelRatingOk)
     .filter(t => ovZh(t))
-    .filter(t => !weekIds6.has(ovGid(t)));
+    .filter(t => !weekIds6.has(ovGid(t)))
+    .filter(t => {
+      // Trending can resurface catalogue classics with no re-release; only keep
+      // old titles when they are in the current theatrical re-release set.
+      const rd = String(t.release_date || "").slice(0, 10);
+      if (!rd || rd >= oldMovieCutoff) return true;
+      if (reReleaseIds.has(String(t.id))) {
+        t._reRelease = true;
+        t._originalReleaseDate = t._originalReleaseDate || rd;
+        return true;
+      }
+      return false;
+    });
 
   const mkPick = (m, cat) => ({ ...intelNormalizeMovie(m), pickCategory: cat });
 
@@ -645,11 +704,13 @@ async function handleIntelOverview(env) {
   // cached 1 day so repeat runs don't refetch). Best-effort since 2026-10-02: a
   // budget/upstream failure here must not discard the six picks we already have
   // (nor 500 the overview) — ship them uncorrected and report it.
-  let editorsPicksFinal = editorsPicksV2;
+  // Old-work policy: correction also detects old re-releases; drop any stale
+  // old title that has neither a re-release flag nor a recent theatrical date.
+  let editorsPicksFinal = editorsPicksV2.filter(m => isMovieAllowed(m, today));
   try {
     const corrected = (await Promise.all(
       editorsPicksV2.map(m => intelPickCnReleaseDate(m, token))
-    )).filter(Boolean);
+    )).filter(m => m && isMovieAllowed(m, today));
     if (corrected.length) editorsPicksFinal = corrected;
   } catch (e) {
     degraded.push("cnReleaseDate");
@@ -671,10 +732,17 @@ async function handleIntelOverview(env) {
   // trending/tv/week was already fetched by the weekly endpoint earlier in the
   // pipeline task order → this call hits its cache (≈0 subrequests). zh gate +
   // daily rotation, same standards as the movie pools above.
+  // 2026-12-22: trending can resurface old catalogue shows with no new episode.
+  // Enrich the top candidates with episode detail (cache is already warm from
+  // the weekly task earlier in the pipeline run) and keep only recently active
+  // series; qualifying old series carry S/E + latestAirDate onto the card.
   const tvTrendingWeek = await group("tvTrending", () => intelFetchTMDB(token, "/trending/tv/week"));
-  const weeklyHotTv = seededShuffle((tvTrendingWeek || [])
+  const tvTrendingCandidates = (tvTrendingWeek || [])
     .filter(intelRatingOk)
-    .filter(s => ovZh(s)))
+    .filter(s => ovZh(s))
+    .slice(0, 10);
+  const tvTrendingEnriched = await intelFetchTVEpisodeDates(tvTrendingCandidates, token);
+  const weeklyHotTv = seededShuffle(tvTrendingEnriched.filter(s => isTvRecommendable(s, today)))
     .slice(0, 6)
     .map(s => ({ ...intelNormalizeMovie(s, "tv"), pickCategory: "tvhot" }));
 
@@ -742,6 +810,11 @@ async function handleIntelMovies(env) {
     sm.recently90d.enabled ? intelFetchReleasedMovies(token, sm.recently90d.pages) : [],
     sm.upcoming90d.enabled ? intelFetchUpcomingMovies(token, sm.upcoming90d.pages) : [],
   ]);
+  // Old films still listed in now_playing are theatrical re-releases (e.g.
+  // 神秘肌肤 2005): tag them so the 90-day window below lets them through with
+  // an explicit 重映 flag instead of silently treating them as new releases.
+  intelMarkNowPlayingReReleases(nowPlayingRaw, today);
+  intelMarkNowPlayingReReleases(cnPlayingRaw, today);
 
   const hasChinese = (text) => /[一-鿿]/.test(text || "");
   // Strict filter for US/global pool: BOTH title & overview must be Chinese.
@@ -809,9 +882,14 @@ async function handleIntelMovies(env) {
   )).filter(Boolean);
   // Bucket by CN date: [weekAgo, 本周日] → 本周上映; < weekAgo → now playing;
   // > 本周日 → upcoming（weekLater），避免「两栏都不收」的空隙。
-  const weekM = weekNormalized.filter(m => m.releaseDate && m.releaseDate >= weekAgo && m.releaseDate <= weekEnd);
-  // Overflow: CN date in [ninetyDaysAgo, weekAgo) — still in theatrical rotation
-  const weekOverflow = weekNormalized.filter(m => m.releaseDate && m.releaseDate >= ninetyDaysAgo && m.releaseDate < weekAgo);
+  const weekM = weekNormalized.filter(m => m.releaseDate && m.releaseDate >= weekAgo && m.releaseDate <= weekEnd && isMovieAllowed(m, today));
+  // Overflow: CN date in [ninetyDaysAgo, weekAgo) — still in theatrical rotation.
+  // Re-releases may display a recent session date older than 90d (still within
+  // reReleaseRecentDays) so they bucket here too when before this week.
+  const weekOverflow = weekNormalized.filter(m =>
+    m.releaseDate &&
+    (m.reRelease ? m.releaseDate < weekAgo : (m.releaseDate >= ninetyDaysAgo && m.releaseDate < weekAgo))
+  );
   // CN 上映日已排到下周或更晚（本周已在美区/CN 区在映列表出现）→ 归即将上映
   // weekNormalized 里的条目已经是 intelNormalizeMovie 的输出，直接补 daysUntil 即可
   const weekLater = weekNormalized
@@ -859,10 +937,11 @@ async function handleIntelMovies(env) {
       return v >= t;
     };
 
-  // NOW PLAYING: exclude this week + upcoming, 90-day window (CN date based)
+  // NOW PLAYING: exclude this week + upcoming, 90-day window (CN date based).
+  // Old re-releases (tagged `_reRelease`) are allowed even with an old raw date.
   const upcomingIds = new Set(upcomingSelected.map(m => m.id));
   const nowPlayingCandidates = recentMerged
-    .filter(m => m.release_date && m.release_date >= ninetyDaysAgo)
+    .filter(m => (m.release_date && m.release_date >= ninetyDaysAgo && m.release_date <= today) || m._reRelease)
     .filter(m => !weekIds.has(m.id) && !upcomingIds.has(m.id))
     // CN-pool entries skip the zh filter (region=CN list returns EN everywhere)
     .filter(m => cnPoolIds.has(m.id) || cnFilter(m))
@@ -875,14 +954,23 @@ async function handleIntelMovies(env) {
       ? intelFetchZhDetails(intelNormalizeMovie(m), token)
       : intelPickCnReleaseDate(intelNormalizeMovie(m), token))
   )).filter(Boolean);
-  // CN-date bucket: [ninetyDaysAgo, weekAgo) → now playing; plus week overflow
-  const nowPlayingFromPool = nowPlayingNormalized.filter(m => m.releaseDate && m.releaseDate >= ninetyDaysAgo && m.releaseDate < weekAgo);
-  const nowPlaying = [...weekOverflow, ...nowPlayingFromPool].slice(0, 15);
+  // CN-date bucket: [ninetyDaysAgo, weekAgo) → now playing; plus week overflow.
+  // Re-releases stay eligible with their recent session date (<= today) and a
+  // reRelease flag; old films without that flag are dropped (no stale catalogue).
+  const nowPlayingFromPool = nowPlayingNormalized.filter(m => {
+    if (!m.releaseDate || !isMovieAllowed(m, today)) return false;
+    if (m.reRelease) return m.releaseDate <= today;
+    return m.releaseDate >= ninetyDaysAgo && m.releaseDate < weekAgo;
+  });
+  const nowPlaying = [...weekOverflow, ...nowPlayingFromPool]
+    .filter(m => isMovieAllowed(m, today))
+    .filter((x, i, arr) => arr.findIndex(y => y.tmdbId === x.tmdbId) === i)
+    .slice(0, 15);
 
   return {
     updated: today,
     releasedThisWeek: weekM.slice(0, 15),
-    upcoming,
+    upcoming: upcoming.filter(m => isMovieAllowed(m, today)),
     nowPlaying,
   };
 }
@@ -955,16 +1043,59 @@ async function intelPickCnReleaseDate(movie, token) {
       return r.ok ? r.json() : null;
     }, 86400);
     const results = rd?.results || [];
+    const oldCutoff = intelDaysAgo(OLD_WORK_POLICY.movieOldDays);
+    const recentCutoff = intelDaysAgo(OLD_WORK_POLICY.reReleaseRecentDays);
+    const futureCap = new Date(Date.now() + 60 * 86400000).toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
+    // Collect all theatrical dates (CN + US, type 2 limited / 3 wide).
+    const theatrical = [];
+    for (const reg of results) {
+      const iso = reg.iso_3166_1;
+      if (iso !== "CN" && iso !== "US") continue;
+      for (const d of reg.release_dates || []) {
+        if (![2, 3].includes(d.type) || !d.release_date) continue;
+        theatrical.push({ region: iso, date: d.release_date.slice(0, 10) });
+      }
+    }
+    if (!theatrical.length) return movie;
+    theatrical.sort((a, b) => a.date.localeCompare(b.date));
+    const originalDate = theatrical[0].date;
+    if (originalDate < oldCutoff) {
+      // Old film: eligible ONLY as a recent theatrical re-release. TMDB carries
+      // both original and re-release theatrical dates; display the recent
+      // session date and flag reRelease so cards show an explicit 重映 label.
+      const recent = theatrical.filter(x => x.date >= recentCutoff && x.date <= futureCap);
+      const pickRecent = recent.filter(x => x.region === "CN").pop()
+        || recent.filter(x => x.region === "US").pop()
+        || recent[recent.length - 1];
+      movie.originalReleaseDate = movie.originalReleaseDate || originalDate;
+      if (pickRecent) {
+        movie.reRelease = true;
+        movie.releaseDate = pickRecent.date;
+      } else if (movie.reRelease || movie._reRelease) {
+        // now_playing itself is the re-release signal (raw old date was tagged
+        // in intelMarkNowPlayingReReleases before selection): keep the flag.
+        movie.reRelease = true;
+        if (!movie.releaseDate || movie.releaseDate < recentCutoff) {
+          movie.releaseDate = movie._originalReleaseDate || movie.originalReleaseDate || originalDate;
+        }
+      } else {
+        // Old title with no recent theatrical date: leave unflagged so the
+        // pipeline's isMovieAllowed() drops it instead of recommending stale work.
+        movie.releaseDate = originalDate;
+      }
+      return movie;
+    }
+    // Recent film: preserve existing CN-first earliest-theatrical behavior.
     const region = results.find(x => x.iso_3166_1 === "CN") || results.find(x => x.iso_3166_1 === "US");
     if (!region) return movie;
     // type: 1=Premiere(festival), 2=Theatrical(limited), 3=Theatrical.
     // Skip festival premieres (type 1) entirely — e.g. a 2025 Sundance bow is
     // not a public release date. Pick the EARLIEST of type 2/3 (mirrors TMDB
     // page's primary release date, e.g. 八仙！ CN 07-10 limited before 07-18 wide).
-    const theatrical = (region.release_dates || [])
+    const theatricalRegion = (region.release_dates || [])
       .filter(d => [2, 3].includes(d.type))
       .sort((a, b) => a.release_date.localeCompare(b.release_date))[0];
-    if (theatrical?.release_date) movie.releaseDate = theatrical.release_date.slice(0, 10);
+    if (theatricalRegion?.release_date) movie.releaseDate = theatricalRegion.release_date.slice(0, 10);
   } catch (e) { console.warn("release-date fix fail:", movie.tmdbId, e.message); }
   return movie;
 }
@@ -1112,7 +1243,6 @@ async function handleIntelTV(env) {
   const tier1 = cfg.tv.ongoingTier1;
   const tier2 = cfg.tv.ongoingTier2;
   const upcomingScore = cfg.tv.upcomingScore || { wDate: 0.5, wPop: 0.3, wZh: 0.1, wRating: 0.1 };
-  const detailBudget = cfg.tv.detailBudget != null ? cfg.tv.detailBudget : 12;
 
   // ── Data sources (2026-08-27 v3: + trending-pagination whole-season recovery) ──
     // premieres: TVMAZE schedule next 2-4 days (真实首播日，国产剧先上 TVMAZE 场景直接覆盖)
@@ -1334,36 +1464,44 @@ async function handleIntelTV(env) {
     });
     const ongoingTier1 = ongoingScored.filter(x => x.recent).map(x => x.s);
     const ongoingTier2 = ongoingScored.filter(x => !x.recent).map(x => x.s);
-    const ongoingSelected = [
-      ...intelSelectDiverse(ongoingTier1, tier1, reserve, scoreOpts, today),
-      ...intelSelectDiverse(ongoingTier2, tier2, reserve, scoreOpts, today),
-    ].slice(0, 15);
-    // Detail backfill (≤ cap, 预算保护): cold-cache paid detail is the #1 budget
-        // killer. Premieres/upcoming NO LONGER fetch detail (they default to S1E1),
-        // so ALL of detailBudget goes to ongoing. S/E is best-effort display:
-        // exceeding the cap never drops a show (passThrough).
-        // 2026-08-31: hydrateFromTrending is DEAD — trending/tv/week list payloads
-        // carry NO last/next_episode_to_air (live-verified 3 pages all empty), so the
-        // ONLY S/E source for on_the_air/trending shows is the paid detail backfill.
-        // Raise coverage from detailBudget (12) to ALL selected shows so the pool-tail
-        // (previously 13-15th) stop shipping as S?E?. Still budget-guarded: list
-        // fetches ~23 + tvep detail ≤15 ≈ 38 cold, safely under the 50-subrequest cap.
-        const sortDetail = [...ongoingSelected].sort((a, b) => (b._trendingOnly === true) - (a._trendingOnly === true));
-        const needDetail = [];
-        const passThrough = [];
-        for (const s of sortDetail) {
-          if (s.last_episode_to_air || s.next_episode_to_air) {
-            passThrough.push(s); // already has S/E — no fetch
-          } else {
-            needDetail.push(s); // cover ALL selected — even beyond detailBudget
-          }
-        }
-        const detailed = await intelFetchTVEpisodeDates(needDetail, token);
-        const ongoingEnriched = [...detailed, ...passThrough];
-        // S/E is BEST-EFFORT DISPLAY, NOT a selection filter. We deliberately do
-        // NOT drop shows whose detail didn't fill an air date (e.g. airing paused,
-        // or beyond the detail cap) — every selected show stays in ongoing.
-        const ongoingTV = ongoingEnriched.map(s => intelNormalizeMovie(s, "tv"));
+    // Backfill buffer (2026-12-22): old-work policy rejects stale old series
+    // AFTER episode detail is known, so select a few extra ranked candidates to
+    // refill holes without blowing the 50-subrequest budget (≤2 extra details;
+    // the tv endpoint already peaks around 46 cold subrequests).
+    const ONGOING_BACKFILL = 2;
+    const ongoingRanked = [
+      ...intelSelectDiverse(ongoingTier1, tier1 + ONGOING_BACKFILL, reserve, scoreOpts, today),
+      ...intelSelectDiverse(ongoingTier2, tier2 + ONGOING_BACKFILL, reserve, scoreOpts, today),
+    ]
+      .filter((s, i, arr) => arr.findIndex(x => x.id === s.id) === i)
+      .slice(0, 15 + ONGOING_BACKFILL);
+    // Detail backfill: EVERY non-buffered selected show gets paid detail so S/E
+    // is real; bucket by detail need first (same budget behavior as before).
+    // 2026-08-31: trending/tv/week list payloads carry NO episode data, so the
+    // ONLY S/E source for on_the_air/trending shows is the paid detail backfill.
+    const enrichShows = async (cands) => {
+      const needDetail = [];
+      const passThrough = [];
+      for (const s of cands) {
+        if (s.last_episode_to_air || s.next_episode_to_air) passThrough.push(s);
+        else needDetail.push(s);
+      }
+      const detailed = await intelFetchTVEpisodeDates(needDetail, token);
+      const byId = new Map([...detailed, ...passThrough].map(s => [s.id, s]));
+      return cands.map(s => byId.get(s.id)).filter(Boolean);
+    };
+    const primaryShows = await enrichShows(ongoingRanked.slice(0, 15));
+    // Old-work gate: stale old series (no recent episode) are dropped; old
+    // series with a recent update stay and carry S/E + oldSeries on the card.
+    const keptShows = primaryShows.filter(s => isTvRecommendable(s, today));
+    if (keptShows.length < 15 && ongoingRanked.length > 15) {
+      const backups = await enrichShows(ongoingRanked.slice(15));
+      for (const s of backups) {
+        if (keptShows.length >= 15) break;
+        if (isTvRecommendable(s, today)) keptShows.push(s);
+      }
+    }
+    const ongoingTV = keptShows.map(s => intelNormalizeMovie(s, "tv"));
 
         return {
           updated: today,
@@ -1393,15 +1531,25 @@ async function handleIntelWeekly(env) {
   const normalizeItem = (item, type, rank) => ({
     ...intelNormalizeMovie(item, type), rank, trend: "new",
   });
+  const today = intelToday();
 
-  const movies = movieTrending.filter(intelRatingOk).slice(0, 10)
+  // Old-work policy: trending can resurface old catalogue movies/series with no
+  // re-release or new episode. Movies: drop classic titles without a recent
+  // release (weekly has no theatrical-re-release signal, so old = drop).
+  const movies = movieTrending
+    .filter(intelRatingOk)
+    .filter(m => isMovieAllowed(m, today))
+    .slice(0, 10)
     .map((m, i) => normalizeItem(m, "movie", i + 1));
 
-  // Trending payload usually carries episode data; intelFetchTVEpisodeDates
-  // skips items that already have it, so this only backfills the gaps.
-  const tvSelected = tvTrending.filter(intelRatingOk).slice(0, 10);
+  // TV: enrich a few extra candidates, drop old series with no recent episode,
+  // then take the top 10. Qualifying old series keep S/E + latestAirDate.
+  const tvSelected = tvTrending.filter(intelRatingOk).slice(0, 14);
   const tvEnriched = await intelFetchTVEpisodeDates(tvSelected, token);
-  const tv = tvEnriched.map((s, i) => normalizeItem(s, "tv", i + 1));
+  const tv = tvEnriched
+    .filter(s => isTvRecommendable(s, today))
+    .slice(0, 10)
+    .map((s, i) => normalizeItem(s, "tv", i + 1));
 
   // Music: AI-curated tags are NOT a heat signal — WeeklyView ranks music.json
   // picks by Last.fm listeners client-side (single source of truth, no dup data).
@@ -1510,14 +1658,16 @@ async function handleIntelHiddenGems(request, env) {
 async function curateFromIntelligence(env, moviesData, tvData) {
   const today = intelToday();
 
-  // Candidate pools from today's intelligence (rating >= 7, deduped, capped)
-  const buildPool = (data, keys) => {
+  // Candidate pools from today's intelligence (rating >= 7, deduped, capped).
+  // Old-work policy applies here too: stale old movies/series never reach AI.
+  const buildPool = (data, keys, predicate) => {
     const seen = new Set();
     const pool = [];
     for (const key of keys) {
       for (const it of (data[key] || [])) {
         if (!it || it.tmdbId == null || seen.has(String(it.tmdbId))) continue;
         if (!(it.rating || 0) || it.rating < 7) continue;
+        if (predicate && !predicate(it)) continue;
         seen.add(String(it.tmdbId));
         pool.push(it);
       }
@@ -1525,8 +1675,8 @@ async function curateFromIntelligence(env, moviesData, tvData) {
     return pool.slice(0, 15);
   };
 
-  const movieCands = buildPool(moviesData, ["releasedThisWeek", "nowPlaying", "upcoming"]);
-  const tvCands = buildPool(tvData, ["premieresThisWeek", "ongoing", "upcoming"]);
+  const movieCands = buildPool(moviesData, ["releasedThisWeek", "nowPlaying", "upcoming"], m => isMovieAllowed(m, today));
+  const tvCands = buildPool(tvData, ["premieresThisWeek", "ongoing", "upcoming"], s => isTvRecommendable(s, today));
 
   if (!movieCands.length && !tvCands.length) {
     return { updated: today, gems: [] };
@@ -1534,17 +1684,17 @@ async function curateFromIntelligence(env, moviesData, tvData) {
 
   let raw = "", dResp = null;
   try {
-    const prompt = `You are a film & TV curator selecting Hidden Gems from today's intelligence feed. Movies and TV series below were just collected (high quality, some overlooked). Select 3-5 movies AND 3-5 TV series that deserve more attention. Prioritize quality, freshness, and uniqueness.
+    const prompt = `You are a film & TV curator selecting Hidden Gems from today's intelligence feed. Movies and TV series below were just collected (high quality, some overlooked). Select 3-5 movies AND 3-5 TV series that deserve more attention. Prioritize quality, freshness, and uniqueness. Old series in the list are explicitly marked oldSeries with their latest S/E update — only choose them when that recent update is genuinely worth recommending; old movies marked reRelease are recent theatrical re-releases.
 
 For each selected item provide: "mediaType" ("movie" or "tv"), "index" (position in the corresponding list above), "why" (one-line Chinese recommendation), "whyEn" (English), "aiScore" (0-10), "tags" (3-5, in Chinese), "tagsEn" (same tags in English), "audience" (Chinese), "audienceEn" (English).
 
 Return JSON: { "gems": [{ "mediaType": "movie", "index": 0, "why": "...", "whyEn": "...", "aiScore": 8.5, "tags": [...], "tagsEn": [...], "audience": "...", "audienceEn": "..." }] }
 
 Movies (index 0-${movieCands.length - 1}):
-${JSON.stringify(movieCands.map((m, i) => ({ index: i, title: m.title, genre: m.genre, summary: (m.summary || "").slice(0, 100), rating: m.rating, releaseDate: m.releaseDate })))}
+${JSON.stringify(movieCands.map((m, i) => ({ index: i, title: m.title, genre: m.genre, summary: (m.summary || "").slice(0, 100), rating: m.rating, releaseDate: m.releaseDate, reRelease: m.reRelease === true || undefined, originalReleaseDate: m.originalReleaseDate || undefined })))}
 
 TV (index 0-${tvCands.length - 1}):
-${JSON.stringify(tvCands.map((s, i) => ({ index: i, title: s.title, genre: s.genre, summary: (s.summary || "").slice(0, 100), rating: s.rating, season: s.season, episode: s.episode })))}`;
+${JSON.stringify(tvCands.map((s, i) => ({ index: i, title: s.title, genre: s.genre, summary: (s.summary || "").slice(0, 100), rating: s.rating, releaseDate: s.releaseDate, season: s.season, episode: s.episode, latestAirDate: s.latestAirDate || undefined, oldSeries: s.oldSeries === true || undefined })))}`;
 
     // Hard timeout (40s) as a safety net — a truly hung DeepSeek call must not
     // run forever, but a NORMAL call legitimately takes ~25-35s (measured), so
@@ -1590,6 +1740,16 @@ ${JSON.stringify(tvCands.map((s, i) => ({ index: i, title: s.title, genre: s.gen
         mediaType: isTv ? "tv" : "movie",
         season: isTv ? (src.season || null) : null,
         episode: isTv ? (src.episode || null) : null,
+        ...(isTv
+          ? {
+              ...(src.latestAirDate ? { latestAirDate: src.latestAirDate } : {}),
+              ...(src.nextAirDate ? { nextAirDate: src.nextAirDate } : {}),
+              ...(src.oldSeries ? { oldSeries: true } : {}),
+            }
+          : {
+              ...(src.reRelease ? { reRelease: true } : {}),
+              ...(src.originalReleaseDate ? { originalReleaseDate: src.originalReleaseDate } : {}),
+            }),
         whyWatch: g.why || "",
         whyWatchEn: g.whyEn || "",
         aiScore: g.aiScore || 0,
@@ -1607,8 +1767,10 @@ ${JSON.stringify(tvCands.map((s, i) => ({ index: i, title: s.title, genre: s.gen
     // day-seeded shuffle varies the picks day to day so the head never repeats
     // 3 days running (it was stuck on 欢迎来龙餐馆 2026-08-30→09-01 because a
     // fixed rating-sort made the top-rated title always win).
-    const freshness = (src) => {
-      const d = src.releaseDate || src.release_date || "";
+    // TV freshness = latest episode air date (so an old series with a recent
+    // new season counts as fresh); movies use release/re-release date.
+    const freshness = (src, mediaType) => {
+      const d = (mediaType === "tv" ? (src.latestAirDate || src.releaseDate) : (src.releaseDate || src.release_date)) || "";
       const t = Date.parse(d);
       return t ? t : 0; // 0 sorts to the tail
     };
@@ -1620,8 +1782,8 @@ ${JSON.stringify(tvCands.map((s, i) => ({ index: i, title: s.title, genre: s.gen
     const pick = (pool, n, mediaType) => {
       const out = pool
         .slice()
-        .filter(src => freshness(src))
-        .sort((a, b) => freshness(b) - freshness(a)) // newest first
+        .filter(src => freshness(src, mediaType))
+        .sort((a, b) => freshness(b, mediaType) - freshness(a, mediaType)) // newest first
         .slice(0, Math.max(n + 4, 10));               // shuffle within a fresh window
       const rnd = daySeed(today);
       for (let i = out.length - 1; i > 0; i--) {
@@ -1642,6 +1804,16 @@ ${JSON.stringify(tvCands.map((s, i) => ({ index: i, title: s.title, genre: s.gen
         mediaType,
         season: mediaType === "tv" ? (src.season || null) : null,
         episode: mediaType === "tv" ? (src.episode || null) : null,
+        ...(mediaType === "tv"
+          ? {
+              ...(src.latestAirDate ? { latestAirDate: src.latestAirDate } : {}),
+              ...(src.nextAirDate ? { nextAirDate: src.nextAirDate } : {}),
+              ...(src.oldSeries ? { oldSeries: true } : {}),
+            }
+          : {
+              ...(src.reRelease ? { reRelease: true } : {}),
+              ...(src.originalReleaseDate ? { originalReleaseDate: src.originalReleaseDate } : {}),
+            }),
         whyWatch: "",
         whyWatchEn: "",
         aiScore: 0,
@@ -1662,6 +1834,7 @@ async function handleIntelHiddenGemsLegacy(env) {
   const thirtyDaysAgo = intelDaysAgo(30);
 
   const nowPlaying = await intelFetchTMDB(token, "/movie/now_playing", { region: "US" });
+  intelMarkNowPlayingReReleases(nowPlaying, today);
 
   // Filter: last 30 days, rating >= 7.0, votes >= 100, sort by popularity ascending
   const candidates = nowPlaying
@@ -1670,7 +1843,8 @@ async function handleIntelHiddenGemsLegacy(env) {
     .filter(m => (m.vote_count || 0) >= 100)
     .sort((a, b) => (a.popularity || 999) - (b.popularity || 999))
     .slice(0, 15)
-    .map(m => intelNormalizeMovie(m));
+    .map(m => intelNormalizeMovie(m))
+    .filter(m => isMovieAllowed(m, today));
 
   if (!candidates.length || !env.DEEPSEEK_API_KEY) {
     return { updated: today, gems: [] };

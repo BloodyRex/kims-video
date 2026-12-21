@@ -294,6 +294,14 @@ export function WallStyleCard({ item, locale, badge, badgeColor = "#ffff00", sub
   const isMusic = !!(item.mbid || item.artist);
   const rating = item.rating || 0;
   const genres = Array.isArray(item.genre) ? item.genre : [];
+  // Auto presentation for the two old-work cases (Rex 2026-12-22):
+  //   · re-released classic film → explicit 重映 badge
+  //   · TV episode info (incl. old series with a recent update) → SxEy ribbon
+  // Explicit `ribbon` (countdown / listeners) still wins for TV items.
+  const hasSE = !isMusic && item.season != null && item.episode != null && !item.daysUntil;
+  const shownRibbon = ribbon || (hasSE ? `S${item.season}E${item.episode}` : null);
+  const shownRibbonColor = ribbon ? ribbonColor : "#00ffff";
+  const showReRelease = item.reRelease === true;
 
   return (
     <div onClick={() => onClick && onClick(item)}
@@ -324,13 +332,24 @@ export function WallStyleCard({ item, locale, badge, badgeColor = "#ffff00", sub
             )}
           </div>
         )}
-        {/* Countdown ribbon — Rex 2026-08-25: unified to the wall card's status-badge
-            design (8px, tight padding), positioned top-RIGHT per feedback. */}
-        {ribbon && (
-          <span className="absolute top-1.5 right-1.5 px-1 py-0.5 text-[8px] font-black border border-black leading-none z-10"
-            style={{ backgroundColor: ribbonColor }}>
-            {ribbon}
-          </span>
+        {/* Status ribbon (countdown / listeners / auto SxEy) + explicit 重映 badge.
+            Kept as the wall card's status-badge design (8px, tight padding), top-RIGHT. */}
+        {(shownRibbon || showReRelease) && (
+          <div className="absolute top-1.5 right-1.5 z-10 flex flex-col items-end gap-1 pointer-events-none">
+            {shownRibbon && (
+              <span className="px-1 py-0.5 text-[8px] font-black border border-black leading-none"
+                style={{ backgroundColor: shownRibbonColor }}
+                title={item.oldSeries ? (zh ? "老剧新更 · 最新集" : "Returning series · latest episode") : undefined}>
+                {shownRibbon}
+              </span>
+            )}
+            {showReRelease && (
+              <span className="px-1 py-0.5 text-[8px] font-black border border-black leading-none bg-[#ffff00] text-black"
+                title={zh ? "老片重映" : "Re-release"}>
+                {zh ? "重映" : "RE-RELEASE"}
+              </span>
+            )}
+          </div>
         )}
         <RatingBadge score={rating} />
         {/* Favorite — bottom-LEFT of the poster so it never covers the rating

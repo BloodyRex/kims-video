@@ -313,10 +313,18 @@ export function MovieCard({ movie, locale, onViewDetail }) {
   return (
     <CardShell>
       <div className="bg-black text-white px-3 py-2 flex items-center justify-between gap-2 text-xs">
-        <span className="font-black pixel-font text-[#ff00ff] uppercase text-[9px]">
-          {locale === "en" ? "MOVIE" : "电影"}
-        </span>
-        <span className="text-gray-400 text-[9px]">{movie.releaseDate || movie.year || ""}</span>
+        <div className="flex items-center gap-1.5 min-w-0">
+          <span className="font-black pixel-font text-[#ff00ff] uppercase text-[9px]">
+            {locale === "en" ? "MOVIE" : "电影"}
+          </span>
+          {movie.reRelease === true && (
+            <span className="text-[8px] px-1 py-0.5 bg-[#ffff00] text-black border border-black font-black leading-none flex-shrink-0"
+              title={locale === "en" ? "Re-release" : "老片重映"}>
+              {locale === "en" ? "RE-RELEASE" : "重映"}
+            </span>
+          )}
+        </div>
+        <span className="text-gray-400 text-[9px] flex-shrink-0">{movie.releaseDate || movie.year || ""}</span>
       </div>
 
       <div className="flex gap-3 max-sm:gap-2 p-3 max-sm:p-2">
