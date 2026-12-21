@@ -4,6 +4,7 @@ import { Icons } from "./Icons";
 import { useLocale } from "../i18n";
 import { GENRE_ZH, RatingBadge, FavoriteButton, makeEntry } from "./Cards";
 import { setCanonical } from "../services/seo";
+import { usePeopleSearch } from "../hooks/usePeopleSearch";
 import WallDetailView from "./WallDetailView";
 import DetailOverlay from "./DetailOverlay";
 import SiteFooter from "./SiteFooter";
@@ -211,7 +212,8 @@ const WallPage = () => {
   // Hidden source filter (no UI yet — see filtered() comment). Kept for future "用户推荐" section.
   const [sourceFilter, setSourceFilter] = useState("all"); // all | rec | pipeline
   const [genreFilter, setGenreFilter] = useState("all"); // all | <genre> | other
-  const [searchQuery, setSearchQuery] = useState(""); // film title search (zh + en)
+  const [searchQuery, setSearchQuery] = useState(""); // title / director / cast search
+  const people = usePeopleSearch(searchQuery);
   const [page, setPage] = useState(1);
   const [detailItem, setDetailItem] = useState(null); // open WallDetailView when set
 
@@ -323,7 +325,10 @@ const WallPage = () => {
   const tvFiltered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase().replace(/[\u200B-\u200D\uFEFF]/g, "");
     const matches = (s) =>
-      !q || ((s.title || "").toLowerCase().includes(q) || (s.titleEn || "").toLowerCase().includes(q));
+      !q ||
+      (s.title || "").toLowerCase().includes(q) ||
+      (s.titleEn || "").toLowerCase().includes(q) ||
+      people.hasMatch(s.tmdbId, "tv", [s.title, s.titleEn]);
     const genreOk = (s) => {
       if (genreFilter === "all") return true;
       const gs = (s.genre || []).map(normGenre);
@@ -340,7 +345,7 @@ const WallPage = () => {
       if (statusFilter === "hiatus" && isActive(s)) return false;    // only 待回归
       return true;
     });
-  }, [tvAll, statusFilter, searchQuery, genreFilter, todayStr]);
+  }, [tvAll, statusFilter, searchQuery, genreFilter, todayStr, people.hasMatch]);
 
   const filtered = useMemo(() => {
     if (!data) return [];
@@ -365,11 +370,11 @@ const WallPage = () => {
       const q = searchQuery.trim().toLowerCase().replace(/[\u200B-\u200D\uFEFF]/g, "");
       if (q) {
         const hit = (m.title || "").toLowerCase().includes(q) || (m.titleEn || "").toLowerCase().includes(q);
-        if (!hit) return false;
+        if (!hit && !people.hasMatch(m.tmdbId, "movie", [m.title, m.titleEn])) return false;
       }
       return true;
     });
-  }, [data, statusFilter, genreFilter, sourceFilter, searchQuery, todayStr]);
+  }, [data, statusFilter, genreFilter, sourceFilter, searchQuery, todayStr, people.hasMatch]);
 
   // Reset to page 1 whenever filters change
   useEffect(() => { setPage(1); }, [statusFilter, genreFilter, sourceFilter, searchQuery, wallType]);
@@ -526,7 +531,7 @@ const WallPage = () => {
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 onCompositionEnd={(e) => setSearchQuery(e.target.value)}
-                                placeholder={zh ? "搜索剧集…" : "SEARCH…"}
+                                placeholder={zh ? "搜片名/导演/演员…" : "TITLE · DIRECTOR · CAST…"}
                                 className="w-40 sm:w-56 px-2.5 py-1 text-xs font-bold bg-white text-black border-2 border-black shadow-[2px_2px_0_0_#000] focus:border-[#00ffff] outline-none pixel-font placeholder:text-gray-400"
                               />
                               {searchQuery && (
@@ -586,7 +591,7 @@ const WallPage = () => {
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 onCompositionEnd={(e) => setSearchQuery(e.target.value)}
-                                placeholder={zh ? "搜索影片…" : "SEARCH…"}
+                                placeholder={zh ? "搜片名/导演/演员…" : "TITLE · DIRECTOR · CAST…"}
                                 className="w-40 sm:w-56 px-2.5 py-1 text-xs font-bold bg-white text-black border-2 border-black shadow-[2px_2px_0_0_#000] focus:border-[#ff00ff] outline-none pixel-font placeholder:text-gray-400"
                               />
                               {searchQuery && (

@@ -1599,6 +1599,116 @@ async function handleIntelComing(env) {
   };
 }
 
+// ── People search (Rex 2026-12-22): resolve a director / actor / creator name
+// to TMDB work ids + titles so every search box can also match people.
+// Runtime-cached (1h per normalized query + 24h per person credits), so repeat
+// keystrokes / visitors don't re-hit TMDB. Subrequests per cold query:
+//   2 person-search calls (zh-CN + en-US) + up to 3 people × 2 credit langs ≈ 8.
+async function intelPersonCredits(personId, lang, token) {
+  try {
+    return await withCache(`person-credits-${personId}-${lang}`, async () => {
+      const r = await fetch(`https://api.themoviedb.org/3/person/${personId}/combined_credits?language=${lang}`, {
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      });
+      return r.ok ? r.json() : null;
+    }, 86400);
+  } catch (e) {
+    return null;
+  }
+}
+
+async function handleIntelPeopleSearch(request, env) {
+  const token = env.TMDB_API_READ_ACCESS_TOKEN;
+  const empty = { query: "", persons: [], movieIds: [], tvIds: [], movieTitles: [], tvTitles: [] };
+  const url = new URL(request.url);
+  const rawQ = (url.searchParams.get("q") || "").trim().slice(0, 60);
+  const qKey = rawQ.toLowerCase();
+  if (!token || qKey.length < 2) return { ...empty, query: rawQ };
+
+  try {
+    return await withCache(`intel-people-v1-${encodeURIComponent(qKey)}`, async () => {
+      const langs = ["zh-CN", "en-US"];
+      const searches = await Promise.all(langs.map(async (lang) => {
+        try {
+          const u = new URL("https://api.themoviedb.org/3/search/person");
+          u.searchParams.set("query", rawQ);
+          u.searchParams.set("include_adult", "false");
+          u.searchParams.set("page", "1");
+          u.searchParams.set("language", lang);
+          const r = await fetch(u, { headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" } });
+          if (!r.ok) return [];
+          const d = await r.json();
+          return Array.isArray(d?.results) ? d.results : [];
+        } catch (e) { return []; }
+      }));
+
+      const normName = (s) => String(s || "").toLowerCase().replace(/[\s·.\-_'’]/g, "");
+      const qNorm = normName(rawQ);
+      const merged = new Map();
+      searches.flat().forEach((p) => {
+        if (!p?.id || merged.has(p.id)) return;
+        merged.set(p.id, {
+          id: p.id,
+          name: p.name || p.original_name || "",
+          originalName: p.original_name || "",
+          knownForDepartment: p.known_for_department || "",
+          popularity: p.popularity || 0,
+        });
+      });
+      // Prefer exact / substring name matches (handles localized names in either
+      // language) then popularity; fall back to the top 2 search results so an
+      // alias / partial transliteration still has a chance to resolve.
+      const matched = [...merged.values()].filter((p) => {
+        const names = [normName(p.name), normName(p.originalName)].filter(Boolean);
+        return names.some((n) => n.includes(qNorm) || qNorm.includes(n));
+      });
+      const ranked = (matched.length ? matched : [...merged.values()])
+        .sort((a, b) => (b.popularity || 0) - (a.popularity || 0))
+        .slice(0, matched.length ? 3 : 2);
+      const persons = ranked.map((p) => ({ id: p.id, name: p.name, department: p.knownForDepartment }));
+
+      const movieIds = new Set();
+      const tvIds = new Set();
+      const movieTitles = new Set();
+      const tvTitles = new Set();
+      const addCredit = (c) => {
+        if (!c || (c.media_type !== "movie" && c.media_type !== "tv") || c.id == null) return;
+        if (c.media_type === "movie") {
+          movieIds.add(Number(c.id));
+          for (const t of [c.title, c.original_title]) if (t) movieTitles.add(String(t).toLowerCase());
+        } else {
+          tvIds.add(Number(c.id));
+          for (const t of [c.name, c.original_name]) if (t) tvTitles.add(String(t).toLowerCase());
+        }
+      };
+
+      await Promise.all(persons.map(async (p) => {
+        for (const lang of langs) {
+          const cr = await intelPersonCredits(p.id, lang, token);
+          if (!cr) continue;
+          // Acting: everything in cast. Directing: Director / Creator / Directing dept.
+          for (const c of cr.cast || []) addCredit(c);
+          for (const c of cr.crew || []) {
+            if (c?.department === "Directing" || ["Director", "Creator", "Series Director"].includes(c?.job)) addCredit(c);
+          }
+        }
+      }));
+
+      return {
+        query: rawQ,
+        persons,
+        movieIds: [...movieIds],
+        tvIds: [...tvIds],
+        movieTitles: [...movieTitles].slice(0, 800),
+        tvTitles: [...tvTitles].slice(0, 800),
+      };
+    }, 3600) || { ...empty, query: rawQ };
+  } catch (e) {
+    console.warn("people-search failed:", e.message);
+    return { ...empty, query: rawQ };
+  }
+}
+
 async function handleIntelDebug(env) {
   const token = env.TMDB_API_READ_ACCESS_TOKEN;
   const today = intelToday();
@@ -1962,7 +2072,8 @@ async function searchTMDBList(query, token, language) {
     const [mres, tres] = await Promise.all([searchType("movie"), searchType("tv")]);
     const items = [];
     const seen = new Set();
-    const push = (m, type) => {
+    const push = (m, type, directorName = "") => {
+      if (!m) return;
       const nameF = type === "movie" ? "title" : "name";
       const dateF = type === "movie" ? "release_date" : "first_air_date";
       const origF = type === "movie" ? "original_title" : "original_name";
@@ -1973,10 +2084,53 @@ async function searchTMDBList(query, token, language) {
       if (seen.has(dedupKey)) return;
       seen.add(dedupKey);
       const tLabel = type === "movie" ? (language.startsWith("zh") ? "电影" : "Movie") : (language.startsWith("zh") ? "剧集" : "TV Series");
-      items.push({ title, year, tmdbId: m.id || null, originalTitle: m[origF] || "", type: tLabel, director: "" });
+      items.push({ title, year, tmdbId: m.id || null, originalTitle: m[origF] || "", type: tLabel, director: directorName });
     };
     for (const m of mres) push(m, "movie");
     for (const m of tres) push(m, "tv");
+    // People fallback (2026-12-22): title search short on results → also resolve
+    // director / actor / creator names into their notable works for the AI
+    // recommendation input dropdowns (same capability as page search boxes).
+    if (items.length < 5) {
+      try {
+        const pParams = new URLSearchParams({ query: clean, include_adult: "false", language });
+        const pres = await fetch(`https://api.themoviedb.org/3/search/person?${pParams}`, { headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" } });
+        if (pres.ok) {
+          const pd = await pres.json();
+          const normName = (s) => String(s || "").toLowerCase().replace(/[\s·.\-_'’]/g, "");
+          const qn = normName(clean);
+          const rawPeople = pd?.results || [];
+          const matchedPeople = rawPeople.filter((p) => {
+            const ns = [normName(p.name), normName(p.original_name)].filter(Boolean);
+            return ns.some((n) => n.includes(qn) || qn.includes(n));
+          });
+          const pickedPeople = (matchedPeople.length ? matchedPeople : rawPeople).slice(0, 2);
+          for (const p of pickedPeople) {
+            const cr = await withCache(`person-credits-${p.id}-${language}`, async () => {
+              const r = await fetch(`https://api.themoviedb.org/3/person/${p.id}/combined_credits?language=${language}`, { headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" } });
+              return r.ok ? r.json() : null;
+            }, 86400);
+            if (!cr) continue;
+            const works = new Map();
+            for (const c of cr.cast || []) {
+              const t = c?.media_type === "movie" ? "movie" : "tv";
+              if (c?.id != null && c.media_type) works.set(`${t}:${c.id}`, { c, type: t, asDirector: false });
+            }
+            for (const c of cr.crew || []) {
+              if (c?.department === "Directing" || ["Director", "Creator", "Series Director"].includes(c?.job)) {
+                const t = c?.media_type === "movie" ? "movie" : "tv";
+                if (c?.id != null && c.media_type) works.set(`${t}:${c.id}`, { c, type: t, asDirector: true });
+              }
+            }
+            const sorted = [...works.values()].sort((a, b) => (b.c.popularity || 0) - (a.c.popularity || 0));
+            for (const w of sorted) {
+              if (items.length >= 5) break;
+              push(w.c, w.type, w.asDirector ? (p.name || "") : "");
+            }
+          }
+        }
+      } catch (e) { /* people fallback is best-effort */ }
+    }
     const top = items.slice(0, 5);
     await Promise.all(top.map(async (it) => {
       if (!it.tmdbId) return;
@@ -1987,11 +2141,12 @@ async function searchTMDBList(query, token, language) {
           return c.ok ? c.json() : { crew: [] };
         });
         if (cr?.crew) {
-          const d = cr.crew.find(c => c.job === "Director")?.name || "";
+          const d = cr.crew.find(c => c.job === "Director")?.name || it.director || "";
           if (d) it.director = d;
         }
       } catch (e) {}
     }));
+    if (!top.length) return []; // withCache treats [] as failure; return [] via outer? keep existing behavior
     return top;
   }, 21600);
 }
@@ -2384,6 +2539,11 @@ export default {
         } catch (e) {
           return Response.json({ key: null }, { headers: corsHeaders });
         }
+      }
+      // People search — director / actor / creator name → TMDB work ids+title
+      if (path === "/intelligence/people-search") {
+        try { return Response.json(await handleIntelPeopleSearch(request, env), { headers: corsHeaders }); }
+        catch (e) { return Response.json({ query: "", persons: [], movieIds: [], tvIds: [], movieTitles: [], tvTitles: [] }, { headers: corsHeaders }); }
       }
       // Public: AI-search recommendation ratio subset (no auth — only the ai.* knobs)
       if (path === "/intelligence/ai-config") { const cfg = await getIntelConfig(env); return Response.json({ ai: cfg.ai }, { headers: corsHeaders }); }

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { fetchMovieByTmdbId } from "../services/api";
 import { fetchDiscoverResults, likeDiscoverResult } from "../services/discoverApi";
+import { usePeopleSearch } from "./usePeopleSearch";
 import { GENRE_ZH } from "../components/Cards";
 
 const COMMON_GENRES = [
@@ -30,6 +31,7 @@ export function useDiscoverData(discoverData, { locale }) {
   const [sourceMode, setSourceMode] = useState("community");
   const [genreFilter, setGenreFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const people = usePeopleSearch(searchQuery);
   const [page, setPage] = useState(1);
 
   const [modalThumbnail, setModalThumbnail] = useState(null);
@@ -169,12 +171,14 @@ export function useDiscoverData(discoverData, { locale }) {
           (p.recommend.title || "").toLowerCase().includes(q) ||
           (p.recommend.titleEn || "").toLowerCase().includes(q) ||
           (p.source.title || "").toLowerCase().includes(q) ||
-          (p.source.titleEn || "").toLowerCase().includes(q);
+          (p.source.titleEn || "").toLowerCase().includes(q) ||
+          people.hasMatch(p.recommend.tmdbId, "movie", [p.recommend.title, p.recommend.titleEn]) ||
+          people.hasMatch(p.source.tmdbId, "movie", [p.source.title, p.source.titleEn]);
         if (!hit) return false;
       }
       return true;
     });
-  }, [allPairs, metaMap, genreFilter, searchQuery]);
+  }, [allPairs, metaMap, genreFilter, searchQuery, people.hasMatch]);
 
   const filteredUserResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -186,13 +190,16 @@ export function useDiscoverData(discoverData, { locale }) {
       if (q) {
         const hay = [
           r.contributorName || "",
-          ...(r.recommendations || []).map(rec => rec.title || ""),
+          ...(r.recommendations || []).flatMap(rec => [rec.title || "", rec.titleEn || ""]),
         ].join(" ").toLowerCase();
-        if (!hay.includes(q)) return false;
+        const personHit = (r.recommendations || []).some(rec =>
+          rec?.tmdbId != null && people.matchesAnyType(rec.tmdbId, [rec.title, rec.titleEn])
+        );
+        if (!hay.includes(q) && !personHit) return false;
       }
       return true;
     });
-  }, [userResults, genreFilter, searchQuery]);
+  }, [userResults, genreFilter, searchQuery, people.matchesAnyType]);
 
   useEffect(() => { setPage(1); }, [genreFilter, searchQuery, sourceMode]);
 

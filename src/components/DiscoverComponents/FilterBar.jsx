@@ -38,7 +38,7 @@ export function FilterBar({
           <input type="text" value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onCompositionEnd={(e) => setSearchQuery(e.target.value)}
-            placeholder={zh ? "搜索影片…" : "SEARCH…"}
+            placeholder={zh ? "搜片名/导演/演员…" : "Title / Director / Cast…"}
             className="w-40 sm:w-56 px-2.5 py-1 text-xs font-bold bg-white text-black border-2 border-black shadow-[2px_2px_0_0_#000] focus:border-[#ff00ff] outline-none pixel-font placeholder:text-gray-400"
           />
           {searchQuery && (

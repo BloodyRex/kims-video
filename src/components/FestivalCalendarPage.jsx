@@ -6,6 +6,7 @@ import { SectionHeader, WallStyleCard } from "./Cards";
 import WallDetailView from "./WallDetailView";
 import DetailOverlay from "./DetailOverlay";
 import { setSocialMeta } from "../services/seo";
+import { usePeopleSearch } from "../hooks/usePeopleSearch";
 import { CITY_ZH, COUNTRY_ZH, SECTION_ZH, VENUE_ZH, glossSourceLabel } from "./festivalGlossary.js";
 import SiteFooter from "./SiteFooter";
 import SubscribeSection from "./SubscribeSection";
@@ -1287,6 +1288,11 @@ function DetailView({ slug, locale, onBack }) {
   const [query, setQuery] = useState("");
   const [showAllDays, setShowAllDays] = useState(false);
   const [filmsOpen, setFilmsOpen] = useState(false);
+  const people = usePeopleSearch(query);
+  const filmById = useMemo(
+    () => new Map((data?.films || []).map((f) => [f.id, f])),
+    [data?.films]
+  );
 
   // 标题口径：可读的「电影节名 + 届次年」，不是 slug。
   // 数据到达后重设一次，并同步 OG/Twitter/description/canonical —— 只改标签文字不算改 SEO 标题。
@@ -1340,7 +1346,14 @@ function DetailView({ slug, locale, onBack }) {
     if (section !== "ALL" && x.sectionId !== section) return false;
     if (kind === "SCREENING" && x.kind !== "SCREENING") return false;
     if (kind === "EVENT" && x.kind === "SCREENING") return false;
-    if (q && !(x.title || "").toLowerCase().includes(q)) return false;
+    if (q) {
+      const film = filmById.get(x.filmId);
+      const titles = [x.title, film?.title].filter(Boolean);
+      const textHit =
+        titles.some((t) => String(t).toLowerCase().includes(q)) ||
+        (film?.director || "").toLowerCase().includes(q);
+      if (!textHit && !people.matchesAnyType(null, titles)) return false;
+    }
     return true;
   });
 
@@ -1471,7 +1484,7 @@ function DetailView({ slug, locale, onBack }) {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={locale === "zh" ? "搜索片名…" : "Search title…"}
+            placeholder={locale === "zh" ? "搜索片名 / 导演 / 演员…" : "Search title / director / cast…"}
             className="px-2 py-1 border-2 border-black bg-white text-[10px] font-bold min-w-[140px]"
           />
           <span className="text-[10px] pixel-font text-gray-400 ml-auto">

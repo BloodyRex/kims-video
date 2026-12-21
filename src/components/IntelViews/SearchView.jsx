@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import { useJsonData } from "../../hooks/useJsonData";
+import { usePeopleSearch } from "../../hooks/usePeopleSearch";
 import { SectionHeader, CardGrid, MovieCard, TVCard, AlbumCard } from "../Cards";
 import { useLocale } from "../../i18n";
 
@@ -29,8 +30,7 @@ function DataError({ locale, onRetry }) {
 
 function SearchView({ locale, onViewDetail }) {
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState({ movies: [], tv: [], albums: [] });
-  const [searching, setSearching] = useState(false);
+  const people = usePeopleSearch(query);
 
   const { data: movies, loading: moviesLoading, error: moviesError, retry } = useJsonData("/api/movies.json");
   const { data: tv, loading: tvLoading, error: tvError } = useJsonData("/api/tv.json");
@@ -55,29 +55,38 @@ function SearchView({ locale, onViewDetail }) {
       seen.add(key);
       return true;
     });
-  }, [movies, tv, music]);
+  }, [movies, tv, music, coming]);
 
-  useEffect(() => {
-    if (!query.trim() || allItems.length === 0) { setResults({ movies: [], tv: [], albums: [] }); return; }
-    setSearching(true);
-    const q = query.toLowerCase();
+  // Text fields (title / artist / genre / tags / optional director+cast) PLUS
+  // TMDB people matches (director / actor / creator names — debounced).
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q || allItems.length === 0) return { movies: [], tv: [], albums: [] };
     const filtered = allItems.filter(item => {
       const title = (item.title || "").toLowerCase();
       const artist = (item.artist || "").toLowerCase();
       const titleEn = (item.titleEn || "").toLowerCase();
       const genre = (Array.isArray(item.genre) ? item.genre.join(" ") : (item.genre || "")).toLowerCase();
       const tags = (item.tags || []).join(" ").toLowerCase();
-      return title.includes(q) || artist.includes(q) || titleEn.includes(q) || genre.includes(q) || tags.includes(q);
+      const crew = [
+        ...(Array.isArray(item.cast) ? item.cast : []),
+        ...(Array.isArray(item.director) ? item.director : [item.director || ""]),
+      ].join(" ").toLowerCase();
+      if (title.includes(q) || artist.includes(q) || titleEn.includes(q) || genre.includes(q) || tags.includes(q) || (crew && crew.includes(q))) return true;
+      // People match: movie/tv cards only; album artist already matched above.
+      if (item._type === "movie") return people.hasMatch(item.tmdbId, "movie", [item.title, item.titleEn]);
+      if (item._type === "tv") return people.hasMatch(item.tmdbId, "tv", [item.title, item.titleEn]);
+      return false;
     });
-    setResults({
+    return {
       movies: filtered.filter(i => i._type === "movie"),
       tv: filtered.filter(i => i._type === "tv"),
       albums: filtered.filter(i => i._type === "album"),
-    });
-    setSearching(false);
-  }, [query, allItems]);
+    };
+  }, [query, allItems, people.hasMatch]);
 
   const totalCount = results.movies.length + results.tv.length + results.albums.length;
+  const searching = people.loading;
 
   return (
     <div className="space-y-6">
@@ -94,15 +103,23 @@ function SearchView({ locale, onViewDetail }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onCompositionEnd={(e) => setQuery(e.target.value)}
-            placeholder={locale === "zh" ? "搜索电影、剧集、专辑..." : "Search movies, TV, albums..."}
+            placeholder={locale === "zh" ? "搜索片名、导演、演员、歌手…" : "Search title, director, cast, artist…"}
             className="w-full px-4 py-3 border-4 border-black text-sm font-bold bg-white focus:outline-none focus:border-[#00ffff] shadow-[4px_4px_0_0_rgba(0,0,0,1)]"
           />
           {searching && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400">...</span>}
         </div>
         {query.trim() && (
-          <p className="text-[10px] text-gray-500 pixel-font">
-            {locale === "zh" ? "共找到 " : "Found "}{totalCount}{locale === "zh" ? " 个结果" : " results"}
-          </p>
+          <div className="space-y-1">
+            <p className="text-[10px] text-gray-500 pixel-font">
+              {locale === "zh" ? "共找到 " : "Found "}{totalCount}{locale === "zh" ? " 个结果" : " results"}
+            </p>
+            {people.persons.length > 0 && (
+              <p className="text-[10px] text-gray-500 font-bold">
+                {locale === "zh" ? "匹配影人：" : "Matched people: "}
+                {people.persons.map(p => p.name).join("、")}
+              </p>
+            )}
+          </div>
         )}
         {results.movies.length > 0 && (
           <section>
