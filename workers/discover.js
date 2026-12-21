@@ -136,7 +136,26 @@ async function migratePurgeExpired(env) {
   return { purged };
 }
 
-// ═══════════════════════════════════════════════════════════════════
+// ── Music Wall public overlay (Rex 2026-12-22 Six: KV admin state) ──
+// Manual preferences/overrides/source toggles live in KV (separate from the
+// daily pipeline's static music-wall.json), so auto updates never overwrite them.
+const MW_STATE_KEY = "mw:state";
+async function handleMusicWallPublicState(env) {
+  const empty = {
+    preferences: { artists: [], genres: [], types: [], themes: [] },
+    overrides: { works: {}, manualWorks: [] },
+    sources: {},
+    updatedAt: "",
+  };
+  if (!env.DISCOVER_KV) return empty;
+  try {
+    const raw = await env.DISCOVER_KV.get(MW_STATE_KEY, "json");
+    return raw && typeof raw === "object" ? raw : empty;
+  } catch (e) {
+    return empty;
+  }
+}
+
 // Router
 // ═══════════════════════════════════════════════════════════════════
 export default {
@@ -157,7 +176,13 @@ export default {
       const tm = path.match(/^\/discover\/thumbnail\/(.+)$/);
       if (tm && env.DISCOVER_R2) { try { const obj = await env.DISCOVER_R2.get(`thumbnails/${tm[1]}.png`); if (!obj) return new Response("Not found", { status: 404, headers: corsHeaders }); const h = new Headers(); obj.writeHttpMetadata(h); h.set("Access-Control-Allow-Origin", corsHeaders["Access-Control-Allow-Origin"]); h.set("Cache-Control", "public, max-age=86400"); return new Response(obj.body, { headers: h }); } catch (e) { return new Response("Error", { status: 500, headers: corsHeaders }); } }
 
-            if (path === "/wall/recs") {
+      // Music Wall public admin overlay (preferences / overrides / source toggles)
+      if (path === "/wall/music-wall/state") {
+        try { return Response.json(await handleMusicWallPublicState(env), { headers: corsHeaders }); }
+        catch (e) { return Response.json({ error: e.message }, { status: 500, headers: corsHeaders }); }
+      }
+
+      if (path === "/wall/recs") {
               if (!env.DISCOVER_KV) return Response.json({ items: [], nextCursor: null, count: 0, failed: 0 }, { headers: corsHeaders });
               const limRaw = parseInt(url.searchParams.get("limit") || "800", 10);
               const limit = Math.min(Math.max(Number.isFinite(limRaw) ? limRaw : 800, 1), 900);

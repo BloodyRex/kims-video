@@ -68,3 +68,23 @@ export async function adminSetAuthorization(token, editionId, authorization) {
   });
   return r.json();
 }
+
+// ── Music Wall admin overlay (KV) ──
+export async function adminFetchMusicWallState(token) {
+  const r = await fetch(`${apiBaseUrl}/admin/music-wall/state`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return r.json();
+}
+
+export async function adminPatchMusicWallState(token, patch) {
+  const r = await fetch(`${apiBaseUrl}/admin/music-wall/state`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(patch),
+  });
+  return r.json();
+}

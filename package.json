@@ -9,7 +9,7 @@
     "build": "vite build",
     "postbuild": "node scripts/generate-genre-pages.js && node scripts/generate-detail-pages.js",
     "preview": "vite preview",
-    "test": "node --test tests/unit/weekly-continuity.test.mjs tests/unit/repo-consistency.test.mjs tests/unit/old-work-policy.test.mjs"
+    "test": "node --test tests/unit/weekly-continuity.test.mjs tests/unit/repo-consistency.test.mjs tests/unit/old-work-policy.test.mjs tests/unit/music-wall.test.mjs"
   },
   "dependencies": {
     "dom-to-image-more": "^3.10.0",

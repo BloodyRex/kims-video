@@ -36,4 +36,4 @@ jobs:
           done
           echo "syntax OK"
       - name: Unit tests (node:test)
-        run: node --test tests/unit/weekly-continuity.test.mjs tests/unit/repo-consistency.test.mjs
+        run: npm test

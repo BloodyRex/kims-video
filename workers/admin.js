@@ -103,6 +103,110 @@ async function setIntelConfig(env, body) {
   return merged;
 }
 
+// ── Music Wall Admin state (KV `mw:state`, separate from auto pipeline data) ──
+const MW_STATE_KEY = "mw:state";
+function mwList(v, max = 80) {
+  if (!Array.isArray(v)) return [];
+  return [...new Set(v.map((x) => String(x || "").trim()).filter(Boolean))].slice(0, max);
+}
+function mwDefaultState() {
+  return {
+    preferences: { artists: [], genres: [], types: [], themes: [] },
+    overrides: { works: {}, manualWorks: [] },
+    sources: {},
+    updatedAt: "",
+  };
+}
+function mwNormalizeState(raw) {
+  const base = mwDefaultState();
+  if (!raw || typeof raw !== "object") return base;
+  return {
+    preferences: {
+      artists: mwList(raw.preferences?.artists, 120),
+      genres: mwList(raw.preferences?.genres, 80),
+      types: mwList(raw.preferences?.types, 30),
+      themes: mwList(raw.preferences?.themes, 40),
+    },
+    overrides: {
+      works: raw.overrides?.works && typeof raw.overrides.works === "object" ? raw.overrides.works : {},
+      manualWorks: Array.isArray(raw.overrides?.manualWorks) ? raw.overrides.manualWorks : [],
+    },
+    sources: raw.sources && typeof raw.sources === "object" ? raw.sources : {},
+    updatedAt: raw.updatedAt || "",
+  };
+}
+function mwSanitizeOverride(v) {
+  if (!v || typeof v !== "object") return null;
+  const out = {};
+  if (v.hidden === true) out.hidden = true;
+  if (v.pinned === true) out.pinned = true;
+  if (v.featured === true) out.featured = true;
+  if (typeof v.status === "string" && ["normal", "featured", "hidden"].includes(v.status)) out.status = v.status;
+  if (Array.isArray(v.manualTags)) out.manualTags = mwList(v.manualTags, 20);
+  if (typeof v.note === "string" && v.note.trim()) out.note = v.note.trim().slice(0, 300);
+  return Object.keys(out).length ? out : null;
+}
+function mwSanitizeManualWork(m, idx) {
+  if (!m || typeof m !== "object" || !String(m.title || "").trim()) return null;
+  const title = String(m.title).trim().slice(0, 180);
+  const artist = String(m.artist || "").trim().slice(0, 120);
+  const id = String(m.id || `manual-${Date.now().toString(36)}-${idx}`).slice(0, 80);
+  return {
+    id,
+    title,
+    artist,
+    workType: ["album", "ep", "single", "soundtrack", "live", "collab", "concept", "other"].includes(m.workType) ? m.workType : "album",
+    releaseDate: String(m.releaseDate || "").slice(0, 10),
+    genres: mwList(m.genres, 12),
+    themes: mwList(m.themes, 12),
+    cover: String(m.cover || "").slice(0, 500),
+    url: String(m.url || "").slice(0, 500),
+    note: String(m.note || "").slice(0, 300),
+    sourceName: String(m.sourceName || "Manual").slice(0, 60),
+    sourceCategory: String(m.sourceCategory || "Manual entry").slice(0, 60),
+  };
+}
+async function handleMusicWallStateGet(env) {
+  if (!env.DISCOVER_KV) return mwDefaultState();
+  const raw = await env.DISCOVER_KV.get(MW_STATE_KEY, "json");
+  return mwNormalizeState(raw);
+}
+async function handleMusicWallStatePatch(env, body) {
+  if (!env.DISCOVER_KV) return { error: "KV not configured" };
+  const prev = await handleMusicWallStateGet(env);
+  const next = mwNormalizeState(prev);
+  if (body && typeof body === "object") {
+    if (body.preferences && typeof body.preferences === "object") {
+      for (const k of ["artists", "genres", "types", "themes"]) {
+        if (Array.isArray(body.preferences[k])) next.preferences[k] = mwList(body.preferences[k], k === "artists" ? 120 : 80);
+      }
+    }
+    if (body.overrides && typeof body.overrides === "object") {
+      if (body.overrides.works && typeof body.overrides.works === "object") {
+        const worksMap = {};
+        for (const [id, v] of Object.entries(body.overrides.works).slice(0, 1000)) {
+          const clean = mwSanitizeOverride(v);
+          if (clean) worksMap[String(id).slice(0, 100)] = clean;
+        }
+        next.overrides.works = worksMap;
+      }
+      if (Array.isArray(body.overrides.manualWorks)) {
+        next.overrides.manualWorks = body.overrides.manualWorks.slice(0, 300).map(mwSanitizeManualWork).filter(Boolean);
+      }
+    }
+    if (body.sources && typeof body.sources === "object") {
+      const srcMap = { ...next.sources };
+      for (const [id, v] of Object.entries(body.sources).slice(0, 20)) {
+        srcMap[String(id).slice(0, 40)] = { enabled: v?.enabled !== false };
+      }
+      next.sources = srcMap;
+    }
+  }
+  next.updatedAt = new Date().toISOString();
+  await env.DISCOVER_KV.put(MW_STATE_KEY, JSON.stringify(next));
+  return next;
+}
+
 // ═══════════════════════════════════════════════════════════════════
 // Router（仅 admin 端点）
 // ═══════════════════════════════════════════════════════════════════
@@ -127,6 +231,7 @@ export default {
     if (method === "GET") {
       if (path === "/admin/results") { const err = requireAdmin(); if (err) return err; try { return Response.json(await handleAdminResults(env), { headers: corsHeaders }); } catch (e) { return Response.json({ error: e.message }, { status: 500, headers: corsHeaders }); } }
       if (path === "/admin/config") { const err = requireAdmin(); if (err) return err; try { return Response.json(await getIntelConfig(env), { headers: corsHeaders }); } catch (e) { return Response.json({ error: e.message }, { status: 500, headers: corsHeaders }); } }
+      if (path === "/admin/music-wall/state") { const err = requireAdmin(); if (err) return err; try { return Response.json(await handleMusicWallStateGet(env), { headers: corsHeaders }); } catch (e) { return Response.json({ error: e.message }, { status: 500, headers: corsHeaders }); } }
       return Response.json({ status: "ok", worker: "admin" }, { headers: corsHeaders });
     }
 
@@ -142,6 +247,17 @@ export default {
           let b; try { b = await request.json(); } catch { return Response.json({ error: "Invalid JSON" }, { status: 400, headers: corsHeaders }); }
           try { return Response.json(await setIntelConfig(env, b), { headers: corsHeaders }); }
           catch (e) { return Response.json({ error: e.message }, { status: 500, headers: corsHeaders }); }
+        }
+
+        // PATCH /admin/music-wall/state — manual preferences / overrides / source toggles (KV)
+        if (path === "/admin/music-wall/state" && method === "PATCH") {
+          const er = requireAdmin(); if (er) return er;
+          let b; try { b = await request.json(); } catch { return Response.json({ error: "Invalid JSON" }, { status: 400, headers: corsHeaders }); }
+          try {
+            const saved = await handleMusicWallStatePatch(env, b);
+            if (saved?.error) return Response.json(saved, { status: 500, headers: corsHeaders });
+            return Response.json(saved, { headers: corsHeaders });
+          } catch (e) { return Response.json({ error: e.message }, { status: 500, headers: corsHeaders }); }
         }
 
         // POST /admin/set-authorization — trigger GitHub Actions workflow_dispatch

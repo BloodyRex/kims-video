@@ -8,6 +8,7 @@ on:
       - "vite.config.*"
       - "package.json"
       - "public/**"
+      - "config/music-wall.config.js"
       - ".github/workflows/deploy-frontend.yml"
     branches: [main]
   workflow_run:

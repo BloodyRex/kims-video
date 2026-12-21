@@ -22,6 +22,7 @@ function buildEntries() {
     { loc: `${SITE}/`, changefreq: "daily", priority: "1.0", lastmod: today },
     { loc: `${SITE}/intelligence`, changefreq: "daily", priority: "0.9", lastmod: today },
     { loc: `${SITE}/wall/`, changefreq: "daily", priority: "0.8", lastmod: today },
+    { loc: `${SITE}/music-wall/`, changefreq: "daily", priority: "0.8", lastmod: today },
     // Festival Calendar — 入口页（其 canonical 为 /festivals，week/month/all/changes 均归一到它，故不重复收录）
     { loc: `${SITE}/festivals`, changefreq: "daily", priority: "0.9", lastmod: today },
   ];

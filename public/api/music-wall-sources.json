@@ -1,0 +1,159 @@
+{
+  "updated": "2026-12-21T18:54:55.865Z",
+  "sources": {
+    "bandcamp": {
+      "id": "bandcamp",
+      "name": "Bandcamp Daily",
+      "home": "https://daily.bandcamp.com/",
+      "feedUrls": [
+        "https://daily.bandcamp.com/feed"
+      ],
+      "status": "ok",
+      "lastAttemptAt": "2026-12-21T18:54:55.880Z",
+      "lastSuccessAt": "2026-12-21T18:54:55.880Z",
+      "itemCount": 39,
+      "workCount": 11,
+      "articleCount": 28,
+      "errors": [],
+      "usedSeed": false,
+      "totalWorks": 11
+    },
+    "pitchfork": {
+      "id": "pitchfork",
+      "name": "Pitchfork",
+      "home": "https://pitchfork.com/info/rss/",
+      "feedUrls": [
+        "https://pitchfork.com/feed/feed-album-reviews/rss",
+        "https://pitchfork.com/feed/reviews/best/albums/rss",
+        "https://pitchfork.com/feed/feed-news/rss",
+        "https://pitchfork.com/feed/feed-features/rss",
+        "https://pitchfork.com/feed/feed-the-pitch/rss"
+      ],
+      "status": "ok",
+      "lastAttemptAt": "2026-12-21T18:54:57.041Z",
+      "lastSuccessAt": "2026-12-21T18:54:57.041Z",
+      "itemCount": 147,
+      "workCount": 60,
+      "articleCount": 87,
+      "errors": [],
+      "usedSeed": false,
+      "totalWorks": 58
+    },
+    "quietus": {
+      "id": "quietus",
+      "name": "The Quietus",
+      "home": "https://thequietus.com/",
+      "feedUrls": [
+        "https://thequietus.com/feed/"
+      ],
+      "status": "stale",
+      "lastAttemptAt": "2026-12-21T18:55:02.326Z",
+      "lastSuccessAt": "2026-12-22T02:30:00.000Z",
+      "itemCount": 0,
+      "workCount": 0,
+      "articleCount": 0,
+      "errors": [
+        "https://thequietus.com/feed/ — bot challenge HTML (Cloudflare)"
+      ],
+      "usedSeed": false,
+      "totalWorks": 11
+    },
+    "stereogum": {
+      "id": "stereogum",
+      "name": "Stereogum",
+      "home": "https://www.stereogum.com/",
+      "feedUrls": [
+        "https://stereogum.com/feed"
+      ],
+      "status": "ok",
+      "lastAttemptAt": "2026-12-21T18:55:07.472Z",
+      "lastSuccessAt": "2026-12-21T18:55:07.472Z",
+      "itemCount": 40,
+      "workCount": 9,
+      "articleCount": 31,
+      "errors": [],
+      "usedSeed": false,
+      "totalWorks": 9
+    }
+  },
+  "failures": [
+    {
+      "at": "2026-12-21T18:43:24.954Z",
+      "source": "bandcamp",
+      "errors": [
+        "https://daily.bandcamp.com/feed — fetch failed"
+      ]
+    },
+    {
+      "at": "2026-12-21T18:43:24.954Z",
+      "source": "quietus",
+      "errors": [
+        "https://thequietus.com/feed/ — HTTP 403",
+        "live fetch failed (https://thequietus.com/feed/ — HTTP 403) — using verified RSS snapshot captured 2026-12-22T02:30:00.000Z"
+      ]
+    },
+    {
+      "at": "2026-12-21T18:44:48.472Z",
+      "source": "bandcamp",
+      "errors": [
+        "https://daily.bandcamp.com/feed — response is not RSS/Atom"
+      ]
+    },
+    {
+      "at": "2026-12-21T18:44:48.472Z",
+      "source": "quietus",
+      "errors": [
+        "https://thequietus.com/feed/ — HTTP 403"
+      ]
+    },
+    {
+      "at": "2026-12-21T18:45:22.172Z",
+      "source": "bandcamp",
+      "errors": [
+        "https://daily.bandcamp.com/feed — response is not RSS/Atom"
+      ]
+    },
+    {
+      "at": "2026-12-21T18:45:22.172Z",
+      "source": "quietus",
+      "errors": [
+        "https://thequietus.com/feed/ — HTTP 403"
+      ]
+    },
+    {
+      "at": "2026-12-21T18:45:42.577Z",
+      "source": "bandcamp",
+      "errors": [
+        "https://daily.bandcamp.com/feed — response is not RSS/Atom (bot challenge?)"
+      ]
+    },
+    {
+      "at": "2026-12-21T18:45:42.577Z",
+      "source": "quietus",
+      "errors": [
+        "https://thequietus.com/feed/ — HTTP 403"
+      ]
+    },
+    {
+      "at": "2026-12-21T18:46:25.989Z",
+      "source": "quietus",
+      "errors": [
+        "https://thequietus.com/feed/ — curl response is not RSS/Atom"
+      ]
+    },
+    {
+      "at": "2026-12-21T18:54:33.507Z",
+      "source": "quietus",
+      "errors": [
+        "https://thequietus.com/feed/ — bot challenge HTML (Cloudflare)"
+      ]
+    },
+    {
+      "at": "2026-12-21T18:54:55.865Z",
+      "source": "quietus",
+      "errors": [
+        "https://thequietus.com/feed/ — bot challenge HTML (Cloudflare)"
+      ]
+    }
+  ]
+}

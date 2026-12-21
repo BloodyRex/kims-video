@@ -6,6 +6,7 @@ import { adminLogin, adminFetchResults, adminDeleteResult, adminPatchResult, adm
 import { fetchMovieByTmdbId } from "../services/api";
 import { posterUrl } from "../utils/poster";
 import IntelConfigPanel from "./IntelConfigPanel";
+import MusicWallAdminPanel from "./MusicWallAdminPanel";
 
 const CATEGORIES = ["科幻", "悬疑", "恐怖", "动画", "战争", "犯罪", "剧情", "奇幻"];
 
@@ -225,10 +226,18 @@ const AdminPage = () => {
           >
             {locale === "en" ? "Festivals" : "电影节授权"}
           </button>
+          <button
+            onClick={() => setView("music")}
+            className={`px-4 py-1.5 text-xs font-black border-2 border-black uppercase transition-colors ${view === "music" ? "bg-[#ffff00] text-black" : "bg-gray-800 text-gray-300 hover:bg-gray-700"}`}
+          >
+            {locale === "en" ? "Music Wall" : "音乐墙"}
+          </button>
         </div>
 
         {view === "config" ? (
           <IntelConfigPanel token={token} locale={locale} />
+        ) : view === "music" ? (
+          <MusicWallAdminPanel token={token} locale={locale} />
         ) : view === "festivals" ? (
           <div className="space-y-4">
             <div className="bg-white text-black border-4 border-black p-4">
