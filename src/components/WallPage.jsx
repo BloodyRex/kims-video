@@ -511,7 +511,7 @@ const WallPage = () => {
       <section className="max-w-4xl mx-auto px-2 max-sm:px-3 sm:px-4 pt-3 pb-4 text-center relative">
         {/* Icons followed by a single ASCII space for every Chinese label (Rex
             2026-12-22: unify 电影墙 / 剧集墙 / 社区墙 and the page title). */}
-        <h2 className="text-xl sm:text-2xl font-black text-white drop-shadow-[3px_3px_0_#ff00ff] pixel-font">
+        <h2 className="text-xl sm:text-2xl font-black text-white drop-shadow-[3px_3px_0_#ff00ff] pixel-font" style={{ wordSpacing: "-0.28em" }}>
           {wallType === "tv"
             ? (zh ? "📺 剧集墙" : "📺 TV WALL")
             : wallType === "community"
@@ -529,16 +529,19 @@ const WallPage = () => {
         <div className="inline-flex mt-4 border-2 border-black shadow-[3px_3px_0_0_#000] bg-white">
           <button
             onClick={() => switchWall("movie")}
+            style={{ wordSpacing: "-0.28em" }}
             className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase transition-colors ${wallType === "movie" ? "bg-[#ff00ff] text-white" : "bg-white text-black hover:bg-gray-100"}`}>
             {zh ? "🎬 电影墙" : "🎬 MOVIES"}
           </button>
           <button
             onClick={() => switchWall("tv")}
+            style={{ wordSpacing: "-0.28em" }}
             className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-l-2 border-black transition-colors ${wallType === "tv" ? "bg-[#00ffff] text-black" : "bg-white text-black hover:bg-gray-100"}`}>
             {zh ? "📺 剧集墙" : "📺 TV"}
           </button>
           <button
             onClick={() => switchWall("community")}
+            style={{ wordSpacing: "-0.28em" }}
             className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-l-2 border-black transition-colors ${wallType === "community" ? "bg-[#ffff00] text-black" : "bg-white text-black hover:bg-gray-100"}`}>
             {zh ? "👥 社区墙" : "👥 COMMUNITY"}
           </button>

@@ -32,8 +32,9 @@ const CARDS = [
     targetStep: "wall",
     title: "Movie Wall",
     subtitleZh: "影视墙",
-    descZh: "电影墙、剧集墙与社区墙——每日收录新片、热剧与社区 AI 推荐。",
-    descEn: "Movie, TV & community walls — new films, trending shows and community AI picks.",
+    descZh: "电影、剧集与社区，三墙合一。",
+    descEn: "Movies, TV & community — three walls in one.",
+    descNowrap: true,
     bgImg: "https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=1200&q=80",
     h: "/entry/wall-h.png",
     v: "/entry/wall-v.png",
@@ -153,7 +154,7 @@ const NewSplash = ({ onEnterAI }) => {
             <h4 className={`text-sm md:text-base font-bold mb-3 text-[#00ffff]`}>
               {card.subtitleZh}
             </h4>
-            <p className="text-gray-300 text-xs md:text-sm font-medium line-clamp-2 bg-black/60 p-2.5 border-l-4 border-[#ff00ff]">
+            <p className={`text-gray-300 text-xs md:text-sm font-medium bg-black/60 p-2.5 border-l-4 border-[#ff00ff] ${card.descNowrap ? "whitespace-nowrap overflow-hidden text-ellipsis" : "line-clamp-2"}`}>
               {zh ? card.descZh : card.descEn}
             </p>
           </div>
