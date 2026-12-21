@@ -1,30 +1,87 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "degraded": [],
   "stats": {
     "moviesReleased": 5,
     "tvAiringThisWeek": 20,
-    "albumsReleased": 0,
+    "albumsReleased": 25,
     "trending": 20
   },
   "editorsPicks": [
     {
-      "tmdbId": 1492198,
-      "title": "人工智能",
-      "titleEn": "Artificial",
+      "tmdbId": 1170608,
+      "title": "沙丘3",
+      "titleEn": "Dune: Part Three",
       "originalLanguage": "en",
       "originCountry": [],
       "year": "2026",
-      "releaseDate": "2026-12-25",
-      "poster": "https://image.tmdb.org/t/p/w500/zxsXhi17ItiLakD3mDFgU1C6SFf.jpg",
-      "rating": 6,
+      "releaseDate": "2026-12-18",
+      "poster": "https://image.tmdb.org/t/p/w500/KDlLzHTTE7vjplaXT5SfRZahwZ.jpg",
+      "rating": 7.4,
+      "genre": [
+        "Sci-Fi",
+        "Drama"
+      ],
+      "summary": "保罗·厄崔迪夺取帝国统治权近二十年后，成为冷酷的皇帝。面对旧盟友回归、新威胁浮现与暗中背叛，保罗深陷一场阴谋，并必须直面权力的代价与所爱之人的命运。改编自弗兰克·赫伯特的科幻小说《沙丘2：沙丘救世主》。",
+      "summaryEn": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, an",
+      "pickCategory": "editors"
+    },
+    {
+      "tmdbId": 1692422,
+      "title": "捕雨者",
+      "titleEn": "Rain Catcher",
+      "originalLanguage": "en",
+      "originCountry": [],
+      "year": "2026",
+      "releaseDate": "2026-12-18",
+      "poster": "https://image.tmdb.org/t/p/w500/s6rQQdkujGStK9SgcnlpiyPgj2a.jpg",
+      "rating": 6.8,
       "genre": [
         "Drama",
-        "Comedy"
+        "Thriller",
+        "Mystery"
       ],
-      "summary": "2023年11月，在全球人工智能热潮达到顶峰之际，OpenAI联合创始人伊利亚·苏茨克维与公司董事会联手，作出了一项具有决定性意义的决策，彻底改变了我们今天所认识的这家公司：解雇现任首席执行官萨姆·奥特曼。这一备受争议的决定引发了巨大反弹，最终导致奥特曼在五天后重返公司。",
-      "summaryEn": "In November 2023, amidst the height of a global AI boom, OpenAI co-founder Ilya Sutskever teamed with the company board to make one of the defining decisions that has drastically reshaped the company ",
+      "summary": "改编自导演米凯莱·菲亚斯卡里斯于2018年执导的同名短片。伦敦摄影师迈尔斯沉迷于偷拍陌生人的阴暗肖像，并以“捕雨者”为名在社交网络上走红。直到他发现一名神秘女子频频出现在自己的照片中，甚至开始跟踪自己。随着事业、名誉和生活接连遭到破坏，迈尔斯陷入偏执，执着于揭开女子的真实身份与目的。",
+      "summaryEn": "In rainy, nocturnal London, photographer Miles obsessively captures unforgiving, morbid portraits of oblivious strangers. When not selling them, he shares them online as 'Rain Catcher'. But soon he no",
       "pickCategory": "editors"
+    },
+    {
+      "tmdbId": 969681,
+      "title": "蜘蛛侠：崭新之日",
+      "titleEn": "Spider-Man: Brand New Day",
+      "originalLanguage": "en",
+      "originCountry": [],
+      "year": "2026",
+      "releaseDate": "2026-07-29",
+      "poster": "https://image.tmdb.org/t/p/w500/9zFVOpQ0QSg0pOHQdFtNj7NDamp.jpg",
+      "rating": 8.405,
+      "genre": [
+        "Sci-Fi",
+        "Action",
+        "Adventure"
+      ],
+      "summary": "彼得·帕克以蜘蛛侠的身份全职打击犯罪，但在一个无人记得他的世界里，看着昔日好友各自开启新生活的压力，正引发他无法掌控的变化。而这场蜕变，或许也是阻止威胁城市及他所爱之人的强大隐形反派的唯一希望。改编自漫威漫画旗下角色蜘蛛侠及相关漫画。",
+      "summaryEn": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to ",
+      "pickCategory": "trending"
+    },
+    {
+      "tmdbId": 1381273,
+      "title": "纸老虎",
+      "titleEn": "Paper Tiger",
+      "originalLanguage": "en",
+      "originCountry": [],
+      "year": "2026",
+      "releaseDate": "2026-11-13",
+      "poster": "https://image.tmdb.org/t/p/w500/t13FqN83IPYGfMAxaRuDt0YiGfn.jpg",
+      "rating": 7.053,
+      "genre": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "summary": "1986年的纽约皇后区，两兄弟联手参与一桩与俄罗斯黑手党有关的灰色交易。原本看似美好的致富契机逐渐演变成噩梦，家庭、尊严与兄弟情谊均面临严峻考验。",
+      "summaryEn": "Two brothers become entangled in a scheme that turns out to be too good to be true. As they try to navigate their way through the dangerous world of the Russian mafia, family bonds begin to fray with ",
+      "pickCategory": "trending"
     },
     {
       "tmdbId": 1154730,
@@ -44,103 +101,26 @@
       "pickCategory": "editors"
     },
     {
-      "tmdbId": 969681,
-      "title": "蜘蛛侠：崭新之日",
-      "titleEn": "Spider-Man: Brand New Day",
+      "tmdbId": 1003596,
+      "title": "复仇者联盟5",
+      "titleEn": "Avengers: Doomsday",
       "originalLanguage": "en",
       "originCountry": [],
       "year": "2026",
-      "releaseDate": "2026-07-29",
-      "poster": "https://image.tmdb.org/t/p/w500/9zFVOpQ0QSg0pOHQdFtNj7NDamp.jpg",
-      "rating": 8.4,
+      "releaseDate": "2026-12-16",
+      "poster": "https://image.tmdb.org/t/p/w500/8vLatLOSrVS5nyljHw6lBWA5aBu.jpg",
+      "rating": 6.662,
       "genre": [
         "Sci-Fi",
         "Action",
         "Adventure"
       ],
-      "summary": "彼得·帕克以蜘蛛侠的身份全职打击犯罪，但在一个无人记得他的世界里，看着昔日好友各自开启新生活的压力，正引发他无法掌控的变化。而这场蜕变，或许也是阻止威胁城市及他所爱之人的强大隐形反派的唯一希望。改编自漫威漫画旗下角色蜘蛛侠及相关漫画。",
-      "summaryEn": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to ",
-      "pickCategory": "trending"
-    },
-    {
-      "tmdbId": 1623160,
-      "title": "以他之名",
-      "titleEn": "Proxies",
-      "originalLanguage": "es",
-      "originCountry": [],
-      "year": "2026",
-      "releaseDate": "2026-12-11",
-      "poster": "https://image.tmdb.org/t/p/w500/otf6KSuCRVil4ZkQfNuMd0gYnNF.jpg",
-      "rating": 7.926,
-      "genre": [
-        "Mystery",
-        "Thriller",
-        "Crime"
-      ],
-      "summary": "一名男子走进警局自首，却很快揭露一场更大的阴谋，将众人卷入一场与离奇谋杀案有关的诡谲游戏。",
-      "summaryEn": "A man walks into a police station with a confession, but soon reveals a larger scheme that sets off a twisted game connected to an impossible murder.",
-      "pickCategory": "trending"
-    },
-    {
-      "tmdbId": 1170608,
-      "title": "沙丘3",
-      "titleEn": "Dune: Part Three",
-      "originalLanguage": "en",
-      "originCountry": [],
-      "year": "2026",
-      "releaseDate": "2026-12-18",
-      "poster": "https://image.tmdb.org/t/p/w500/KDlLzHTTE7vjplaXT5SfRZahwZ.jpg",
-      "rating": 7.3,
-      "genre": [
-        "Sci-Fi",
-        "Adventure"
-      ],
-      "summary": "保罗·厄崔迪夺取帝国统治权近二十年后，成为冷酷的皇帝。面对旧盟友回归、新威胁浮现与暗中背叛，保罗深陷一场阴谋，并必须直面权力的代价与所爱之人的命运。改编自弗兰克·赫伯特的科幻小说《沙丘2：沙丘救世主》。",
-      "summaryEn": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, an",
-      "pickCategory": "editors"
-    },
-    {
-      "tmdbId": 1630464,
-      "title": "克拉丽莎",
-      "titleEn": "Clarissa",
-      "originalLanguage": "en",
-      "originCountry": [],
-      "year": "2026",
-      "releaseDate": "2026-12-18",
-      "poster": "https://image.tmdb.org/t/p/w500/nQefxlLdKtbyG5BG4buMB4khvhL.jpg",
-      "rating": 8,
-      "genre": [
-        "Drama"
-      ],
-      "summary": "尼日利亚拉各斯名媛克拉丽莎准备在自家举办派对，她意外地遇到了昔日亲密的儿时好友。一夜之间，众人回忆起过往，错综复杂的关系、炽热的爱情、隐秘的渴望和逝去的梦想，最终汇成一场苦乐参半的回忆。",
-      "summaryEn": "Across a single day in Lagos, Clarissa prepares to host a high society party at her home, as her complicated past begins to consume her, in the form of now-distant friends and loves from her youth. Si",
+      "summary": "来自三个截然不同宇宙、深受喜爱的英雄们，被命运推向一场生死对决，并共同面对前所未见、足以威胁万物存亡的终极危机。漫威电影宇宙的多重宇宙传奇将由此翻开全新篇章。",
+      "summaryEn": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
       "pickCategory": "editors"
     }
   ],
   "weeklyHotTv": [
-    {
-      "tmdbId": 284200,
-      "title": "新聊斋",
-      "titleEn": "Liao Zhai",
-      "originalLanguage": "zh",
-      "originCountry": [
-        "CN"
-      ],
-      "year": "2026",
-      "releaseDate": "2026-12-16",
-      "poster": "https://image.tmdb.org/t/p/w500/dng0wh3j1DgTc6YCdCnNd4oxnmu.jpg",
-      "rating": 7.2,
-      "genre": [
-        "Drama"
-      ],
-      "summary": "市井民间，奇诡异现。人妖神鬼通世故，花木鸟兽皆有灵。人有妖性，妖生人心。东方怪谈经典再现，一卷《聊斋》，断阴阳善恶，绘世间百态。",
-      "summaryEn": "A mysterious beauty’s severed head appears in the bustling marketplace. A fox spirit, trapped in the treacherous depths of human desire, struggles to escape her fate. When the Judge of the Underworld ",
-      "pickCategory": "tvhot",
-      "season": 1,
-      "episode": 14,
-      "latestAirDate": "2026-12-20",
-      "nextAirDate": "2026-12-21"
-    },
     {
       "tmdbId": 64840,
       "title": "信号",
@@ -160,87 +140,35 @@
       ],
       "summary": "一台连接过去与现在的老式无线电，让生活在不同时代的刑警取得联系。他们跨越时空追查陈年悬案，试图揭开真相、改变命运。",
       "summaryEn": " Detectives from the present and a detective from the past communicate via walkie-talkie to solve a long-time unsolved case.",
-      "pickCategory": "tvhot",
+      "nextAirDate": "2026-12-21",
       "season": 2,
       "episode": 5,
       "latestAirDate": "2026-12-15",
+      "oldSeries": true,
+      "pickCategory": "tvhot"
+    },
+    {
+      "tmdbId": 284200,
+      "title": "新聊斋",
+      "titleEn": "Liao Zhai",
+      "originalLanguage": "zh",
+      "originCountry": [
+        "CN"
+      ],
+      "year": "2026",
+      "releaseDate": "2026-12-16",
+      "poster": "https://image.tmdb.org/t/p/w500/dng0wh3j1DgTc6YCdCnNd4oxnmu.jpg",
+      "rating": 7.6,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "市井民间，奇诡异现。人妖神鬼通世故，花木鸟兽皆有灵。人有妖性，妖生人心。东方怪谈经典再现，一卷《聊斋》，断阴阳善恶，绘世间百态。",
+      "summaryEn": "A mysterious beauty’s severed head appears in the bustling marketplace. A fox spirit, trapped in the treacherous depths of human desire, struggles to escape her fate. When the Judge of the Underworld ",
       "nextAirDate": "2026-12-21",
-      "oldSeries": true
-    },
-    {
-      "tmdbId": 292741,
-      "title": "夜曲",
-      "titleEn": "Nocturne",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "year": "2026",
-      "releaseDate": "2026-10-29",
-      "poster": "https://image.tmdb.org/t/p/w500/mHlARApb69J39NfmqKHseOghFJO.jpg",
-      "rating": 7.616,
-      "genre": [
-        "Crime",
-        "Drama",
-        "Mystery"
-      ],
-      "summary": "改编自拉尔斯·克卜勒的小说《拉撒路》和《睡魔》。恶名昭彰的连环杀手尤里克·沃尔特的一名受害者意外生还，警探乔纳·林分秒必争务求找出唯一仍然失踪的人，同时他的徒弟萨加·鲍尔则充当卧底，试图从杀手身上获得答案。",
-      "summaryEn": "When a victim of notorious serial killer Jurek Walter unexpectedly turns up alive, detective Jonah Lynn races against time to find the one person still missing, while his protégé Saga Bauer goes under",
-      "pickCategory": "tvhot",
       "season": 1,
-      "episode": 9,
-      "latestAirDate": "2026-12-17",
-      "nextAirDate": "2026-12-24"
-    },
-    {
-      "tmdbId": 153312,
-      "title": "塔尔萨之王",
-      "titleEn": "Tulsa King",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "year": "2022",
-      "releaseDate": "2022-11-13",
-      "poster": "https://image.tmdb.org/t/p/w500/7kIKWlPZraQNQTHrUZWKEZft9hp.jpg",
-      "rating": 8.3,
-      "genre": [
-        "Crime",
-        "Drama",
-        "Comedy"
-      ],
-      "summary": "纽约黑手党头目德怀特·曼弗雷迪服刑25年后获释，却被组织放逐至俄克拉何马州塔尔萨。他逐步招募一群意想不到的伙伴，在这座陌生城市建立自己的犯罪帝国。",
-      "summaryEn": "New York mafia capo Dwight \"The General\" Manfredi is released from prison after 25 years and exiled by his boss to set up shop in Tulsa, Oklahoma. Realizing that his mob family may not have his best i",
-      "pickCategory": "tvhot",
-      "season": 4,
-      "episode": 10,
-      "latestAirDate": "2026-12-18",
-      "oldSeries": true
-    },
-    {
-      "tmdbId": 296244,
-      "title": "弗里斯科之王",
-      "titleEn": "Frisco King",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "year": "2026",
-      "releaseDate": "2026-12-18",
-      "poster": "https://image.tmdb.org/t/p/w500/9wNdTWthGpTZZaOBKlO07pK77pU.jpg",
-      "rating": 8.7,
-      "genre": [
-        "Crime",
-        "Drama",
-        "Comedy"
-      ],
-      "summary": "新奥尔良黑帮分子小拉塞尔·李·华盛顿来到德克萨斯州弗里斯科，在那里，他凭借一个雄心勃勃的门徒、一个忠诚的司机和一个不断壮大的古怪合作伙伴网络，将小生意发展成了大生意。",
-      "summaryEn": "New Orleans gangster Russell Lee Washington Jr. lands in Frisco, Texas, where he transforms small hustles into big business, with the help of an ambitious protégé, a loyal driver, and a growing networ",
-      "pickCategory": "tvhot",
-      "season": 1,
-      "episode": 2,
-      "latestAirDate": "2026-12-18",
-      "nextAirDate": "2026-12-25"
+      "episode": 14,
+      "latestAirDate": "2026-12-20",
+      "pickCategory": "tvhot"
     },
     {
       "tmdbId": 337372,
@@ -263,8 +191,78 @@
       "season": 1,
       "episode": 1,
       "latestAirDate": "2026-12-15",
-      "rank": 1,
-      "trend": "new",
+      "pickCategory": "tvhot"
+    },
+    {
+      "tmdbId": 220542,
+      "title": "药屋少女的呢喃",
+      "titleEn": "The Apothecary Diaries",
+      "originalLanguage": "ja",
+      "originCountry": [
+        "JP"
+      ],
+      "year": "2023",
+      "releaseDate": "2023-10-22",
+      "poster": "https://image.tmdb.org/t/p/w500/nUFTbH417TqmCbw2b2mPSAESoTb.jpg",
+      "rating": 8.682,
+      "genre": [
+        "Animation",
+        "Mystery",
+        "Drama"
+      ],
+      "summary": "花街出身的药师少女猫猫被拐入后宫做下人，凭借对毒药与药物的丰富知识和敏锐的洞察力，卷入宫中接连发生的疑难事件，并与神秘宦官壬氏一同揭开重重谜团。",
+      "summaryEn": "Maomao lived a peaceful life with her apothecary father. Until one day, she's sold as a lowly servant to the emperor's palace. But she wasn't meant for a compliant life among royalty. So when imperial",
+      "nextAirDate": "2027-04-02",
+      "season": 1,
+      "episode": 60,
+      "latestAirDate": "2026-12-18",
+      "oldSeries": true,
+      "pickCategory": "tvhot"
+    },
+    {
+      "tmdbId": 81723,
+      "title": "镀金时代",
+      "titleEn": "The Gilded Age",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "year": "2022",
+      "releaseDate": "2022-01-24",
+      "poster": "https://image.tmdb.org/t/p/w500/jvJ4d2KYNk7RH8zVcj4oiBTBtif.jpg",
+      "rating": 7.726,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "年轻的玛丽安·布鲁克从宾州乡下搬到纽约继承大量遗产的姑姑家，并不经意地被卷入了姑姑与富豪邻居的镀金时代社交争斗中。",
+      "summaryEn": "It's 1882 and the Gilded Age is in full swing when Marian Brook moves in with her rigidly conventional aunts in New York City. With the help of Peggy Scott, an African-American woman masquerading as h",
+      "season": 4,
+      "episode": 8,
+      "latestAirDate": "2026-12-20",
+      "oldSeries": true,
+      "pickCategory": "tvhot"
+    },
+    {
+      "tmdbId": 256726,
+      "title": "梦响年代",
+      "titleEn": "Tantara",
+      "originalLanguage": "ko",
+      "originCountry": [
+        "KR"
+      ],
+      "year": "2026",
+      "releaseDate": "2026-12-11",
+      "poster": "https://image.tmdb.org/t/p/w500/oZ9F9MB1zQFBIpJQ1CMm6G5filQ.jpg",
+      "rating": 7.9,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "几个出身平凡的好友抓住机会，闯荡 20 世纪 70 年代韩国光鲜亮丽的演艺圈，凭借一股不服输的韧劲，力争闯出一番名堂。",
+      "summaryEn": "In years of crackdowns and fear, Korea's show world kept the lights on and the dream alive — fighting for a stage where grit could turn to glory.",
+      "nextAirDate": "2026-12-25",
+      "season": 1,
+      "episode": 15,
+      "latestAirDate": "2026-12-18",
       "pickCategory": "tvhot"
     }
   ],
@@ -278,15 +276,15 @@
       "year": "2026",
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/50vd3yjoLEr9bI7ATAgdNzLD8sa.jpg",
-      "rating": 8,
+      "rating": 8.8,
       "genre": [
         "Adventure",
         "Comedy",
         "Fantasy"
       ],
-      "summary": "改编自克里斯·范·奥斯伯格创作的同名图画书。我们的英雄曾成功逃离危机四伏的勇敢者游戏丛林，但这一次，游戏挣脱游戏机的束缚，将混乱席卷现实世界。",
+      "summary": "游戏程序崩盘破次元入侵，经典角色闯入现实，结果因卡在“试玩模式”疯狂出bug。大型野兽加各路NPC组团进城 “撒野团建”，都市秒变真人冒险副本！为拯救虚实两个世界的命运，斯宾塞率领小队重返游戏，这一次，他们将直面前所未有的致命危机。",
       "summaryEn": "Our heroes have escaped the ever-changing jungles of Jumanji before, but this time, the game comes home—as Jumanji breaks free of its console, unleashing its chaos into our world.",
-      "daysUntil": 3
+      "daysUntil": 1
     },
     {
       "tmdbId": 1300926,
@@ -297,7 +295,7 @@
       "year": "2026",
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/99BuTG4IzbOeCDjoKuiR49LBzKF.jpg",
-      "rating": 0,
+      "rating": 8,
       "genre": [
         "Adventure",
         "Animation",
@@ -307,7 +305,7 @@
       ],
       "summary": "不会飞的鸟儿们世世代代生活在鸟岛，过着平静的生活。脾气火爆、长着一对招牌粗眉毛的胖红，如今已经和心爱的炫舞银结为夫妻，还当上了三个孩子的爸爸！然而，养育孩子可没那么容易。面对好奇心旺盛、正值高中年纪的儿子格莱德，以及正处于青春叛逆期的女儿琼，胖红常常感到头疼不已。偏偏这时候，炫舞银决定重返职场，照顾家中年幼的小儿子奥利的重任便落在了胖红一个人身上。面对毫无经验的育儿生活，胖红不得不手忙脚乱地应对各",
       "summaryEn": "Red faces his greatest challenge yet—surviving fatherhood… while saving the world.",
-      "daysUntil": 3
+      "daysUntil": 1
     },
     {
       "tmdbId": 1421903,
@@ -318,14 +316,13 @@
       "year": "2026",
       "releaseDate": "2026-12-24",
       "poster": "https://image.tmdb.org/t/p/w500/2rnCOUzwymilUMstsBOPsGCL1rR.jpg",
-      "rating": 8,
+      "rating": 7.8,
       "genre": [
-        "Horror",
-        "Fantasy"
+        "Horror"
       ],
       "summary": "一段关于奉献、永劫沉沦与人性深处恶魔的骇人故事。",
       "summaryEn": "In medieval England, a mute peasant leads a quiet life raising a family on their farm, but he's cursed to transform into a murderous werewolf with each full moon. When a hunting party, charged by the ",
-      "daysUntil": 4
+      "daysUntil": 2
     },
     {
       "tmdbId": 1145110,
@@ -343,7 +340,7 @@
       ],
       "summary": "　　导师和弟子踏上了危险的旅程，在压倒性的困难和无情的环境中，将他们的生存技能推到了极限。",
       "summaryEn": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
-      "daysUntil": 4
+      "daysUntil": 2
     },
     {
       "tmdbId": 1600653,
@@ -361,29 +358,46 @@
       ],
       "summary": "距离他们共同出演 Freeform 剧集《美少女的谎言》已经过去了近十年，露西·海尔和伊恩·哈丁将在假日浪漫喜剧《圣诞十二约会》中再度合作，该片由 Latigo Films、BuzzFeed Studios、Applewood Studios、CaliWood Pictures 和 Fortitude International 联合出品。",
       "summaryEn": "Christina Walker, a successful shop owner who has devoted her energy to her career at the expense of her dating life, goes on 12 dates in the 12 weeks leading up to Christmas hoping to find Mr. Right.",
-      "daysUntil": 11
+      "daysUntil": 9
     },
     {
-      "tmdbId": 1147572,
-      "title": "纳尼亚传奇：魔法师的外甥",
-      "titleEn": "Narnia: The Magician's Nephew",
+      "tmdbId": 1440769,
+      "title": "养蜂人2",
+      "titleEn": "The Beekeeper 2",
       "originalLanguage": "en",
       "originCountry": [],
       "year": "2027",
-      "releaseDate": "2027-02-10",
-      "poster": "https://image.tmdb.org/t/p/w500/95bqgrAWf0LLHtEFKRn5eSuIID3.jpg",
+      "releaseDate": "2027-01-13",
+      "poster": "https://image.tmdb.org/t/p/w500/dkpFi8JLiXQBlFF9hivE4ESPpRK.jpg",
       "rating": 0,
       "genre": [
         "Action",
-        "Fantasy",
-        "Family"
+        "Crime",
+        "Thriller"
       ],
-      "summary": "剧情溯源至纳尼亚世界的诞生，讲述两个孩子因安德鲁舅舅对魔法的痴迷，意外开启了通往异世界的大门，并将邪恶势力带回了20世纪初的伦敦。",
-      "summaryEn": "Two children discover a wood full of pools leading to other worlds. One takes them to a dead city beneath a dying sun, where they wake a queen who exterminated its population and accidentally bring he",
-      "daysUntil": 52
+      "summary": "　　“养蜂人”秘密组织背弃初衷、企图夺取国家政府控制权，克莱被迫再度投身战局，迎战造就了自己的这一组织。",
+      "summaryEn": "Pulled back into the fight when the Beekeeper organization goes rogue and sets its sights on controlling the government, Clay must take on the very group that made him.",
+      "daysUntil": 22
     }
   ],
   "comingSoonTv": [
+    {
+      "tmdbId": 224377,
+      "title": "哈利·波特",
+      "titleEn": "Harry Potter",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "year": "2026",
+      "releaseDate": "2026-12-25",
+      "poster": "https://image.tmdb.org/t/p/w500/6Ixg1QyETrUV1uabfbRngHdtzDH.jpg",
+      "rating": 0,
+      "genre": [],
+      "summary": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。随着成长，他与朋友们共同面对接连而来的危险与挑战。",
+      "summaryEn": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。随着成长，他与朋友们共同面对接连而来的危险与挑战。",
+      "daysUntil": 3
+    },
     {
       "tmdbId": 326902,
       "title": "乡村恋曲",
@@ -401,6 +415,25 @@
       ],
       "summary": "以韩国传统市场为背景，讲述一群各自带著伤痛的人们相遇后，逐渐成为比家人更像家人的存在。只为生存和金钱向前冲的现实主义债权催收律师，在与市场居民相处的过程中，重新体会爱情、家庭与人情的真正意义",
       "summaryEn": "以韩国传统市场为背景，讲述一群各自带著伤痛的人们相遇后，逐渐成为比家人更像家人的存在。只为生存和金钱向前冲的现实主义债权催收律师，在与市场居民相处的过程中，重新体会爱情、家庭与人情的真正意义",
+      "daysUntil": 13
+    },
+    {
+      "tmdbId": 248172,
+      "title": "新海滩救护队",
+      "titleEn": "Baywatch",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "year": "2027",
+      "releaseDate": "2027-01-06",
+      "poster": "https://image.tmdb.org/t/p/w500/91u54TacilPDdRhjyOwP2YWZGLT.jpg",
+      "rating": 0,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "新版剧集将围绕已经成为海滩救护队队长的霍比·布坎南（前作中男主角米奇的儿子，斯蒂芬·阿梅尔饰演）、以及他的小队成员们展开，除了追随父亲米奇的脚步，霍比还将面对自己素未谋面的女儿查莉，而查莉的心愿也是成为一名海滩救生员，与父亲霍比并肩作战，继承布坎南家族的荣耀。",
+      "summaryEn": "新版剧集将围绕已经成为海滩救护队队长的霍比·布坎南（前作中男主角米奇的儿子，斯蒂芬·阿梅尔饰演）、以及他的小队成员们展开，除了追随父亲米奇的脚步，霍比还将面对自己素未谋面的女儿查莉，而查莉的心愿也是成为一名海滩救生员，与父亲霍比并肩作战，继承布坎南家族的荣耀。",
       "daysUntil": 15
     },
     {
@@ -421,7 +454,7 @@
       ],
       "summary": "故事讲述了日本殖民时期，画家李浩受委托为一位与世隔绝、魅力四射的女子宋贞花画像，却意外揭开了她的秘密。",
       "summaryEn": "故事讲述了日本殖民时期，画家李浩受委托为一位与世隔绝、魅力四射的女子宋贞花画像，却意外揭开了她的秘密。",
-      "daysUntil": 17
+      "daysUntil": 15
     },
     {
       "tmdbId": 306120,
@@ -440,7 +473,7 @@
       ],
       "summary": "这一次，定要留下活过的证明——\n\n因突发事故结束了平凡的人生，利斯转生成为拥有1000年寿命的精灵。\n\n为了度过无悔的一生、留下自己活过的证明，踏上旅途的利斯经历了与形形色色之人的相遇与别离。\n\n被他救下性命的少女米诺莉、传说中的精灵拉哈布、附近领地的领主格里雷特及其家人。\n\n不久后，利斯在旅途中察觉到了魔族复活的征兆——\n\n描绘转生精灵相遇与别离之旅的异世界奇幻故事！",
       "summaryEn": "这一次，定要留下活过的证明——\n\n因突发事故结束了平凡的人生，利斯转生成为拥有1000年寿命的精灵。\n\n为了度过无悔的一生、留下自己活过的证明，踏上旅途的利斯经历了与形形色色之人的相遇与别离。\n\n被他救下性命的少女米诺莉、传说中的精灵拉哈布、附近领地的领主格里雷特及其家人。\n\n不久后，利斯在旅途中察觉到了魔族复活的征兆——\n\n描绘转生精灵相遇与别离之旅的异世界奇幻故事！",
-      "daysUntil": 18
+      "daysUntil": 16
     },
     {
       "tmdbId": 309176,
@@ -460,50 +493,8 @@
       ],
       "summary": "春——新学期的日子。经历分班后，迎来新学期第一天。邻座竟是传闻中的“地雷系”女生。人偶般的白皙肌肤，微微泛红的眼眶，格外鲜红的嘴唇，总带着一抹忧郁的神情。从外貌而言，堪称将所谓“地雷系”氛围诠释到极致的女学生——地原舞。升上高中二年级的普通男生·黑木，与传闻中充满危险的她成了邻座。然而近距离观察下的地原，似乎和传言中的形象有些不同……黑木被地原难以预测的言行耍得团团转，却在目睹她意外的一面后，对她",
       "summaryEn": "春——新学期的日子。经历分班后，迎来新学期第一天。邻座竟是传闻中的“地雷系”女生。人偶般的白皙肌肤，微微泛红的眼眶，格外鲜红的嘴唇，总带着一抹忧郁的神情。从外貌而言，堪称将所谓“地雷系”氛围诠释到极致的女学生——地原舞。升上高中二年级的普通男生·黑木，与传闻中充满危险的她成了邻座。然而近距离观察下的地原，似乎和传言中的形象有些不同……黑木被地原难以预测的言行耍得团团转，却在目睹她意外的一面后，对她",
-      "daysUntil": 18
-    },
-    {
-      "tmdbId": 296551,
-      "title": "平屋小品",
-      "titleEn": "ひらやすみ",
-      "originalLanguage": "ja",
-      "originCountry": [
-        "US",
-        "JP"
-      ],
-      "year": "2027",
-      "releaseDate": "2027-01-09",
-      "poster": "https://image.tmdb.org/t/p/w500/cT1ocew0MU22bvFxan1k0jsrO4i.jpg",
-      "rating": 0,
-      "genre": [
-        "Animation",
-        "Comedy",
-        "Drama"
-      ],
-      "summary": "在东京打工的弘人，机缘巧合下结识了一位孤僻老婆婆。老婆婆因心肌梗塞去世后，将自己的平屋小屋留给了与她意气相投的弘人，从而展开一段充满温情与日常气息的生活故事。",
-      "summaryEn": "在东京打工的弘人，机缘巧合下结识了一位孤僻老婆婆。老婆婆因心肌梗塞去世后，将自己的平屋小屋留给了与她意气相投的弘人，从而展开一段充满温情与日常气息的生活故事。",
-      "daysUntil": 20
-    },
-    {
-      "tmdbId": 342820,
-      "title": "笔、手铐和事实婚",
-      "titleEn": "ペンと手錠と事実婚",
-      "originalLanguage": "ja",
-      "originCountry": [
-        "JP"
-      ],
-      "year": "2027",
-      "releaseDate": "2027-01-10",
-      "poster": "https://image.tmdb.org/t/p/w500/yqHpRCO21fHKKkMWs69GXoE6t0W.jpg",
-      "rating": 0,
-      "genre": [
-        "Animation",
-        "Drama"
-      ],
-      "summary": "四十岁的中年刑警切鲛锐二，在某个案件现场遇见了完全不开口说话的神秘女高中生栀子鸫。切鲛看到鶇用画得超烂的图画接连揭穿案件真相，感到震惊不已，而这时鸫竟突然向切鲛求婚。这场赌上他刑警生涯、却又无法逃避的“事实婚姻”，最终会如何发展？老少配悬疑恋爱喜剧登场！",
-      "summaryEn": "四十岁的中年刑警切鲛锐二，在某个案件现场遇见了完全不开口说话的神秘女高中生栀子鸫。切鲛看到鶇用画得超烂的图画接连揭穿案件真相，感到震惊不已，而这时鸫竟突然向切鲛求婚。这场赌上他刑警生涯、却又无法逃避的“事实婚姻”，最终会如何发展？老少配悬疑恋爱喜剧登场！",
-      "daysUntil": 21
+      "daysUntil": 16
     }
   ],
-  "brief": "Today: 5 movie(s) released, 20 TV show(s) airing, 0 new album(s)."
+  "brief": "Today: 5 movie(s) released, 20 TV show(s) airing, 25 new album(s)."
 }
