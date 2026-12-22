@@ -1,5 +1,85 @@
 {
-  "updated": "2026-12-22",
-  "count": 0,
-  "movies": []
+  "updated": "2026-12-23",
+  "count": 5,
+  "movies": [
+    {
+      "tmdbId": 1887601,
+      "mediaType": "movie",
+      "title": "云边孤桥",
+      "titleEn": "The Sacrifice",
+      "year": "2026",
+      "releaseDate": "2026-12-20",
+      "poster": "https://image.tmdb.org/t/p/w500/skSylRzLp2MH8yMHxXEwdJo0n1Y.jpg",
+      "rating": 8,
+      "genre": [
+        "Action",
+        "Drama",
+        "Mystery",
+        "Thriller"
+      ],
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "tmdbId": 1417487,
+      "mediaType": "movie",
+      "title": "瞒天劫2",
+      "titleEn": "Chor Nikal Ke Bhaga 2",
+      "year": "2026",
+      "releaseDate": "2026-12-16",
+      "poster": "https://image.tmdb.org/t/p/w500/op465a8wFHl6Q3NAKq8MFW8PV2g.jpg",
+      "rating": 4.4,
+      "genre": [
+        "Action",
+        "Drama"
+      ],
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "tmdbId": 1822888,
+      "mediaType": "movie",
+      "title": "天选者们：三王来朝",
+      "titleEn": "The Chosen: The Three Kings",
+      "year": "2026",
+      "releaseDate": "2026-12-14",
+      "poster": "https://image.tmdb.org/t/p/w500/pNqSTOACufAVr8GPLz0qXmxAYNs.jpg",
+      "rating": 7.417,
+      "genre": [
+        "Drama"
+      ],
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "tmdbId": 4553,
+      "mediaType": "movie",
+      "title": "机械师",
+      "titleEn": "The Machinist",
+      "year": "2004",
+      "releaseDate": "2004-09-24",
+      "poster": "https://image.tmdb.org/t/p/w342/diAYqR4xdF9Hnj7qun6DEQhRrT2.jpg",
+      "rating": 7.518,
+      "genre": [
+        "惊悚",
+        "剧情"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "tmdbId": 86449,
+      "mediaType": "movie",
+      "title": "Le Voyageur imprudent",
+      "titleEn": "Le Voyageur imprudent",
+      "year": "1982",
+      "releaseDate": "1982-01-02",
+      "poster": "https://image.tmdb.org/t/p/w342/y6WKhtw474GmfBbBXW9tNyC23Zn.jpg",
+      "rating": 6.4,
+      "genre": [
+        "剧情",
+        "科幻",
+        "电视电影"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-22"
+    }
+  ]
 }

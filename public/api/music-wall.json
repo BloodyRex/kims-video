@@ -1,18 +1,18 @@
 {
   "updated": "2026-12-23",
-  "updatedAt": "2026-12-22T17:15:42.703Z",
+  "updatedAt": "2026-12-22T22:16:07.573Z",
   "schemaVersion": 1,
   "stats": {
-    "works": 168,
-    "specials": 115,
-    "articles": 319,
-    "newWorks": 14,
-    "updatedWorks": 147,
+    "works": 170,
+    "specials": 117,
+    "articles": 326,
+    "newWorks": 4,
+    "updatedWorks": 156,
     "bySource": {
       "bandcamp": {
-        "status": "ok",
-        "itemCount": 39,
-        "workCount": 11
+        "status": "stale",
+        "itemCount": 0,
+        "workCount": 0
       },
       "pitchfork": {
         "status": "ok",
@@ -20,14 +20,14 @@
         "workCount": 60
       },
       "quietus": {
-        "status": "stale",
-        "itemCount": 0,
-        "workCount": 0
+        "status": "ok",
+        "itemCount": 32,
+        "workCount": 11
       },
       "stereogum": {
         "status": "ok",
         "itemCount": 40,
-        "workCount": 6
+        "workCount": 5
       },
       "blow": {
         "status": "ok",
@@ -47,12 +47,12 @@
     },
     "musicPicks": {
       "itemCount": 40,
-      "totalWorks": 39
+      "totalWorks": 40
     },
     "categories": {
-      "trending": 38,
+      "trending": 39,
       "editor": 61,
-      "hidden": 40,
+      "hidden": 41,
       "world": 9
     }
   },
@@ -300,15 +300,16 @@
       "sourceTags": [
         "Most-Played Albums · CN #8",
         "音乐",
-        "国际流行"
+        "国际流行",
+        "Most-Played Albums · CN #10"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · CN #8",
+          "sourceCategory": "Most-Played Albums · CN #10",
           "sourceCategories": [
-            "Most-Played Albums · CN #8",
+            "Most-Played Albums · CN #10",
             "音乐",
             "国际流行"
           ],
@@ -316,7 +317,7 @@
           "url": "https://music.apple.com/cn/album/%E5%B9%B3%E5%8E%9F/6845429731",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music CN Most-Played Albums chart #8",
+          "excerpt": "Apple Music CN Most-Played Albums chart #10",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/41/4a/68/414a68e1-7e7e-28ba-6a43-b082061d6d3e/4711280337286.jpg/100x100bb.jpg"
         }
       ],
@@ -809,15 +810,16 @@
       "sourceTags": [
         "Most-Played Albums · US #8",
         "Hip-Hop/Rap",
-        "Music"
+        "Music",
+        "Most-Played Albums · US #9"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · US #8",
+          "sourceCategory": "Most-Played Albums · US #9",
           "sourceCategories": [
-            "Most-Played Albums · US #8",
+            "Most-Played Albums · US #9",
             "Hip-Hop/Rap",
             "Music"
           ],
@@ -825,7 +827,7 @@
           "url": "https://music.apple.com/us/album/everything-i-said-i-am-everything-she-said-she-is/6834596383",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music US Most-Played Albums chart #8",
+          "excerpt": "Apple Music US Most-Played Albums chart #9",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/34/e2/4f/34e24f49-2675-8572-e1a9-4f982f2b2ca1/075679546210.jpg/100x100bb.jpg"
         }
       ],
@@ -909,6 +911,67 @@
       "recommendationTagId": "",
       "country": "",
       "catalogCategory": ""
+    },
+    {
+      "id": "mw-1ui90xw",
+      "mbid": "5b34740b-c2cc-4a77-9c4d-3637c796c3c6",
+      "title": "Unspecial",
+      "artist": "TAEYEON",
+      "workType": "album",
+      "releaseDate": "2026-12-07",
+      "year": "2026",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/56/b1/9256b135-a929-bfc4-607a-b37dd3ea74cc/888735957604.png/600x600bb.jpg",
+      "autoTags": [
+        "K-Pop",
+        "抒情",
+        "R&B"
+      ],
+      "tagsEn": [
+        "K-Pop",
+        "Ballad",
+        "R&B"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "🌍 环球音乐",
+        "🔥 热门趋势"
+      ],
+      "categories": [
+        "trending"
+      ],
+      "sources": [
+        {
+          "source": "music-picks",
+          "sourceName": "音乐精选",
+          "sourceCategory": "🔥 热门趋势",
+          "sourceCategories": [
+            "🔥 热门趋势"
+          ],
+          "articleTitle": "Unspecial",
+          "url": "",
+          "publishedAt": "2026-12-07T00:00:00.000Z",
+          "author": "",
+          "excerpt": "顶级女声新作，细腻声线驾驭抒情与R&B，情绪层层推进。",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/56/b1/9256b135-a929-bfc4-607a-b37dd3ea74cc/888735957604.png/600x600bb.jpg"
+        }
+      ],
+      "editorialPick": false,
+      "review": false,
+      "highlight": "新专辑发行 · 4k 听众",
+      "highlightEn": "New release from TAEYEON",
+      "summary": "TAEYEON 的最新专辑作品",
+      "summaryEn": "Latest album from TAEYEON",
+      "listeners": 3668,
+      "playcount": 341992,
+      "aiScore": 6.4,
+      "recommendationTag": "🌍 环球音乐",
+      "recommendationTagEn": "Around the World",
+      "recommendationTagId": "world",
+      "country": "KR",
+      "catalogCategory": "world",
+      "firstSeen": "2026-12-23",
+      "addedAt": "2026-12-23",
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "mw-1ujtn9d",
@@ -1098,15 +1161,16 @@
       "sourceTags": [
         "Most-Played Albums · CN #6",
         "音乐",
-        "国际流行"
+        "国际流行",
+        "Most-Played Albums · CN #7"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · CN #6",
+          "sourceCategory": "Most-Played Albums · CN #7",
           "sourceCategories": [
-            "Most-Played Albums · CN #6",
+            "Most-Played Albums · CN #7",
             "音乐",
             "国际流行"
           ],
@@ -1114,7 +1178,7 @@
           "url": "https://music.apple.com/cn/album/%E5%A4%AA%E9%98%B3%E4%B9%8B%E5%AD%90/6771326786",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music CN Most-Played Albums chart #6",
+          "excerpt": "Apple Music CN Most-Played Albums chart #7",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ce/56/90/ce5690ac-67d8-49e7-b047-a01afacfd1d2/4000x4000_fa.jpg/100x100bb.jpg"
         }
       ],
@@ -1198,6 +1262,47 @@
       "recommendationTagId": "",
       "country": "",
       "catalogCategory": ""
+    },
+    {
+      "id": "mw-9a1u67",
+      "title": "Serpent Of The Invisible",
+      "artist": "Qasu",
+      "workType": "album",
+      "releaseDate": "",
+      "year": "2026",
+      "cover": "https://thequietus.com/app/uploads/2026/12/qasu-serpent-of-the-invisible.avif",
+      "autoTags": [
+        "Experimental",
+        "Metal"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "Reviews"
+      ],
+      "sources": [
+        {
+          "source": "quietus",
+          "sourceName": "The Quietus",
+          "sourceCategory": "Reviews",
+          "sourceCategories": [
+            "Reviews"
+          ],
+          "articleTitle": "Qasu – Serpent Of The Invisible",
+          "url": "https://thequietus.com/quietus-reviews/qasu-serpent-of-the-invisible/",
+          "publishedAt": "2026-12-22T06:07:00.000Z",
+          "author": "Robert Barry",
+          "excerpt": "Qasu Serpent Of The Invisible Following up their tQ Album of the Week from earlier in the year, black metal trio Qasu burrow even deeper into the experimental edges of the form Serpent of the Invisible by Qasu Metal occupies an odd spot in today’s musical order. Once a monolith o",
+          "image": "https://thequietus.com/app/uploads/2026/12/qasu-serpent-of-the-invisible.avif"
+        }
+      ],
+      "editorialPick": false,
+      "review": true,
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-23",
+      "addedAt": "2026-12-23",
+      "categories": [
+        "hidden"
+      ]
     },
     {
       "id": "mw-c74paf",
@@ -1384,7 +1489,7 @@
           "url": "",
           "publishedAt": "2026-12-04T00:00:00.000Z",
           "author": "",
-          "excerpt": "以声音写诗，隐喻与情绪层层铺陈，一部细腻的华语流行长篇。",
+          "excerpt": "新专辑发行 · 1k 听众",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/51/38/e9/5138e99a-5a56-3c55-4304-29fde4a47dff/4711720353227.jpg/600x600bb.jpg"
         }
       ],
@@ -1430,15 +1535,16 @@
       "sourceTags": [
         "Most-Played Albums · US #9",
         "Holiday",
-        "Music"
+        "Music",
+        "Most-Played Albums · US #8"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · US #9",
+          "sourceCategory": "Most-Played Albums · US #8",
           "sourceCategories": [
-            "Most-Played Albums · US #9",
+            "Most-Played Albums · US #8",
             "Holiday",
             "Music"
           ],
@@ -1446,7 +1552,7 @@
           "url": "https://music.apple.com/us/album/christmas-deluxe-10th-anniversary-edition/1831874210",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music US Most-Played Albums chart #9",
+          "excerpt": "Apple Music US Most-Played Albums chart #8",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/64/30/b56430c1-aafb-4af5-0f29-f278c02d2093/093624826903.jpg/100x100bb.jpg"
         }
       ],
@@ -1598,15 +1704,16 @@
       "sourceTags": [
         "Most-Played Albums · JP #8",
         "J-Pop",
-        "ミュージック"
+        "ミュージック",
+        "Most-Played Albums · JP #9"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · JP #8",
+          "sourceCategory": "Most-Played Albums · JP #9",
           "sourceCategories": [
-            "Most-Played Albums · JP #8",
+            "Most-Played Albums · JP #9",
             "J-Pop",
             "ミュージック"
           ],
@@ -1614,7 +1721,7 @@
           "url": "https://music.apple.com/jp/album/amenity/6802879262",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music JP Most-Played Albums chart #8",
+          "excerpt": "Apple Music JP Most-Played Albums chart #9",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ab/0a/6e/ab0a6ec4-38a9-d18a-109b-f67758daf7cb/ANTCD-A0000020952.jpg/100x100bb.jpg"
         }
       ],
@@ -2278,15 +2385,16 @@
       "sourceTags": [
         "Most-Played Albums · JP #9",
         "J-Pop",
-        "ミュージック"
+        "ミュージック",
+        "Most-Played Albums · JP #10"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · JP #9",
+          "sourceCategory": "Most-Played Albums · JP #10",
           "sourceCategories": [
-            "Most-Played Albums · JP #9",
+            "Most-Played Albums · JP #10",
             "J-Pop",
             "ミュージック"
           ],
@@ -2294,7 +2402,7 @@
           "url": "https://music.apple.com/jp/album/legend/6827473825",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music JP Most-Played Albums chart #9",
+          "excerpt": "Apple Music JP Most-Played Albums chart #10",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5b/21/31/5b21317e-a5d3-800e-39b5-b4d4c69af2b1/4547366860191.jpg/100x100bb.jpg"
         }
       ],
@@ -9072,11 +9180,25 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-21",
-      "lastSeen": "2026-12-22",
+      "lastSeen": "2026-12-23",
       "addedAt": "2026-12-21",
       "categories": [
         "hidden"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-kk5aaq",
@@ -9110,11 +9232,25 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-21",
-      "lastSeen": "2026-12-22",
+      "lastSeen": "2026-12-23",
       "addedAt": "2026-12-21",
       "categories": [
         "hidden"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-mebol0",
@@ -9188,11 +9324,25 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-22",
+      "lastSeen": "2026-12-23",
       "addedAt": "2026-12-18",
       "categories": [
         "hidden"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-19q1sr9",
@@ -9226,11 +9376,25 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-22",
+      "lastSeen": "2026-12-23",
       "addedAt": "2026-12-17",
       "categories": [
         "hidden"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-r5mahz",
@@ -9264,11 +9428,25 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-22",
+      "lastSeen": "2026-12-23",
       "addedAt": "2026-12-17",
       "categories": [
         "hidden"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-1v5x1rp",
@@ -9309,9 +9487,23 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-16",
-      "lastSeen": "2026-12-22",
+      "lastSeen": "2026-12-23",
       "addedAt": "2026-12-16",
-      "categories": []
+      "categories": [],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-jlylba",
@@ -9347,9 +9539,23 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-22",
+      "lastSeen": "2026-12-23",
       "addedAt": "2026-12-15",
-      "categories": []
+      "categories": [],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-1obt3ym",
@@ -9385,11 +9591,25 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-22",
+      "lastSeen": "2026-12-23",
       "addedAt": "2026-12-14",
       "categories": [
         "hidden"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-1mxbj8s",
@@ -9429,9 +9649,23 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-11",
-      "lastSeen": "2026-12-22",
+      "lastSeen": "2026-12-23",
       "addedAt": "2026-12-11",
-      "categories": []
+      "categories": [],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-1notrwy",
@@ -9467,11 +9701,25 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-11",
-      "lastSeen": "2026-12-22",
+      "lastSeen": "2026-12-23",
       "addedAt": "2026-12-11",
       "categories": [
         "hidden"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-p4yb4z",
@@ -9516,6 +9764,28 @@
   ],
   "specials": [
     {
+      "id": "art-stereogum-11mtw5z",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "New Music",
+      "sourceCategories": [
+        "New Music",
+        "Frost Children",
+        "Kim Petras"
+      ],
+      "title": "Stream Frost Children & Kim Petras’ New EP FC vs. KP",
+      "url": "https://stereogum.com/2638269/stream-frost-children-kim-petras-new-ep-fc-vs-kp/music/",
+      "publishedAt": "2026-12-22T17:48:04.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "The proudly gaudy future nostalgists Kim Petras and Frost Children have worked together quite a bit lately, and the relationship continues today with a new EP. The freshly delivered FC vs. KP includes three new tracks of hypersexual hyperpop including “Flaurrr,” which FC and KP p",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/unnamed-2026-12-22T123502.741.jpg?w=564",
+      "kind": "article",
+      "autoTags": [],
+      "themes": [],
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-23"
+    },
+    {
       "id": "art-stereogum-16ttusv",
       "source": "stereogum",
       "sourceName": "Stereogum",
@@ -9528,7 +9798,7 @@
       "url": "https://stereogum.com/2636193/petey-usa-lighthouse/music/",
       "publishedAt": "2026-12-22T17:04:27.000Z",
       "author": "Chris DeVille",
-      "excerpt": "All year long, the LA YouTube comedian-turned-musical artist Petey USA has been trickling out songs from a new album called oooo. That project is complete today with the release of one last single. Closing track “Lighthouse” is another fine instance of Petey’s approach, bringing ",
+      "excerpt": "All year long, the LA TikTok comedian-turned-musical artist Petey USA has been trickling out songs from a new album called oooo. That project is complete today with the release of one last single. Closing track “Lighthouse” is another fine instance of Petey’s approach, bringing P",
       "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/unnamed-2026-12-22T115251.407-1.jpg?w=564",
       "kind": "article",
       "autoTags": [
@@ -9545,13 +9815,14 @@
       "sourceCategory": "New Music",
       "sourceCategories": [
         "New Music",
-        "Sad13"
+        "Sad13",
+        "Sadie Dupuis"
       ],
       "title": "Sad13 – “Bank Holiday”",
       "url": "https://stereogum.com/2636112/sad13-bank-holiday/music/",
       "publishedAt": "2026-12-22T16:48:39.000Z",
       "author": "Chris DeVille",
-      "excerpt": "We love new Sadie Dupius music, don’t we, folks? Back in July, the Speedy Ortiz leader shared her latest solo album as Sad13, a Whack World-inspired collection of “1-minute-long-ish” tracks called 1331. Now she’s back with a new Christmas song — two new Christmas songs if you don",
+      "excerpt": "We love new Sadie Dupuis music, don’t we, folks? Back in July, the Speedy Ortiz leader shared her latest solo album as Sad13, a Whack World-inspired collection of “1-minute-long-ish” tracks called 1331. Now she’s back with a new Christmas song — two new Christmas songs if you don",
       "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/a3138224203_10.jpg?w=564",
       "kind": "article",
       "autoTags": [],
@@ -9578,6 +9849,28 @@
       "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/a2549003594_10.jpg?w=564",
       "kind": "article",
       "autoTags": [],
+      "themes": [],
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "art-quietus-19hvpy2",
+      "source": "quietus",
+      "sourceName": "The Quietus",
+      "sourceCategory": "Folk",
+      "sourceCategories": [
+        "Folk"
+      ],
+      "title": "Radical Traditional: Folk Music for Winter, by Patrick Clarke",
+      "url": "https://thequietus.com/quietus-reviews/folk-music-reviews/new-experimental-folk-music-review-tanz-mein-herz-tresque-milkweed/",
+      "publishedAt": "2026-12-22T07:00:00.000Z",
+      "author": "Patrick Clarke",
+      "excerpt": "Our columnist marks the winter solstice by wondering how long the new wave of folk music will remain in vogue, and rounds up ten of his favourite new records Milkweed, photo by Hannah Murrell Amid the fading of the daylight, consumed by end-of-year burnout, I've been thinking abo",
+      "image": "https://thequietus.com/app/uploads/2026/12/DSC7647-700x466.jpg",
+      "kind": "article",
+      "autoTags": [
+        "Folk"
+      ],
       "themes": [],
       "firstSeen": "2026-12-22",
       "lastSeen": "2026-12-23"
@@ -9709,7 +10002,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-21",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-quietus-eavl8n",
@@ -9729,7 +10022,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-19",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-stereogum-pj2dyg",
@@ -9989,7 +10282,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-bandcamp-2okyx3",
@@ -10079,7 +10372,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-quietus-sntt0y",
@@ -10099,7 +10392,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-stereogum-1qan738",
@@ -10212,7 +10505,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-16",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-bandcamp-1wq5daf",
@@ -10299,7 +10592,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-quietus-sy2cl6",
@@ -10319,7 +10612,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-pitchfork-g4iltw",
@@ -10407,7 +10700,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-quietus-4ofrhp",
@@ -10431,7 +10724,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-quietus-a2984c",
@@ -10451,7 +10744,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-11",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-pitchfork-1iwkgwy",
@@ -10493,7 +10786,7 @@
         "festival"
       ],
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-quietus-n8drnk",
@@ -10515,7 +10808,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-pitchfork-345lc4",
@@ -12169,9 +12462,9 @@
       "id": "art-applemusic-15z1o5f",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · US #8",
+      "sourceCategory": "Most-Played Albums · US #9",
       "sourceCategories": [
-        "Most-Played Albums · US #8",
+        "Most-Played Albums · US #9",
         "Hip-Hop/Rap",
         "Music"
       ],
@@ -12179,16 +12472,16 @@
       "url": "https://music.apple.com/us/album/everything-i-said-i-am-everything-she-said-she-is/6834596383",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music US Most-Played Albums chart #8",
+      "excerpt": "Apple Music US Most-Played Albums chart #9",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/34/e2/4f/34e24f49-2675-8572-e1a9-4f982f2b2ca1/075679546210.jpg/100x100bb.jpg"
     },
     {
       "id": "art-applemusic-txomsa",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · US #9",
+      "sourceCategory": "Most-Played Albums · US #8",
       "sourceCategories": [
-        "Most-Played Albums · US #9",
+        "Most-Played Albums · US #8",
         "Holiday",
         "Music"
       ],
@@ -12196,7 +12489,7 @@
       "url": "https://music.apple.com/us/album/christmas-deluxe-10th-anniversary-edition/1831874210",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music US Most-Played Albums chart #9",
+      "excerpt": "Apple Music US Most-Played Albums chart #8",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/64/30/b56430c1-aafb-4af5-0f29-f278c02d2093/093624826903.jpg/100x100bb.jpg"
     },
     {
@@ -12271,9 +12564,9 @@
       "id": "art-applemusic-cff7ow",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · CN #6",
+      "sourceCategory": "Most-Played Albums · CN #7",
       "sourceCategories": [
-        "Most-Played Albums · CN #6",
+        "Most-Played Albums · CN #7",
         "音乐",
         "国际流行"
       ],
@@ -12281,16 +12574,16 @@
       "url": "https://music.apple.com/cn/album/%E5%A4%AA%E9%98%B3%E4%B9%8B%E5%AD%90/6771326786",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music CN Most-Played Albums chart #6",
+      "excerpt": "Apple Music CN Most-Played Albums chart #7",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ce/56/90/ce5690ac-67d8-49e7-b047-a01afacfd1d2/4000x4000_fa.jpg/100x100bb.jpg"
     },
     {
       "id": "art-applemusic-p7y54l",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · CN #8",
+      "sourceCategory": "Most-Played Albums · CN #10",
       "sourceCategories": [
-        "Most-Played Albums · CN #8",
+        "Most-Played Albums · CN #10",
         "音乐",
         "国际流行"
       ],
@@ -12298,7 +12591,7 @@
       "url": "https://music.apple.com/cn/album/%E5%B9%B3%E5%8E%9F/6845429731",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music CN Most-Played Albums chart #8",
+      "excerpt": "Apple Music CN Most-Played Albums chart #10",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/41/4a/68/414a68e1-7e7e-28ba-6a43-b082061d6d3e/4711280337286.jpg/100x100bb.jpg"
     },
     {
@@ -12605,9 +12898,9 @@
       "id": "art-applemusic-1jpsy7q",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · JP #8",
+      "sourceCategory": "Most-Played Albums · JP #9",
       "sourceCategories": [
-        "Most-Played Albums · JP #8",
+        "Most-Played Albums · JP #9",
         "J-Pop",
         "ミュージック"
       ],
@@ -12615,16 +12908,16 @@
       "url": "https://music.apple.com/jp/album/amenity/6802879262",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music JP Most-Played Albums chart #8",
+      "excerpt": "Apple Music JP Most-Played Albums chart #9",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ab/0a/6e/ab0a6ec4-38a9-d18a-109b-f67758daf7cb/ANTCD-A0000020952.jpg/100x100bb.jpg"
     },
     {
       "id": "art-applemusic-830q3c",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · JP #9",
+      "sourceCategory": "Most-Played Albums · JP #10",
       "sourceCategories": [
-        "Most-Played Albums · JP #9",
+        "Most-Played Albums · JP #10",
         "J-Pop",
         "ミュージック"
       ],
@@ -12632,8 +12925,86 @@
       "url": "https://music.apple.com/jp/album/legend/6827473825",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music JP Most-Played Albums chart #9",
+      "excerpt": "Apple Music JP Most-Played Albums chart #10",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5b/21/31/5b21317e-a5d3-800e-39b5-b4d4c69af2b1/4547366860191.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-stereogum-1hhid6c",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News",
+        "Brooklyn Mirage",
+        "Pacha"
+      ],
+      "title": "Another Clubgoer Goes Missing Near Pacha FKA Brooklyn Mirage",
+      "url": "https://stereogum.com/2638781/another-clubgoer-goes-missing-near-pacha-fka-brooklyn-mirage/news/",
+      "publishedAt": "2026-12-22T21:16:44.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "The post Another Clubgoer Goes Missing Near Pacha FKA Brooklyn Mirage appeared first on Stereogum .",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/pacha.jpeg?w=564"
+    },
+    {
+      "id": "art-stereogum-12i1nzk",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News",
+        "Blake Mills",
+        "Cass McCombs",
+        "Charli XCX",
+        "Dev Hynes",
+        "John Cale",
+        "Jon Brion",
+        "Phoebe Bridgers",
+        "Sky Ferreira",
+        "Wuthering Heights"
+      ],
+      "title": "Sky Ferreira Says She Was “Treated Like Garbage” Over Wuthering Heights Soundtrack",
+      "url": "https://stereogum.com/2638476/sky-ferreira-says-she-was-treated-like-garbage-over-wuthering-heights-soundtrack/news/",
+      "publishedAt": "2026-12-22T20:52:21.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "The post Sky Ferreira Says She Was “Treated Like Garbage” Over Wuthering Heights Soundtrack appeared first on Stereogum .",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/Sky-Charli.jpeg?w=564"
+    },
+    {
+      "id": "art-stereogum-11mtw5z",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "New Music",
+      "sourceCategories": [
+        "New Music",
+        "Frost Children",
+        "Kim Petras"
+      ],
+      "title": "Stream Frost Children & Kim Petras’ New EP FC vs. KP",
+      "url": "https://stereogum.com/2638269/stream-frost-children-kim-petras-new-ep-fc-vs-kp/music/",
+      "publishedAt": "2026-12-22T17:48:04.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "The proudly gaudy future nostalgists Kim Petras and Frost Children have worked together quite a bit lately, and the relationship continues today with a new EP. The freshly delivered FC vs. KP includes three new tracks of hypersexual hyperpop including “Flaurrr,” which FC and KP p",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/unnamed-2026-12-22T123502.741.jpg?w=564",
+      "kind": "article",
+      "autoTags": [],
+      "themes": [],
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "art-pitchfork-uy23hd",
+      "source": "pitchfork",
+      "sourceName": "Pitchfork",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News"
+      ],
+      "title": "Frost Children and Kim Petras Link Up for New EP",
+      "url": "https://pitchfork.com/story/frost-children-and-kim-petras-link-up-for-new-ep/",
+      "publishedAt": "2026-12-22T17:26:14.000Z",
+      "author": "Alex Suskind",
+      "excerpt": "The three-track FC vs. KP is out now",
+      "image": "https://media.pitchfork.com/photos/6b2ab1870e6035ea6002d9e4/master/pass/unnamed%20-%202026-12-22T120459.660.jpg"
     },
     {
       "id": "art-stereogum-16ttusv",
@@ -12648,7 +13019,7 @@
       "url": "https://stereogum.com/2636193/petey-usa-lighthouse/music/",
       "publishedAt": "2026-12-22T17:04:27.000Z",
       "author": "Chris DeVille",
-      "excerpt": "All year long, the LA YouTube comedian-turned-musical artist Petey USA has been trickling out songs from a new album called oooo. That project is complete today with the release of one last single. Closing track “Lighthouse” is another fine instance of Petey’s approach, bringing ",
+      "excerpt": "All year long, the LA TikTok comedian-turned-musical artist Petey USA has been trickling out songs from a new album called oooo. That project is complete today with the release of one last single. Closing track “Lighthouse” is another fine instance of Petey’s approach, bringing P",
       "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/unnamed-2026-12-22T115251.407-1.jpg?w=564",
       "kind": "article",
       "autoTags": [
@@ -12665,13 +13036,14 @@
       "sourceCategory": "New Music",
       "sourceCategories": [
         "New Music",
-        "Sad13"
+        "Sad13",
+        "Sadie Dupuis"
       ],
       "title": "Sad13 – “Bank Holiday”",
       "url": "https://stereogum.com/2636112/sad13-bank-holiday/music/",
       "publishedAt": "2026-12-22T16:48:39.000Z",
       "author": "Chris DeVille",
-      "excerpt": "We love new Sadie Dupius music, don’t we, folks? Back in July, the Speedy Ortiz leader shared her latest solo album as Sad13, a Whack World-inspired collection of “1-minute-long-ish” tracks called 1331. Now she’s back with a new Christmas song — two new Christmas songs if you don",
+      "excerpt": "We love new Sadie Dupuis music, don’t we, folks? Back in July, the Speedy Ortiz leader shared her latest solo album as Sad13, a Whack World-inspired collection of “1-minute-long-ish” tracks called 1331. Now she’s back with a new Christmas song — two new Christmas songs if you don",
       "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/a3138224203_10.jpg?w=564",
       "kind": "article",
       "autoTags": [],
@@ -12777,6 +13149,21 @@
       "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/GettyImages-2249845.jpg?w=564"
     },
     {
+      "id": "art-quietus-1ownxvk",
+      "source": "quietus",
+      "sourceName": "The Quietus",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News"
+      ],
+      "title": "C2C & P5F Festivals Unveil Collaboration",
+      "url": "https://thequietus.com/news/c2c-p5f-festivals-unveil-collaboration/",
+      "publishedAt": "2026-12-22T14:03:59.000Z",
+      "author": "Luke Turner",
+      "excerpt": "Turin-based event heads to Tokyo in 2027 The C2C Festival, held in Turin, Italy since 2002, is teaming up with Japanese \"spatial expression platform\" P5F (Point 5 Floor) for an event in Tokyo in November 2027. P5F Lab X C2C Curators will be a programme aimed to support emerging a",
+      "image": "https://thequietus.com/app/uploads/2026/12/p5fxc2c_cover_wide-1-700x466.jpg"
+    },
+    {
       "id": "art-blow-kdt87l",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
@@ -12794,13 +13181,35 @@
       "image": "https://blow.streetvoice.com/wp-content/uploads/2026/12/87654-scaled.jpg"
     },
     {
+      "id": "art-quietus-19hvpy2",
+      "source": "quietus",
+      "sourceName": "The Quietus",
+      "sourceCategory": "Folk",
+      "sourceCategories": [
+        "Folk"
+      ],
+      "title": "Radical Traditional: Folk Music for Winter, by Patrick Clarke",
+      "url": "https://thequietus.com/quietus-reviews/folk-music-reviews/new-experimental-folk-music-review-tanz-mein-herz-tresque-milkweed/",
+      "publishedAt": "2026-12-22T07:00:00.000Z",
+      "author": "Patrick Clarke",
+      "excerpt": "Our columnist marks the winter solstice by wondering how long the new wave of folk music will remain in vogue, and rounds up ten of his favourite new records Milkweed, photo by Hannah Murrell Amid the fading of the daylight, consumed by end-of-year burnout, I've been thinking abo",
+      "image": "https://thequietus.com/app/uploads/2026/12/DSC7647-700x466.jpg",
+      "kind": "article",
+      "autoTags": [
+        "Folk"
+      ],
+      "themes": [],
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-23"
+    },
+    {
       "id": "art-blow-1iccsuu",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
-      "sourceCategory": "音樂節｜現場",
+      "sourceCategory": "新聞",
       "sourceCategories": [
-        "音樂節｜現場",
         "新聞",
+        "音樂節｜現場",
         "國語作業簿"
       ],
       "title": "國語作業簿「台北歡樂耶誕城」12/26、12/27登場！鄭雙雙、美麗本人參與AUTOTUNE歌唱大賽",
@@ -12809,6 +13218,21 @@
       "author": "吹編輯",
       "excerpt": "2026「台北歡樂耶誕城」將於 12 月 25 日至 27 日在台北市大佳河濱公園登場，其中 AUTOTUNE 歌唱大賽於 12/27 登場，美麗本人、鄭雙雙也將參與大賽。 試想，如果把一支麥克風交給一個平常不敢唱歌的人，再替他的聲音套上",
       "image": "https://blow.streetvoice.com/wp-content/uploads/2026/12/787-scaled.jpg"
+    },
+    {
+      "id": "art-quietus-bg3au7",
+      "source": "quietus",
+      "sourceName": "The Quietus",
+      "sourceCategory": "Reviews",
+      "sourceCategories": [
+        "Reviews"
+      ],
+      "title": "Qasu – Serpent Of The Invisible",
+      "url": "https://thequietus.com/quietus-reviews/qasu-serpent-of-the-invisible/",
+      "publishedAt": "2026-12-22T06:07:00.000Z",
+      "author": "Robert Barry",
+      "excerpt": "Qasu Serpent Of The Invisible Following up their tQ Album of the Week from earlier in the year, black metal trio Qasu burrow even deeper into the experimental edges of the form Serpent of the Invisible by Qasu Metal occupies an odd spot in today’s musical order. Once a monolith o",
+      "image": "https://thequietus.com/app/uploads/2026/12/qasu-serpent-of-the-invisible.avif"
     },
     {
       "id": "art-blow-1cvhqua",
@@ -13221,7 +13645,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-21",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-quietus-1u14xwl",
@@ -13307,10 +13731,10 @@
       "id": "art-blow-18d4i9n",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
-      "sourceCategory": "音樂節｜現場",
+      "sourceCategory": "新聞",
       "sourceCategories": [
-        "音樂節｜現場",
         "新聞",
+        "音樂節｜現場",
         "田馥甄"
       ],
       "title": "田馥甄《要去什麼地方》小巨蛋演唱會最終場落幕 宣布籌辦簽唱會",
@@ -13577,7 +14001,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-19",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-pitchfork-tta00m",
@@ -14055,10 +14479,10 @@
       "id": "art-blow-1z0wxyi",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
-      "sourceCategory": "新聞",
+      "sourceCategory": "音樂節｜現場",
       "sourceCategories": [
-        "新聞",
         "音樂節｜現場",
+        "新聞",
         "JABBERLOOP"
       ],
       "title": "曾與蛋堡、溫蒂漫步合作！日本爵士樂團JABBERLOOP 4/18再度來台開唱",
@@ -14088,7 +14512,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-blow-12zq08z",
@@ -14127,10 +14551,10 @@
       "id": "art-blow-1tmu5u9",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
-      "sourceCategory": "音樂節｜現場",
+      "sourceCategory": "新聞",
       "sourceCategories": [
-        "音樂節｜現場",
         "新聞",
+        "音樂節｜現場",
         "花冷え。"
       ],
       "title": "日本金屬樂團花冷え。攜新專輯《UMAMI》重返台北 首次專場3/19 SUB登場",
@@ -14423,7 +14847,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-quietus-sntt0y",
@@ -14443,7 +14867,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-quietus-1dmna9z",
@@ -14706,7 +15130,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-16",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-quietus-2glgcu",
@@ -14928,7 +15352,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-quietus-sy2cl6",
@@ -14948,7 +15372,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-quietus-y2k1ap",
@@ -15171,7 +15595,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-quietus-q9v40z",
@@ -15330,7 +15754,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-pitchfork-c3n9xq",
@@ -15425,7 +15849,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-11",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-quietus-166xtcm",
@@ -15557,7 +15981,7 @@
         "festival"
       ],
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-quietus-n8drnk",
@@ -15579,7 +16003,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "art-quietus-1ii7xol",
