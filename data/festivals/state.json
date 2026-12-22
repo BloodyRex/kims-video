@@ -1,8 +1,8 @@
 {
  "editions": {
   "biff-2026": {
-   "lastFetchedAt": "2026-12-22T06:37:55Z",
-   "lastVerifiedAt": "2026-12-22T06:37:55Z",
+   "lastFetchedAt": "2026-12-22T12:38:09Z",
+   "lastVerifiedAt": "2026-12-22T12:38:09Z",
    "lastChangedAt": "2026-11-10T11:40:04Z",
    "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
@@ -35,11 +35,11 @@
     "films": 260,
     "screenings": 261
    },
-   "failCount": 204,
+   "failCount": 205,
    "lastError": "schedule covers only 5/11 days",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-22T12:07:54Z"
+   "lastAttemptAt": "2026-12-22T12:38:09Z"
   },
   "bfi-2026": {
    "lastFetchedAt": "2026-12-22T07:08:02Z",
@@ -96,11 +96,11 @@
     "films": 347,
     "screenings": 350
    },
-   "failCount": 161,
+   "failCount": 162,
    "lastError": "all official sources failed | 11 official schedule page(s) failed: date=2026-09-01, date=2026-09-02, date=2026-09-03, date=2026-09-04, date=2026-09-05 | schedule covers only 0/11 days",
    "changesLastRun": 132,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-22T12:07:54Z"
+   "lastAttemptAt": "2026-12-22T12:38:09Z"
   },
   "iffr-2026": {
    "lastFetchedAt": "2026-12-22T12:15:04Z",
@@ -137,11 +137,11 @@
     "films": 150,
     "screenings": 0
    },
-   "failCount": 149,
+   "failCount": 150,
    "lastError": "cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-22T12:07:54Z"
+   "lastAttemptAt": "2026-12-22T12:38:09Z"
   },
   "siff-2026": {
    "lastFetchedAt": "2026-12-22T09:08:27Z",
@@ -224,5 +224,5 @@
    "collapsed": 0
   }
  },
- "updated": "2026-12-22T12:07:54Z"
+ "updated": "2026-12-22T12:38:09Z"
 }
