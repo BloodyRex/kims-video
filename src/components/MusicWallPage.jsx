@@ -34,13 +34,24 @@ const PAGE_SIZE = 24;
 const TABS = [
   { id: "discover", icon: "🎧", zh: "音乐发现", en: "Music Discovery" },
   { id: "special", icon: "✦", zh: "特别企划", en: "Special Projects" },
-  { id: "archive", icon: "▤", zh: "音乐墙", en: "Music Wall" },
+  { id: "archive", icon: "🎵", zh: "音乐墙", en: "Music Wall" },
 ];
 // One-line intro per tab (mirrors WallPage's per-mode description under the title).
 const TAB_INTROS = {
   discover: { zh: "每天发现值得关注的新作与专题。", en: "Daily discoveries worth your attention." },
   special: { zh: "特别作品与专题文章，每天累积更新。", en: "Special works and topic features, updated daily." },
   archive: { zh: "收录音乐墙的全部作品，按收录时间倒序排列。", en: "Every work on Music Wall, newest first." },
+};
+// Top heading switches with the active tab (same pattern as WallPage's 影视墙/剧集墙/社区墙).
+const TAB_HEADINGS = {
+  discover: { zh: "🎧 音乐发现", en: "🎧 MUSIC DISCOVERY" },
+  special: { zh: "✦ 特别企划", en: "✦ SPECIAL PROJECTS" },
+  archive: { zh: "🎵 音乐墙", en: "🎵 MUSIC WALL" },
+};
+const TAB_TITLES = {
+  discover: { zh: "音乐发现 | Music Discovery | Kim's Video", en: "Music Discovery | Kim's Video" },
+  special: { zh: "特别企划 | Special Projects | Kim's Video", en: "Special Projects | Kim's Video" },
+  archive: { zh: "音乐墙 | Music Wall | Kim's Video", en: "Music Wall | Kim's Video" },
 };
 const TYPE_COLORS = {
   album: "#ffff00", ep: "#00ffff", single: "#ff00ff", soundtrack: "#ff8800",
@@ -70,9 +81,10 @@ function MusicWallPage() {
   const [selectedSpecial, setSelectedSpecial] = useState(null);
 
   useEffect(() => {
-    document.title = zh ? "音乐墙 | Music Wall | Kim's Video" : "Music Wall | Kim's Video";
+    const titles = TAB_TITLES[tab] || TAB_TITLES.archive;
+    document.title = zh ? titles.zh : titles.en;
     setCanonical("https://bloodyrex.xyz/music-wall/");
-  }, [zh]);
+  }, [zh, tab]);
 
   useEffect(() => { setPage(1); }, [tab, archiveType, archiveCategory, archiveQuery, specialType, specialTheme, specialQuery]);
 
@@ -263,7 +275,7 @@ function MusicWallPage() {
 
       <section className="max-w-4xl mx-auto px-2 max-sm:px-3 sm:px-4 pt-2 pb-4 text-center">
         <h2 className="text-xl sm:text-2xl font-black text-white drop-shadow-[3px_3px_0_#ff00ff] pixel-font" style={{ wordSpacing: "-0.28em" }}>
-          {zh ? "🎵 音乐墙" : "🎵 MUSIC WALL"}
+          {zh ? (TAB_HEADINGS[tab]?.zh || TAB_HEADINGS.archive.zh) : (TAB_HEADINGS[tab]?.en || TAB_HEADINGS.archive.en)}
         </h2>
         <p className="text-gray-300 text-sm max-w-xl mx-auto leading-relaxed mt-3">
           {zh ? (TAB_INTROS[tab]?.zh || "") : (TAB_INTROS[tab]?.en || "")}
@@ -346,10 +358,6 @@ function MusicWallPage() {
 
           {tab === "special" && (
             <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-6">
-              <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ffff00] border-2 border-[#ffff00] shadow-[4px_4px_0_0_#ff00ff] mb-3 max-sm:text-[11px]">
-                ✦ {zh ? "特别企划" : "Special Projects"}
-              </h3>
-
               {/* Two-row filter bar copied from WallPage: row 1 = work types + count,
                   row 2 = theme quick filters + search at the row's end */}
               <div className="mb-4">
@@ -363,7 +371,7 @@ function MusicWallPage() {
                 <div className="flex flex-wrap items-center gap-1.5">
                   {specialThemeBtn("all", zh ? "全部主题" : "ALL THEMES")}
                   {MUSIC_THEME_FILTER_IDS.map((id) => specialThemeBtn(id, zh ? (MUSIC_THEME_LABEL[id]?.zh || id) : (MUSIC_THEME_LABEL[id]?.en || id)))}
-                  <div className="relative ml-auto">
+                  <div className="relative">
                     <input
                       type="text"
                       value={specialQuery}
@@ -389,10 +397,6 @@ function MusicWallPage() {
 
           {tab === "archive" && (
             <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-4">
-              <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ffff00] border-2 border-[#ffff00] shadow-[4px_4px_0_0_#ff00ff] mb-3 max-sm:text-[11px]">
-                ▤ {zh ? "音乐墙" : "Music Wall"}
-              </h3>
-
               {/* Archive filter bar — copied from WallPage: row 1 category chips + search + count, row 2 type chips */}
               <div className="mb-4">
                 <div className="flex flex-wrap items-center gap-2 mb-3">

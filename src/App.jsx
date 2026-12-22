@@ -457,25 +457,6 @@ function AppContent() {
               onShowInfo={() => setShowInfoModal(true)}
               locale={locale}
             />
-            {/* Entry buttons — same order/labels as footer & home sections */}
-            <div className="mt-6 mb-4 flex flex-col sm:flex-row gap-3">
-              {[
-                { to: "/intelligence", icon: "📊", zh: "周情报", en: "WEEKLY" },
-                { to: "/wall", icon: "🧱", zh: "影视墙", en: "MOVIE WALL" },
-                { to: "/music-wall", icon: "🎵", zh: "音乐墙", en: "MUSIC WALL" },
-              ].map((b) => (
-                <Link
-                  key={b.to}
-                  to={b.to}
-                  className="flex-1 block border-4 border-black px-4 py-3 shadow-[6px_6px_0_0_rgba(0,0,0,1)] hover:translate-y-0.5 hover:shadow-[3px_3px_0_0_rgba(0,0,0,1)] active:translate-y-1 active:shadow-none transition-all text-center group relative overflow-hidden bg-gradient-to-r from-[#ff00ff] via-[#ffff00] to-[#00ffff] flow-gradient"
-                >
-                  <span className={`font-black pixel-font uppercase tracking-wider flex items-center justify-center gap-2 text-black relative z-10 ${locale === "en" ? "text-xs" : "text-sm"}`}>
-                    <span className="text-base">{b.icon}</span>
-                    {locale === "zh" ? b.zh : b.en}
-                  </span>
-                </Link>
-              ))}
-            </div>
           </>
         )}
         {step === "loading_questions" && <Loading step={step} />}
