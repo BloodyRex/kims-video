@@ -32,6 +32,7 @@ import {
   isSpecialWork,
 } from "../../src/utils/musicWall.js";
 import { convertMusicPick } from "../../scripts/music-wall-lib.mjs";
+import { buildPlatformLink } from "../../src/utils/appLinks.js";
 import { MUSIC_WALL_DISPLAY } from "../../config/music-wall.config.js";
 
 const TODAY = "2026-12-22";
@@ -674,4 +675,20 @@ test("Apple Music charts: filtering, genre mapping, EP titles and trending categ
   // CJK genre inference
   const tags = inferGenres("後搖滾樂團 實驗迷幻 電子");
   assert.ok(tags.includes("Rock") && tags.includes("Experimental") && tags.includes("Psychedelic") && tags.includes("Electronic"));
+});
+
+test("music detail platform links: Bandcamp web search with mobile app hand-off", () => {
+  const q = "粗大Band 別把 I 留到明天";
+  const web = `https://bandcamp.com/search?q=${encodeURIComponent(q)}`;
+  const desktop = buildPlatformLink("bandcamp", q, { platform: "desktop" });
+  assert.equal(desktop.web, web);
+  assert.equal(desktop.href, web);
+  assert.equal(desktop.mode, "desktop");
+  const android = buildPlatformLink("bandcamp", q, { platform: "android" });
+  assert.ok(android.href.startsWith("intent://bandcamp.com/search?q="));
+  assert.ok(android.href.includes("package=com.bandcamp.android"));
+  assert.ok(android.href.includes(`S.browser_fallback_url=${encodeURIComponent(web)}`));
+  const ios = buildPlatformLink("bandcamp", q, { platform: "ios" });
+  assert.equal(ios.mode, "ios-web");
+  assert.equal(ios.href, web);
 });

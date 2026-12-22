@@ -208,6 +208,11 @@ export function IntelDetailModal({ item, type, locale, onClose }) {
                 title="Open in NetEase Cloud Music">
                 <Icons.NeteaseCloudMusic className="w-full h-full" />
               </PlatformLink>
+              <PlatformLink service="bandcamp" query={musicSearchQuery}
+                className="flex items-center justify-center w-10 h-10 bg-[#1DA0C3] border-4 border-black hover:bg-[#1788a8] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none"
+                title="Open in Bandcamp">
+                <Icons.Bandcamp className="w-full h-full" />
+              </PlatformLink>
             </>
           ) : (
             <>

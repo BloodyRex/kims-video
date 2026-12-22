@@ -320,6 +320,9 @@ export const Icons = {
   NeteaseCloudMusic: ({ className }) => (
     <img src="/netease-logo.jpg" alt="NetEase Cloud Music" className={className} style={{ objectFit: "contain", width: "100%", height: "100%" }} />
   ),
+  Bandcamp: ({ className }) => (
+    <img src="/bandcamp-logo.png" alt="Bandcamp" className={className} style={{ objectFit: "contain", width: "100%", height: "100%" }} />
+  ),
   User: ({ className }) => (
     <svg
       xmlns="http://www.w3.org/2000/svg"

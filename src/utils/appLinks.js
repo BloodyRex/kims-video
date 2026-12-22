@@ -2,14 +2,15 @@
  * Mobile app deep-link helpers for external platforms (Rex 2026-12-22).
  *
  * Goal: on phones, tapping Spotify / Apple Music / NetEase Cloud Music /
- * Bilibili / YouTube buttons should open the installed native app; when the
+ * Bandcamp / Bilibili / YouTube buttons should open the installed native app; when the
  * app is missing (or on desktop / in-app browsers that block schemes), it
  * falls back to the existing web search page.
  *
  * Strategy per platform:
  *  · iOS:
- *      - Spotify / Apple Music / YouTube: plain https URL (same tab) — these
- *        services support Universal Links and already hand off to the app.
+ *      - Spotify / Apple Music / Bandcamp / YouTube: plain https URL (same
+ *        tab) — these services support Universal Links and already hand off
+ *        to the app.
  *      - NetEase Cloud Music / Bilibili: their web search pages do NOT open
  *        the app, so we try the app URL scheme (orpheus:// / bilibili://) and
  *        fall back to the web URL after a short timeout if the page stays
@@ -39,6 +40,11 @@ const SERVICES = {
     androidScheme: (q, web) =>
       `intent://search?keyword=${encodeURIComponent(q)}#Intent;scheme=orpheus;package=com.netease.cloudmusic;S.browser_fallback_url=${encodeURIComponent(web)};end`,
     iosScheme: (q) => `orpheus://search?keyword=${encodeURIComponent(q)}`,
+  },
+  bandcamp: {
+    web: (q) => `https://bandcamp.com/search?q=${encodeURIComponent(q)}`,
+    androidPackage: "com.bandcamp.android",
+    iosScheme: null,
   },
   bilibili: {
     web: (q) => `https://search.bilibili.com/all?keyword=${encodeURIComponent(q)}`,
