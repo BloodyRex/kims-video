@@ -456,11 +456,11 @@ const MyDataPanel = () => {
                               <span className={`inline-flex transition-transform ${open ? "rotate-90" : ""}`}>
                                 <Icons.ChevronRight className="w-4 h-4" />
                               </span>
-                              {/* 分类固定图标：想看 ★ / 喜欢 ♥；窄屏文字放不下时只留图标 */}
+                              {/* 分类固定图标：想看 ★ / 喜欢 ♥；文字在手机端也显示并保持白色 */}
                               {key === "want"
                                 ? <Icons.Star className="w-4 h-4" style={{ fill: "#ffd700", stroke: "#ffd700", strokeWidth: 2 }} />
                                 : <Icons.Heart className="w-4 h-4" style={{ fill: "#ff00ff", stroke: "#ff00ff", strokeWidth: 2 }} />}
-                              <span className="hidden sm:inline">{label}</span>
+                              <span className="inline text-white">{label}</span>
                             </span>
                             <span className="text-[10px] sm:text-xs font-black text-[#00ffff] bg-black border-2 border-[#00ffff] px-2 py-0.5 whitespace-nowrap">
                               {t("panel.favs.count", { n: list.length })}

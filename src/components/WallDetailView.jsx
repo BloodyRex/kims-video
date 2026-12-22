@@ -13,9 +13,8 @@ import { useMovieDetail } from "../hooks/useMovieDetail";
  */
 export default function WallDetailView({ item, locale, onClose }) {
   const zh = locale === "zh";
-  const { data: detailData, loading: detailLoading } = useMovieDetail(item.tmdbId, locale, "movie");
-
-  const isTV = item.season != null;
+  const isTV = item.season != null || item.mediaType === "tv" || item.pickCategory === "tvhot";
+  const { data: detailData, loading: detailLoading } = useMovieDetail(item.tmdbId, locale, isTV ? "tv" : "movie");
 
   const title = zh ? item.title : item.titleEn || item.title;
     const genres = Array.isArray(item.genre) ? item.genre : [];

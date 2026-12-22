@@ -9,7 +9,6 @@ import { useCommunityWallData } from "../hooks/useCommunityWallData";
 import { DailyPickCard } from "./DiscoverComponents/DailyPickCard";
 import { UserResultCard } from "./DiscoverComponents/UserResultCard";
 import { PosterModal } from "./DiscoverComponents/PosterModal";
-import { DailyPickDetailOverlay } from "./DiscoverComponents/DailyPickDetailOverlay";
 import WallDetailView from "./WallDetailView";
 import DetailOverlay from "./DetailOverlay";
 import SiteFooter from "./SiteFooter";
@@ -223,7 +222,6 @@ const WallPage = () => {
   const [searchQuery, setSearchQuery] = useState(""); // title / director / cast search
   const people = usePeopleSearch(searchQuery);
   const { dailyPicks, userResults, loadingResults, userPosterMap, handleLike } = useCommunityWallData();
-  const [detailPick, setDetailPick] = useState(null);
   const [modalThumbnail, setModalThumbnail] = useState(null);
   const [page, setPage] = useState(1);
   const [detailItem, setDetailItem] = useState(null); // open WallDetailView when set
@@ -237,7 +235,6 @@ const WallPage = () => {
     setSearchQuery("");
     setPage(1);
     setDetailItem(null);
-    setDetailPick(null);
     setModalThumbnail(null);
     setSearchParams(next === "tv" ? { type: "tv" } : next === "community" ? { type: "community" } : {}, { replace: true });
   };
@@ -252,7 +249,6 @@ const WallPage = () => {
     setSearchQuery("");
     setPage(1);
     setDetailItem(null);
-    setDetailPick(null);
     setModalThumbnail(null);
   }, [wallType]);
 
@@ -593,7 +589,7 @@ const WallPage = () => {
           </div>
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 max-sm:gap-2">
             {pinnedPicks.map((p, i) => (
-              <DailyPickCard key={`${p.tmdbId}-${i}`} pick={p} locale={locale} onOpen={setDetailPick} />
+              <DailyPickCard key={`${p.tmdbId}-${i}`} pick={p} locale={locale} onOpen={setDetailItem} />
             ))}
           </div>
         </section>
@@ -900,7 +896,6 @@ const WallPage = () => {
           <WallDetailView item={detailItem} locale={locale} onClose={() => setDetailItem(null)} />
         </DetailOverlay>
       )}
-      {detailPick && <DailyPickDetailOverlay pick={detailPick} locale={locale} onClose={() => setDetailPick(null)} />}
       {modalThumbnail && <PosterModal thumbnail={modalThumbnail} onClose={() => setModalThumbnail(null)} />}
     </div>
   );
