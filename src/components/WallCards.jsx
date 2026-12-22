@@ -424,17 +424,19 @@ function AIScoreBadge() {
 }
 // ── Section Header ──
 
-export function SectionHeader({ label, count, color = "#ff00ff", className = "" }) {
-  // English / Latin-only column headings render smaller than CJK ones
-  // (Rex 2026-12-22: English labels looked oversized on the Intelligence page).
+export function SectionHeader({ label, count, className = "" }) {
+  // Unified with the wall "★ 今日电影精选" heading style (Rex 2026-12-22):
+  // black strip, yellow pixel text, yellow border, magenta hard shadow.
+  // Latin-only (EN) labels render a bit smaller than CJK ones.
   const latinOnly = !/[\u3400-\u9fff]/.test(String(label || ""));
+  const hasMargin = /(?:^|\s)m[btxy]?-/.test(className || "");
+  const sizeCls = latinOnly ? "text-[11px] sm:text-xs" : "text-xs sm:text-sm max-sm:text-[11px]";
   return (
     <h2
-      className={`${latinOnly ? "text-sm sm:text-base" : "text-lg sm:text-xl"} font-black mb-4 pixel-font inline-block px-4 py-1.5 border-4 border-black intel-title max-sm:text-xs ${className}`}
-      style={{ color: "#fff", backgroundColor: color, boxShadow: "6px 6px 0 0 #000", textShadow: "2px 2px 0 rgba(0,0,0,0.3)" }}
+      className={`${sizeCls} ${hasMargin ? "" : "mb-4"} font-black pixel-font inline-block px-4 py-1.5 uppercase tracking-widest bg-black text-[#ffff00] border-2 border-[#ffff00] shadow-[4px_4px_0_0_#ff00ff] ${className}`}
     >
       {label}
-      {count !== undefined && <span className="ml-2 text-sm opacity-75">({count})</span>}
+      {count !== undefined && <span className="ml-1.5 text-[10px] sm:text-[11px] opacity-90">({count})</span>}
     </h2>
   );
 }

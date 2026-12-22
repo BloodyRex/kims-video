@@ -30,12 +30,18 @@ import {
 } from "../utils/musicWall";
 
 const PAGE_SIZE = 24;
-// 方案 A top tabs: 音乐发现 (four collapsible categories + 今日音乐精选) / 特别企划 / 历史档案
+// 方案 A top tabs: 音乐发现 (four collapsible categories + 今日音乐精选) / 特别企划 / 音乐墙 (archive)
 const TABS = [
   { id: "discover", icon: "🎧", zh: "音乐发现", en: "Music Discovery" },
   { id: "special", icon: "✦", zh: "特别企划", en: "Special Projects" },
-  { id: "archive", icon: "▤", zh: "历史档案", en: "Archive" },
+  { id: "archive", icon: "▤", zh: "音乐墙", en: "Music Wall" },
 ];
+// One-line intro per tab (mirrors WallPage's per-mode description under the title).
+const TAB_INTROS = {
+  discover: { zh: "每天发现值得关注的新作与专题。", en: "Daily discoveries worth your attention." },
+  special: { zh: "特别作品与专题文章，每天累积更新。", en: "Special works and topic features, updated daily." },
+  archive: { zh: "收录音乐墙的全部作品，按收录时间倒序排列。", en: "Every work on Music Wall, newest first." },
+};
 const TYPE_COLORS = {
   album: "#ffff00", ep: "#00ffff", single: "#ff00ff", soundtrack: "#ff8800",
   live: "#00ff88", collab: "#8888ff", concept: "#ff4488", other: "#cccccc",
@@ -260,7 +266,7 @@ function MusicWallPage() {
           {zh ? "🎵 音乐墙" : "🎵 MUSIC WALL"}
         </h2>
         <p className="text-gray-300 text-sm max-w-xl mx-auto leading-relaxed mt-3">
-          {zh ? "每天发现值得关注的新作与专题。" : "Daily discoveries worth your attention."}
+          {zh ? (TAB_INTROS[tab]?.zh || "") : (TAB_INTROS[tab]?.en || "")}
         </p>
         <div className="inline-flex flex-wrap justify-center mt-4 border-2 border-black shadow-[3px_3px_0_0_#000] bg-white">
           {TABS.map((t, i) => (
@@ -340,16 +346,24 @@ function MusicWallPage() {
 
           {tab === "special" && (
             <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-6">
-              <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ff00ff] border-2 border-[#ff00ff] shadow-[4px_4px_0_0_#ff00ff] mb-3">
+              <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ffff00] border-2 border-[#ffff00] shadow-[4px_4px_0_0_#ff00ff] mb-3 max-sm:text-[11px]">
                 ✦ {zh ? "特别企划" : "Special Projects"}
               </h3>
 
-              {/* Two-row filter bar copied from WallPage: work types + theme quick filters + search */}
+              {/* Two-row filter bar copied from WallPage: row 1 = work types + count,
+                  row 2 = theme quick filters + search at the row's end */}
               <div className="mb-4">
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   {specialTypeBtn("all", zh ? "全部类型" : "ALL TYPES")}
                   {WORK_TYPE_IDS.map((id) => specialTypeBtn(id, zh ? (WORK_TYPE_LABEL[id]?.zh || id) : (WORK_TYPE_LABEL[id]?.en || id)))}
-                  <div className="relative">
+                  <span className="ml-auto text-[10px] sm:text-xs text-gray-400 font-bold pixel-font">
+                    {zh ? `共 ${specialFiltered.length} 项` : `${specialFiltered.length} ITEMS`}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {specialThemeBtn("all", zh ? "全部主题" : "ALL THEMES")}
+                  {MUSIC_THEME_FILTER_IDS.map((id) => specialThemeBtn(id, zh ? (MUSIC_THEME_LABEL[id]?.zh || id) : (MUSIC_THEME_LABEL[id]?.en || id)))}
+                  <div className="relative ml-auto">
                     <input
                       type="text"
                       value={specialQuery}
@@ -362,13 +376,6 @@ function MusicWallPage() {
                       <button onClick={() => setSpecialQuery("")} aria-label={zh ? "清除搜索" : "Clear search"} className={clearBtnCls}>×</button>
                     )}
                   </div>
-                  <span className="ml-auto text-[10px] sm:text-xs text-gray-400 font-bold pixel-font">
-                    {zh ? `共 ${specialFiltered.length} 项` : `${specialFiltered.length} ITEMS`}
-                  </span>
-                </div>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {specialThemeBtn("all", zh ? "全部主题" : "ALL THEMES")}
-                  {MUSIC_THEME_FILTER_IDS.map((id) => specialThemeBtn(id, zh ? (MUSIC_THEME_LABEL[id]?.zh || id) : (MUSIC_THEME_LABEL[id]?.en || id)))}
                 </div>
               </div>
 
@@ -382,8 +389,8 @@ function MusicWallPage() {
 
           {tab === "archive" && (
             <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-4">
-              <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ffff00] border-2 border-[#ffff00] shadow-[4px_4px_0_0_#ff00ff] mb-3">
-                ▤ {zh ? "历史档案" : "Archive"}
+              <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ffff00] border-2 border-[#ffff00] shadow-[4px_4px_0_0_#ff00ff] mb-3 max-sm:text-[11px]">
+                ▤ {zh ? "音乐墙" : "Music Wall"}
               </h3>
 
               {/* Archive filter bar — copied from WallPage: row 1 category chips + search + count, row 2 type chips */}

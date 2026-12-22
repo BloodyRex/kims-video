@@ -66,15 +66,20 @@ export function FavStyleCard({
 }
 
 export function FavGroup({ title, countText, open, onToggle, icon, children, className = "" }) {
+  // Collapsible group header using the wall "★ 今日电影精选" heading style
+  // (black strip / yellow pixel text / yellow border / magenta hard shadow),
+  // keeping the FavoriteCard chevron + cyan count badge (Rex 2026-12-22).
+  const latinOnly = !/[\u3400-\u9fff]/.test(String(title || ""));
+  const sizeCls = latinOnly ? "text-[11px] sm:text-xs" : "text-xs sm:text-sm";
   return (
     <div className={className}>
       <button
         type="button"
         aria-expanded={open ? "true" : "false"}
         onClick={onToggle}
-        className="w-full flex items-center justify-between gap-2 border-2 border-[#ffff00]/70 bg-black text-white px-2 py-1.5 mb-2 hover:bg-[#ffff00]/10 transition-colors"
+        className="w-full flex items-center justify-between gap-2 border-2 border-[#ffff00] bg-black text-[#ffff00] px-2 py-1.5 mb-2 shadow-[4px_4px_0_0_#ff00ff] hover:bg-[#ffff00]/10 transition-colors"
       >
-        <span className="flex items-center gap-2 text-xs sm:text-sm font-black tracking-wider pixel-font">
+        <span className={`flex items-center gap-2 ${sizeCls} font-black pixel-font uppercase tracking-widest`}>
           <span className={`inline-flex transition-transform ${open ? "rotate-90" : ""}`}>
             <Icons.ChevronRight className="w-4 h-4" />
           </span>
