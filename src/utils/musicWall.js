@@ -521,6 +521,84 @@ export function selectDailySpecialProjects(
   return stream.slice(0, activeDays * dailyAdd);
 }
 
+/**
+ * 今日音乐精选（6 项，默认结构）:
+ *   · 4 部常规作品：来自四个音乐发现分类（沿用评分 + 固定约 20% 探索 + 来源多样性）
+ *   · 1 部特别企划作品：置顶优先，否则从评分前 4 中按日期确定性轮换
+ *   · 1 篇特别专题文章：从最近 12 篇专题中按日期确定性轮换
+ * 任一分组不足时用其余分组顺延补齐，保证总数尽量达到 6 且不重复。
+ * 返回 [{ kind: "work"|"article", data, category }]，category 为
+ * trending/editor/hidden/world/special/article。
+ */
+export function buildDailyMusicPicks({ works, specials, preferences, today = todayStr() }) {
+  const count = MUSIC_WALL_DISPLAY.dailyPicks;
+  const allWorks = (works || []).filter((w) => w && !w.hidden);
+  const corePool = allWorks.filter((w) => !isSpecialWork(w));
+  const specialPool = allWorks.filter((w) => isSpecialWork(w));
+  const articles = [...(specials || [])]
+    .filter((a) => a && !a.hidden)
+    .sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")) || String(a.id || "").localeCompare(String(b.id || "")));
+
+  const items = [];
+  const takenWorkIds = new Set();
+  const pushWork = (w, category) => {
+    if (!w || takenWorkIds.has(w.id) || items.length >= count) return false;
+    takenWorkIds.add(w.id);
+    const cat = category || assignWorkCategories(w)[0] || "hidden";
+    items.push({ kind: "work", data: w, category: cat });
+    return true;
+  };
+  const pushArticle = (a) => {
+    if (!a || items.length >= count) return false;
+    if (items.some((it) => it.kind === "article" && it.data.id === a.id)) return false;
+    items.push({ kind: "article", data: a, category: "article" });
+    return true;
+  };
+
+  // 1) 4 core discovery works (top scored + ~20% exploration + source diversity)
+  const coreTarget = Math.max(0, count - 2);
+  for (const w of selectDailyPicks(corePool, preferences, today, coreTarget)) pushWork(w);
+
+  // 2) 1 special work — pinned first, else deterministic daily rotation among top 4
+  const specialRanked = rankWorks(specialPool, preferences, today);
+  let specialPick = specialRanked.find((w) => w.pinned) || null;
+  if (!specialPick && specialRanked.length) {
+    const top = specialRanked.slice(0, Math.min(4, specialRanked.length));
+    specialPick = top[fnv1a(`${today}:daily-special-work`) % top.length];
+  }
+  if (specialPick) pushWork(specialPick, "special");
+
+  // 3) 1 special-topic article — deterministic daily rotation among the 12 most recent
+  if (articles.length) {
+    const recent = articles.slice(0, Math.min(12, articles.length));
+    pushArticle(recent[fnv1a(`${today}:daily-article`) % recent.length]);
+  }
+
+  // 4) Fill any shortfall: more core works → remaining special works → remaining articles
+  if (items.length < count) {
+    const extraCore = selectDailyPicks(
+      corePool.filter((w) => !takenWorkIds.has(w.id)),
+      preferences,
+      today,
+      count - items.length
+    );
+    for (const w of extraCore) pushWork(w);
+  }
+  if (items.length < count) {
+    for (const w of specialRanked) {
+      if (items.length >= count) break;
+      if (!takenWorkIds.has(w.id)) pushWork(w, "special");
+    }
+  }
+  if (items.length < count) {
+    for (const a of articles) {
+      if (items.length >= count) break;
+      pushArticle(a);
+    }
+  }
+  return items;
+}
+
 /** Full derived lists for the Music Wall page (方案 A: 音乐发现 / 特别企划 / 历史档案). */
 export function buildMusicWallView({ works, specials, preferences, today = todayStr() }) {
   const uniqueMap = new Map();
@@ -536,15 +614,10 @@ export function buildMusicWallView({ works, specials, preferences, today = today
     categoryLists[id] = buildCategoryDailyList(id, uniqueWorks, preferences, today);
   }
 
-  // Daily Picks: exactly 6 works/day, shown only inside 音乐发现, drawn from the
-  // union of the four category pools; weekly accumulation does not affect it.
-  const activeMap = new Map();
-  for (const id of CATEGORY_IDS) for (const w of categoryPools[id]) if (!activeMap.has(w.id)) activeMap.set(w.id, w);
-  const activePool = [...activeMap.values()];
-  const dailySource = activePool.length >= MUSIC_WALL_DISPLAY.dailyPicks
-    ? activePool
-    : uniqueWorks.filter((w) => !isSpecialWork(w));
-  const dailyPicks = selectDailyPicks(dailySource, preferences, today, MUSIC_WALL_DISPLAY.dailyPicks);
+  // Daily Picks: exactly 6 items/day, shown only inside 音乐发现.
+  // Structure = 4 core discovery works + 1 special work + 1 special-topic article;
+  // weekly accumulation does not affect it.
+  const dailyPicks = buildDailyMusicPicks({ works: uniqueWorks, specials, preferences, today });
 
   // 特别企划: weekly cycle + daily accumulation (6 items/day, max 36/week).
   const specialProjects = selectDailySpecialProjects(uniqueWorks, specials, preferences, today);

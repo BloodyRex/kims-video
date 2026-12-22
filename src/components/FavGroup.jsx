@@ -69,7 +69,7 @@ export function FavStyleCard({
           never opens the detail view). MyDataPanel's own FavoriteCard keeps
           its dedicated remove/move controls and does not use this component. */}
       {favoriteItem && (
-        <div className="absolute bottom-1.5 left-1.5 z-20" onClick={(e) => e.stopPropagation()}>
+        <div className="absolute left-1.5 top-[90px] sm:top-[122px] z-20" onClick={(e) => e.stopPropagation()}>
           <FavoriteButton entry={makeEntry(favoriteItem, favoriteType)} size="w-4 h-4" />
         </div>
       )}

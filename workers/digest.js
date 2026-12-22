@@ -3,6 +3,8 @@
 // Routes: /intelligence/digest | subscribe | send-digest | send-test | unsubscribe
 // 逐字节切片，逻辑零改动。迁移功能(/migrate/*)未分配阶段，未纳入。
 // ═══════════════════════════════════════════════════════════════════
+import { applyAdminState, buildMusicWallView, categoryLabel } from "../src/utils/musicWall.js";
+import { WORK_TYPE_LABEL } from "../config/music-wall.config.js";
 
 async function withCache(key, fetcher, ttl = 86400) { const c = caches.default; const r = new Request(`https://tmdb-cache/${key}`); const h = await c.match(r); if (h) { console.log("[CACHE HIT]", key); return h.json(); } console.log("[CACHE MISS]", key); const d = await fetcher(); // Empty arrays are NOT valid results (2026-08-24): a subrequest-budget blowup
   // mid-handler once cached on_the_air=[] for a full TTL, and the pipeline's
@@ -418,22 +420,26 @@ async function fetchDigestData() {
   //   · coming.json 是排片日历的单一真源（pipeline 本地合并 movies+tv，周内只增不减）；
   //     邮件以前只读 tvData.upcoming，一次抓空就整块空白。
   //   · weekly-lock.json 提供本周累计（只读，不参与任何计算）。
-  const [digestR, overviewR, tvR, musicR, moviesR, gemsR, wallDeltaR, tvWallDeltaR, comingR, weeklyLockR, festivalsR] = await Promise.allSettled([
+  // 2026-12-22: music section now mirrors the site's Music Wall (今日音乐精选),
+  // so the email reads `/music-wall.json` + the public admin KV overlay instead
+  // of the legacy locked `/music.json` picks.
+  const [digestR, overviewR, tvR, moviesR, gemsR, wallDeltaR, tvWallDeltaR, comingR, weeklyLockR, festivalsR, musicWallR, musicWallStateR] = await Promise.allSettled([
     fetch(`${BASE}/digest.json`), fetch(`${BASE}/overview.json`),
-    fetch(`${BASE}/tv.json`), fetch(`${BASE}/music.json`),
+    fetch(`${BASE}/tv.json`),
     fetch(`${BASE}/movies.json`), fetch(`${BASE}/hidden-gems.json`),
     fetch(`${BASE}/wall-delta.json`), fetch(`${BASE}/tvwall-delta.json`),
     fetch(`${BASE}/coming.json`), fetch(`${BASE}/weekly-lock.json`),
     // festivals.json (2026-11-07): 新增「电影节动态」小板块的唯一真源。
     // 它本来就是排片日历那块页面的公开聚合，一个静态 JSON，零额外计算。
     fetch(`${BASE}/festivals.json`),
+    fetch(`${BASE}/music-wall.json`),
+    fetch("https://api.bloodyrex.xyz/wall/music-wall/state"),
   ]);
 
   return {
     dig: (await safeJson(digestR)) || {},
     overview: (await safeJson(overviewR)) || {},
     tvData: (await safeJson(tvR)) || {},
-    musicData: (await safeJson(musicR)) || {},
     moviesData: (await safeJson(moviesR)) || {},
     gemsData: (await safeJson(gemsR)) || {},
     wallDelta: (await safeJson(wallDeltaR)) || {},
@@ -441,6 +447,8 @@ async function fetchDigestData() {
     comingData: (await safeJson(comingR)) || {},
     weeklyLock: (await safeJson(weeklyLockR)) || {},
     festivalsData: (await safeJson(festivalsR)) || {},
+    musicWallData: (await safeJson(musicWallR)) || {},
+    musicWallState: (await safeJson(musicWallStateR)) || {},
   };
 }
 
@@ -516,7 +524,7 @@ function renderDigestHtml(d, now, locale) {
   const en = locale === "en";
   const L = (zhStr, enStr) => (en ? enStr : zhStr);
   const pickTitle = (item) => (en ? (item.titleEn || item.title) : item.title);
-  const { dig, overview, tvData, musicData, moviesData, gemsData, wallDelta, tvWallDelta, todayStar, festivalsData } = d;
+  const { dig, overview, tvData, musicWallData, musicWallState, moviesData, gemsData, wallDelta, tvWallDelta, todayStar, festivalsData } = d;
 
   const stats = overview.stats || {};
   const date = d.dig.date || d.overview.updated || now;
@@ -746,7 +754,6 @@ function renderDigestHtml(d, now, locale) {
     { key: "tv.json.premieresThisWeek", zh: "剧集·本周首播", en: "TV · PREMIERES", color: "#00ffff" },
     { key: "tv.json.ongoing", zh: "剧集·热播中", en: "TV · ON AIR", color: "#00ffff" },
     { key: "coming.json.next30Days", zh: "排片·30天内", en: "CALENDAR · 30 DAYS", color: "#ffff00" },
-    { key: "music.json.picks", zh: "音乐·本周精选", en: "MUSIC · WEEKLY PICKS", color: "#00ff00" },
   ].map(r => ({ ...r, n: wCount(r.key), d: wDelta(r.key) })).filter(r => r.n > 0) : [];
   // Week range shown in the board header. The lock's own weekStart defines WHICH
   // works are being ranked, so it is the truthful label even if the pipeline lagged
@@ -903,50 +910,85 @@ function renderDigestHtml(d, now, locale) {
     }).join("")
     : "";
 
-  // ── Music Section (enhanced: multi-category with highlights) ──
-  const musicPicks = musicData.picks || [];
-  const musicCategories = [
-    { id: "trending", label: L("🔥 热门趋势", "🔥 Trending"), color: "#ff00ff" },
-    { id: "editor", label: L("⭐ 编辑推荐", "⭐ Editor's Pick"), color: "#ffff00" },
-    { id: "hidden", label: L("💎 隐藏宝石", "💎 Hidden Gem"), color: "#00ffff" },
-    { id: "world", label: L("🌍 环球音乐", "🌍 World Music"), color: "#00ff00" },
-  ];
-  const musicHtml = musicPicks.length
-    ? musicCategories.map(cat => {
-      // 2 → 3 per category (Rex 2026-11-07): with 22 locked picks and only 8 slots,
-      // eleven albums never appeared once. 12 slots covers half the pool for +~700
-      // bytes; it dilutes (not eliminates) the frozen-top-3 effect, which is an
-      // upstream `music-pipeline` ordering issue, tracked separately.
-      const items = musicPicks.filter(p => p.recommendationTagId === cat.id).slice(0, 3);
-      if (!items.length) return "";
-      return `<div style="margin:6px 0">
-  <p style="font-size:11px;color:${cat.color};font-weight:bold;margin:0 0 4px;text-transform:uppercase">${cat.label}</p>
-  ${items.map(a => {
-    // Rex 2026-08-25 v2: EN must not leak zh — use highlightEn (minus its
-    // "from {artist}" tail, which duplicates the artist already shown);
-    // zh keeps its highlight with the embedded "· Nk 听众" stripped
-    // (listeners are rebuilt per-locale below).
-    let hl = "";
-    if (en) {
-      const src = a.highlightEn || a.summaryEn || "";
-      let s = src;
-      if (s && a.artist) {
-        const esc = String(a.artist).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // ── Music Section — mirrors Music Wall「今日音乐精选」(Rex 2026-12-22) ──
+  // Data: /music-wall.json + public admin KV overlay, same pure logic as the site
+  // (`applyAdminState` + `buildMusicWallView`). 6 mixed items per day:
+  // 4 discovery works + 1 special work + 1 special-topic article.
+  // No source names and no weekly cumulative summary in the email (confirmed).
+  const escHtml = (s) => String(s || "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const truncateText = (s, max = 90) => {
+    const t = String(s || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    return t.length > max ? `${t.slice(0, max).trimEnd()}…` : t;
+  };
+  const musicToday = /^\d{4}-\d{2}-\d{2}$/.test(String(now || "").slice(0, 10))
+    ? String(now).slice(0, 10)
+    : new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
+  let dailyMusic = [];
+  try {
+    if (musicWallData && Array.isArray(musicWallData.works) && musicWallData.works.length) {
+      const mergedMusic = applyAdminState(musicWallData, musicWallState || {});
+      const musicView = buildMusicWallView({
+        works: mergedMusic.works,
+        specials: mergedMusic.specials,
+        preferences: mergedMusic.preferences,
+        today: musicToday,
+      });
+      dailyMusic = musicView.dailyPicks || [];
+    }
+  } catch (e) {
+    console.warn("digest music-wall view failed:", e && e.message);
+  }
+  const musicCatLabel = (cat) => {
+    if (cat === "special") return L("特别企划", "Special Projects");
+    if (cat === "article") return L("专题", "FEATURE");
+    return categoryLabel(cat, en ? "en" : "zh");
+  };
+  const musicCatColor = (cat) => (
+    cat === "trending" ? "#ff00ff" :
+    cat === "editor" ? "#ffff00" :
+    cat === "hidden" ? "#00ffff" :
+    cat === "world" ? "#00ff00" :
+    cat === "article" ? "#00ffff" :
+    cat === "special" ? "#ff8800" : "#ffff00"
+  );
+  const musicHtml = dailyMusic.map((item) => {
+    const isArticle = item.kind === "article";
+    const data = item.data || {};
+    const title = en ? (data.titleEn || data.title || "") : (data.title || data.titleEn || "");
+    const artist = isArticle ? "" : (data.artist || "");
+    const typeKey = data.workType || "other";
+    const typeLabel = isArticle ? "" : ((WORK_TYPE_LABEL[typeKey] || WORK_TYPE_LABEL.other)?.[en ? "en" : "zh"] || "");
+    const catLabel = musicCatLabel(item.category);
+    const catColor = musicCatColor(item.category);
+    const cover = isArticle ? (data.image || data.cover || "") : (data.cover || data.poster || "");
+    let blurb = "";
+    if (isArticle) {
+      blurb = truncateText(en ? (data.excerptEn || data.excerpt || "") : (data.excerpt || ""), 90);
+    } else if (en) {
+      let s = data.highlightEn || data.summaryEn || data.highlight || data.summary || "";
+      if (s && data.artist) {
+        const esc = String(data.artist).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
         s = s.replace(new RegExp(`\\s+from\\s+${esc}\\s*$`, "i"), "");
       }
-      hl = s ? ` — ${s}` : "";
+      blurb = truncateText(s, 90);
     } else {
-      hl = a.highlight ? ` — ${a.highlight}` : "";
-      hl = hl.replace(/\s*·\s*[\d.,]+k\s*听众/g, "");
+      blurb = truncateText(String(data.highlight || data.summary || "").replace(/\s*·\s*[\d.,]+k\s*听众/g, ""), 90);
     }
-    // Rex 2026-11-07: listener counts removed — the number says nothing about
-    // whether the album is worth hearing, and it read as filler next to the AI
-    // highlight. Highlight text also stops mentioning it (zh regex above).
-    return `<div style="font-size:12px;color:#ccc;line-height:1.5;padding:2px 0"><strong style="color:#fff">${a.title || ""}</strong>${a.artist ? ` <span style="color:#999">${a.artist}</span>` : ""}${hl}</div>`;
-  }).join("")}
+    return `<div style="background:#000;border:2px solid #ffff00;padding:8px;margin:6px 0">
+  <table style="width:100%;border-collapse:collapse"><tr>
+    ${cover ? `<td style="width:64px;vertical-align:top;padding-right:8px"><img src="${escHtml(cover)}" alt="" width="60" height="60" style="width:60px;height:60px;object-fit:cover;border:1px solid #333;display:block"></td>` : ""}
+    <td style="vertical-align:top">
+      <div style="font-size:13px;color:#fff;font-weight:bold;line-height:1.35">${escHtml(title)}${artist ? ` <span style="color:#999;font-weight:normal">${escHtml(artist)}</span>` : ""}</div>
+      <div style="margin-top:3px">
+        <span style="display:inline-block;background:${catColor};color:#000;padding:1px 5px;font-size:9px;font-weight:bold">${escHtml(catLabel)}</span>
+        ${typeLabel ? `<span style="display:inline-block;background:#111;color:#ccc;border:1px solid #444;padding:1px 5px;font-size:9px;font-weight:bold;margin-left:3px">${escHtml(typeLabel)}</span>` : ""}
+      </div>
+      ${blurb ? `<div style="font-size:11px;color:#bbb;margin-top:4px;line-height:1.45">${escHtml(blurb)}</div>` : ""}
+    </td>
+  </tr></table>
 </div>`;
-    }).join("")
-    : "";
+  }).join("");
 
   // ── Wall additions section (movies + TV, only when there's an increment) ──
   const wallNewsHtml = !hasWallNews ? "" : `
@@ -1045,14 +1087,12 @@ function renderDigestHtml(d, now, locale) {
 
   ${tvPicksHtml ? divider : ""}
 
-  <!-- Music Section (enhanced: multi-category with highlights) -->
+  <!-- Music Section — mirrors Music Wall 今日音乐精选 -->
   ${musicHtml ? `
-  ${title(L("💿 本周音乐精选", "💿 THIS WEEK'S MUSIC"))}
-  <div style="background:#000;border:2px solid #ffff00;padding:10px;margin:6px 0">
-    ${musicHtml}
-  </div>
+  ${title(L("💿 今日音乐精选", "💿 TODAY'S MUSIC PICKS"))}
+  ${musicHtml}
   <div style="text-align:right;margin:4px 0">
-    <a href="https://bloodyrex.xyz/intelligence/music?utm_source=digest&utm_medium=email&utm_campaign=daily" style="font-size:11px;color:#ffff00">${L("查看全部专辑 →", "All albums →")}</a>
+    <a href="https://bloodyrex.xyz/music-wall?utm_source=digest&utm_medium=email&utm_campaign=daily" style="font-size:11px;color:#ffff00">${L("进入音乐墙 →", "Open Music Wall →")}</a>
   </div>` : ""}
 
   ${musicHtml ? divider : ""}

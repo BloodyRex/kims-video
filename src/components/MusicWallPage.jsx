@@ -290,7 +290,8 @@ function MusicWallPage() {
         </div>
       </section>
 
-      {/* Pinned Daily Picks — 6 works/day, shown ONLY inside 音乐发现 (方案 A) */}
+      {/* Pinned Daily Picks — 6 items/day (4 discovery works + 1 special work + 1 topic article),
+          shown ONLY inside 音乐发现 (方案 A) */}
       {tab === "discover" && derived && derived.view.dailyPicks.length > 0 && (
         <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-5">
           <div className="flex items-center gap-2 mb-2">
@@ -298,10 +299,14 @@ function MusicWallPage() {
               ★ {zh ? "今日音乐精选" : "Today's Music Picks"}
             </h3>
             <span className="ml-auto text-[10px] sm:text-xs text-gray-300 font-bold pixel-font">
-              {zh ? `共 ${derived.view.dailyPicks.length} 部` : `${derived.view.dailyPicks.length} PICKS`}
+              {zh ? `共 ${derived.view.dailyPicks.length} 项` : `${derived.view.dailyPicks.length} ITEMS`}
             </span>
           </div>
-          {grid(derived.view.dailyPicks.map((w) => renderWorkCard(w, "pick-")))}
+          {grid(derived.view.dailyPicks.map((item, i) =>
+            item.kind === "article"
+              ? renderSpecialCard(item.data, `pick-${i}`)
+              : renderWorkCard(item.data, "pick-")
+          ))}
         </section>
       )}
 

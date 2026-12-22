@@ -23,6 +23,7 @@ import {
   assignWorkCategories,
   workMatchesTheme,
   articleMatchesTheme,
+  isSpecialWork,
 } from "../../src/utils/musicWall.js";
 import { convertMusicPick } from "../../scripts/music-wall-lib.mjs";
 import { MUSIC_WALL_DISPLAY } from "../../config/music-wall.config.js";
@@ -439,6 +440,56 @@ test("weekly cycle + daily accumulation: 3/day per category, Sunday skipped, max
   assert.equal(nextMon.specialProjects.length, 6);
   assert.equal(nextTue.specialProjects.length, 12);
   assert.notDeepEqual(spIds(nextMon), spIds(perDay[0]));
+});
+
+test("daily music picks: 4 discovery works + 1 special work + 1 topic article (pinned priority & fallbacks)", () => {
+  const works = [];
+  for (let i = 0; i < 8; i++) {
+    works.push(sampleWork({
+      artist: `Core ${i}`, title: `Core ${i}`, editorialPick: true, review: true, themes: [],
+      sources: [{ source: "pitchfork", url: `c${i}`, publishedAt: `${TODAY}T00:00:00Z` }],
+    }));
+  }
+  for (let i = 0; i < 3; i++) {
+    works.push(sampleWork({
+      artist: `Spec ${i}`, title: `Spec ${i}`, workType: "soundtrack", themes: ["film"],
+      editorialPick: false, review: true,
+      sources: [{ source: "quietus", url: `s${i}`, publishedAt: `${TODAY}T00:00:00Z` }],
+    }));
+  }
+  const pinnedSpec = sampleWork({
+    artist: "Pinned", title: "Pinned Live", workType: "live", themes: [],
+    editorialPick: false, review: true, pinned: true,
+    sources: [{ source: "stereogum", url: "pin", publishedAt: `${TODAY}T00:00:00Z` }],
+  });
+  works.push(pinnedSpec);
+  const specials = Array.from({ length: 5 }, (_, i) => ({
+    id: `art-${i}`, source: "pitchfork", title: `Topic ${i}`,
+    publishedAt: `2026-12-${20 - i}T00:00:00Z`, excerpt: "topic excerpt",
+  }));
+  const view = buildMusicWallView({ works, specials, preferences: {}, today: TODAY });
+  assert.equal(view.dailyPicks.length, 6);
+  const core = view.dailyPicks.filter((i) => i.kind === "work" && i.category !== "special");
+  const special = view.dailyPicks.filter((i) => i.category === "special");
+  const articles = view.dailyPicks.filter((i) => i.kind === "article");
+  assert.equal(core.length, 4);
+  assert.ok(core.every((i) => !isSpecialWork(i.data)));
+  assert.equal(special.length, 1);
+  assert.equal(special[0].data.title, "Pinned Live", "pinned special work is prioritized");
+  assert.equal(articles.length, 1);
+  assert.equal(articles[0].category, "article");
+  assert.ok(articles[0].data.title.startsWith("Topic"));
+  assert.equal(new Set(view.dailyPicks.map((i) => `${i.kind}:${i.data.id || i.data.title}`)).size, 6);
+  // No topic articles → fills the slot from works so total stays 6
+  const viewNoArticles = buildMusicWallView({ works, specials: [], preferences: {}, today: TODAY });
+  assert.equal(viewNoArticles.dailyPicks.length, 6);
+  assert.ok(viewNoArticles.dailyPicks.every((i) => i.kind === "work"));
+  // No special works → 4 core + 1 special-topic article + 1 extra core
+  const coreOnly = works.filter((w) => !isSpecialWork(w));
+  const viewNoSpecialWorks = buildMusicWallView({ works: coreOnly, specials, preferences: {}, today: TODAY });
+  assert.equal(viewNoSpecialWorks.dailyPicks.length, 6);
+  assert.equal(viewNoSpecialWorks.dailyPicks.filter((i) => i.kind === "article").length, 1);
+  assert.equal(viewNoSpecialWorks.dailyPicks.filter((i) => i.kind === "work").length, 5);
 });
 
 test("weekMeta & selectWeeklyAccumulated edge cases", () => {
