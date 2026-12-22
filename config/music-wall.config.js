@@ -1,7 +1,10 @@
 /**
- * Music Wall MVP configuration (Rex 2026-12-22).
- * Fixed first-batch sources — do NOT add sources without explicit user approval.
- * Every source uses public RSS only (verified in 音乐墙MVP-Phase1信息源验证-2026-12-22.md).
+ * Music Wall configuration (Rex 2026-12-22).
+ * Sources: the four original public RSS feeds + three approved additions
+ * (2026-12-22): Blow 吹音乐 (WordPress RSS), Modern Jazz Today (WP REST
+ * `album` endpoint with embedded featured media), Apple Music Most-Played
+ * Albums chart RSS (public Apple Marketing Tools JSON). No private API /
+ * cookie / paid service. Do NOT add sources without explicit user approval.
  */
 
 export const MUSIC_WALL_SOURCES = [
@@ -42,6 +45,42 @@ export const MUSIC_WALL_SOURCES = [
     home: "https://www.stereogum.com/",
     feeds: [{ url: "https://stereogum.com/feed", section: "All" }],
     color: "#00CFFF",
+  },
+  {
+    // Traditional-Chinese Taiwanese music magazine (WordPress RSS). Node fetch
+    // often receives the HTML homepage; the pipeline falls back to curl.
+    id: "blow",
+    name: "Blow 吹音乐",
+    home: "https://blow.streetvoice.com/",
+    feeds: [{ url: "https://blow.streetvoice.com/feed/", section: "All" }],
+    color: "#FF5C8A",
+  },
+  {
+    // Weekly "Featured Release" jazz album reviews via the public WP REST API;
+    // `_embed=1` carries the featured media cover in the same response.
+    id: "modernjazztoday",
+    name: "Modern Jazz Today",
+    home: "https://modernjazztoday.com/",
+    feeds: [],
+    restAlbums: "https://modernjazztoday.com/wp-json/wp/v2/album?per_page=10&_embed=1",
+    color: "#C9A227",
+  },
+  {
+    // Public Apple Marketing Tools most-played albums chart (5 storefronts).
+    // Charting albums are treated as a 热门趋势 (trending) signal, not an
+    // editorial review; see assignWorkCategories in src/utils/musicWall.js.
+    id: "applemusic",
+    name: "Apple Music",
+    home: "https://music.apple.com/",
+    feeds: [],
+    charts: [
+      { region: "us", label: "US", url: "https://rss.applemarketingtools.com/api/v2/us/music/most-played/10/albums.json" },
+      { region: "cn", label: "CN", url: "https://rss.applemarketingtools.com/api/v2/cn/music/most-played/10/albums.json" },
+      { region: "tw", label: "TW", url: "https://rss.applemarketingtools.com/api/v2/tw/music/most-played/10/albums.json" },
+      { region: "hk", label: "HK", url: "https://rss.applemarketingtools.com/api/v2/hk/music/most-played/10/albums.json" },
+      { region: "jp", label: "JP", url: "https://rss.applemarketingtools.com/api/v2/jp/music/most-played/10/albums.json" },
+    ],
+    color: "#FA243C",
   },
 ];
 
@@ -117,37 +156,39 @@ export const WORK_TYPE_IDS = MUSIC_WALL_WORK_TYPES.map((t) => t.id);
 export const WORK_TYPE_LABEL = Object.fromEntries(MUSIC_WALL_WORK_TYPES.map((t) => [t.id, t]));
 
 // Canonical music style tags (auto-inferred, editable via Admin manualTags).
+// Includes CJK keywords so Chinese/Japanese sources (Blow, Apple Music
+// storefronts) infer the same canonical tags as English sources.
 export const MUSIC_GENRE_KEYWORDS = {
-  "Electronic": ["electronic", "electronica", "synth", "synthesizer", "club", "dance music"],
-  "Ambient": ["ambient", "drone", "ethereal"],
-  "Experimental": ["experimental", "avant", "avant-garde", "abstract", "noise", "free improvisation", "improvis"],
-  "Rock": ["rock", "guitar", "indie rock", "post-rock", "shoegaze"],
-  "Punk": ["punk", "hardcore", "post-punk", "emo", "grunge"],
-  "Metal": ["metal", "doom", "black metal", "death metal", "sludge"],
-  "Folk": ["folk", "traditional", "acoustic", "singer-songwriter", "americana"],
-  "Jazz": ["jazz", "bebop", "fusion", "swing"],
-  "Classical": ["classical", "orchestra", "orchestral", "chamber", "opera", "baroque", "composer"],
-  "Hip-Hop": ["hip hop", "hip-hop", "rap", "rapper", "trap", "mixtape"],
-  "Pop": ["pop", "synth-pop", "dream pop", "k-pop", "j-pop", "chart"],
-  "R&B/Soul": ["soul", "r&b", "rnb", "funk", "gospel", "motown"],
-  "Country": ["country", "bluegrass"],
-  "Soundtrack": ["soundtrack", "original score", "ost", "film score", "video game music", "game score"],
-  "World": ["world music", "latin", "afro", "celtic", "gamelan", "reggae", "dub", "salsa", "bossa nova"],
-  "Psychedelic": ["psychedelic", "psych"],
-  "Industrial": ["industrial", "post-industrial"],
-  "Indie": ["indie", "lo-fi", "bedroom pop", "underground", "diy"],
+  "Electronic": ["electronic", "electronica", "synth", "synthesizer", "club", "dance music", "電子", "电子", "電音", "电音", "舞曲", "電子音樂", "电子音乐", "エレクトロ"],
+  "Ambient": ["ambient", "drone", "ethereal", "氛圍", "氛围", "環境音樂", "环境音乐", "アンビエント"],
+  "Experimental": ["experimental", "avant", "avant-garde", "abstract", "noise", "free improvisation", "improvis", "實驗", "实验", "前衛", "前卫"],
+  "Rock": ["rock", "guitar", "indie rock", "post-rock", "shoegaze", "搖滾", "摇滚", "後搖", "后摇", "後搖滾", "后摇滚", "另類搖滾", "另类摇滚", "獨立搖滾", "独立摇滚", "ロック"],
+  "Punk": ["punk", "hardcore", "post-punk", "emo", "grunge", "龐克", "朋克", "後龐克", "后朋克", "パンク"],
+  "Metal": ["metal", "doom", "black metal", "death metal", "sludge", "金屬", "金属", "金屬樂", "金属乐", "黑金屬", "黑金属", "メタル"],
+  "Folk": ["folk", "traditional", "acoustic", "singer-songwriter", "americana", "民謠", "民谣", "原住民", "原住民語", "台語", "台语", "客語", "客语", "フォーク"],
+  "Jazz": ["jazz", "bebop", "fusion", "swing", "爵士", "爵士樂", "爵士乐", "ジャズ"],
+  "Classical": ["classical", "orchestra", "orchestral", "chamber", "opera", "baroque", "composer", "古典", "古典樂", "古典乐", "交響", "交响", "クラシック"],
+  "Hip-Hop": ["hip hop", "hip-hop", "rap", "rapper", "trap", "mixtape", "嘻哈", "饒舌", "饶舌", "說唱", "说唱", "ヒップホップ", "ラップ"],
+  "Pop": ["pop", "synth-pop", "dream pop", "k-pop", "j-pop", "chart", "流行", "流行樂", "流行乐", "華語流行", "华语流行", "國語流行", "国语流行", "廣東歌", "广东歌", "粵語", "粤语", "香港流行", "韓國流行", "韩国流行", "日本流行", "ポップ", "アイドル"],
+  "R&B/Soul": ["soul", "r&b", "rnb", "funk", "gospel", "motown", "節奏藍調", "节奏蓝调", "靈魂", "灵魂", "放克", "ソウル"],
+  "Country": ["country", "bluegrass", "鄉村", "乡村", "カントリー"],
+  "Soundtrack": ["soundtrack", "original score", "ost", "film score", "video game music", "game score", "原聲", "原声", "原聲帶", "原声带", "配樂", "配乐", "サウンドトラック"],
+  "World": ["world music", "latin", "afro", "celtic", "gamelan", "reggae", "dub", "salsa", "bossa nova", "世界音樂", "世界音乐", "拉丁", "雷鬼", "民族音樂", "民族音乐", "非洲", "佛朗明哥", "ワールド"],
+  "Psychedelic": ["psychedelic", "psych", "迷幻", "サイケ"],
+  "Industrial": ["industrial", "post-industrial", "工業", "工业", "インダストリアル"],
+  "Indie": ["indie", "lo-fi", "bedroom pop", "underground", "diy", "獨立", "独立", "獨立音樂", "独立音乐", "インディー"],
 };
 
 export const MUSIC_THEME_KEYWORDS = {
-  film: ["soundtrack", "film", "movie", "score", "cinema", "original motion picture"],
-  animation: ["animation", "anime", "animated"],
-  game: ["game", "video game", "gaming", "original score", "soundtrack"],
-  festival: ["festival", "live from", "live at the festival"],
-  anniversary: ["anniversary", "reissue", "re-issue", "remaster", "20th", "25th", "30th", "40th", "50th"],
-  collaboration: ["collaboration", "collab", "split album", "split ep", "joint album", "duet"],
-  concept: ["concept album", "song cycle", "narrative album", "rock opera"],
-  live: ["live album", "live at", "live recording", "concert film"],
-  soundtrack: ["soundtrack", "original score", "original motion picture"],
+  film: ["soundtrack", "film", "movie", "score", "cinema", "original motion picture", "電影配樂", "电影配乐", "電影原聲", "电影原声"],
+  animation: ["animation", "anime", "animated", "動畫", "动画", "アニメ"],
+  game: ["game", "video game", "gaming", "original score", "soundtrack", "遊戲配樂", "游戏配乐", "遊戲原聲", "游戏原声"],
+  festival: ["festival", "live from", "live at the festival", "音樂節", "音乐节", "音樂祭", "音乐祭"],
+  anniversary: ["anniversary", "reissue", "re-issue", "remaster", "20th", "25th", "30th", "40th", "50th", "週年", "周年", "紀念專輯", "纪念专辑", "復刻", "复刻", "重發", "重发"],
+  collaboration: ["collaboration", "collab", "split album", "split ep", "joint album", "duet", "合作專輯", "合作专辑", "共同創作", "共同创作"],
+  concept: ["concept album", "song cycle", "narrative album", "rock opera", "概念專輯", "概念专辑"],
+  live: ["live album", "live at", "live recording", "concert film", "現場專輯", "现场专辑", "現場錄音", "现场录音"],
+  soundtrack: ["soundtrack", "original score", "original motion picture", "原聲帶", "原声带", "電影配樂", "电影配乐"],
 };
 export const MUSIC_THEME_IDS = Object.keys(MUSIC_THEME_KEYWORDS);
 

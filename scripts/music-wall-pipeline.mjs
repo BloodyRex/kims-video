@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /**
  * Music Wall daily pipeline (Rex 2026-12-22).
- * Fetches ONLY the 4 fixed public sources (official RSS / public pages), keeps
- * per-source identity, dedups works across sources, accumulates history, and
- * writes public/api/music-wall.json + music-wall-sources.json.
+ * Fetches the configured public sources (RSS feeds, Modern Jazz Today WP REST
+ * albums, Apple Music most-played albums chart JSON), keeps per-source
+ * identity, dedups works across sources, accumulates history, and writes
+ * public/api/music-wall.json + music-wall-sources.json.
  *
  * Isolation: each source is fetched/parsed independently. A failed source keeps
  * its previous records (stale) and logs the failure without touching others.
- * No private API / cookie / paid service; only public RSS + public article meta.
+ * No private API / cookie / paid service; only public RSS / public REST / chart JSON.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
 import { join, dirname } from "path";
@@ -24,6 +25,9 @@ import {
   detectWorkType,
   stripHtml,
   convertMusicPick,
+  mjtAlbumToItem,
+  appleChartToItems,
+  appleChartKey,
 } from "./music-wall-lib.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -84,6 +88,37 @@ async function fetchRssText(url) {
     if (attempt < 2) await new Promise((r) => setTimeout(r, 700 + attempt * 500));
   }
   throw lastErr || new Error("fetch failed");
+}
+
+/** JSON fetch with retries + curl fallback (MJT REST / Apple chart JSON). */
+async function fetchJson(url) {
+  let lastErr = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const txt = await fetchText(url);
+      if (/^\s*[\[{]/.test(txt)) return JSON.parse(txt);
+      lastErr = new Error(/just a moment|client challenge|cf-challenge/i.test(txt) ? "bot challenge HTML" : "response is not JSON");
+    } catch (e) {
+      lastErr = e;
+    }
+    try {
+      const txt = fetchViaCurl(url);
+      if (/^\s*[\[{]/.test(txt)) return JSON.parse(txt);
+      lastErr = new Error(/just a moment|client challenge|cf-challenge/i.test(txt) ? "bot challenge HTML (Cloudflare)" : "curl response is not JSON");
+    } catch (e) {
+      lastErr = e;
+    }
+    if (attempt < 2) await new Promise((r) => setTimeout(r, 800 + attempt * 600));
+  }
+  throw lastErr || new Error("fetch failed");
+}
+
+function sourceUrls(source) {
+  return [
+    ...(source.feeds || []).map((f) => f.url),
+    ...(source.restAlbums ? [source.restAlbums] : []),
+    ...((source.charts || []).map((c) => c.url)),
+  ];
 }
 
 async function mapLimit(items, limit, fn) {
@@ -200,6 +235,19 @@ async function enrichCollected(sourceId, collected, linkMetaCache) {
       }
     });
   }
+
+  if (sourceId === "modernjazztoday") {
+    // Covers come from the REST `_embedded` featured media; page meta is only
+    // a fallback for any album where the embedded image is missing.
+    const missing = collected.filter((c) => c.kind === "work" && c.work && !c.work.cover);
+    await mapLimit(missing, 3, async (c) => {
+      const meta = await getMeta(c.article.url);
+      if (meta?.image) {
+        c.work.cover = meta.image;
+        c.work.sources[0].image = meta.image;
+      }
+    });
+  }
   return collected;
 }
 
@@ -210,7 +258,7 @@ async function fetchSource(source, today, existing, previousSource, linkMetaCach
 
   let itemsByFeed = [];
   let liveOk = false;
-  for (const feed of source.feeds) {
+  for (const feed of source.feeds || []) {
     try {
       const xml = await fetchRssText(feed.url);
       const parsed = parseRss(xml);
@@ -218,6 +266,38 @@ async function fetchSource(source, today, existing, previousSource, linkMetaCach
       itemsByFeed.push(...parsed.map((it) => ({ it, feed })));
     } catch (e) {
       errors.push(`${feed.url} — ${e.message || "fetch failed"}`);
+    }
+  }
+  // Modern Jazz Today: weekly Featured Release albums via the public WP REST API.
+  if (source.restAlbums) {
+    try {
+      const arr = await fetchJson(source.restAlbums);
+      const list = Array.isArray(arr) ? arr : [];
+      if (!list.length) throw new Error("REST returned 0 albums");
+      for (const album of list) {
+        const it = mjtAlbumToItem(album);
+        if (it) itemsByFeed.push({ it, feed: { section: "Featured Release" } });
+      }
+    } catch (e) {
+      errors.push(`${source.restAlbums} — ${e.message || "fetch failed"}`);
+    }
+  }
+  // Apple Music: public most-played albums charts across storefronts. The same
+  // album charting in several regions is recorded once (first region wins).
+  const chartSeen = new Set();
+  for (const chart of source.charts || []) {
+    try {
+      const json = await fetchJson(chart.url);
+      const items = appleChartToItems(json, chart.label || String(chart.region || "").toUpperCase(), today);
+      if (!items.length) throw new Error("chart has 0 items");
+      for (const it of items) {
+        const key = appleChartKey(it);
+        if (chartSeen.has(key)) continue;
+        chartSeen.add(key);
+        itemsByFeed.push({ it, feed: { section: `Most-Played Albums · ${chart.label}` } });
+      }
+    } catch (e) {
+      errors.push(`${chart.url} — ${e.message || "fetch failed"}`);
     }
   }
   if (itemsByFeed.length) liveOk = true;
@@ -258,7 +338,7 @@ async function fetchSource(source, today, existing, previousSource, linkMetaCach
     id: source.id,
     name: source.name,
     home: source.home,
-    feedUrls: source.feeds.map((f) => f.url),
+    feedUrls: sourceUrls(source),
     status: liveOk ? "ok" : usedSeed ? "fallback" : (prevSuccess ? "stale" : "error"),
     lastAttemptAt: startedAt,
     lastSuccessAt: liveOk ? startedAt : (usedSeed ? readJson(join(ROOT, source.seedFile), {})?.capturedAt || prevSuccess : prevSuccess),
@@ -291,7 +371,7 @@ export async function runMusicWallPipeline({ now = new Date() } = {}) {
         collected: [],
         status: {
           id: source.id, name: source.name, home: source.home,
-          feedUrls: source.feeds.map((f) => f.url),
+          feedUrls: sourceUrls(source),
           status: prevSources[source.id]?.lastSuccessAt ? "stale" : "error",
           lastAttemptAt: nowIso,
           lastSuccessAt: prevSources[source.id]?.lastSuccessAt || null,

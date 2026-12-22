@@ -8,6 +8,12 @@ import {
   reviewWorkType,
   inferGenres,
   inferThemes,
+  parseBlowRelease,
+  parseMjtTitle,
+  mjtAlbumToItem,
+  appleChartToItems,
+  appleChartKey,
+  appleGenreTags,
 } from "../../scripts/music-wall-lib.mjs";
 import {
   makeWorkId,
@@ -517,4 +523,155 @@ test("weekMeta & selectWeeklyAccumulated edge cases", () => {
   assert.equal(sat.length, 18);
   assert.deepEqual(sunday, sat);
   assert.deepEqual(selectWeeklyAccumulated([], "z", TODAY, 3, 18), []);
+});
+
+test("Blow 吹音乐: release coverage becomes a work; listicles/concert news do not", () => {
+  const xml = `<rss><channel><item>
+    <title><![CDATA[粗大Band釋出新歌〈抱歉我不是那麼完美〉宣布1/8推出EP《別把 I 留到明天》]]></title>
+    <link>https://blow.streetvoice.com/92419/</link>
+    <pubDate>Mon, 22 Dec 2026 09:00:00 +0800</pubDate>
+    <category><![CDATA[新聞]]></category>
+    <category><![CDATA[新歌]]></category>
+    <category><![CDATA[粗大Band]]></category>
+    <description><![CDATA[人氣搖滾樂團粗大Band 宣布將推出首張 EP。 閱讀全文 "粗大Band釋出新歌]]></description>
+    <content:encoded><![CDATA[<p>人氣搖滾樂團粗大Band 將推出概念 EP《別把 I 留到明天》。</p><img src="https://blow.streetvoice.com/wp-content/uploads/cover.jpg" />]]></content:encoded>
+  </item></channel></rss>`;
+  const [it] = parseRss(xml);
+  assert.equal(it.image, "https://blow.streetvoice.com/wp-content/uploads/cover.jpg", "hero image falls back to content:encoded");
+  const c = classifyItem("blow", it, "All", TODAY);
+  assert.ok(!/閱讀全文/.test(c.article.excerpt), "truncated-snippet suffix is removed from the excerpt");
+  assert.equal(c.kind, "work");
+  assert.equal(c.work.artist, "粗大Band");
+  assert.equal(c.work.title, "別把 I 留到明天");
+  assert.equal(c.work.workType, "ep");
+  assert.equal(c.work.editorialPick, true);
+  assert.deepEqual(assignWorkCategories(c.work), ["editor"]);
+  assert.ok(c.work.autoTags.includes("Rock"), "Chinese genre keyword 搖滾 inferred");
+  assert.deepEqual(c.work.themes, [], "article body mention of 音樂節 must not make the release special");
+
+  // Cross-artist single with 〈song〉 title
+  assert.deepEqual(parseBlowRelease("Niki the Unicorn與創作歌手林靜翬共同打造跨國單曲〈My Story〉MV同步上線", ["新聞", "新歌", "Niki the Unicorn", "林靜翬"]),
+    { artist: "Niki the Unicorn & 林靜翬", title: "My Story", workType: "single" });
+  // Cover-list article with 〈songs〉 but no release verb → not a work
+  assert.equal(parseBlowRelease("「滾石撞樂隊2」迎來最終章 傻子與白痴挑戰劉若英〈後來〉、巨大的轟鳴演繹竇唯〈噢！乖〉", ["新聞", "新歌", "傻子與白痴"]), null);
+
+  const tour = classifyItem("blow", {
+    title: "田馥甄《要去什麼地方》小巨蛋演唱會最終場落幕 宣布籌辦簽唱會",
+    link: "https://blow.streetvoice.com/92398/",
+    pubDate: "Mon, 22 Dec 2026 08:00:00 +0800",
+    categories: ["新聞", "音樂節｜現場", "田馥甄"],
+    description: "田馥甄以領隊身分首度帶團出發。",
+  }, "All", TODAY);
+  assert.equal(tour.kind, "news", "concert/festival news stays archived news, not a 特别企划 article");
+
+  const feature = classifyItem("blow", {
+    title: "「滾石撞樂隊2」迎來最終章 傻子與白痴挑戰劉若英〈後來〉",
+    link: "https://blow.streetvoice.com/92425/",
+    pubDate: "Mon, 22 Dec 2026 07:00:00 +0800",
+    categories: ["新聞", "新歌", "傻子與白痴"],
+    description: "滾石唱片時隔四年推出升級版企劃。",
+  }, "All", TODAY);
+  assert.equal(feature.kind, "special");
+});
+
+test("Modern Jazz Today: WP REST album mapping, title parsing, jazz tags and work type", () => {
+  const album = {
+    id: 9022,
+    date: "2026-12-06T21:49:33",
+    date_gmt: "2026-12-06T21:49:33",
+    link: "https://modernjazztoday.com/album/fifth-quadrant-eric-alexander/",
+    title: { rendered: "Fifth Quadrant, Eric Alexander" },
+    excerpt: { rendered: "<p>Featured Release Tenor saxophonist Eric Alexander brings a new quartet together on Fifth Quadrant.</p>" },
+    content: { rendered: "<p>Recorded at Smoke Jazz Club, using the acoustic quartet and Afro Blue references.</p>" },
+    _embedded: { "wp:featuredmedia": [{ source_url: "https://modernjazztoday.com/wp-content/uploads/cover.png" }] },
+  };
+  const item = mjtAlbumToItem(album);
+  assert.equal(item.pubDate, "2026-12-06T21:49:33Z");
+  assert.equal(item.image, "https://modernjazztoday.com/wp-content/uploads/cover.png");
+  const c = classifyItem("modernjazztoday", item, "Featured Release", TODAY);
+  assert.equal(c.kind, "work");
+  assert.equal(c.work.artist, "Eric Alexander");
+  assert.equal(c.work.title, "Fifth Quadrant");
+  assert.equal(c.work.workType, "album");
+  assert.equal(c.work.editorialPick, true);
+  assert.equal(c.work.review, true);
+  assert.deepEqual(c.work.autoTags, ["Jazz"], "only title+excerpt are used, so club/acoustic/Afro Blue do not add tags");
+  assert.deepEqual(assignWorkCategories(c.work), ["editor"]);
+  assert.equal(c.work.cover, "https://modernjazztoday.com/wp-content/uploads/cover.png");
+
+  const live = classifyItem("modernjazztoday", mjtAlbumToItem({
+    id: 8907, date: "2026-10-19T12:42:09", date_gmt: "2026-10-19T12:42:09",
+    link: "https://modernjazztoday.com/album/supernova/",
+    title: { rendered: "Supernova – Live at Alte Oper Frankfurt, Jakob Manz" },
+    excerpt: { rendered: "<p>Featured Release Jakob Manz — Supernova – Live at Alte Oper Frankfurt Album Overview</p>" },
+    content: { rendered: "<p>Recorded before an audience of 2,600.</p>" },
+  }), "Featured Release", TODAY);
+  assert.equal(live.work.title, "Supernova – Live at Alte Oper Frankfurt");
+  assert.equal(live.work.artist, "Jakob Manz");
+  assert.equal(live.work.workType, "live");
+  assert.deepEqual(assignWorkCategories(live.work), [], "live albums belong only to 特别企划");
+
+  const snd = classifyItem("modernjazztoday", mjtAlbumToItem({
+    id: 9045, date: "2026-12-14T21:16:14", date_gmt: "2026-12-14T21:16:14",
+    link: "https://modernjazztoday.com/album/snoopy/",
+    title: { rendered: "Snoopy Presents: 12 Days of Snoopy (Original Apple TV Soundtrack)" },
+    excerpt: { rendered: "<p>Featured Release Snoopy Presents: 12 Days of Snoopy (Original Apple TV Soundtrack) Featuring John Legend — “Get Ready”</p>" },
+    content: { rendered: "<p>Jazz has been part of the musical identity.</p>" },
+  }), "Featured Release", TODAY);
+  assert.equal(snd.work.title, "Snoopy Presents: 12 Days of Snoopy (Original Apple TV Soundtrack)");
+  assert.equal(snd.work.artist, "John Legend");
+  assert.equal(snd.work.workType, "soundtrack");
+  assert.equal(parseMjtTitle("The Same River, Steven Feifke").artist, "Steven Feifke");
+});
+
+test("Apple Music charts: filtering, genre mapping, EP titles and trending category", () => {
+  const json = { feed: { results: [
+    { name: "NITROUS", artistName: "Don Toliver", releaseDate: "2026-12-04", url: "https://music.apple.com/us/album/x/1", artworkUrl100: "https://is1.mzstatic.com/a/100x100bb.jpg", genres: [{ name: "Hip-Hop/Rap" }, { name: "Music" }] },
+    { name: "是名王菲 - EP", artistName: "王菲", releaseDate: "2026-12-15", url: "https://music.apple.com/cn/album/y/2", artworkUrl100: "https://is1.mzstatic.com/b/100x100bb.jpg", genres: [{ name: "音乐" }, { name: "国际流行" }] },
+    { name: "范特西", artistName: "周杰伦", releaseDate: "2001-09-14", url: "https://music.apple.com/cn/album/z/3", artworkUrl100: "https://is1.mzstatic.com/c/100x100bb.jpg", genres: [{ name: "华语流行" }] },
+    { name: "RAPSTAR 2026", artistName: "Various Artists", releaseDate: "2026-12-20", url: "https://music.apple.com/jp/album/v/4", artworkUrl100: "", genres: [{ name: "ヒップホップ／ラップ" }] },
+    { name: "A Charlie Brown Christmas (Original 1965 TV Soundtrack)", artistName: "Vince Guaraldi Trio", releaseDate: "1965-12-09", url: "https://music.apple.com/us/album/c/5", artworkUrl100: "", genres: [{ name: "Soundtrack" }] },
+  ] } };
+  const items = appleChartToItems(json, "CN", TODAY);
+  assert.equal(items.length, 2, "Various Artists and >3-year-old catalog entries are filtered out");
+  assert.equal(items[0].rank, 1);
+  assert.deepEqual(appleGenreTags(["Hip-Hop/Rap", "Music"]), ["Hip-Hop"]);
+  assert.deepEqual(appleGenreTags(["華語流行樂"]), ["Pop"]);
+  assert.deepEqual(appleGenreTags(["ヒップホップ／ラップ", "ミュージック"]), ["Hip-Hop"]);
+
+  const first = classifyItem("applemusic", items[0], "All", TODAY);
+  assert.equal(first.kind, "work");
+  assert.equal(first.work.title, "NITROUS");
+  assert.equal(first.work.artist, "Don Toliver");
+  assert.equal(first.work.autoTags[0], "Hip-Hop");
+  assert.equal(first.work.releaseDate, "2026-12-04");
+  assert.equal(first.work.year, "2026");
+  assert.equal(first.work.cover, "https://is1.mzstatic.com/a/600x600bb.jpg");
+  assert.equal(first.work.editorialPick, false);
+  assert.equal(first.work.review, false);
+  assert.equal(first.work.sources[0].sourceName, "Apple Music");
+  assert.equal(first.work.sources[0].sourceCategory, "Most-Played Albums · CN #1");
+  assert.deepEqual(assignWorkCategories(first.work), ["trending"], "chart entries are a trending signal");
+
+  const ep = classifyItem("applemusic", items[1], "All", TODAY);
+  assert.equal(ep.work.title, "是名王菲");
+  assert.equal(ep.work.artist, "王菲");
+  assert.equal(ep.work.workType, "ep");
+  assert.equal(ep.work.autoTags[0], "Pop");
+  assert.deepEqual(assignWorkCategories(ep.work), ["trending"]);
+
+  // Region dedup key ignores the " - EP"/" - Single" suffix
+  assert.equal(appleChartKey({ artist: "王菲", title: "是名王菲 - EP" }), appleChartKey({ artist: "王菲", title: "是名王菲" }));
+  // A soundtrack chart entry stays a special work (not trending)
+  const snd = classifyItem("applemusic", {
+    title: "Original Motion Picture Soundtrack", artist: "Composer X", releaseDate: "2026-11-01",
+    categories: ["Soundtrack"], image: "", region: "US", rank: 3, link: "https://music.apple.com/us/album/s/9",
+    description: "Apple Music US Most-Played Albums #3", pubDate: `${TODAY}T00:00:00.000Z`,
+  }, "All", TODAY);
+  assert.equal(snd.work.workType, "soundtrack");
+  assert.deepEqual(assignWorkCategories(snd.work), []);
+
+  // CJK genre inference
+  const tags = inferGenres("後搖滾樂團 實驗迷幻 電子");
+  assert.ok(tags.includes("Rock") && tags.includes("Experimental") && tags.includes("Psychedelic") && tags.includes("Electronic"));
 });

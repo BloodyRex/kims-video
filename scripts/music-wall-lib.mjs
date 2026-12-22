@@ -55,9 +55,13 @@ export function parseRss(xml) {
       (it.match(/<media:content[^>]+url=["']([^"']+)["']/i) || [])[1] ||
       (it.match(/<enclosure[^>]+url=["']([^"']+)["']/i) || [])[1] ||
       "";
-    const rawDesc = getTag(it, "description") || getTag(it, "content:encoded") || "";
-    const descPlain = stripHtml(rawDesc);
-    const descImage = (rawDesc.match(/<img[^>]+src=["']([^"']+)["']/i) || [])[1] || "";
+    const rawDesc = getTag(it, "description");
+    const rawContent = getTag(it, "content:encoded");
+    const descPlain = stripHtml(rawDesc || rawContent);
+    // Prefer an inline <img> from description, then from content:encoded
+    // (Blow 吹音乐 puts the article hero image in content:encoded only).
+    const descImage = (rawDesc.match(/<img[^>]+src=["']([^"']+)["']/i) || [])[1] ||
+      (rawContent.match(/<img[^>]+src=["']([^"']+)["']/i) || [])[1] || "";
     return {
       title: stripHtml(getTag(it, "title")),
       link: stripHtml(getTag(it, "link")),
@@ -118,7 +122,7 @@ export function detectWorkType(text, fallback = "album") {
 export function reviewWorkType(title, text = "") {
   if (/\bEP\b|e\.p\./i.test(title)) return "ep";
   if (/\b(soundtrack|original score|film score|game score|original motion picture)\b/i.test(text)) return "soundtrack";
-  if (/\b(live album|live at|live recording)\b/i.test(text)) return "live";
+  if (/\b(live album|live at|live recording|live from|tour live|live session)\b|\(live\)/i.test(text)) return "live";
   if (/\bconcept album|rock opera\b/i.test(text)) return "concept";
   return "album";
 }
@@ -151,8 +155,192 @@ function parseBandcampTitle(title) {
 function genericCategorySet() {
   return new Set([
     "new music", "news", "interviews", "q&a", "columns", "lists", "features",
-    "reviews", "reviews / albums", "reviews / tracks", "the pitch", "features",
+    "reviews", "reviews / albums", "reviews / tracks", "the pitch",
   ]);
+}
+
+// Apple Music storefront genre names (EN / ZH-Hans / ZH-Hant / JA) → canonical tags.
+const APPLE_GENRE_RULES = [
+  [/hip[- ]?hop|rap|嘻哈|饒舌|饶舌|說唱|说唱|ヒップホップ|ラップ/i, "Hip-Hop"],
+  [/r&b|soul|節奏藍調|节奏蓝调|靈魂|灵魂|放克|ソウル/i, "R&B/Soul"],
+  [/electronic|electronica|dance|電子|电子|電音|电音|舞曲|エレクトロ/i, "Electronic"],
+  [/ambient|氛圍|氛围|環境音樂|环境音乐|アンビエント/i, "Ambient"],
+  [/experimental|實驗|实验|前衛|前卫/i, "Experimental"],
+  [/metal|金屬|金属|メタル|ヘヴィメタル/i, "Metal"],
+  [/punk|龐克|朋克|パンク/i, "Punk"],
+  [/alternative|另類|另类|オルタナティブ/i, "Indie"],
+  [/rock|搖滾|摇滚|後搖|后摇|ロック/i, "Rock"],
+  [/singer.?songwriter|folk|民謠|民谣|フォーク/i, "Folk"],
+  [/jazz|爵士|ジャズ/i, "Jazz"],
+  [/classical|古典|交響|交响|クラシック|オーケストラ/i, "Classical"],
+  [/soundtrack|原聲|原声|配樂|配乐|サウンドトラック|動畫|动画|anime/i, "Soundtrack"],
+  [/country|鄉村|乡村|カントリー/i, "Country"],
+  [/world|拉丁|latin|reggae|雷鬼|世界音樂|世界音乐|非洲|afro|ワールド/i, "World"],
+  [/psychedelic|迷幻|サイケ/i, "Psychedelic"],
+  [/industrial|工業|工业|インダストリアル/i, "Industrial"],
+  [/indie|獨立|独立|インディー/i, "Indie"],
+  [/k-pop|kpop|韓國流行|韩国流行|韓國|韩流|j-pop|jpop|日本流行|華語流行|华语流行|國語流行|国语流行|廣東歌|广东歌|香港流行|粵語|粤语|流行|ポップ|アイドル|idol|\bpop\b/i, "Pop"],
+];
+
+export function appleGenreTags(genreNames = []) {
+  const out = [];
+  for (const name of genreNames || []) {
+    const s = String(name || "");
+    for (const [re, tag] of APPLE_GENRE_RULES) {
+      if (re.test(s) && !out.includes(tag)) out.push(tag);
+    }
+  }
+  return out;
+}
+
+/** Convert a Modern Jazz Today WP REST album object into a generic RSS-like item. */
+export function mjtAlbumToItem(album) {
+  if (!album || !album.link) return null;
+  const rawTitle = cleanTitle(stripHtml(album.title?.rendered || album.title || ""));
+  if (!rawTitle) return null;
+  const emb = album._embedded?.["wp:featuredmedia"]?.[0];
+  const image = emb?.media_details?.sizes?.medium_large?.source_url || emb?.source_url || "";
+  const dateGmt = album.date_gmt ? `${String(album.date_gmt).replace(" ", "T")}Z` : album.date || "";
+  return {
+    title: rawTitle,
+    link: stripHtml(album.link),
+    guid: `mjt-${album.id || ""}`,
+    pubDate: dateGmt,
+    description: stripHtml(album.excerpt?.rendered || ""),
+    content: stripHtml(album.content?.rendered || ""),
+    author: "",
+    categories: ["Featured Release"],
+    image,
+  };
+}
+
+/** Convert Apple Marketing Tools most-played albums JSON into generic items. */
+export function appleChartToItems(json, label = "US", today = new Date().toISOString().slice(0, 10)) {
+  const results = json?.feed?.results || [];
+  const out = [];
+  // Trending = current charts; catalog back-catalogue (e.g. 20-year-old albums
+  // that always chart in CN) would otherwise flood the wall on first run.
+  // Keep releases from the past 3 years (or with an unknown release date).
+  const cutoffMs = Date.parse(`${today}T00:00:00Z`) - 3 * 365 * 86400000;
+  results.forEach((entry, idx) => {
+    const artist = cleanTitle(entry?.artistName || "");
+    const name = cleanTitle(entry?.name || "");
+    const url = String(entry?.url || "").trim();
+    if (!artist || !name || !url) return;
+    // Compilation / karaoke collections are not single works.
+    if (/^(various artists|various|karaoke|compilation)$/i.test(artist)) return;
+    if (/\bkaraoke\b/i.test(name)) return;
+    const releaseDate = String(entry.releaseDate || "").slice(0, 10);
+    const relMs = Date.parse(releaseDate ? `${releaseDate}T00:00:00Z` : "");
+    if (Number.isFinite(relMs) && Number.isFinite(cutoffMs) && relMs < cutoffMs) return;
+    const rank = idx + 1;
+    out.push({
+      title: name,
+      link: url,
+      pubDate: `${today}T00:00:00.000Z`,
+      description: `Apple Music ${label} Most-Played Albums #${rank}`,
+      categories: (entry.genres || []).map((g) => g?.name).filter(Boolean),
+      image: entry.artworkUrl100 || "",
+      artist,
+      releaseDate,
+      region: label,
+      rank,
+    });
+  });
+  return out;
+}
+
+/** Region-independent dedup key for an Apple chart item (ignores " - EP"/" - Single"). */
+export function appleChartKey(item) {
+  const name = String(item?.title || "").replace(/\s*[-–—]\s*(EP|Single)\s*$/i, "").replace(/\s*\((EP)\)\s*$/i, "");
+  return `${normKeyPart(item?.artist || "")}|${normKeyPart(name)}`;
+}
+
+const BLOW_GENERIC_TAGS = new Set([
+  "新聞", "新闻", "新歌", "新專輯", "新专辑", "新作", "音樂節｜現場", "音乐节｜现场",
+  "音樂節", "音乐节", "現場", "现场", "Line Today", "專訪", "专访", "專題", "专题",
+  "評論", "评论", "特別企劃", "特别企划", "精選", "精选", "影音", "MV", "歌單", "歌单",
+  "樂評", "乐评", "人物", "專欄", "专栏", "快訊", "快讯", "影音專區",
+]);
+
+/**
+ * Blow 吹音乐 release extraction: only explicit release coverage becomes a
+ * work (release verb + 專輯/EP/單曲 or a 《》 album title / 〈〉 song title);
+ * concert/tour/feature articles stay as special topics or news.
+ */
+export function parseBlowRelease(rawTitle, categories = []) {
+  const t = cleanTitle(rawTitle);
+  if (!t) return null;
+  const cats = (categories || []).map((c) => cleanTitle(c)).filter(Boolean);
+  const albumTitles = [...t.matchAll(/《([^》]{1,60})》/g)].map((m) => cleanTitle(m[1])).filter(Boolean);
+  const songTitles = [...t.matchAll(/〈([^〉]{1,60})〉/g)].map((m) => cleanTitle(m[1])).filter(Boolean);
+  const releaseVerb = /(推出|發行|发行|發佈|發布|发布|釋出|释出|上線|上线|上架|數位發行|数位发行|全面上線|全面上线)/.test(t);
+  const newSongCat = cats.some((c) => /^(新歌|新專輯|新专辑|新作|發片|發行|EP|單曲)$/i.test(c));
+  if (!releaseVerb && !newSongCat) return null;
+  // Song-title-only items need an explicit release verb (e.g. 釋出/上線/推出);
+  // a listicle covering several 〈songs〉 must not become a fake work.
+  if (!releaseVerb && !albumTitles.length) return null;
+  const mentionsLongForm = /(專輯|专辑|大碟|EP|Mixtape|合輯|合辑|原聲帶|原声带)/i.test(`${t} ${cats.join(" ")}`);
+  let title = "";
+  if (mentionsLongForm && albumTitles.length) title = albumTitles[0];
+  else if (songTitles.length) title = songTitles[0];
+  else if (albumTitles.length) title = albumTitles[0];
+  if (!title) return null;
+
+  const artistTags = cats.filter((c) => !BLOW_GENERIC_TAGS.has(c));
+  const hitArtists = [];
+  for (const a of artistTags) {
+    if (hitArtists.length >= 2) break;
+    if (t.toLowerCase().includes(a.toLowerCase()) && !hitArtists.includes(a)) hitArtists.push(a);
+  }
+  let artist = hitArtists[0] || artistTags[0] || "";
+  if (!artist) return null;
+  if (hitArtists.length >= 2) {
+    const stripped = t.replace(hitArtists[0], "").replace(hitArtists[1], "");
+    if (/(合作|共同|攜手|携手|聯手|联手|feat\.?|合唱|對唱|对唱)/i.test(stripped)) {
+      artist = `${hitArtists[0]} & ${hitArtists[1]}`;
+    }
+  }
+  let workType = "single";
+  if (/\bEP\b/i.test(t)) workType = "ep";
+  else if (/(專輯|专辑|大碟|Mixtape|合輯|合辑)/i.test(t)) workType = "album";
+  else if (/(單曲|单曲|新歌|歌曲|MV|影音)/i.test(t)) workType = "single";
+  if (/(原聲帶|原声带|配樂|配乐|電影主題曲|电影主题曲|片尾曲|插曲)/i.test(t)) workType = "soundtrack";
+  else if (/(現場專輯|现场专辑|現場錄音|现场录音|Live Album)/i.test(t)) workType = "live";
+  return { artist, title, workType };
+}
+
+/** Modern Jazz Today album titles are "Album, Artist" (comma-separated). */
+export function parseMjtTitle(rawTitle, fullText = "") {
+  const t = cleanTitle(rawTitle);
+  let artist = "";
+  let title = t;
+  const m = t.match(/^(.{2,120}),\s*([^,]{1,80})$/);
+  if (m) {
+    title = cleanTitle(m[1]);
+    artist = cleanTitle(m[2]);
+  }
+  if (!artist) {
+    const fm = String(fullText || "").match(/Featuring\s+([A-Z][\w .&'’-]{1,40}?)\s*[—–-]\s/);
+    if (fm) artist = cleanTitle(fm[1]);
+  }
+  if (!artist) {
+    const am = String(fullText || "").match(/(?:Featured Release\s+)?([A-Z][\w .&'’-]{1,40}?)\s+—\s+([^—]{2,80}?)\s+Album Overview/);
+    if (am) {
+      artist = cleanTitle(am[1]);
+      if (!m) title = cleanTitle(am[2]);
+    }
+  }
+  return { artist, title };
+}
+
+function parseAppleTitle(rawName) {
+  const t = cleanTitle(rawName);
+  const ep = t.match(/^(.+?)\s*[-–—]\s*EP$/i) || t.match(/^(.+?)\s*\((EP)\)$/i);
+  const single = t.match(/^(.+?)\s*[-–—]\s*Single$/i);
+  if (ep) return { title: cleanTitle(ep[1]), explicitType: "ep" };
+  if (single) return { title: cleanTitle(single[1]), explicitType: "single" };
+  return { title: t, explicitType: "" };
 }
 
 /** Build the canonical article record (all collected items keep source identity). */
@@ -232,10 +420,119 @@ function specialRecord(article, today) {
 
 /** Classify one RSS item into work / special / news, preserving original fields. */
 export function classifyItem(sourceId, item, feedSection = "All", today = new Date().toISOString().slice(0, 10)) {
+  // Blow 吹音乐: RSS description is a truncated snippet ending with "閱讀全文 …";
+  // the full body lives in content:encoded (used for genre/theme inference).
+  if (sourceId === "blow") {
+    const cleanDesc = String(item.description || "").replace(/\s*閱讀全文[\s\S]*$/i, "").trim();
+    item = {
+      ...item,
+      description: cleanDesc || stripHtml(item.content || "").slice(0, 280),
+    };
+  }
   const cats = item.categories || [];
   const primary = cats[0] || feedSection || "";
   const text = `${item.title} ${item.description}`;
   const baseArticle = buildArticleRecord(sourceId, item, primary);
+
+  if (sourceId === "blow") {
+    const parsed = parseBlowRelease(item.title, cats);
+    if (parsed) {
+      const fullText = `${item.title} ${item.description} ${item.content || ""}`;
+      return {
+        kind: "work",
+        article: baseArticle,
+        work: makeWorkFromExtraction({
+          sourceId, article: baseArticle, today,
+          extracted: {
+            artist: parsed.artist,
+            title: parsed.title,
+            workType: parsed.workType,
+            autoTags: inferGenres(fullText),
+            // Title-only theme inference: the article body almost always
+            // mentions 音樂節/巡演, which must not push a release into 特别企划.
+            themes: inferThemes(item.title, cats),
+            editorialPick: true,
+            review: false,
+          },
+        }),
+      };
+    }
+    // Only real features / new-song coverage become 特别企划 articles; live &
+    // festival news (音樂節｜現場 / 演唱會) stays archived as news so it does
+    // not crowd out topic features in the daily special rotation.
+    if (cats.some((c) => /(新歌|專訪|专访|專題|专题|評論|评论|特別企劃|特别企划|樂評|乐评|專欄|专栏|歌單|歌单)/.test(c))) {
+      return { kind: "special", article: specialRecord(baseArticle, today) };
+    }
+    return { kind: "news", article: baseArticle };
+  }
+
+  if (sourceId === "modernjazztoday") {
+    // Use title + excerpt only for tags/workType; the full review body mentions
+    // things like "jazz club", "acoustic quartet" or "Afro Blue" that would
+    // mis-tag a straightforward jazz album.
+    const excerptText = `${item.title} ${item.description || ""}`;
+    const parsed = parseMjtTitle(item.title, `${excerptText} ${item.content || ""}`);
+    // Work type comes from the title only (e.g. "… (Original Apple TV Soundtrack)"
+    // or "Supernova – Live at Alte Oper Frankfurt"), not incidental body wording.
+    const workType = reviewWorkType(parsed.title, parsed.title);
+    const autoTags = [...new Set(["Jazz", ...inferGenres(excerptText)])].slice(0, 6);
+    const themes = inferThemes(parsed.title, []);
+    return {
+      kind: "work",
+      article: baseArticle,
+      work: makeWorkFromExtraction({
+        sourceId, article: baseArticle, today,
+        extracted: {
+          artist: parsed.artist,
+          title: parsed.title,
+          workType,
+          autoTags,
+          themes,
+          cover: item.image || "",
+          editorialPick: true,
+          review: true,
+        },
+      }),
+    };
+  }
+
+  if (sourceId === "applemusic") {
+    const region = item.region || "US";
+    const rank = Number(item.rank) || 0;
+    const parsed = parseAppleTitle(item.title);
+    const workType = parsed.explicitType || reviewWorkType(parsed.title, `${parsed.title} ${item.description || ""}`);
+    const autoTags = [...new Set([...appleGenreTags(cats), ...inferGenres(`${parsed.title} ${item.artist || ""}`)])].slice(0, 6);
+    const themes = inferThemes(`${parsed.title} ${item.artist || ""} ${cats.join(" ")}`, []);
+    const category = `Most-Played Albums · ${region} #${rank}`;
+    const article = {
+      ...baseArticle,
+      title: item.artist ? `${parsed.title} — ${item.artist}` : parsed.title,
+      sourceCategory: category,
+      sourceCategories: [category, ...cats].slice(0, 8),
+      excerpt: `Apple Music ${region} Most-Played Albums chart #${rank}`,
+    };
+    const cover = /\/\d+x\d+bb\.(jpg|jpeg|png|webp)$/i.test(item.image || "")
+      ? item.image.replace(/\/\d+x\d+bb\.(jpg|jpeg|png|webp)$/i, "/600x600bb.$1")
+      : (item.image || "");
+    return {
+      kind: "work",
+      article,
+      work: makeWorkFromExtraction({
+        sourceId, article, today,
+        extracted: {
+          artist: item.artist || "",
+          title: parsed.title,
+          workType,
+          releaseDate: item.releaseDate || "",
+          autoTags,
+          themes,
+          cover,
+          editorialPick: false,
+          review: false,
+        },
+      }),
+    };
+  }
 
   if (sourceId === "bandcamp") {
     if (/album of the day/i.test(primary) || /album of the day/i.test(feedSection)) {

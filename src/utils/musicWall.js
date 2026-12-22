@@ -63,7 +63,8 @@ export function hasWorldSignal(work) {
  * each work belongs to exactly one bucket. Special works (soundtrack/live/
  * collab/concept or special themes) live only in 特别企划, never in the four
  * discovery categories.
- *   trending: covered by 2+ independent sources (or migrated trending pick)
+ *   trending: covered by 2+ independent sources, an Apple Music chart entry
+ *             (popularity signal) or a migrated trending pick
  *   world:    world/global music signals (or migrated world pick)
  *   editor:   editorial pick / review selection (or migrated editor pick)
  *   hidden:   everything else
@@ -76,7 +77,7 @@ export function assignWorkCategories(work) {
   if (CATEGORY_IDS.includes(work.recommendationTagId)) stored.add(work.recommendationTagId);
   if (CATEGORY_IDS.includes(work.category)) stored.add(work.category);
 
-  if (sourceIds.size >= 2 || stored.has("trending") || work.recommendationTagId === "trending") return ["trending"];
+  if (sourceIds.size >= 2 || sourceIds.has("applemusic") || stored.has("trending") || work.recommendationTagId === "trending") return ["trending"];
   if (hasWorldSignal(work) || stored.has("world") || work.recommendationTagId === "world") return ["world"];
   if (work.editorialPick || work.manual || stored.has("editor") || work.recommendationTagId === "editor") return ["editor"];
   return ["hidden"];
