@@ -1,19 +1,19 @@
 {
- "at": "2026-12-22T14:07:57Z",
+ "at": "2026-12-22T14:37:53Z",
  "proxy": false,
  "force": false,
  "editions": [
   {
    "slug": "biff-2026",
    "due": false,
-   "reason": "age 90min < 360min",
+   "reason": "age 120min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "idfa-2026",
    "due": true,
-   "reason": "age 39104min ≥ 360min",
+   "reason": "age 39134min ≥ 360min",
    "status": "SCHEDULE_LIVE",
    "parsed": {
     "films": 260,
@@ -42,21 +42,21 @@
   {
    "slug": "bfi-2026",
    "due": false,
-   "reason": "age 30min < 360min",
+   "reason": "age 60min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "hkiff-cinefan-2026",
    "due": false,
-   "reason": "age 30min < 360min",
+   "reason": "age 60min < 360min",
    "status": "SCREENING_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "venice-2026",
    "due": true,
-   "reason": "age 9009min ≥ 360min",
+   "reason": "age 9039min ≥ 360min",
    "status": "SCHEDULE_LIVE",
    "parsed": {
     "films": 0,
@@ -81,7 +81,7 @@
   {
    "slug": "cannes-2026",
    "due": true,
-   "reason": "age 5194min ≥ 180min",
+   "reason": "age 5224min ≥ 180min",
    "status": "PROGRAM_RELEASED",
    "action": "fetch failed",
    "error": "cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)"
@@ -89,49 +89,37 @@
   {
    "slug": "iffr-2026",
    "due": false,
-   "reason": "age 113min < 180min",
+   "reason": "age 143min < 180min",
    "status": "PROGRAM_RELEASED",
    "action": "skipped (throttled)"
   },
   {
    "slug": "siff-2026",
    "due": false,
-   "reason": "age 300min < 360min",
+   "reason": "age 329min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "jcc-2026",
    "due": false,
-   "reason": "age 269min < 360min",
+   "reason": "age 299min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "lesarcs-2026",
    "due": false,
-   "reason": "age 299min < 360min",
+   "reason": "age 329min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "wfft-2026",
-   "due": true,
-   "reason": "age 60min ≥ 30min",
+   "due": false,
+   "reason": "age 30min < 30min",
    "status": "SCREENING_LIVE",
-   "parsed": {
-    "films": 49,
-    "screenings": 89,
-    "venues": 3,
-    "days": 12,
-    "sourcesOk": 2,
-    "sourcesTotal": 2,
-    "status": "SCREENING_LIVE",
-    "lifecycle": "LIVE"
-   },
-   "warnings": [],
-   "action": "updated",
-   "changes": 0
+   "action": "skipped (throttled)"
   }
  ],
  "errors": [
