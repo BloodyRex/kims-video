@@ -83,7 +83,7 @@ function OverviewView({ locale, onViewDetail }) {
 
       {(editorMovies.length > 0 || hotTv.length > 0) && (
         <section>
-          <SectionHeader label={locale === "zh" ? "★ 编辑精选" : "★ Editor's Picks"} count={editorMovies.length + hotTv.length} color="#ff00ff" />
+          <SectionHeader label={locale === "zh" ? "★ 今日精选" : "★ Today's Picks"} count={editorMovies.length + hotTv.length} color="#ff00ff" />
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 max-sm:gap-2">
             {editorMovies.map((p, i) => (
               <WallStyleCard key={`m-${p.tmdbId}-${i}`} item={p} locale={locale}

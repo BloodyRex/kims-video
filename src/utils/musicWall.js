@@ -57,25 +57,65 @@ export function hasWorldSignal(work) {
 }
 
 /**
- * Map a work into the four core categories. Intelligence music picks keep their
- * original recommendationTagId; new source works are folded by transparent rules:
- *   multi-source → trending; world signals → world; editorial pick → editor;
- *   remaining reviews/discoveries → hidden.
+ * Mutually exclusive category assignment (方案 A, 2026-12-22):
+ * priority order special → trending → world → editor → hidden.
+ * Multiple qualifying signals are unioned first, then resolved by priority so
+ * each work belongs to exactly one bucket. Special works (soundtrack/live/
+ * collab/concept or special themes) live only in 特别企划, never in the four
+ * discovery categories.
+ *   trending: covered by 2+ independent sources (or migrated trending pick)
+ *   world:    world/global music signals (or migrated world pick)
+ *   editor:   editorial pick / review selection (or migrated editor pick)
+ *   hidden:   everything else
  */
 export function assignWorkCategories(work) {
   if (!work || typeof work !== "object") return [];
-  const cats = new Set((Array.isArray(work.categories) ? work.categories : []).filter((id) => CATEGORY_IDS.includes(id)));
-  if (CATEGORY_IDS.includes(work.recommendationTagId)) cats.add(work.recommendationTagId);
-  if (CATEGORY_IDS.includes(work.category)) cats.add(work.category);
-  const externalSources = new Set((work.sources || []).map((s) => s?.source).filter((s) => s && s !== "music-picks"));
-  if (externalSources.size > 0) {
-    if (externalSources.size >= 2) cats.add("trending");
-    else if (hasWorldSignal(work)) cats.add("world");
-    else if (work.editorialPick) cats.add("editor");
-    else cats.add("hidden");
+  if (isSpecialWork(work)) return [];
+  const sourceIds = new Set((work.sources || []).map((s) => s?.source).filter(Boolean));
+  const stored = new Set((Array.isArray(work.categories) ? work.categories : []).filter((id) => CATEGORY_IDS.includes(id)));
+  if (CATEGORY_IDS.includes(work.recommendationTagId)) stored.add(work.recommendationTagId);
+  if (CATEGORY_IDS.includes(work.category)) stored.add(work.category);
+
+  if (sourceIds.size >= 2 || stored.has("trending") || work.recommendationTagId === "trending") return ["trending"];
+  if (hasWorldSignal(work) || stored.has("world") || work.recommendationTagId === "world") return ["world"];
+  if (work.editorialPick || work.manual || stored.has("editor") || work.recommendationTagId === "editor") return ["editor"];
+  return ["hidden"];
+}
+
+function keywordHit(hay, kw) {
+  const k = normText(kw);
+  if (!k) return false;
+  if (/^[a-z0-9 ]+$/.test(k)) {
+    const esc = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(^|[^a-z0-9])${esc}([^a-z0-9]|$)`).test(hay);
   }
-  if (!cats.size) cats.add(work.manual || work.editorialPick ? "editor" : "hidden");
-  return CATEGORY_IDS.filter((id) => cats.has(id));
+  return hay.includes(k);
+}
+
+/** Theme quick-filter matching for works (explicit themes first, then keyword inference). */
+export function workMatchesTheme(work, themeKey) {
+  const kws = MUSIC_THEME_KEYWORDS[themeKey];
+  if (!kws || !work) return false;
+  if (Array.isArray(work.themes) && work.themes.includes(themeKey)) return true;
+  const hay = normText([
+    work.title, work.artist, work.workType,
+    ...(work.autoTags || []), ...(work.tagsEn || []), ...(work.manualTags || []), ...(work.sourceTags || []),
+    work.summary, work.highlight,
+    ...(work.sources || []).flatMap((s) => [s.sourceCategory, s.articleTitle, s.excerpt]),
+  ].filter(Boolean).join(" "));
+  return kws.some((k) => keywordHit(hay, k));
+}
+
+/** Theme quick-filter matching for special-topic articles. */
+export function articleMatchesTheme(article, themeKey) {
+  const kws = MUSIC_THEME_KEYWORDS[themeKey];
+  if (!kws || !article) return false;
+  if (Array.isArray(article.themes) && article.themes.includes(themeKey)) return true;
+  const hay = normText([
+    article.title, article.excerpt, article.sourceCategory,
+    ...(article.autoTags || []), ...(article.sourceCategories || []),
+  ].filter(Boolean).join(" "));
+  return kws.some((k) => keywordHit(hay, k));
 }
 
 export function categoryLabel(categoryId, locale = "zh") {
@@ -330,54 +370,141 @@ export function sourceBadgeLabel(sourceId) {
   return SOURCE_BY_ID[sourceId]?.name || "Manual";
 }
 
-/** Per-category daily capped pool (rolling window + daily intake cap + total cap). */
-export function buildCategoryPool(categoryId, works, prefs, today = todayStr()) {
-  const allRanked = rankWorks((works || []).filter((w) => !w.hidden && assignWorkCategories(w).includes(categoryId)), prefs, today);
-  const eligible = allRanked.filter((w) => {
-    const age = daysSince(workAddedDate(w), today);
-    return Number.isFinite(age) && age <= MUSIC_WALL_DISPLAY.categoryWindowDays;
-  });
-  const pool = eligible.length ? eligible : allRanked;
-  const todayAll = pool.filter((w) => workAddedDate(w) === today);
-  const admittedToday = todayAll.slice(0, MUSIC_WALL_DISPLAY.dailyNewPerCategory);
-  const admittedIds = new Set(admittedToday.map((w) => w.id));
-  const carry = pool.filter((w) => workAddedDate(w) !== today);
-  const combined = [...admittedToday, ...carry].slice(0, MUSIC_WALL_DISPLAY.categoryDisplayCap);
-  return combined.sort((a, b) =>
-    String(workAddedDate(b)).localeCompare(String(workAddedDate(a))) ||
-    (b._rank?.score || 0) - (a._rank?.score || 0) ||
-    String(a.id).localeCompare(String(b.id))
-  );
+/** Monday-based week anchors in Beijing date space (for weekly rotation seeds). */
+export function weekAnchor(today = todayStr()) {
+  const d = new Date(`${today}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return { weekStart: "1970-01-01", dow: 0 };
+  const dow = (d.getUTCDay() + 6) % 7; // Monday = 0 … Sunday = 6
+  const weekStart = new Date(d.getTime() - dow * 86400000).toISOString().slice(0, 10);
+  return { weekStart, dow };
 }
 
-/** Full derived lists for the Music Wall page. */
+/**
+ * Deterministic weekly rotation window (≤ count items):
+ *  · pool > count: each weekday gets a distinct contiguous window, so the
+ *    displayed set differs every day inside the week; seeded by the Monday
+ *    week start, so the rotation resets/changes every week.
+ *  · pool ≤ count: every item is shown; display order rotates daily.
+ */
+export function selectDailyWindow(pool, seedKey, today = todayStr(), count = MUSIC_WALL_DISPLAY.dailyCategoryDisplay) {
+  const items = Array.isArray(pool) ? pool : [];
+  const n = items.length;
+  if (!n || count <= 0) return [];
+  const { weekStart, dow } = weekAnchor(today);
+  const base = fnv1a(`${weekStart}:${seedKey}`) % n;
+  if (n <= count) {
+    const shift = (base + dow) % n;
+    return [...items.slice(shift), ...items.slice(0, shift)];
+  }
+  let step = Math.max(1, Math.floor(n / 7));
+  const wider = Math.max(1, Math.round(n / 7));
+  if (wider > step) {
+    // Prefer a wider daily step for more variety when all 7 weekday starts stay distinct.
+    const seen = new Set();
+    let distinct = true;
+    for (let d = 0; d < 7; d++) {
+      const s = (d * wider) % n;
+      if (seen.has(s)) { distinct = false; break; }
+      seen.add(s);
+    }
+    if (distinct) step = wider;
+  }
+  const start = (base + dow * step) % n;
+  const out = [];
+  for (let i = 0; i < count && i < n; i++) out.push(items[(start + i) % n]);
+  return out;
+}
+
+/** Full eligible pool for one mutually-exclusive category (ranked, capped for rotation). */
+export function buildCategoryPool(categoryId, works, prefs, today = todayStr()) {
+  const ranked = rankWorks(
+    (works || []).filter((w) => !w.hidden && assignWorkCategories(w)[0] === categoryId),
+    prefs,
+    today
+  );
+  return ranked.slice(0, MUSIC_WALL_DISPLAY.rotationPoolSize);
+}
+
+/**
+ * Daily 音乐发现 category window: at most 6 works per category per day; the
+ * window rotates across weekdays (guaranteed different each day within a week
+ * when the pool has more than 6 works) and resets from a new week seed Monday.
+ */
+export function buildCategoryDailyList(categoryId, works, prefs, today = todayStr()) {
+  const pool = buildCategoryPool(categoryId, works, prefs, today);
+  return selectDailyWindow(pool, `category:${categoryId}`, today, MUSIC_WALL_DISPLAY.dailyCategoryDisplay);
+}
+
+/**
+ * 特别企划 daily list: at most 12 mixed items (special works + special-topic
+ * articles). Mix target = up to 4 works + the rest articles, both rotated
+ * deterministically by day so content changes daily without requiring a full
+ * week of all-different items. Missing items from one kind are filled by the other.
+ */
+export function selectDailySpecialProjects(works, specials, prefs, today = todayStr(), count = MUSIC_WALL_DISPLAY.dailySpecialProjects) {
+  const specialWorks = rankWorks((works || []).filter((w) => !w.hidden && isSpecialWork(w)), prefs, today)
+    .slice(0, 24)
+    .map((w) => ({ kind: "work", data: w }));
+  const specialArticles = [...(specials || [])]
+    .filter((a) => a && !a.hidden)
+    .sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")) || String(a.id || "").localeCompare(String(b.id || "")))
+    .slice(0, 60)
+    .map((a) => ({ kind: "article", data: a }));
+  if (!specialWorks.length && !specialArticles.length) return [];
+
+  const worksAll = selectDailyWindow(specialWorks, "special:works", today, Math.min(specialWorks.length, count));
+  const articlesAll = selectDailyWindow(specialArticles, "special:articles", today, Math.min(specialArticles.length, count));
+  const workTarget = Math.min(
+    worksAll.length,
+    specialArticles.length ? MUSIC_WALL_DISPLAY.specialWorkQuota : count
+  );
+  const chosenWorks = worksAll.slice(0, workTarget);
+  const chosenArticles = articlesAll.slice(0, Math.min(articlesAll.length, count - chosenWorks.length));
+  const shortfall = count - chosenWorks.length - chosenArticles.length;
+  if (shortfall > 0) chosenWorks.push(...worksAll.slice(workTarget, workTarget + shortfall));
+
+  // Interleave works and articles so the grid mixes both kinds.
+  const ordered = [];
+  const maxLen = Math.max(chosenWorks.length, chosenArticles.length);
+  for (let i = 0; i < maxLen; i++) {
+    if (i < chosenWorks.length) ordered.push(chosenWorks[i]);
+    if (i < chosenArticles.length) ordered.push(chosenArticles[i]);
+  }
+  return ordered;
+}
+
+/** Full derived lists for the Music Wall page (方案 A: 音乐发现 / 特别企划 / 历史档案). */
 export function buildMusicWallView({ works, specials, preferences, today = todayStr() }) {
   const uniqueMap = new Map();
   for (const w of works || []) if (w?.id && !uniqueMap.has(w.id)) uniqueMap.set(w.id, w);
   const uniqueWorks = [...uniqueMap.values()];
   const ranked = rankWorks(uniqueWorks, preferences, today);
 
+  // Four discovery categories: mutually exclusive, each a daily window of ≤6.
+  const categoryPools = {};
   const categoryLists = {};
-  for (const id of CATEGORY_IDS) categoryLists[id] = buildCategoryPool(id, uniqueWorks, preferences, today);
+  for (const id of CATEGORY_IDS) {
+    categoryPools[id] = buildCategoryPool(id, uniqueWorks, preferences, today);
+    categoryLists[id] = selectDailyWindow(categoryPools[id], `category:${id}`, today, MUSIC_WALL_DISPLAY.dailyCategoryDisplay);
+  }
 
-  // Daily Picks: 6 works per day, chosen from the active category pools
+  // Daily Picks: exactly 6 works/day, shown only inside 音乐发现, drawn from the
+  // union of the four category pools so they are not limited to that day's windows.
   const activeMap = new Map();
-  for (const id of CATEGORY_IDS) for (const w of categoryLists[id]) if (!activeMap.has(w.id)) activeMap.set(w.id, w);
+  for (const id of CATEGORY_IDS) for (const w of categoryPools[id]) if (!activeMap.has(w.id)) activeMap.set(w.id, w);
   const activePool = [...activeMap.values()];
-  const dailySource = activePool.length >= MUSIC_WALL_DISPLAY.dailyPicks ? activePool : uniqueWorks;
+  const dailySource = activePool.length >= MUSIC_WALL_DISPLAY.dailyPicks
+    ? activePool
+    : uniqueWorks.filter((w) => !isSpecialWork(w));
   const dailyPicks = selectDailyPicks(dailySource, preferences, today, MUSIC_WALL_DISPLAY.dailyPicks);
 
-  const specialWorks = ranked.filter(isSpecialWork).slice(0, 12).map((w) => ({ kind: "work", data: w }));
-  const specialArticles = [...(specials || [])]
-    .sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")))
-    .slice(0, 20)
-    .map((a) => ({ kind: "article", data: a }));
-  const specialProjects = [...specialWorks, ...specialArticles];
+  // 特别企划: ≤12 mixed items per day (special works + special-topic articles).
+  const specialProjects = selectDailySpecialProjects(uniqueWorks, specials, preferences, today, MUSIC_WALL_DISPLAY.dailySpecialProjects);
 
-  // Archive accumulates every unique work across all categories (dedup by id)
+  // Archive accumulates every unique work across all categories (dedup by id).
   const archive = [...uniqueWorks].sort((a, b) =>
     String(workAddedDate(b) || b.releaseDate || "").localeCompare(String(workAddedDate(a) || a.releaseDate || "")) ||
     String(a.id).localeCompare(String(b.id))
   );
-  return { ranked, categoryLists, dailyPicks, specialProjects, archive };
+  return { ranked, categoryPools, categoryLists, dailyPicks, specialProjects, archive };
 }

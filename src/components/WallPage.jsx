@@ -212,6 +212,9 @@ const WallPage = () => {
   const [tvData, setTvData] = useState(null);
   const [tvUpcoming, setTvUpcoming] = useState([]); // 即将上映 TV from intelligence tv.json
   const [data, setData] = useState(null);
+  // Intelligence overview picks — 电影墙 pinned row uses editorsPicks (今日电影精选),
+  // 剧集墙 uses weeklyHotTv (今日剧集精选); both stay in sync with the overview tab.
+  const [overviewPicks, setOverviewPicks] = useState({ movies: [], tv: [] });
   const [loadError, setLoadError] = useState(false);
   const [statusFilter, setStatusFilter] = useState("all"); // all | released | upcoming
   // Hidden source filter (no UI yet — see filtered() comment). Kept for future "用户推荐" section.
@@ -268,6 +271,24 @@ const WallPage = () => {
       .catch(() => {
         if (!cancelled) setLoadError(true);
       });
+    return () => { cancelled = true; };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/overview.json")
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
+      .then((d) => {
+        if (cancelled) return;
+        setOverviewPicks({
+          movies: Array.isArray(d?.editorsPicks) ? d.editorsPicks : [],
+          tv: Array.isArray(d?.weeklyHotTv) ? d.weeklyHotTv : [],
+        });
+      })
+      .catch(() => {});
     return () => { cancelled = true; };
   }, []);
 
@@ -434,6 +455,19 @@ const WallPage = () => {
   const pageItems = activeList.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
   const zh = locale === "zh";
 
+  // Pinned daily picks — same fixed position under the switcher for every wall:
+  // movie wall syncs overview editorsPicks, TV wall syncs overview weeklyHotTv.
+  const pinnedPicks = wallType === "tv"
+    ? overviewPicks.tv.map((s) => ({ ...s, mediaType: "tv" }))
+    : wallType === "community"
+      ? dailyPicks
+      : (overviewPicks.movies.length ? overviewPicks.movies : dailyPicks);
+  const pinnedTitle = wallType === "tv"
+    ? (zh ? "★ 今日剧集精选" : "★ Today's TV Picks")
+    : wallType === "community"
+      ? (zh ? "★ 今日编辑精选" : "★ Today's Editor's Picks")
+      : (zh ? "★ 今日电影精选" : "★ Today's Movie Picks");
+
   // 2026-08-24: shrunk to match Discover page chips (text-[10px] sm:text-xs,
   // border-2) — Rex flagged the size mismatch between wall and discover.
   const statusBtn = (id, label) => (
@@ -548,17 +582,18 @@ const WallPage = () => {
         </div>
       </section>
 
-      {/* Pinned row: today's 6 editor picks — fixed under the title/switcher,
-          shown once across every wall category (Rex 2026-12-22). */}
-      {dailyPicks.length > 0 && (
+      {/* Pinned row: today's 6 picks — fixed under the title/switcher for every
+          wall category; movie wall = overview 今日精选 editorsPicks, TV wall =
+          overview weeklyHotTv (Rex 2026-12-22). */}
+      {pinnedPicks.length > 0 && (
         <section className="max-w-4xl mx-auto px-2 max-sm:px-3 sm:px-4 mb-5">
           <div className="mb-2">
             <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ffff00] border-2 border-[#ffff00] shadow-[4px_4px_0_0_#ff00ff] max-sm:text-[11px]">
-              {zh ? "★ 今日编辑精选" : "★ Today's Editor's Picks"}
+              {pinnedTitle}
             </h3>
           </div>
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 max-sm:gap-2">
-            {dailyPicks.map((p, i) => (
+            {pinnedPicks.map((p, i) => (
               <DailyPickCard key={`${p.tmdbId}-${i}`} pick={p} locale={locale} onOpen={setDetailPick} />
             ))}
           </div>

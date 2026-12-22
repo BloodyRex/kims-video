@@ -16,9 +16,12 @@ import {
   scoreWork,
   rankWorks,
   selectDailyPicks,
+  selectDailyWindow,
   buildMusicWallView,
   preferenceMatch,
   assignWorkCategories,
+  workMatchesTheme,
+  articleMatchesTheme,
 } from "../../src/utils/musicWall.js";
 import { convertMusicPick } from "../../scripts/music-wall-lib.mjs";
 import { MUSIC_WALL_DISPLAY } from "../../config/music-wall.config.js";
@@ -233,7 +236,7 @@ test("daily picks: count, hidden excluded, source diversity cap and ~20% explora
   assert.ok(explore.length <= 2, "exploration share bounded");
 });
 
-test("category mapping folds source works into four core categories", () => {
+test("category mapping is mutually exclusive (special → trending → world → editor → hidden) with unioned signals", () => {
   const base = sampleWork({ editorialPick: false, review: true, themes: [], autoTags: ["Rock"] });
   assert.deepEqual(assignWorkCategories(base), ["hidden"]);
   assert.deepEqual(assignWorkCategories({ ...base, editorialPick: true }), ["editor"]);
@@ -245,20 +248,51 @@ test("category mapping folds source works into four core categories", () => {
       { source: "quietus", url: "b" },
     ],
   }), ["trending"]);
-  // Intelligence picks keep their original category
-  const pickWork = convertMusicPick({
+  // Union of multiple signals resolves by priority: trending > world > editor > hidden
+  assert.deepEqual(assignWorkCategories({ ...base, editorialPick: true, autoTags: ["World"] }), ["world"]);
+  assert.deepEqual(assignWorkCategories({
+    ...base,
+    editorialPick: true,
+    autoTags: ["World"],
+    sources: [{ source: "pitchfork", url: "a" }, { source: "quietus", url: "b" }],
+  }), ["trending"]);
+  // Special works belong only to 特别企划 (never to a discovery category)
+  assert.deepEqual(assignWorkCategories({ ...base, editorialPick: true, workType: "soundtrack" }), []);
+  assert.deepEqual(assignWorkCategories({ ...base, editorialPick: true, autoTags: ["World"], themes: ["film"] }), []);
+
+  // Intelligence picks keep their original category (single bucket, not merged lists)
+  const basePick = {
     artist: "Agalloch", title: "Marrow of the Spirit", mbid: "mb-1", recommendationTagId: "trending",
     recommendationTag: "🔥 热门趋势", recommendationTagEn: "Trending Now", releaseDate: "2026-12-04", year: "2026",
     cover: "https://img", tags: ["氛围黑金属"], tagsEn: ["Atmospheric Black Metal"], highlight: "hl", summary: "sum",
     listeners: 100, aiScore: 8.5, country: "XW",
-  }, TODAY);
+  };
+  const pickWork = convertMusicPick(basePick, TODAY);
   assert.equal(pickWork.categories[0], "trending");
   assert.equal(pickWork.mbid, "mb-1");
   assert.equal(pickWork.sources[0].source, "music-picks");
   assert.equal(pickWork.editorialPick, false);
+  assert.deepEqual(assignWorkCategories(pickWork), ["trending"]);
+  for (const id of ["editor", "hidden", "world"]) {
+    const w = convertMusicPick({ ...basePick, title: `Pick ${id}`, recommendationTagId: id, tags: ["Ambient"], tagsEn: [] }, TODAY);
+    assert.deepEqual(assignWorkCategories(w), [id]);
+    assert.equal(w.editorialPick, id === "editor");
+  }
 });
 
-test("daily display policy: 6 picks, 14-day window, daily intake and category cap, archive dedup", () => {
+test("theme quick filters match works and articles by explicit themes or keywords", () => {
+  const w = sampleWork({ title: "Original Motion Picture Soundtrack", themes: [], autoTags: ["Ambient"] });
+  assert.equal(workMatchesTheme(w, "film"), true);
+  assert.equal(workMatchesTheme(w, "game"), true);
+  assert.equal(workMatchesTheme(w, "animation"), false);
+  const anime = sampleWork({ title: "Anime Opening Collection", themes: [], autoTags: ["Pop"] });
+  assert.equal(workMatchesTheme(anime, "animation"), true);
+  const art = { title: "The Best Film Scores of 2026", excerpt: "Cinema and soundtrack picks", autoTags: ["Ambient"], sourceCategories: [] };
+  assert.equal(articleMatchesTheme(art, "film"), true);
+  assert.equal(articleMatchesTheme({ title: "Year in Review", excerpt: "Indie records", autoTags: [] }, "film"), false);
+});
+
+test("daily display policy: 6 picks, ≤6 per discovery category, ≤12 special items, archive dedup", () => {
   const works = [];
   for (let i = 0; i < 12; i++) {
     works.push(sampleWork({
@@ -287,12 +321,81 @@ test("daily display policy: 6 picks, 14-day window, daily intake and category ca
   const view = buildMusicWallView({ works, specials, preferences: {}, today: TODAY });
   assert.equal(view.dailyPicks.length, MUSIC_WALL_DISPLAY.dailyPicks); // exactly 6
   assert.equal(MUSIC_WALL_DISPLAY.dailyPicks, 6);
-  // editor category: only 8 same-day works admitted, old >14d works excluded
-  assert.equal(view.categoryLists.editor.length, 8);
+  // Each discovery category shows at most 6 works per day; special works are excluded
+  for (const id of ["trending", "editor", "hidden", "world"]) {
+    assert.ok(view.categoryLists[id].length <= 6, `${id} must be capped at 6 per day`);
+    assert.ok(view.categoryLists[id].every((w) => assignWorkCategories(w)[0] === id));
+  }
+  assert.equal(view.categoryLists.editor.length, 6);
   assert.ok(view.categoryLists.editor.every((w) => w.title.startsWith("Today Work")));
+  assert.ok(view.categoryLists.editor.every((w) => w.workType !== "soundtrack"));
+  // Categories are mutually exclusive: no work appears in two discovery categories
+  const seen = new Set();
+  for (const id of ["trending", "editor", "hidden", "world"]) {
+    for (const w of view.categoryPools[id]) {
+      assert.equal(seen.has(w.id), false, `work ${w.id} appears in multiple categories`);
+      seen.add(w.id);
+    }
+  }
+  // Special projects: at most 12 mixed items per day, works stay out of discovery pools
+  assert.ok(view.specialProjects.length > 0 && view.specialProjects.length <= 12);
+  assert.ok(view.specialProjects.some((x) => x.kind === "work" && x.data.title === "Film Score"));
+  assert.ok(view.specialProjects.some((x) => x.kind === "article"));
   // archive accumulates all unique works from all categories (12 today + 4 old + 1 score = 17)
   assert.equal(view.archive.length, 17);
   assert.equal(new Set(view.archive.map((w) => w.id)).size, 17);
-  assert.ok(view.specialProjects.some((x) => x.kind === "work"));
-  assert.ok(view.specialProjects.some((x) => x.kind === "article"));
+});
+
+test("weekly rotation: each day within a week differs, ≤6 per category, special ≤12 and changes daily", () => {
+  const works = [];
+  const mkCats = (prefix, n, overrides) => {
+    for (let i = 0; i < n; i++) {
+      works.push(sampleWork({
+        artist: `${prefix} Artist ${i}`, title: `${prefix} Work ${i}`, themes: [],
+        firstSeen: TODAY, addedAt: TODAY, ...overrides,
+      }));
+    }
+  };
+  mkCats("Editor", 14, { editorialPick: true, review: true, sources: [{ source: "pitchfork", url: "e", publishedAt: `${TODAY}T00:00:00Z` }] });
+  mkCats("Hidden", 12, { editorialPick: false, review: true, sources: [{ source: "pitchfork", url: "h", publishedAt: `${TODAY}T00:00:00Z` }] });
+  mkCats("Trend", 9, {
+    editorialPick: false, review: false,
+    sources: [
+      { source: "pitchfork", url: "t1", publishedAt: `${TODAY}T00:00:00Z` },
+      { source: "quietus", url: "t2", publishedAt: `${TODAY}T00:00:00Z` },
+    ],
+  });
+  mkCats("World", 8, { editorialPick: false, review: true, autoTags: ["World"], sources: [{ source: "pitchfork", url: "w", publishedAt: `${TODAY}T00:00:00Z` }] });
+  mkCats("Special", 10, { editorialPick: false, review: true, workType: "live", sources: [{ source: "stereogum", url: "s", publishedAt: `${TODAY}T00:00:00Z` }] });
+  const specials = Array.from({ length: 20 }, (_, i) => ({
+    id: `art-${i}`, source: "pitchfork", title: `Special Topic ${i}`,
+    publishedAt: `2026-12-${String(20 - (i % 10)).padStart(2, "0")}T00:00:00Z`, autoTags: ["Ambient"],
+  }));
+  const days = ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27"];
+  const perDay = days.map((today) => buildMusicWallView({ works, specials, preferences: {}, today }));
+  for (const id of ["trending", "editor", "hidden", "world"]) {
+    const sets = perDay.map((v) => (v.categoryLists[id] || []).map((w) => w.id).sort().join(","));
+    for (const v of perDay) {
+      assert.ok((v.categoryLists[id] || []).length <= 6, `${id} daily cap`);
+      assert.ok((v.categoryLists[id] || []).length > 0, `${id} has works`);
+    }
+    // Every day of the same week shows a different set (for pools with > 6 works)
+    assert.equal(new Set(sets).size, 7, `${id} should differ each day of the week`);
+  }
+  const spSets = perDay.map((v) => v.specialProjects.map((x) => x.kind + ":" + x.data.id).sort().join(","));
+  for (const v of perDay) {
+    assert.ok(v.specialProjects.length <= MUSIC_WALL_DISPLAY.dailySpecialProjects);
+    assert.ok(v.specialProjects.some((x) => x.kind === "work"));
+    assert.ok(v.specialProjects.some((x) => x.kind === "article"));
+  }
+  assert.equal(new Set(spSets).size, 7, "special projects should change daily");
+  // Weekly reset: the same weekday in the next week gets a different window
+  const nextWeek = buildMusicWallView({ works, specials, preferences: {}, today: "2026-12-28" });
+  const thisMonday = perDay[0].categoryLists.editor.map((w) => w.id).sort().join(",");
+  const nextMonday = nextWeek.categoryLists.editor.map((w) => w.id).sort().join(",");
+  assert.notEqual(nextMonday, thisMonday);
+  // selectDailyWindow edge cases: small pool shows all items, daily order rotates
+  const small = [1, 2, 3];
+  assert.equal(selectDailyWindow(small, "x", days[0], 6).length, 3);
+  assert.notDeepEqual(selectDailyWindow(small, "x", days[0], 6), selectDailyWindow(small, "x", days[1], 6));
 });

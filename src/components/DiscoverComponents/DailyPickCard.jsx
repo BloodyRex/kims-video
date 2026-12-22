@@ -7,6 +7,7 @@ const PICK_CATS = {
   editors: { zh: "★ 编辑精选", en: "★ EDITOR", bg: "#ff00ff", text: "#000" },
   gem: { zh: "💎 隐藏宝藏", en: "💎 GEM", bg: "#00ffff", text: "#000" },
   trending: { zh: "🔥 热榜趋势", en: "🔥 TRENDING", bg: "#ffff00", text: "#000" },
+  tvhot: { zh: "📺 剧集精选", en: "📺 TV PICK", bg: "#00ffff", text: "#000" },
 };
 
 export function DailyPickCard({ pick, locale, onOpen }) {

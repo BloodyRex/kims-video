@@ -36,10 +36,9 @@ function MoviesView({ locale, onViewDetail }) {
   const tabs = [
     { id: "week", zh: "本周上映", en: "This Week", key: "releasedThisWeek" },
     { id: "upcoming", zh: "即将上映", en: "Upcoming", key: "upcoming" },
-    // nowPlaying is split by source: pipeline films stay under 正在上映 (previous
-    // logic); festival-resolved films (source:"festival") move to 电影节精选.
+    // Festival films (source:"festival") now live in the dedicated
+    // Intelligence → 电影节精选 section (between 剧集 and 搜索).
     { id: "playing", zh: "正在上映", en: "Now Showing", key: "nowPlaying", filter: (m) => m.source !== "festival" },
-    { id: "festival", zh: "电影节精选", en: "Festival Picks", key: "nowPlaying", filter: (m) => m.source === "festival" },
   ];
   const listFor = (t) => { const raw = data?.[t.key] || []; return t.filter ? raw.filter(t.filter) : raw; };
   const current = listFor(tabs.find(t => t.id === tab) || tabs[0]);

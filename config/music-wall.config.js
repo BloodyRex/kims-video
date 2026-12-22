@@ -63,13 +63,34 @@ export const MUSIC_WALL_CATEGORIES = [
 export const CATEGORY_IDS = MUSIC_WALL_CATEGORIES.map((c) => c.id);
 export const CATEGORY_BY_ID = Object.fromEntries(MUSIC_WALL_CATEGORIES.map((c) => [c.id, c]));
 
+// Theme quick-filter labels (keys mirror MUSIC_THEME_KEYWORDS).
+export const MUSIC_THEME_LABEL = {
+  film: { zh: "影视配乐", en: "Film" },
+  animation: { zh: "动画", en: "Animation" },
+  game: { zh: "游戏", en: "Game" },
+  festival: { zh: "电影节/现场", en: "Festival" },
+  anniversary: { zh: "周年纪念", en: "Anniversary" },
+  collaboration: { zh: "合作", en: "Collab" },
+  concept: { zh: "概念专辑", en: "Concept" },
+  live: { zh: "现场", en: "Live" },
+  soundtrack: { zh: "原声", en: "Soundtrack" },
+};
+
 // Daily display policy (judgement call for continuous daily music wall):
-//  · 6 pinned Daily Picks every day (same for all tabs)
-//  · each core category shows a rolling 14-day pool, capped at 24 works
-//  · at most 8 same-day new works admitted per category (overflow falls to Archive)
-//  · Archive accumulates every unique work from all categories (dedup by work id)
+//  · 方案 A top tabs: 音乐发现 / 特别企划 / 历史档案
+//  · Daily Picks (6) live inside 音乐发现 only
+//  · each of the four discovery categories shows a deterministic daily window
+//    of at most 6 works; the window rotates within the week so each day of the
+//    same week differs, and reshuffles from the week seed every Monday
+//  · 特别企划 shows at most 12 mixed items per day (special works + topic articles)
+//  · Archive accumulates every unique work across all categories (dedup by id)
 export const MUSIC_WALL_DISPLAY = Object.freeze({
   dailyPicks: 6,
+  dailyCategoryDisplay: 6,
+  rotationPoolSize: 42,
+  rotationWindowDays: 7,
+  dailySpecialProjects: 12,
+  specialWorkQuota: 4,
   categoryWindowDays: 14,
   dailyNewPerCategory: 8,
   categoryDisplayCap: 24,
@@ -122,6 +143,7 @@ export const MUSIC_THEME_KEYWORDS = {
   live: ["live album", "live at", "live recording", "concert film"],
   soundtrack: ["soundtrack", "original score", "original motion picture"],
 };
+export const MUSIC_THEME_IDS = Object.keys(MUSIC_THEME_KEYWORDS);
 
 export const DEFAULT_MUSIC_WALL_ADMIN_STATE = {
   preferences: { artists: [], genres: [], types: [], themes: [] },

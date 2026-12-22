@@ -2,7 +2,7 @@ import React from "react";
 import { Icons } from "./Icons";
 import { useLocale } from "../i18n";
 import { WORK_TYPE_LABEL } from "../../config/music-wall.config.js";
-import { scoreWork, assignWorkCategories, categoryLabel } from "../utils/musicWall";
+import { scoreWork, assignWorkCategories, categoryLabel, isSpecialWork } from "../utils/musicWall";
 
 function Cover({ work, locale }) {
   const zh = locale === "zh";
@@ -25,7 +25,13 @@ export function MusicWorkDetailView({ work, preferences, locale, onClose }) {
   const typeInfo = WORK_TYPE_LABEL[work.workType] || WORK_TYPE_LABEL.other;
   const score = scoreWork(work, preferences || {});
   const sources = work.sources || [];
-  const cats = Array.isArray(work.categories) && work.categories.length ? work.categories : assignWorkCategories(work);
+  // Categories are mutually exclusive & recomputed from signals (ignore stale stored lists);
+  // special works belong to 特别企划 instead of the four discovery categories.
+  const specialWork = isSpecialWork(work);
+  const cats = specialWork ? [] : assignWorkCategories(work);
+  const catText = specialWork
+    ? (zh ? "特别企划" : "Special Projects")
+    : (cats.map((c) => categoryLabel(c, locale)).join(" · ") || categoryLabel("hidden", locale));
   const autoTags = zh ? (work.autoTags || []) : (work.tagsEn?.length ? work.tagsEn : (work.autoTags || []));
   const manualTags = work.manualTags || [];
   const summary = zh
@@ -66,7 +72,7 @@ export function MusicWorkDetailView({ work, preferences, locale, onClose }) {
 
             <div className="bg-black border-2 border-[#ffff00] p-3 mb-3 flex flex-wrap items-center gap-2">
               <span className="text-xs text-[#ffff00] font-black pixel-font">
-                {cats.map((c) => categoryLabel(c, locale)).join(" · ") || categoryLabel("hidden", locale)}
+                {catText}
               </span>
               {work.pinned && <span className="bg-[#ff00ff] text-white px-2 py-0.5 font-black text-[10px] border border-white leading-none">{zh ? "管理员置顶" : "PINNED"}</span>}
               {work.featured && <span className="bg-[#ffff00] text-black px-2 py-0.5 font-black text-[10px] border border-black leading-none">{zh ? "重点推荐" : "FEATURED"}</span>}

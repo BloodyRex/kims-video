@@ -10,18 +10,30 @@ import InstallAppButton from "./InstallAppButton";
 import SiteFooter from "./SiteFooter";
 import { MusicSpecialDetailOverlay, MusicWorkDetailView } from "./MusicWallDetailView";
 import { useMusicWallData } from "../hooks/useMusicWallData";
-import { WORK_TYPE_LABEL, WORK_TYPE_IDS, MUSIC_WALL_CATEGORIES } from "../../config/music-wall.config.js";
-import { applyAdminState, buildMusicWallView, todayStr, assignWorkCategories, isSpecialWork, categoryLabel } from "../utils/musicWall";
+import {
+  WORK_TYPE_LABEL,
+  WORK_TYPE_IDS,
+  MUSIC_WALL_CATEGORIES,
+  MUSIC_THEME_IDS,
+  MUSIC_THEME_LABEL,
+} from "../../config/music-wall.config.js";
+import {
+  applyAdminState,
+  assignWorkCategories,
+  articleMatchesTheme,
+  buildMusicWallView,
+  categoryLabel,
+  isSpecialWork,
+  todayStr,
+  workMatchesTheme,
+} from "../utils/musicWall";
 
 const PAGE_SIZE = 24;
-const CORE_CATEGORY_IDS = ["trending", "editor", "hidden", "world"];
+// 方案 A top tabs: 音乐发现 (four collapsible categories + 今日音乐精选) / 特别企划 / 历史档案
 const TABS = [
-  { id: "trending", icon: "🔥", zh: "热门趋势", en: "Trending Now" },
-  { id: "editor", icon: "⭐", zh: "编辑推荐", en: "Editor's Pick" },
-  { id: "hidden", icon: "💎", zh: "隐藏宝石", en: "Hidden Gem" },
-  { id: "world", icon: "🌍", zh: "环球音乐", en: "Around the World" },
+  { id: "discover", icon: "🎧", zh: "音乐发现", en: "Music Discovery" },
   { id: "special", icon: "✦", zh: "特别企划", en: "Special Projects" },
-  { id: "archive", icon: "▦", zh: "历史档案", en: "Archive" },
+  { id: "archive", icon: "▤", zh: "历史档案", en: "Archive" },
 ];
 const TYPE_COLORS = {
   album: "#ffff00", ep: "#00ffff", single: "#ff00ff", soundtrack: "#ff8800",
@@ -34,14 +46,58 @@ function buildPages(current, total) {
   return [...set].filter((p) => p >= 1 && p <= total).sort((a, b) => a - b);
 }
 
+/**
+ * Music discovery category card — transplanted from the homepage "我收藏的卡片"
+ * (MyDataPanel FavoriteCard): dark card, thick black border, yellow hard shadow,
+ * poster header + compact white title + mono meta line.
+ */
+function MusicFavCard({ work, locale, onClick }) {
+  const zh = locale === "zh";
+  const t = WORK_TYPE_LABEL[work.workType] || WORK_TYPE_LABEL.other;
+  const cover = work.cover || work.poster || "";
+  const year = work.year || (work.releaseDate || "").slice(0, 4) || "";
+  const meta = [work.artist, year].filter(Boolean).join(" · ");
+  return (
+    <div className="relative group border-4 border-black bg-[#111] shadow-[4px_4px_0_0_#ffff00] hover:translate-y-0.5 hover:shadow-[3px_3px_0_0_#ffff00] active:translate-y-1 active:shadow-none transition-all">
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={work.title || work.artist || "—"}
+        className="block w-full text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffff00]"
+      >
+        <div className="relative h-28 sm:h-36 w-full overflow-hidden bg-[#1a1a1a]">
+          {cover ? (
+            <img src={cover} alt={work.title || work.artist || ""} loading="lazy" className="w-full h-full object-cover" />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center text-[#ffff00]">
+              <Icons.Music className="w-6 h-6" />
+            </div>
+          )}
+        </div>
+        <div className="px-1.5 py-1">
+          <div className="text-[10px] sm:text-xs font-bold truncate text-white">{work.title || "—"}</div>
+          <div className="text-[9px] text-gray-200 font-mono truncate">{meta}</div>
+        </div>
+      </button>
+      <span className="absolute top-1 left-1 px-1.5 py-0.5 text-[8px] font-black pixel-font uppercase bg-black/85 border-2 border-white text-[#ffff00] leading-none pointer-events-none">
+        {zh ? t.zh : t.en}
+      </span>
+    </div>
+  );
+}
+
 function MusicWallPage() {
   const { locale, toggleLocale } = useLocale();
   const zh = locale === "zh";
   const { base, sourcesDoc, adminState, loading, error, reload } = useMusicWallData();
+  const [tab, setTab] = useState("discover");
+  const [openGroups, setOpenGroups] = useState({ trending: true, editor: true, hidden: true, world: true });
+  const [specialType, setSpecialType] = useState("all");
+  const [specialTheme, setSpecialTheme] = useState("all");
+  const [specialQuery, setSpecialQuery] = useState("");
   const [archiveType, setArchiveType] = useState("all");
   const [archiveCategory, setArchiveCategory] = useState("all");
   const [archiveQuery, setArchiveQuery] = useState("");
-  const [tab, setTab] = useState("trending");
   const [page, setPage] = useState(1);
   const [selectedWork, setSelectedWork] = useState(null);
   const [selectedSpecial, setSelectedSpecial] = useState(null);
@@ -51,7 +107,7 @@ function MusicWallPage() {
     setCanonical("https://bloodyrex.xyz/music-wall/");
   }, [zh]);
 
-  useEffect(() => { setPage(1); }, [tab, archiveType, archiveCategory, archiveQuery]);
+  useEffect(() => { setPage(1); }, [tab, archiveType, archiveCategory, archiveQuery, specialType, specialTheme, specialQuery]);
 
   const derived = useMemo(() => {
     if (!base) return null;
@@ -63,7 +119,7 @@ function MusicWallPage() {
       preferences: merged.preferences,
       today,
     });
-    return { merged, view };
+    return { merged, view, today };
   }, [base, adminState]);
 
   const archiveFiltered = useMemo(() => {
@@ -74,24 +130,52 @@ function MusicWallPage() {
       if (archiveCategory !== "all") {
         if (archiveCategory === "special") {
           if (!isSpecialWork(w)) return false;
-        } else {
-          const cats = Array.isArray(w.categories) && w.categories.length ? w.categories : assignWorkCategories(w);
-          if (!cats.includes(archiveCategory)) return false;
+        } else if (!assignWorkCategories(w).includes(archiveCategory)) {
+          return false;
         }
       }
       if (q) {
-        const cats = Array.isArray(w.categories) && w.categories.length ? w.categories : assignWorkCategories(w);
+        const cats = assignWorkCategories(w);
         const hay = [
           w.title, w.artist,
           ...(w.autoTags || []), ...(w.tagsEn || []), ...(w.manualTags || []), ...(w.sourceTags || []),
           ...(w.sources || []).map((s) => `${s.sourceName || ""} ${s.sourceCategory || ""} ${s.articleTitle || ""}`),
           ...cats.flatMap((c) => [categoryLabel(c, "zh"), categoryLabel(c, "en")]),
+          isSpecialWork(w) ? "特别企划 special projects" : "",
         ].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
   }, [derived, archiveType, archiveCategory, archiveQuery]);
+
+  const specialFiltered = useMemo(() => {
+    if (!derived) return [];
+    const q = specialQuery.trim().toLowerCase();
+    return derived.view.specialProjects.filter((item) => {
+      const d = item.data;
+      if (specialType !== "all") {
+        if (item.kind !== "work" || (d.workType || "other") !== specialType) return false;
+      }
+      if (specialTheme !== "all") {
+        const ok = item.kind === "work"
+          ? workMatchesTheme(d, specialTheme)
+          : articleMatchesTheme(d, specialTheme);
+        if (!ok) return false;
+      }
+      if (q) {
+        const themeLabels = (d.themes || []).flatMap((t) => (MUSIC_THEME_LABEL[t] ? [MUSIC_THEME_LABEL[t].zh, MUSIC_THEME_LABEL[t].en] : []));
+        const hay = item.kind === "work"
+          ? [
+              d.title, d.artist, ...(d.autoTags || []), ...(d.tagsEn || []), ...(d.manualTags || []), ...themeLabels,
+              ...(d.sources || []).map((s) => `${s.sourceName || ""} ${s.articleTitle || ""} ${s.excerpt || ""}`),
+            ]
+          : [d.title, d.sourceName, d.author, ...(d.autoTags || []), ...themeLabels, d.excerpt];
+        if (!hay.filter(Boolean).join(" ").toLowerCase().includes(q)) return false;
+      }
+      return true;
+    });
+  }, [derived, specialType, specialTheme, specialQuery]);
 
   const pagedList = tab === "archive" ? archiveFiltered : null;
   const totalPages = pagedList ? Math.max(1, Math.ceil(pagedList.length / PAGE_SIZE)) : 1;
@@ -128,8 +212,8 @@ function MusicWallPage() {
       item={{
         title: a.title,
         artist: a.sourceName || a.source,
-        cover: a.image || "",
         poster: a.image || "",
+        cover: a.image || "",
         genre: a.autoTags || [],
         releaseDate: (a.publishedAt || "").slice(0, 10),
         year: (a.publishedAt || "").slice(0, 4),
@@ -145,23 +229,44 @@ function MusicWallPage() {
     <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 max-sm:gap-2">{nodes}</div>
   );
 
+  // Filter chip helpers — identical visual/interaction language to WallPage.
+  const chipCls = (active) =>
+    `px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] active:translate-y-0.5 active:shadow-none transition-all ${
+      active ? "bg-[#ff00ff] text-white" : "bg-white text-black hover:bg-gray-100"
+    }`;
+  const specialTypeBtn = (id, label) => (
+    <button key={id} onClick={() => setSpecialType(id)} className={chipCls(specialType === id)}>{label}</button>
+  );
+  const specialThemeBtn = (id, label) => (
+    <button key={id} onClick={() => setSpecialTheme(id)} className={chipCls(specialTheme === id)}>{label}</button>
+  );
+  const archiveCatBtn = (id, label) => (
+    <button key={id} onClick={() => setArchiveCategory(id)} className={chipCls(archiveCategory === id)}>{label}</button>
+  );
+  const archiveTypeBtn = (id, label) => (
+    <button key={id} onClick={() => setArchiveType(id)} className={chipCls(archiveType === id)}>{label}</button>
+  );
+
+  const searchCls = "w-40 sm:w-56 px-2.5 py-1 text-xs font-bold bg-white text-black border-2 border-black shadow-[2px_2px_0_0_#000] focus:border-[#ff00ff] outline-none pixel-font placeholder:text-gray-400";
+  const clearBtnCls = "absolute right-1.5 top-1/2 -translate-y-1/2 text-[11px] font-black text-gray-500 hover:text-black leading-none";
+
   const pagination = () => totalPages > 1 && (
     <div className="max-w-4xl mx-auto px-4 pt-8 pb-4 flex items-center justify-center gap-1.5 flex-wrap">
       <button onClick={() => setPage(Math.max(1, safePage - 1))} disabled={safePage <= 1}
-        className="px-3 py-1.5 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] bg-white text-black hover:bg-gray-100 disabled:opacity-30">
+        className="px-3 py-1.5 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] active:translate-y-0.5 active:shadow-none transition-all bg-white text-black hover:bg-gray-100 disabled:opacity-30">
         {zh ? "← 上一页" : "← PREV"}
       </button>
       {buildPages(safePage, totalPages).map((p, i, arr) => (
         <React.Fragment key={p}>
           {i > 0 && p - arr[i - 1] > 1 && <span className="text-gray-500 text-xs font-black px-0.5">…</span>}
           <button onClick={() => setPage(p)}
-            className={`w-8 h-8 text-xs font-black pixel-font border-2 border-black shadow-[2px_2px_0_0_#000] ${p === safePage ? "bg-[#ffff00] text-black" : "bg-white text-black hover:bg-gray-100"}`}>
+            className={`w-8 h-8 text-xs font-black pixel-font border-2 border-black shadow-[2px_2px_0_0_#000] active:translate-y-0.5 active:shadow-none transition-all ${p === safePage ? "bg-[#ffff00] text-black" : "bg-white text-black hover:bg-gray-100"}`}>
             {p}
           </button>
         </React.Fragment>
       ))}
       <button onClick={() => setPage(Math.min(totalPages, safePage + 1))} disabled={safePage >= totalPages}
-        className="px-3 py-1.5 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] bg-white text-black hover:bg-gray-100 disabled:opacity-30">
+        className="px-3 py-1.5 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] active:translate-y-0.5 active:shadow-none transition-all bg-white text-black hover:bg-gray-100 disabled:opacity-30">
         {zh ? "下一页 →" : "NEXT →"}
       </button>
     </div>
@@ -198,8 +303,8 @@ function MusicWallPage() {
         </div>
       </section>
 
-      {/* Pinned Daily Picks — fixed 6 works per day, same position on every tab (mirrors WallPage) */}
-      {derived && derived.view.dailyPicks.length > 0 && (
+      {/* Pinned Daily Picks — 6 works/day, shown ONLY inside 音乐发现 (方案 A) */}
+      {tab === "discover" && derived && derived.view.dailyPicks.length > 0 && (
         <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-5">
           <div className="flex items-center gap-2 mb-2">
             <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ffff00] border-2 border-[#ffff00] shadow-[4px_4px_0_0_#ff00ff]">
@@ -227,40 +332,88 @@ function MusicWallPage() {
         </div>
       ) : (
         <>
-          {CORE_CATEGORY_IDS.includes(tab) && (() => {
-            const t = TABS.find((x) => x.id === tab);
-            const list = derived.view.categoryLists[tab] || [];
-            return (
-              <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-6">
-                <div className="flex flex-wrap items-center gap-2 mb-3">
-                  <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ffff00] border-2 border-[#ffff00] shadow-[4px_4px_0_0_#ff00ff]">
-                    {t.icon} {zh ? t.zh : t.en}
-                  </h3>
-                  <span className="ml-auto text-[10px] sm:text-xs text-gray-300 font-bold pixel-font">
-                    {zh ? `共 ${list.length} 部` : `${list.length} WORKS`}
-                  </span>
-                </div>
-                {list.length ? grid(list.map((w) => renderWorkCard(w, `${tab}-`))) : (
-                  <p className="text-gray-400 text-xs text-center py-8">{zh ? "本栏目暂无作品" : "No works in this category yet"}</p>
-                )}
-              </section>
-            );
-          })()}
+          {tab === "discover" && (
+            <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-6">
+              {MUSIC_WALL_CATEGORIES.map((c) => {
+                const list = derived.view.categoryLists[c.id] || [];
+                const open = openGroups[c.id] !== false;
+                return (
+                  <div key={c.id} className="mb-4">
+                    {/* Collapsible group header — mirrors MyDataPanel "我收藏的卡片" groups */}
+                    <button
+                      type="button"
+                      aria-expanded={open ? "true" : "false"}
+                      onClick={() => setOpenGroups((prev) => ({ ...prev, [c.id]: !(prev[c.id] !== false) }))}
+                      className="w-full flex items-center justify-between gap-2 border-2 border-[#ffff00]/70 bg-black text-white px-2 py-1.5 mb-2 hover:bg-[#ffff00]/10 transition-colors"
+                    >
+                      <span className="flex items-center gap-2 text-xs sm:text-sm font-black tracking-wider pixel-font">
+                        <span className={`inline-flex transition-transform ${open ? "rotate-90" : ""}`}>
+                          <Icons.ChevronRight className="w-4 h-4" />
+                        </span>
+                        {zh ? c.zh : c.en}
+                      </span>
+                      <span className="text-[10px] sm:text-xs font-black text-[#00ffff] bg-black border-2 border-[#00ffff] px-2 py-0.5 whitespace-nowrap">
+                        {zh ? `共 ${list.length} 部` : `${list.length} WORKS`}
+                      </span>
+                    </button>
+                    {open && (list.length ? (
+                      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 sm:gap-3">
+                        {list.map((w) => (
+                          <MusicFavCard key={`${c.id}-${w.id}`} work={w} locale={locale} onClick={() => setSelectedWork(w)} />
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="py-3 text-center text-[11px] text-gray-300 font-bold">{zh ? "本栏目暂无作品" : "No works in this category yet"}</p>
+                    ))}
+                  </div>
+                );
+              })}
+            </section>
+          )}
 
           {tab === "special" && (
             <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-6">
-              <div className="flex flex-wrap items-center gap-2 mb-3">
+              <div className="flex items-center gap-2 mb-3">
                 <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ff00ff] border-2 border-[#ff00ff] shadow-[4px_4px_0_0_#ff00ff]">
                   ✦ {zh ? "特别企划" : "Special Projects"}
                 </h3>
                 <span className="ml-auto text-[10px] sm:text-xs text-gray-300 font-bold pixel-font">
-                  {zh ? `共 ${derived.view.specialProjects.length} 项` : `${derived.view.specialProjects.length} ITEMS`}
+                  {zh ? `今日共 ${derived.view.specialProjects.length} 项` : `${derived.view.specialProjects.length} ITEMS TODAY`}
                 </span>
               </div>
-              {derived.view.specialProjects.length ? grid(derived.view.specialProjects.map((item, i) =>
+
+              {/* Two-row filter bar copied from WallPage: work types + theme quick filters + search */}
+              <div className="mb-4">
+                <div className="flex flex-wrap items-center gap-2 mb-3">
+                  {specialTypeBtn("all", zh ? "全部类型" : "ALL TYPES")}
+                  {WORK_TYPE_IDS.map((id) => specialTypeBtn(id, zh ? (WORK_TYPE_LABEL[id]?.zh || id) : (WORK_TYPE_LABEL[id]?.en || id)))}
+                  <div className="relative">
+                    <input
+                      type="text"
+                      value={specialQuery}
+                      onChange={(e) => setSpecialQuery(e.target.value)}
+                      onCompositionEnd={(e) => setSpecialQuery(e.target.value)}
+                      placeholder={zh ? "搜作品/艺人/主题…" : "TITLE · ARTIST · THEME…"}
+                      className={searchCls}
+                    />
+                    {specialQuery && (
+                      <button onClick={() => setSpecialQuery("")} aria-label={zh ? "清除搜索" : "Clear search"} className={clearBtnCls}>×</button>
+                    )}
+                  </div>
+                  <span className="ml-auto text-[10px] sm:text-xs text-gray-400 font-bold pixel-font">
+                    {zh ? `共 ${specialFiltered.length} 项` : `${specialFiltered.length} ITEMS`}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {specialThemeBtn("all", zh ? "全部主题" : "ALL THEMES")}
+                  {MUSIC_THEME_IDS.map((id) => specialThemeBtn(id, zh ? (MUSIC_THEME_LABEL[id]?.zh || id) : (MUSIC_THEME_LABEL[id]?.en || id)))}
+                </div>
+              </div>
+
+              {specialFiltered.length ? grid(specialFiltered.map((item, i) =>
                 item.kind === "work" ? renderWorkCard(item.data, "spw-") : renderSpecialCard(item.data, i)
               )) : (
-                <p className="text-gray-400 text-xs text-center py-8">{zh ? "暂无专题" : "No special projects yet"}</p>
+                <p className="text-gray-400 text-xs text-center py-8">{zh ? "暂无匹配的特别企划" : "No matching special projects"}</p>
               )}
             </section>
           )}
@@ -274,53 +427,32 @@ function MusicWallPage() {
                 <span className="ml-auto text-[10px] sm:text-xs text-gray-300 font-bold pixel-font">{zh ? `共 ${archiveFiltered.length} 部` : `${archiveFiltered.length} WORKS`}</span>
               </div>
 
-              {/* Archive filters — same interaction/visual language as the movie wall search + chips */}
-              <div className="border-2 border-black bg-black/60 p-2.5 mb-4 space-y-2">
-                <div className="flex flex-wrap items-center gap-2">
+              {/* Archive filter bar — copied from WallPage: row 1 category chips + search + count, row 2 type chips */}
+              <div className="mb-4">
+                <div className="flex flex-wrap items-center gap-2 mb-3">
+                  {archiveCatBtn("all", zh ? "全部栏目" : "ALL CATEGORIES")}
+                  {MUSIC_WALL_CATEGORIES.map((c) => archiveCatBtn(c.id, zh ? c.shortZh : c.shortEn))}
+                  {archiveCatBtn("special", zh ? "特别企划" : "SPECIAL PROJECTS")}
                   <div className="relative">
                     <input
                       type="text"
                       value={archiveQuery}
                       onChange={(e) => setArchiveQuery(e.target.value)}
                       onCompositionEnd={(e) => setArchiveQuery(e.target.value)}
-                      placeholder={zh ? "搜作品 / 艺人 / 标签…" : "Search title / artist / tag…"}
-                      className="w-48 sm:w-64 px-2.5 py-1 text-xs font-bold bg-white text-black border-2 border-black shadow-[2px_2px_0_0_#000] focus:border-[#ffff00] outline-none pixel-font placeholder:text-gray-400"
+                      placeholder={zh ? "搜作品/艺人/标签…" : "TITLE · ARTIST · TAG…"}
+                      className={searchCls}
                     />
                     {archiveQuery && (
-                      <button onClick={() => setArchiveQuery("")} aria-label={zh ? "清除搜索" : "Clear search"}
-                        className="absolute right-1.5 top-1/2 -translate-y-1/2 text-[11px] font-black text-gray-500 hover:text-black leading-none">×</button>
+                      <button onClick={() => setArchiveQuery("")} aria-label={zh ? "清除搜索" : "Clear search"} className={clearBtnCls}>×</button>
                     )}
                   </div>
+                  <span className="ml-auto text-[10px] sm:text-xs text-gray-400 font-bold pixel-font">
+                    {zh ? `共 ${archiveFiltered.length} 部` : `${archiveFiltered.length} WORKS`}
+                  </span>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[9px] pixel-font text-gray-400 uppercase mr-1">{zh ? "类型" : "TYPE"}</span>
-                  <button onClick={() => setArchiveType("all")}
-                    className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] transition-colors ${archiveType === "all" ? "bg-[#ffff00] text-black" : "bg-white text-black hover:bg-gray-100"}`}>
-                    {zh ? "全部类型" : "ALL TYPES"}
-                  </button>
-                  {WORK_TYPE_IDS.map((id) => (
-                    <button key={id} onClick={() => setArchiveType(id)}
-                      className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] transition-colors ${archiveType === id ? "bg-[#00ffff] text-black" : "bg-white text-black hover:bg-gray-100"}`}>
-                      {zh ? (WORK_TYPE_LABEL[id]?.zh || id) : (WORK_TYPE_LABEL[id]?.en || id)}
-                    </button>
-                  ))}
-                </div>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[9px] pixel-font text-gray-400 uppercase mr-1">{zh ? "栏目" : "CATEGORY"}</span>
-                  <button onClick={() => setArchiveCategory("all")}
-                    className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] transition-colors ${archiveCategory === "all" ? "bg-[#ff00ff] text-white" : "bg-white text-black hover:bg-gray-100"}`}>
-                    {zh ? "全部栏目" : "ALL CATEGORIES"}
-                  </button>
-                  {MUSIC_WALL_CATEGORIES.map((c) => (
-                    <button key={c.id} onClick={() => setArchiveCategory(c.id)}
-                      className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] transition-colors ${archiveCategory === c.id ? "bg-[#00ffff] text-black" : "bg-white text-black hover:bg-gray-100"}`}>
-                      {zh ? c.zh : c.en}
-                    </button>
-                  ))}
-                  <button onClick={() => setArchiveCategory("special")}
-                    className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] transition-colors ${archiveCategory === "special" ? "bg-[#ff00ff] text-white" : "bg-white text-black hover:bg-gray-100"}`}>
-                    {zh ? "特别企划" : "Special Projects"}
-                  </button>
+                  {archiveTypeBtn("all", zh ? "全部类型" : "ALL GENRES")}
+                  {WORK_TYPE_IDS.map((id) => archiveTypeBtn(id, zh ? (WORK_TYPE_LABEL[id]?.zh || id) : (WORK_TYPE_LABEL[id]?.en || id)))}
                 </div>
               </div>
 
