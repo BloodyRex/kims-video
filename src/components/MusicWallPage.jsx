@@ -10,8 +10,8 @@ import InstallAppButton from "./InstallAppButton";
 import SiteFooter from "./SiteFooter";
 import { MusicSpecialDetailOverlay, MusicWorkDetailView } from "./MusicWallDetailView";
 import { useMusicWallData } from "../hooks/useMusicWallData";
-import { MUSIC_WALL_SOURCES, MUSIC_WALL_EXTRA_SOURCES, WORK_TYPE_LABEL } from "../../config/music-wall.config.js";
-import { applyAdminState, buildMusicWallView, todayStr } from "../utils/musicWall";
+import { WORK_TYPE_LABEL, WORK_TYPE_IDS, MUSIC_WALL_CATEGORIES } from "../../config/music-wall.config.js";
+import { applyAdminState, buildMusicWallView, todayStr, assignWorkCategories, isSpecialWork, categoryLabel } from "../utils/musicWall";
 
 const PAGE_SIZE = 24;
 const CORE_CATEGORY_IDS = ["trending", "editor", "hidden", "world"];
@@ -21,15 +21,8 @@ const TABS = [
   { id: "hidden", icon: "💎", zh: "隐藏宝石", en: "Hidden Gem" },
   { id: "world", icon: "🌍", zh: "环球音乐", en: "Around the World" },
   { id: "special", icon: "✦", zh: "特别企划", en: "Special Projects" },
-  { id: "source", icon: "▤", zh: "按来源", en: "By Source" },
   { id: "archive", icon: "▦", zh: "历史档案", en: "Archive" },
 ];
-const STATUS_LABEL = {
-  ok: { zh: "正常", en: "OK", color: "#00ff00" },
-  fallback: { zh: "快照回退", en: "FALLBACK", color: "#ffff00" },
-  stale: { zh: "使用上次数据", en: "STALE", color: "#ffaa00" },
-  error: { zh: "采集失败", en: "ERROR", color: "#ff4d4d" },
-};
 const TYPE_COLORS = {
   album: "#ffff00", ep: "#00ffff", single: "#ff00ff", soundtrack: "#ff8800",
   live: "#00ff88", collab: "#8888ff", concept: "#ff4488", other: "#cccccc",
@@ -45,8 +38,10 @@ function MusicWallPage() {
   const { locale, toggleLocale } = useLocale();
   const zh = locale === "zh";
   const { base, sourcesDoc, adminState, loading, error, reload } = useMusicWallData();
+  const [archiveType, setArchiveType] = useState("all");
+  const [archiveCategory, setArchiveCategory] = useState("all");
+  const [archiveQuery, setArchiveQuery] = useState("");
   const [tab, setTab] = useState("trending");
-  const [sourceFilter, setSourceFilter] = useState("all");
   const [page, setPage] = useState(1);
   const [selectedWork, setSelectedWork] = useState(null);
   const [selectedSpecial, setSelectedSpecial] = useState(null);
@@ -56,7 +51,7 @@ function MusicWallPage() {
     setCanonical("https://bloodyrex.xyz/music-wall/");
   }, [zh]);
 
-  useEffect(() => { setPage(1); }, [tab, sourceFilter]);
+  useEffect(() => { setPage(1); }, [tab, archiveType, archiveCategory, archiveQuery]);
 
   const derived = useMemo(() => {
     if (!base) return null;
@@ -71,20 +66,34 @@ function MusicWallPage() {
     return { merged, view };
   }, [base, adminState]);
 
-  const sourceMeta = useMemo(() => [...MUSIC_WALL_SOURCES, ...MUSIC_WALL_EXTRA_SOURCES].map((s) => {
-    const stateInfo = s.internal ? null : (sourcesDoc?.sources?.[s.id] || null);
-    const enabled = s.internal || adminState?.sources?.[s.id]?.enabled !== false;
-    const count = derived ? derived.merged.works.filter((w) => (w.sources || []).some((x) => x.source === s.id)).length : 0;
-    return { ...s, stateInfo, enabled, count };
-  }), [sourcesDoc, adminState, derived]);
-
-  const sourceWorks = useMemo(() => {
+  const archiveFiltered = useMemo(() => {
     if (!derived) return [];
-    if (sourceFilter === "all") return derived.view.ranked;
-    return derived.view.ranked.filter((w) => (w.sources || []).some((x) => x.source === sourceFilter));
-  }, [derived, sourceFilter]);
+    const q = archiveQuery.trim().toLowerCase();
+    return derived.view.archive.filter((w) => {
+      if (archiveType !== "all" && (w.workType || "other") !== archiveType) return false;
+      if (archiveCategory !== "all") {
+        if (archiveCategory === "special") {
+          if (!isSpecialWork(w)) return false;
+        } else {
+          const cats = Array.isArray(w.categories) && w.categories.length ? w.categories : assignWorkCategories(w);
+          if (!cats.includes(archiveCategory)) return false;
+        }
+      }
+      if (q) {
+        const cats = Array.isArray(w.categories) && w.categories.length ? w.categories : assignWorkCategories(w);
+        const hay = [
+          w.title, w.artist,
+          ...(w.autoTags || []), ...(w.tagsEn || []), ...(w.manualTags || []), ...(w.sourceTags || []),
+          ...(w.sources || []).map((s) => `${s.sourceName || ""} ${s.sourceCategory || ""} ${s.articleTitle || ""}`),
+          ...cats.flatMap((c) => [categoryLabel(c, "zh"), categoryLabel(c, "en")]),
+        ].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [derived, archiveType, archiveCategory, archiveQuery]);
 
-  const pagedList = tab === "source" ? sourceWorks : tab === "archive" ? (derived?.view.archive || []) : null;
+  const pagedList = tab === "archive" ? archiveFiltered : null;
   const totalPages = pagedList ? Math.max(1, Math.ceil(pagedList.length / PAGE_SIZE)) : 1;
   const safePage = Math.min(page, totalPages);
   const pageItems = pagedList ? pagedList.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE) : null;
@@ -256,54 +265,67 @@ function MusicWallPage() {
             </section>
           )}
 
-          {tab === "source" && (
-            <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-4">
-              <div className="flex flex-wrap items-center gap-1.5 mb-3">
-                <button onClick={() => setSourceFilter("all")}
-                  className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] ${sourceFilter === "all" ? "bg-[#ff00ff] text-white" : "bg-white text-black hover:bg-gray-100"}`}>
-                  {zh ? "全部来源" : "ALL SOURCES"} ({derived.view.ranked.length})
-                </button>
-                {sourceMeta.map((s) => (
-                  <button key={s.id} onClick={() => setSourceFilter(s.id)} disabled={!s.enabled}
-                    className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] disabled:opacity-40 ${sourceFilter === s.id ? "bg-[#00ffff] text-black" : "bg-white text-black hover:bg-gray-100"}`}>
-                    {s.name} ({s.count})
-                  </button>
-                ))}
-                <span className="ml-auto text-[10px] sm:text-xs text-gray-300 font-bold pixel-font">
-                  {zh ? `共 ${sourceWorks.length} 部` : `${sourceWorks.length} WORKS`}
-                </span>
-              </div>
-              {sourceFilter !== "all" && (() => {
-                const s = sourceMeta.find((x) => x.id === sourceFilter);
-                if (!s || s.internal) return null;
-                const st = STATUS_LABEL[s.stateInfo?.status] || { zh: "未知", en: "UNKNOWN", color: "#999" };
-                return (
-                  <div className="bg-black border-2 border-black p-3 mb-3 text-[10px] sm:text-xs text-gray-300 font-bold flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span style={{ color: st.color }}>● {zh ? st.zh : st.en}</span>
-                    <span>{zh ? "最近成功：" : "Last success: "}{s.stateInfo?.lastSuccessAt ? new Date(s.stateInfo.lastSuccessAt).toLocaleString(zh ? "zh-CN" : "en-US", { timeZone: "Asia/Shanghai" }) : "—"}</span>
-                    <span>{zh ? "本次采集：" : "Collected: "}{s.stateInfo?.itemCount ?? 0} {zh ? "条" : "items"}</span>
-                    <a href={s.home} target="_blank" rel="noopener noreferrer" className="text-[#ffff00] hover:text-white">{zh ? "访问来源官网 ↗" : "SOURCE SITE ↗"}</a>
-                    {s.stateInfo?.errors?.length ? <span className="text-[#ffaa00] w-full">⚠ {s.stateInfo.errors[0].slice(0, 160)}</span> : null}
-                  </div>
-                );
-              })()}
-              {pageItems.length ? grid(pageItems.map((w) => renderWorkCard(w, "src-"))) : (
-                <p className="text-gray-400 text-xs text-center py-8">{zh ? "该来源暂无收录作品" : "No works from this source yet"}</p>
-              )}
-              {pagination()}
-            </section>
-          )}
-
           {tab === "archive" && (
             <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-4">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ffff00] border-2 border-[#ffff00] shadow-[4px_4px_0_0_#ff00ff]">
                   ▤ {zh ? "历史档案" : "Archive"}
                 </h3>
-                <span className="ml-auto text-[10px] sm:text-xs text-gray-300 font-bold pixel-font">{zh ? `共 ${derived.view.archive.length} 部` : `${derived.view.archive.length} WORKS`}</span>
+                <span className="ml-auto text-[10px] sm:text-xs text-gray-300 font-bold pixel-font">{zh ? `共 ${archiveFiltered.length} 部` : `${archiveFiltered.length} WORKS`}</span>
               </div>
+
+              {/* Archive filters — same interaction/visual language as the movie wall search + chips */}
+              <div className="border-2 border-black bg-black/60 p-2.5 mb-4 space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="relative">
+                    <input
+                      type="text"
+                      value={archiveQuery}
+                      onChange={(e) => setArchiveQuery(e.target.value)}
+                      onCompositionEnd={(e) => setArchiveQuery(e.target.value)}
+                      placeholder={zh ? "搜作品 / 艺人 / 标签…" : "Search title / artist / tag…"}
+                      className="w-48 sm:w-64 px-2.5 py-1 text-xs font-bold bg-white text-black border-2 border-black shadow-[2px_2px_0_0_#000] focus:border-[#ffff00] outline-none pixel-font placeholder:text-gray-400"
+                    />
+                    {archiveQuery && (
+                      <button onClick={() => setArchiveQuery("")} aria-label={zh ? "清除搜索" : "Clear search"}
+                        className="absolute right-1.5 top-1/2 -translate-y-1/2 text-[11px] font-black text-gray-500 hover:text-black leading-none">×</button>
+                    )}
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[9px] pixel-font text-gray-400 uppercase mr-1">{zh ? "类型" : "TYPE"}</span>
+                  <button onClick={() => setArchiveType("all")}
+                    className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] transition-colors ${archiveType === "all" ? "bg-[#ffff00] text-black" : "bg-white text-black hover:bg-gray-100"}`}>
+                    {zh ? "全部类型" : "ALL TYPES"}
+                  </button>
+                  {WORK_TYPE_IDS.map((id) => (
+                    <button key={id} onClick={() => setArchiveType(id)}
+                      className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] transition-colors ${archiveType === id ? "bg-[#00ffff] text-black" : "bg-white text-black hover:bg-gray-100"}`}>
+                      {zh ? (WORK_TYPE_LABEL[id]?.zh || id) : (WORK_TYPE_LABEL[id]?.en || id)}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[9px] pixel-font text-gray-400 uppercase mr-1">{zh ? "栏目" : "CATEGORY"}</span>
+                  <button onClick={() => setArchiveCategory("all")}
+                    className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] transition-colors ${archiveCategory === "all" ? "bg-[#ff00ff] text-white" : "bg-white text-black hover:bg-gray-100"}`}>
+                    {zh ? "全部栏目" : "ALL CATEGORIES"}
+                  </button>
+                  {MUSIC_WALL_CATEGORIES.map((c) => (
+                    <button key={c.id} onClick={() => setArchiveCategory(c.id)}
+                      className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] transition-colors ${archiveCategory === c.id ? "bg-[#00ffff] text-black" : "bg-white text-black hover:bg-gray-100"}`}>
+                      {zh ? c.zh : c.en}
+                    </button>
+                  ))}
+                  <button onClick={() => setArchiveCategory("special")}
+                    className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] transition-colors ${archiveCategory === "special" ? "bg-[#ff00ff] text-white" : "bg-white text-black hover:bg-gray-100"}`}>
+                    {zh ? "特别企划" : "Special Projects"}
+                  </button>
+                </div>
+              </div>
+
               {pageItems.length ? grid(pageItems.map((w) => renderWorkCard(w, "arc-"))) : (
-                <p className="text-gray-400 text-xs text-center py-8">{zh ? "暂无历史记录" : "No archive yet"}</p>
+                <p className="text-gray-400 text-xs text-center py-8">{zh ? "暂无匹配作品" : "No matching works"}</p>
               )}
               {pagination()}
             </section>
