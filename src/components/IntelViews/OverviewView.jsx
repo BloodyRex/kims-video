@@ -102,6 +102,8 @@ function OverviewView({ locale, onViewDetail }) {
                   cover={p.poster || ""}
                   badge={zhLocale ? "电影" : "MOVIE"}
                   badgeColor="#ff00ff"
+                  favoriteItem={p}
+                  favoriteType="movie"
                   onClick={() => onViewDetail(p, "movie")}
                 />
               ))}
@@ -113,6 +115,8 @@ function OverviewView({ locale, onViewDetail }) {
                   cover={s.poster || ""}
                   badge={zhLocale ? "剧集" : "TV"}
                   badgeColor="#00ffff"
+                  favoriteItem={s}
+                  favoriteType="tv"
                   onClick={() => onViewDetail(s, "tv")}
                 />
               ))}
@@ -141,6 +145,8 @@ function OverviewView({ locale, onViewDetail }) {
                   badgeColor="#ff00ff"
                   corner={countdownLabel(m.daysUntil)}
                   cornerColor="#ff00ff"
+                  favoriteItem={m}
+                  favoriteType="movie"
                   onClick={() => onViewDetail(m, "movie")}
                 />
               ))}
@@ -154,6 +160,8 @@ function OverviewView({ locale, onViewDetail }) {
                   badgeColor="#00ffff"
                   corner={countdownLabel(s.daysUntil)}
                   cornerColor="#00ffff"
+                  favoriteItem={s}
+                  favoriteType="tv"
                   onClick={() => onViewDetail(s, "tv")}
                 />
               ))}

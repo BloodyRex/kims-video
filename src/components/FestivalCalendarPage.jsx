@@ -654,6 +654,8 @@ function TodayView({ locale, onOpen }) {
                     cover={p.poster || ""}
                     badge={zh ? "电影" : "MOVIE"}
                     badgeColor="#ff00ff"
+                    favoriteItem={p}
+                    favoriteType="movie"
                     onClick={() => setDetailItem(p)}
                   />
                 );

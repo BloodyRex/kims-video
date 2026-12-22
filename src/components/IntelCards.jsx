@@ -6,6 +6,7 @@ import { useLocale } from "../i18n";
 import { setFavoriteStatus, removeFavorite, listFavorites } from "../utils/personalStore";
 import { posterUrl } from "../utils/poster";
 import { useMovieDetail } from "../hooks/useMovieDetail";
+import PlatformLink from "./PlatformLink";
 
 // ── Shared helpers ──
 
@@ -110,7 +111,6 @@ export function Tags({ tags, tagsEn, color = "#ff00ff", locale = "zh" }) {
 export function TrailerButtons({ item, locale, size = "sm", forceType }) {
   const title = (item.titleEn || item.title || "");
   const tmdbId = item.tmdbId;
-  const biliHref = `https://search.bilibili.com/all?keyword=${encodeURIComponent((title + " 预告片").trim())}`;
   const [ytKey, setYtKey] = React.useState(null);
   React.useEffect(() => {
     if (!tmdbId) return;
@@ -120,9 +120,6 @@ export function TrailerButtons({ item, locale, size = "sm", forceType }) {
       .then(d => { if (d.key) setYtKey(d.key); })
       .catch(() => {});
   }, [tmdbId]);
-  const ytHref = ytKey
-    ? `https://www.youtube.com/watch?v=${ytKey}`
-    : `https://www.youtube.com/results?search_query=${encodeURIComponent((title + " trailer").trim())}`;
   // lg = large square with hard shadow, matching the TMDB text button (w-10 h-10 ≈ 40px)
   const lg = size === "lg";
   const baseCls = lg
@@ -130,16 +127,16 @@ export function TrailerButtons({ item, locale, size = "sm", forceType }) {
     : "flex items-center justify-center w-6 h-6 border-2 border-black transition-colors flex-shrink-0";
   return (
     <>
-      <a href={ytHref} target="_blank" rel="noopener noreferrer"
+      <PlatformLink service="youtube" query={(title + " trailer").trim()} videoId={ytKey || undefined}
         className={`${baseCls} bg-[#ff0000] hover:bg-[#cc0000]`}
         title={ytKey ? "观看YouTube预告片" : "在YouTube搜索预告片"}>
         <Icons.Youtube className={lg ? "w-6 h-6" : undefined} />
-      </a>
-      <a href={biliHref} target="_blank" rel="noopener noreferrer"
+      </PlatformLink>
+      <PlatformLink service="bilibili" query={(title + " 预告片").trim()}
         className={`${baseCls} bg-white hover:bg-gray-100 overflow-hidden`}
         title="在Bilibili搜索预告片">
         <Icons.Bilibili className="w-full h-full" />
-      </a>
+      </PlatformLink>
     </>
   );
 }
@@ -562,30 +559,27 @@ export function AlbumCard({ album, locale, onViewDetail }) {
                 <Icons.Info className="w-3.5 h-3.5 text-white" />
               </button>
             )}
-            <a
-              href={`https://open.spotify.com/search/${encodeURIComponent((artist + " " + title).trim())}`}
-              target="_blank"
-              rel="noopener noreferrer"
+            <PlatformLink
+              service="spotify"
+              query={(artist + " " + title).trim()}
               className="flex items-center justify-center w-6 h-6 bg-white border-2 border-black hover:bg-gray-100 transition-colors flex-shrink-0"
               title="Open in Spotify">
               <Icons.Spotify className="w-3.5 h-3.5" />
-            </a>
-            <a
-              href={`https://music.apple.com/us/search?term=${encodeURIComponent((artist + " " + title).trim())}`}
-              target="_blank"
-              rel="noopener noreferrer"
+            </PlatformLink>
+            <PlatformLink
+              service="appleMusic"
+              query={(artist + " " + title).trim()}
               className="flex items-center justify-center w-6 h-6 bg-white border-2 border-black hover:bg-gray-100 transition-colors flex-shrink-0 overflow-hidden"
               title="Open in Apple Music">
               <Icons.AppleMusic className="w-full h-full" />
-            </a>
-            <a
-              href={`https://music.163.com/#/search/m/?s=${encodeURIComponent((artist + " " + title).trim())}`}
-              target="_blank"
-              rel="noopener noreferrer"
+            </PlatformLink>
+            <PlatformLink
+              service="netease"
+              query={(artist + " " + title).trim()}
               className="flex items-center justify-center w-6 h-6 bg-[#C20C0C] border-2 border-black hover:bg-[#a00a0a] transition-colors flex-shrink-0 overflow-hidden"
               title="Open in NetEase Cloud Music">
               <Icons.NeteaseCloudMusic className="w-full h-full" />
-            </a>
+            </PlatformLink>
             <FavoriteButton entry={makeEntry(album, "album")} size="w-5 h-5" />
           </div>
         </div>

@@ -3,6 +3,7 @@ import { Icons } from "./Icons";
 import { useLocale } from "../i18n";
 import { WORK_TYPE_LABEL } from "../../config/music-wall.config.js";
 import { scoreWork, assignWorkCategories, categoryLabel, isSpecialWork } from "../utils/musicWall";
+import PlatformLink from "./PlatformLink";
 
 function Cover({ work, locale }) {
   const zh = locale === "zh";
@@ -101,20 +102,20 @@ export function MusicWorkDetailView({ work, preferences, locale, onClose }) {
               <span>{zh ? "推荐权重：" : "Weight: "}{score.score}{score.reasons.length ? ` · ${score.reasons.join(", ")}` : ""}</span>
             </div>
 
-            {/* Action buttons — same platform links as Intelligence music card */}
+            {/* Action buttons — platform links with mobile app hand-off + web fallback */}
             <div className="flex flex-wrap items-center gap-2">
-              <a href={`https://open.spotify.com/search/${encodeURIComponent(searchQuery)}`} target="_blank" rel="noopener noreferrer"
+              <PlatformLink service="spotify" query={searchQuery}
                 className="flex items-center justify-center w-10 h-10 bg-white border-4 border-black hover:bg-gray-100 transition-colors flex-shrink-0 shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none" title="Open in Spotify">
                 <Icons.Spotify className="w-full h-full" />
-              </a>
-              <a href={`https://music.apple.com/us/search?term=${encodeURIComponent(searchQuery)}`} target="_blank" rel="noopener noreferrer"
+              </PlatformLink>
+              <PlatformLink service="appleMusic" query={searchQuery}
                 className="flex items-center justify-center w-10 h-10 bg-white border-4 border-black hover:bg-gray-100 transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none" title="Open in Apple Music">
                 <Icons.AppleMusic className="w-full h-full" />
-              </a>
-              <a href={`https://music.163.com/#/search/m/?s=${encodeURIComponent(searchQuery)}`} target="_blank" rel="noopener noreferrer"
+              </PlatformLink>
+              <PlatformLink service="netease" query={searchQuery}
                 className="flex items-center justify-center w-10 h-10 bg-[#C20C0C] border-4 border-black hover:bg-[#a00a0a] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none" title="Open in NetEase Cloud Music">
                 <Icons.NeteaseCloudMusic className="w-full h-full" />
-              </a>
+              </PlatformLink>
             </div>
           </div>
         </div>

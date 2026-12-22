@@ -7,6 +7,7 @@ import { pickSummary, matchesDetailType } from "./IntelCards";
 import { fetchMovieByTmdbId } from "../services/api";
 import { toggleFavorite, listFavorites } from "../utils/personalStore";
 import { useMovieDetail } from "../hooks/useMovieDetail";
+import PlatformLink from "./PlatformLink";
 
 export function IntelDetailModal({ item, type, locale, onClose }) {
   const zh = locale === "zh";
@@ -31,6 +32,7 @@ export function IntelDetailModal({ item, type, locale, onClose }) {
     : `https://www.imdb.com/find?q=${encodeURIComponent(((item.titleEn || item.title) + " " + (item.year || "")).trim())}`;
   const genres = Array.isArray(item.genre) ? item.genre : (item.genre ? [item.genre] : []);
   const musicGenres = isMusic ? albumGenres(item) : [];
+  const musicSearchQuery = `${item.artist || ""} ${title}`.trim();
 
   // Countdown badge data (mirrors wall detail status chip)
   const todayStr = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
@@ -189,24 +191,21 @@ export function IntelDetailModal({ item, type, locale, onClose }) {
         <div className="flex flex-wrap items-center gap-2">
           {isMusic ? (
             <>
-              <a href={`https://open.spotify.com/search/${encodeURIComponent(((item.artist || "") + " " + title).trim())}`}
-                target="_blank" rel="noopener noreferrer"
+              <PlatformLink service="spotify" query={musicSearchQuery}
                 className="flex items-center justify-center w-10 h-10 bg-white border-4 border-black hover:bg-gray-100 transition-colors flex-shrink-0 shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none"
                 title="Open in Spotify">
                 <Icons.Spotify className="w-full h-full" />
-              </a>
-              <a href={`https://music.apple.com/us/search?term=${encodeURIComponent(((item.artist || "") + " " + title).trim())}`}
-                target="_blank" rel="noopener noreferrer"
+              </PlatformLink>
+              <PlatformLink service="appleMusic" query={musicSearchQuery}
                 className="flex items-center justify-center w-10 h-10 bg-white border-4 border-black hover:bg-gray-100 transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none"
                 title="Open in Apple Music">
                 <Icons.AppleMusic className="w-full h-full" />
-              </a>
-              <a href={`https://music.163.com/#/search/m/?s=${encodeURIComponent(((item.artist || "") + " " + title).trim())}`}
-                target="_blank" rel="noopener noreferrer"
+              </PlatformLink>
+              <PlatformLink service="netease" query={musicSearchQuery}
                 className="flex items-center justify-center w-10 h-10 bg-[#C20C0C] border-4 border-black hover:bg-[#a00a0a] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none"
                 title="Open in NetEase Cloud Music">
                 <Icons.NeteaseCloudMusic className="w-full h-full" />
-              </a>
+              </PlatformLink>
             </>
           ) : (
             <>

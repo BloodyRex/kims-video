@@ -1,5 +1,6 @@
 import React from "react";
 import { Icons } from "./Icons";
+import { FavoriteButton, makeEntry } from "./IntelCards";
 
 /**
  * Shared "我收藏的卡片" (MyDataPanel FavoriteCard) presentation, reused by
@@ -22,6 +23,8 @@ export function FavStyleCard({
   icon = "film",
   onClick,
   ariaLabel,
+  favoriteItem,
+  favoriteType = "movie",
 }) {
   return (
     <div className="relative group border-4 border-black bg-[#111] shadow-[4px_4px_0_0_#ffff00] hover:translate-y-0.5 hover:shadow-[3px_3px_0_0_#ffff00] active:translate-y-1 active:shadow-none transition-all">
@@ -60,6 +63,15 @@ export function FavStyleCard({
         >
           {corner}
         </span>
+      )}
+      {/* Favorite — same pattern as wall/intelligence cards (menu opens in a
+          portal; this wrapper is a sibling of the card button so starring
+          never opens the detail view). MyDataPanel's own FavoriteCard keeps
+          its dedicated remove/move controls and does not use this component. */}
+      {favoriteItem && (
+        <div className="absolute bottom-1.5 left-1.5 z-20" onClick={(e) => e.stopPropagation()}>
+          <FavoriteButton entry={makeEntry(favoriteItem, favoriteType)} size="w-4 h-4" />
+        </div>
       )}
     </div>
   );

@@ -343,6 +343,8 @@ function MusicWallPage() {
                             cover={w.cover || w.poster || ""}
                             badge={workBadge(w)}
                             icon="music"
+                            favoriteItem={w}
+                            favoriteType="album"
                             onClick={() => setSelectedWork(w)}
                           />
                         ))}
