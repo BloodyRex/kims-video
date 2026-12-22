@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T14:37:53Z",
+ "updated": "2026-12-22T15:07:54Z",
  "today": "2026-12-22",
  "scopeNote": {
   "zh": "只收录已核实官方来源的电影节；尚未公布排片会明确标注状态，而不是留空。",
@@ -10,7 +10,7 @@
   "blocked": 0,
   "liveToday": 2,
   "screeningsToday": 6,
-  "eventsToday": 0,
+  "eventsToday": 1,
   "upcoming": 0,
   "changes7d": 287,
   "venuesToday": 1
@@ -69,7 +69,7 @@
     "guestVisits": 312
    },
    "today": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "screenings": 0,
     "events": 0,
     "entries": 0,
@@ -170,7 +170,7 @@
    ],
    "fetchedAt": "2026-12-22T12:38:09Z",
    "lastVerifiedAt": "2026-12-22T12:38:09Z",
-   "dataAgeMinutes": 120,
+   "dataAgeMinutes": 150,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -256,7 +256,7 @@
    ],
    "fetchedAt": "2026-11-25T10:24:06Z",
    "lastVerifiedAt": "2026-11-25T10:24:06Z",
-   "dataAgeMinutes": 39134,
+   "dataAgeMinutes": 39164,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -459,7 +459,7 @@
    ],
    "fetchedAt": "2026-12-22T13:37:58Z",
    "lastVerifiedAt": "2026-12-22T13:37:58Z",
-   "dataAgeMinutes": 60,
+   "dataAgeMinutes": 90,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -844,7 +844,7 @@
    ],
    "fetchedAt": "2026-12-22T13:37:58Z",
    "lastVerifiedAt": "2026-12-22T13:37:58Z",
-   "dataAgeMinutes": 60,
+   "dataAgeMinutes": 90,
    "changes7d": 42,
    "dataSource": "official"
   },
@@ -1014,7 +1014,7 @@
    ],
    "fetchedAt": "2026-12-16T07:58:45.534Z",
    "lastVerifiedAt": "2026-12-16T07:58:45.534Z",
-   "dataAgeMinutes": 9039,
+   "dataAgeMinutes": 9070,
    "changes7d": 239,
    "dataSource": "official"
   },
@@ -1112,7 +1112,7 @@
    ],
    "fetchedAt": "2026-12-18T23:34:20Z",
    "lastVerifiedAt": "2026-12-18T23:34:20Z",
-   "dataAgeMinutes": 5224,
+   "dataAgeMinutes": 5254,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1202,7 +1202,7 @@
    ],
    "fetchedAt": "2026-12-22T12:15:04Z",
    "lastVerifiedAt": "2026-12-22T12:15:04Z",
-   "dataAgeMinutes": 143,
+   "dataAgeMinutes": 173,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1297,7 +1297,7 @@
    ],
    "fetchedAt": "2026-12-22T09:08:27Z",
    "lastVerifiedAt": "2026-12-22T09:08:27Z",
-   "dataAgeMinutes": 330,
+   "dataAgeMinutes": 360,
    "changes7d": 1,
    "dataSource": "official"
   },
@@ -1391,7 +1391,7 @@
    ],
    "fetchedAt": "2026-12-22T09:38:32Z",
    "lastVerifiedAt": "2026-12-22T09:38:32Z",
-   "dataAgeMinutes": 300,
+   "dataAgeMinutes": 330,
    "changes7d": 2,
    "dataSource": "official"
   },
@@ -1485,7 +1485,7 @@
    ],
    "fetchedAt": "2026-12-22T09:08:35Z",
    "lastVerifiedAt": "2026-12-22T09:08:35Z",
-   "dataAgeMinutes": 330,
+   "dataAgeMinutes": 360,
    "changes7d": 2,
    "dataSource": "official"
   },
@@ -1542,20 +1542,20 @@
     "guestVisits": 0
    },
    "today": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "screenings": 6,
-    "events": 0,
-    "entries": 6,
+    "events": 1,
+    "entries": 7,
     "venues": 1,
     "guestVisits": 0,
     "items": [
      {
-      "id": "wfft-2026-20261222-r91",
+      "id": "wfft-2026-20261223-r97",
       "kind": "SCREENING",
       "time": "19:00",
-      "title": "God is shy",
+      "title": "Wetland",
       "venueName": "Sasazuka BBS Theater",
-      "section": "Academy Award-nominated animation",
+      "section": null,
       "grade": null,
       "subtitle": null,
       "qa": false,
@@ -1565,9 +1565,9 @@
       "officialUrl": "https://eurasia-film.com/schedule-en.html"
      },
      {
-      "id": "wfft-2026-20261222-r92",
+      "id": "wfft-2026-20261223-r98",
       "kind": "SCREENING",
-      "time": "19:19",
+      "time": "19:28",
       "title": "Talking Stick",
       "venueName": "Sasazuka BBS Theater",
       "section": null,
@@ -1580,9 +1580,24 @@
       "officialUrl": "https://eurasia-film.com/schedule-en.html"
      },
      {
-      "id": "wfft-2026-20261222-r93",
+      "id": "wfft-2026-20261223-r99",
       "kind": "SCREENING",
-      "time": "19:42",
+      "time": "19:46",
+      "title": "FICTION",
+      "venueName": "Sasazuka BBS Theater",
+      "section": null,
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261223-r100",
+      "kind": "SCREENING",
+      "time": "20:11",
       "title": "TANABATA",
       "venueName": "Sasazuka BBS Theater",
       "section": null,
@@ -1595,10 +1610,10 @@
       "officialUrl": "https://eurasia-film.com/schedule-en.html"
      },
      {
-      "id": "wfft-2026-20261222-r94",
+      "id": "wfft-2026-20261223-r101",
       "kind": "SCREENING",
-      "time": "20:02",
-      "title": "A South Facing Window",
+      "time": "20:31",
+      "title": "FAUX BIJOUX",
       "venueName": "Sasazuka BBS Theater",
       "section": null,
       "grade": null,
@@ -1610,10 +1625,10 @@
       "officialUrl": "https://eurasia-film.com/schedule-en.html"
      },
      {
-      "id": "wfft-2026-20261222-r95",
+      "id": "wfft-2026-20261223-r102",
       "kind": "SCREENING",
-      "time": "20:24",
-      "title": "ALBAS",
+      "time": "20:54",
+      "title": "AGAPE",
       "venueName": "Sasazuka BBS Theater",
       "section": null,
       "grade": null,
@@ -1625,10 +1640,10 @@
       "officialUrl": "https://eurasia-film.com/schedule-en.html"
      },
      {
-      "id": "wfft-2026-20261222-r96",
-      "kind": "SCREENING",
-      "time": "20:42",
-      "title": "THE DREAM IS A SNAIL",
+      "id": "wfft-2026-20261223-r103-screenings-end",
+      "kind": "EVENT",
+      "time": "21:14",
+      "title": "Screenings end",
       "venueName": "Sasazuka BBS Theater",
       "section": null,
       "grade": null,
@@ -1641,7 +1656,7 @@
      }
     ]
    },
-   "nextScreeningDate": "2026-12-23",
+   "nextScreeningDate": "2026-12-24",
    "sources": [
     {
      "kind": "SCHEDULE",
@@ -1649,7 +1664,7 @@
      "url": "https://eurasia-film.com/schedule-en.html",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-22T14:08:14Z"
+     "fetchedAt": "2026-12-22T15:08:24Z"
     },
     {
      "kind": "OFFICIAL_SITE",
@@ -1657,12 +1672,12 @@
      "url": "https://eurasia-film.com/world-film-festival-tokyo-2026-en.html",
      "ok": true,
      "httpStatus": null,
-     "fetchedAt": "2026-12-22T14:08:14Z"
+     "fetchedAt": "2026-12-22T15:08:24Z"
     }
    ],
-   "fetchedAt": "2026-12-22T14:08:14Z",
-   "lastVerifiedAt": "2026-12-22T14:08:14Z",
-   "dataAgeMinutes": 30,
+   "fetchedAt": "2026-12-22T15:08:24Z",
+   "lastVerifiedAt": "2026-12-22T15:08:24Z",
+   "dataAgeMinutes": 0,
    "changes7d": 1,
    "dataSource": "official"
   }
