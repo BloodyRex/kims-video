@@ -11,7 +11,6 @@ import { useJsonData } from "../hooks/useJsonData";
 import OverviewView from "./IntelViews/OverviewView";
 import MoviesView from "./IntelViews/MoviesView";
 import TVView from "./IntelViews/TVView";
-import MusicView from "./IntelViews/MusicView";
 import SearchView from "./IntelViews/SearchView";
 import { IntelDetailModal } from "./DetailModals";
 
@@ -23,7 +22,6 @@ const NAV_ITEMS = [
   { id: "overview", icon: "Target", color: "#ff00ff", zh: "总览", en: "Overview" },
   { id: "movies", icon: "Film", color: "#ff00ff", zh: "电影", en: "Movies" },
   { id: "tv", icon: "Tv", color: "#00ffff", zh: "剧集", en: "TV" },
-  { id: "music", icon: "Music", color: "#ffff00", zh: "音乐", en: "Music" },
   { id: "search", icon: "Search", color: "#00ffff", zh: "搜索", en: "Search" },
 ];
 
@@ -101,7 +99,6 @@ function IntelligencePage() {
             {activeNav === "overview" && <OverviewView locale={locale} onViewDetail={(item, type) => handleViewDetail(item, type)} />}
             {activeNav === "movies" && <MoviesView locale={locale} onViewDetail={(item, type) => handleViewDetail(item, type || "movie")} />}
             {activeNav === "tv" && <TVView locale={locale} onViewDetail={(item, type) => handleViewDetail(item, type || "tv")} />}
-            {activeNav === "music" && <MusicView locale={locale} onViewDetail={(item, type) => handleViewDetail(item, type || "album")} />}
             {activeNav === "search" && <SearchView locale={locale} onViewDetail={(item, type) => handleViewDetail(item, type)} />}
           </>
         </main>

@@ -18,7 +18,10 @@ import {
   selectDailyPicks,
   buildMusicWallView,
   preferenceMatch,
+  assignWorkCategories,
 } from "../../src/utils/musicWall.js";
+import { convertMusicPick } from "../../scripts/music-wall-lib.mjs";
+import { MUSIC_WALL_DISPLAY } from "../../config/music-wall.config.js";
 
 const TODAY = "2026-12-22";
 
@@ -230,16 +233,66 @@ test("daily picks: count, hidden excluded, source diversity cap and ~20% explora
   assert.ok(explore.length <= 2, "exploration share bounded");
 });
 
-test("buildMusicWallView: daily picks / new discoveries / special projects / archive", () => {
-  const works = [
-    sampleWork({ title: "Recent Rock", artist: "A1", workType: "album", firstSeen: "2026-12-20", releaseDate: "2026-12-20" }),
-    sampleWork({ title: "Old Special", artist: "A2", workType: "soundtrack", firstSeen: "2026-10-01", releaseDate: "2026-10-01" }),
-  ];
+test("category mapping folds source works into four core categories", () => {
+  const base = sampleWork({ editorialPick: false, review: true, themes: [], autoTags: ["Rock"] });
+  assert.deepEqual(assignWorkCategories(base), ["hidden"]);
+  assert.deepEqual(assignWorkCategories({ ...base, editorialPick: true }), ["editor"]);
+  assert.deepEqual(assignWorkCategories({ ...base, autoTags: ["World"] }), ["world"]);
+  assert.deepEqual(assignWorkCategories({
+    ...base,
+    sources: [
+      { source: "pitchfork", url: "a" },
+      { source: "quietus", url: "b" },
+    ],
+  }), ["trending"]);
+  // Intelligence picks keep their original category
+  const pickWork = convertMusicPick({
+    artist: "Agalloch", title: "Marrow of the Spirit", mbid: "mb-1", recommendationTagId: "trending",
+    recommendationTag: "🔥 热门趋势", recommendationTagEn: "Trending Now", releaseDate: "2026-12-04", year: "2026",
+    cover: "https://img", tags: ["氛围黑金属"], tagsEn: ["Atmospheric Black Metal"], highlight: "hl", summary: "sum",
+    listeners: 100, aiScore: 8.5, country: "XW",
+  }, TODAY);
+  assert.equal(pickWork.categories[0], "trending");
+  assert.equal(pickWork.mbid, "mb-1");
+  assert.equal(pickWork.sources[0].source, "music-picks");
+  assert.equal(pickWork.editorialPick, false);
+});
+
+test("daily display policy: 6 picks, 14-day window, daily intake and category cap, archive dedup", () => {
+  const works = [];
+  for (let i = 0; i < 12; i++) {
+    works.push(sampleWork({
+      artist: `Today ${i}`, title: `Today Work ${i}`, editorialPick: true, review: true,
+      firstSeen: TODAY, addedAt: TODAY, themes: [],
+      sources: [{ source: "pitchfork", url: `https://pf/${i}`, publishedAt: `${TODAY}T00:00:00Z` }],
+    }));
+  }
+  for (let i = 0; i < 4; i++) {
+    works.push(sampleWork({
+      artist: `Old ${i}`, title: `Old Work ${i}`, editorialPick: false, review: true, themes: [],
+      firstSeen: "2026-11-01", addedAt: "2026-11-01",
+      sources: [{ source: "pitchfork", url: `https://old/${i}`, publishedAt: "2026-11-01T00:00:00Z" }],
+    }));
+  }
+  works.push({
+    ...sampleWork({
+      artist: "Score Artist", title: "Film Score", workType: "soundtrack", themes: ["film"], editorialPick: false, review: true,
+      firstSeen: "2026-12-10", addedAt: "2026-12-10",
+      sources: [{ source: "quietus", url: "https://score/1", publishedAt: "2026-12-10T00:00:00Z" }],
+    }),
+  });
+  // duplicate id must not duplicate in archive/categories
+  works.push({ ...works[0] });
   const specials = [{ id: "sp1", source: "pitchfork", title: "Year in Review", publishedAt: "2026-12-18T00:00:00Z" }];
   const view = buildMusicWallView({ works, specials, preferences: {}, today: TODAY });
-  assert.ok(view.dailyPicks.length >= 1);
-  assert.ok(view.newDiscoveries.some((w) => w.title === "Recent Rock"));
-  assert.ok(view.specialProjects.some((x) => x.kind === "work" && x.data.title === "Old Special"));
+  assert.equal(view.dailyPicks.length, MUSIC_WALL_DISPLAY.dailyPicks); // exactly 6
+  assert.equal(MUSIC_WALL_DISPLAY.dailyPicks, 6);
+  // editor category: only 8 same-day works admitted, old >14d works excluded
+  assert.equal(view.categoryLists.editor.length, 8);
+  assert.ok(view.categoryLists.editor.every((w) => w.title.startsWith("Today Work")));
+  // archive accumulates all unique works from all categories (12 today + 4 old + 1 score = 17)
+  assert.equal(view.archive.length, 17);
+  assert.equal(new Set(view.archive.map((w) => w.id)).size, 17);
+  assert.ok(view.specialProjects.some((x) => x.kind === "work"));
   assert.ok(view.specialProjects.some((x) => x.kind === "article"));
-  assert.equal(view.archive.length, 2);
 });

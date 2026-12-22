@@ -2,23 +2,17 @@ import React from "react";
 import { Icons } from "./Icons";
 import { useLocale } from "../i18n";
 import { WORK_TYPE_LABEL } from "../../config/music-wall.config.js";
-import { scoreWork, preferenceMatch } from "../utils/musicWall";
+import { scoreWork, assignWorkCategories, categoryLabel } from "../utils/musicWall";
 
-const TAG_COLORS = {
-  auto: "bg-black text-[#00ffff] border-[#00ffff]",
-  manual: "bg-[#ff00ff] text-black border-black",
-  source: "bg-[#ffff00] text-black border-black",
-};
-
-function Cover({ work, locale, size = "lg" }) {
+function Cover({ work, locale }) {
   const zh = locale === "zh";
   const title = work.title || work.artist || "";
-  const cls = size === "lg" ? "w-full md:w-52 h-auto aspect-square object-cover" : "w-full aspect-square object-cover";
-  if (work.cover) {
-    return <img src={work.cover} alt={title} className={`${cls} border-4 border-black`} loading="lazy" />;
+  const cls = "w-full aspect-square object-cover border-4 border-black";
+  if (work.cover || work.poster) {
+    return <img src={work.cover || work.poster} alt={title} className={cls} loading="lazy" />;
   }
   return (
-    <div className={`${cls} border-4 border-black bg-gradient-to-br from-[#ff00ff] via-[#111] to-[#00ffff] flex flex-col items-center justify-center text-white p-3 text-center`}>
+    <div className={`${cls} bg-gradient-to-br from-[#ff00ff] via-[#111] to-[#00ffff] flex flex-col items-center justify-center text-white p-3 text-center shadow-[4px_4px_0_0_#000]`}>
       <Icons.Music className="w-10 h-10 mb-2 opacity-80" />
       <span className="text-[11px] font-black line-clamp-3">{title}</span>
       <span className="text-[9px] text-white/70 mt-1">{zh ? "程序生成封面" : "Generated cover"}</span>
@@ -30,93 +24,108 @@ export function MusicWorkDetailView({ work, preferences, locale, onClose }) {
   const zh = locale === "zh";
   const typeInfo = WORK_TYPE_LABEL[work.workType] || WORK_TYPE_LABEL.other;
   const score = scoreWork(work, preferences || {});
-  const pref = preferenceMatch(work, preferences || {});
   const sources = work.sources || [];
-  const autoTags = work.autoTags || [];
+  const cats = Array.isArray(work.categories) && work.categories.length ? work.categories : assignWorkCategories(work);
+  const autoTags = zh ? (work.autoTags || []) : (work.tagsEn?.length ? work.tagsEn : (work.autoTags || []));
   const manualTags = work.manualTags || [];
+  const summary = zh
+    ? (work.highlight || work.summary || sources[0]?.excerpt || "")
+    : (work.highlightEn || work.summaryEn || work.highlight || work.summary || sources[0]?.excerpt || "");
+  const typeLabel = zh ? typeInfo.zh : typeInfo.en;
+  const searchQuery = `${work.artist || ""} ${work.title || ""}`.trim();
 
   return (
     <div>
-      <div className="flex items-center justify-between bg-black border-4 border-[#ffff00] px-4 sm:px-6 py-3 mb-6 shadow-[6px_6px_0_0_#ffff00]">
-        <span className="font-black pixel-font text-[#ffff00] text-xs sm:text-sm flex-shrink-0">
-          {zh ? "音乐作品详情" : "MUSIC DETAILS"}
+      {/* Bar — same as Intelligence detail modal */}
+      <div className="flex items-center justify-between bg-black border-4 border-[#ff00ff] px-4 sm:px-6 py-3 mb-6 shadow-[6px_6px_0_0_#ff00ff]">
+        <span className="font-black pixel-font text-[#ff00ff] text-xs sm:text-sm flex-shrink-0">
+          {zh ? "专辑详情" : "ALBUM DETAILS"}
         </span>
         <button
           onClick={onClose}
-          className="w-7 h-7 sm:w-8 sm:h-8 bg-[#ffff00] border-2 border-black text-black flex items-center justify-center font-black text-xs sm:text-sm hover:bg-black hover:text-[#ffff00] transition-colors pixel-font flex-shrink-0"
-        >X</button>
+          className="w-7 h-7 sm:w-8 sm:h-8 bg-[#ff00ff] border-2 border-black text-black flex items-center justify-center font-black text-xs sm:text-sm hover:bg-black hover:text-[#ff00ff] transition-colors pixel-font flex-shrink-0">
+          X
+        </button>
       </div>
 
-      <div className="bg-white border-8 max-sm:border-4 border-black p-6 max-sm:p-4 md:p-8 shadow-[16px_16px_0_0_#ff00ff] max-sm:shadow-[8px_8px_0_0_#ff00ff]">
+      <div className="bg-white border-8 max-sm:border-4 border-black p-6 max-sm:p-4 md:p-8 shadow-[16px_16px_0_0_#ffff00] max-sm:shadow-[8px_8px_0_0_#ffff00]">
+        {/* Cover + info row — mirrors Intelligence music card/detail format */}
         <div className="flex flex-col md:flex-row gap-6 max-sm:gap-4 mb-4">
-          <div className="w-full md:w-52 flex-shrink-0">
+          <div className="w-full md:w-48 flex-shrink-0">
             <Cover work={work} locale={locale} />
           </div>
 
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-baseline gap-3 mb-4 bg-black p-3 border-2 border-[#00ffff]">
               <h2 className="text-2xl sm:text-3xl font-black text-white break-words">{work.title}</h2>
-              {work.artist && <span className="text-[#00ffff] font-bold">{work.artist}</span>}
-              <span className="bg-[#ffff00] text-black px-2 py-1 font-black pixel-font text-xs border-2 border-white ml-auto leading-none">
-                {zh ? typeInfo.zh : typeInfo.en}
+              {work.artist && <span className="text-gray-400 italic font-bold text-sm">{work.artist}</span>}
+              <span className="bg-[#ff00ff] text-white px-2 py-1 font-black pixel-font text-xs border-2 border-white ml-auto leading-none">
+                {work.year || (work.releaseDate || "").slice(0, 4) || ""} | {typeLabel}
               </span>
             </div>
 
-            <div className="flex flex-wrap gap-2 mb-4">
-              {work.pinned && <span className="bg-[#ff00ff] text-white px-2 py-1 font-black text-xs border-2 border-black leading-none">{zh ? "管理员置顶" : "PINNED"}</span>}
-              {work.featured && <span className="bg-[#ffff00] text-black px-2 py-1 font-black text-xs border-2 border-black leading-none">{zh ? "重点推荐" : "FEATURED"}</span>}
-              {sources.length > 1 && <span className="bg-[#00ffff] text-black px-2 py-1 font-black text-xs border-2 border-black leading-none">{zh ? `${sources.length} 个来源推荐` : `${sources.length} SOURCES`}</span>}
-              {work.editorialPick && <span className="bg-black text-[#ffff00] px-2 py-1 font-black text-xs border-2 border-black leading-none">{zh ? "来源编辑精选" : "EDITORIAL PICK"}</span>}
-              {work.review && <span className="bg-black text-white px-2 py-1 font-black text-xs border-2 border-black leading-none">{zh ? "来源评论" : "REVIEWED"}</span>}
+            <div className="bg-black border-2 border-[#ffff00] p-3 mb-3 flex flex-wrap items-center gap-2">
+              <span className="text-xs text-[#ffff00] font-black pixel-font">
+                {cats.map((c) => categoryLabel(c, locale)).join(" · ") || categoryLabel("hidden", locale)}
+              </span>
+              {work.pinned && <span className="bg-[#ff00ff] text-white px-2 py-0.5 font-black text-[10px] border border-white leading-none">{zh ? "管理员置顶" : "PINNED"}</span>}
+              {work.featured && <span className="bg-[#ffff00] text-black px-2 py-0.5 font-black text-[10px] border border-black leading-none">{zh ? "重点推荐" : "FEATURED"}</span>}
+              {sources.length > 1 && <span className="bg-[#00ffff] text-black px-2 py-0.5 font-black text-[10px] border border-black leading-none">{zh ? `${sources.length} 个来源` : `${sources.length} SOURCES`}</span>}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-600 font-bold mb-4">
+            {autoTags.length > 0 && (
+              <div className="flex flex-wrap gap-2 mb-3">
+                {autoTags.map((tg, i) => (
+                  <span key={i} className="bg-black text-white px-2 py-1 font-black text-xs border-2 border-gray-600 pixel-font leading-none">{tg}</span>
+                ))}
+              </div>
+            )}
+            {manualTags.length > 0 && (
+              <div className="flex flex-wrap gap-2 mb-3">
+                {manualTags.map((tg, i) => (
+                  <span key={i} className="bg-[#ff00ff] text-black px-2 py-1 font-black text-xs border-2 border-black pixel-font leading-none">#{tg}</span>
+                ))}
+              </div>
+            )}
+
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-gray-500 font-bold mb-3">
               <span>{zh ? "发行日期：" : "Release: "}{work.releaseDate || (zh ? "来源未提供" : "Not provided")}</span>
               <span>{zh ? "首次收录：" : "First seen: "}{work.firstSeen || "—"}</span>
-              <span>{zh ? "作品类型：" : "Type: "}{zh ? typeInfo.zh : typeInfo.en}</span>
+              <span>{zh ? "作品类型：" : "Type: "}{typeLabel}</span>
               <span>{zh ? "推荐权重：" : "Weight: "}{score.score}{score.reasons.length ? ` · ${score.reasons.join(", ")}` : ""}</span>
             </div>
 
-            <div className="space-y-2 mb-4">
-              <div className="flex flex-wrap items-center gap-1">
-                <span className="text-[9px] font-black pixel-font text-gray-500 w-20">{zh ? "自动风格" : "AUTO TAGS"}</span>
-                {autoTags.length ? autoTags.map((t, i) => (
-                  <span key={i} className={`text-[9px] px-1.5 py-0.5 border font-black ${TAG_COLORS.auto}`}>{t}</span>
-                )) : <span className="text-[10px] text-gray-400">—</span>}
-              </div>
-              {manualTags.length > 0 && (
-                <div className="flex flex-wrap items-center gap-1">
-                  <span className="text-[9px] font-black pixel-font text-gray-500 w-20">{zh ? "人工标签" : "MANUAL"}</span>
-                  {manualTags.map((t, i) => (
-                    <span key={i} className={`text-[9px] px-1.5 py-0.5 border font-black ${TAG_COLORS.manual}`}>{t}</span>
-                  ))}
-                </div>
-              )}
-              <div className="flex flex-wrap items-center gap-1">
-                <span className="text-[9px] font-black pixel-font text-gray-500 w-20">{zh ? "来源分类" : "SOURCE TAGS"}</span>
-                {(work.sourceTags || []).slice(0, 8).map((t, i) => (
-                  <span key={i} className={`text-[9px] px-1.5 py-0.5 border font-black ${TAG_COLORS.source}`}>{t}</span>
-                ))}
-              </div>
+            {/* Action buttons — same platform links as Intelligence music card */}
+            <div className="flex flex-wrap items-center gap-2">
+              <a href={`https://open.spotify.com/search/${encodeURIComponent(searchQuery)}`} target="_blank" rel="noopener noreferrer"
+                className="flex items-center justify-center w-10 h-10 bg-white border-4 border-black hover:bg-gray-100 transition-colors flex-shrink-0 shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none" title="Open in Spotify">
+                <Icons.Spotify className="w-full h-full" />
+              </a>
+              <a href={`https://music.apple.com/us/search?term=${encodeURIComponent(searchQuery)}`} target="_blank" rel="noopener noreferrer"
+                className="flex items-center justify-center w-10 h-10 bg-white border-4 border-black hover:bg-gray-100 transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none" title="Open in Apple Music">
+                <Icons.AppleMusic className="w-full h-full" />
+              </a>
+              <a href={`https://music.163.com/#/search/m/?s=${encodeURIComponent(searchQuery)}`} target="_blank" rel="noopener noreferrer"
+                className="flex items-center justify-center w-10 h-10 bg-[#C20C0C] border-4 border-black hover:bg-[#a00a0a] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none" title="Open in NetEase Cloud Music">
+                <Icons.NeteaseCloudMusic className="w-full h-full" />
+              </a>
             </div>
-
-            {(work.pinned || work.featured || pref.artist || pref.genres.length || pref.type || pref.themes.length) && (
-              <div className="bg-[#f0f0f0] border-2 border-black p-2.5 text-[10px] text-gray-700 font-bold leading-relaxed">
-                {zh ? "推荐依据：" : "Why recommended: "}
-                {[
-                  work.pinned ? (zh ? "管理员置顶" : "pinned") : "",
-                  work.featured ? (zh ? "重点推荐" : "featured") : "",
-                  pref.artist ? (zh ? "匹配偏好艺人" : "artist preference") : "",
-                  pref.genres.length ? (zh ? `匹配偏好风格（${pref.genres.join("、")}）` : `genre preference (${pref.genres.join(", ")})`) : "",
-                  pref.type ? (zh ? "匹配偏好类型" : "type preference") : "",
-                  pref.themes.length ? (zh ? `匹配偏好主题（${pref.themes.join("、")}）` : `theme preference (${pref.themes.join(", ")})`) : "",
-                ].filter(Boolean).join(" · ")}
-              </div>
-            )}
           </div>
         </div>
 
-        <div className="space-y-3">
+        {/* Summary / editorial highlight — same gray box as Intelligence modal */}
+        <div className="bg-[#f0f0f0] border-4 border-black p-4 mb-4">
+          <p className="text-black font-bold leading-relaxed text-sm sm:text-base">
+            {summary || (zh ? "暂无介绍" : "No synopsis available")}
+          </p>
+        </div>
+
+        {work.manualNote && (
+          <p className="text-[11px] text-gray-700 font-bold bg-[#ffff99] border-2 border-black p-2 mb-4">{zh ? "人工备注：" : "Manual note: "}{work.manualNote}</p>
+        )}
+
+        {/* Retained Music Wall content: source records */}
+        <div className="space-y-3 pt-2 border-t-4 border-black">
           <h3 className="text-sm font-black uppercase bg-black text-[#00ffff] inline-block px-3 py-1 border-2 border-black">
             {zh ? `推荐来源记录（${sources.length}）` : `SOURCE RECORDS (${sources.length})`}
           </h3>
@@ -127,25 +136,23 @@ export function MusicWorkDetailView({ work, preferences, locale, onClose }) {
                 <span className="text-[9px] font-black px-1.5 py-0.5 bg-[#ffff00] text-black border border-black">{s.sourceCategory || "—"}</span>
                 <span className="text-[10px] text-gray-500 font-bold">{s.publishedAt ? s.publishedAt.slice(0, 10) : ""}{s.author ? ` · ${s.author}` : ""}</span>
               </div>
-              {s.articleTitle && (
+              {s.articleTitle && (s.url ? (
                 <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-xs font-black text-black hover:text-[#ff00ff] underline break-words">
                   {s.articleTitle} ↗
                 </a>
-              )}
+              ) : (
+                <span className="text-xs font-black text-black">{s.articleTitle}</span>
+              ))}
               {s.excerpt && <p className="text-[11px] text-gray-600 leading-relaxed mt-1">{s.excerpt}</p>}
             </div>
           ))}
-          {work.manualNote && (
-            <p className="text-[11px] text-gray-600 font-bold bg-[#ffff99] border-2 border-black p-2">{zh ? "人工备注：" : "Manual note: "}{work.manualNote}</p>
-          )}
         </div>
       </div>
 
       <div className="flex justify-center gap-4 pt-6 pb-8 pb-safe">
         <button
           onClick={onClose}
-          className="flex items-center text-white bg-black border-4 border-[#00ffff] px-6 py-3 uppercase font-bold hover:bg-[#00ffff] hover:text-black transition-colors pixel-font text-sm shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none"
-        >
+          className="flex items-center text-white bg-black border-4 border-[#00ffff] px-6 py-3 uppercase font-bold hover:bg-[#00ffff] hover:text-black transition-colors pixel-font text-sm shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none">
           {zh ? "← 返回音乐墙" : "← BACK TO MUSIC WALL"}
         </button>
       </div>

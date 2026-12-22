@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { useJsonData } from "../../hooks/useJsonData";
 import { usePeopleSearch } from "../../hooks/usePeopleSearch";
-import { SectionHeader, CardGrid, MovieCard, TVCard, AlbumCard } from "../Cards";
+import { SectionHeader, CardGrid, MovieCard, TVCard } from "../Cards";
 import { useLocale } from "../../i18n";
 
 function LoadingSpinner({ locale }) {
@@ -34,19 +34,17 @@ function SearchView({ locale, onViewDetail }) {
 
   const { data: movies, loading: moviesLoading, error: moviesError, retry } = useJsonData("/api/movies.json");
   const { data: tv, loading: tvLoading, error: tvError } = useJsonData("/api/tv.json");
-  const { data: music, loading: musicLoading, error: musicError } = useJsonData("/api/music.json");
   const { data: coming, loading: comingLoading, error: comingError } = useJsonData("/api/coming.json");
-  const anyLoading = moviesLoading || tvLoading || musicLoading || comingLoading;
-  const allFailed = moviesError && tvError && musicError && comingError;
+  const anyLoading = moviesLoading || tvLoading || comingLoading;
+  const allFailed = moviesError && tvError && comingError;
 
   const allItems = useMemo(() => {
     const items = [];
     const add = (list, type) => { if (Array.isArray(list)) list.forEach(item => items.push({ ...item, _type: type })); };
     if (movies) { add(movies.releasedToday, "movie"); add(movies.releasedThisWeek, "movie"); add(movies.upcoming, "movie"); add(movies.nowPlaying, "movie"); add(movies.festival, "movie"); }
     if (tv) { add(tv.premieresThisWeek, "tv"); add(tv.upcoming, "tv"); add(tv.ongoing, "tv"); }
-    if (music) { add(music.picks, "album"); }
     if (coming) {
-      [...(coming.next7Days || []), ...(coming.next30Days || [])].forEach(item => items.push({ ...item, _type: item.mediaType === "tv" ? "tv" : item.mediaType === "album" || item.mediaType === "single" ? "album" : "movie" }));
+      [...(coming.next7Days || []), ...(coming.next30Days || [])].forEach(item => items.push({ ...item, _type: item.mediaType === "tv" ? "tv" : "movie" }));
     }
     const seen = new Set();
     return items.filter(item => {
@@ -55,13 +53,13 @@ function SearchView({ locale, onViewDetail }) {
       seen.add(key);
       return true;
     });
-  }, [movies, tv, music, coming]);
+  }, [movies, tv, coming]);
 
   // Text fields (title / artist / genre / tags / optional director+cast) PLUS
   // TMDB people matches (director / actor / creator names — debounced).
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q || allItems.length === 0) return { movies: [], tv: [], albums: [] };
+    if (!q || allItems.length === 0) return { movies: [], tv: [] };
     const filtered = allItems.filter(item => {
       const title = (item.title || "").toLowerCase();
       const artist = (item.artist || "").toLowerCase();
@@ -81,11 +79,10 @@ function SearchView({ locale, onViewDetail }) {
     return {
       movies: filtered.filter(i => i._type === "movie"),
       tv: filtered.filter(i => i._type === "tv"),
-      albums: filtered.filter(i => i._type === "album"),
     };
   }, [query, allItems, people.hasMatch]);
 
-  const totalCount = results.movies.length + results.tv.length + results.albums.length;
+  const totalCount = results.movies.length + results.tv.length;
   const searching = people.loading;
 
   return (
@@ -103,7 +100,7 @@ function SearchView({ locale, onViewDetail }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onCompositionEnd={(e) => setQuery(e.target.value)}
-            placeholder={locale === "zh" ? "搜索片名、导演、演员、歌手…" : "Search title, director, cast, artist…"}
+            placeholder={locale === "zh" ? "搜索片名、导演、演员…" : "Search title, director, cast…"}
             className="w-full px-4 py-3 border-4 border-black text-sm font-bold bg-white focus:outline-none focus:border-[#00ffff] shadow-[4px_4px_0_0_rgba(0,0,0,1)]"
           />
           {searching && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400">...</span>}
@@ -131,12 +128,6 @@ function SearchView({ locale, onViewDetail }) {
           <section>
             <SectionHeader label={locale === "zh" ? "剧集" : "TV"} count={results.tv.length} color="#00ffff" />
             <CardGrid cols="grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">{results.tv.slice(0, 12).map((s, i) => <TVCard key={i} show={s} locale={locale} onViewDetail={(item) => onViewDetail?.(item, "tv")} />)}</CardGrid>
-          </section>
-        )}
-        {results.albums.length > 0 && (
-          <section>
-            <SectionHeader label={locale === "zh" ? "专辑" : "Albums"} count={results.albums.length} color="#ffff00" />
-            <CardGrid cols="grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">{results.albums.slice(0, 12).map((a, i) => <AlbumCard key={i} album={a} locale={locale} onViewDetail={(item) => onViewDetail?.(item, "album")} />)}</CardGrid>
           </section>
         )}
         {query.trim() && !searching && totalCount === 0 && (

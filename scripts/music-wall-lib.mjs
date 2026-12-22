@@ -7,8 +7,9 @@ import {
   MUSIC_THEME_KEYWORDS,
   SOURCE_BY_ID,
   WORK_TYPE_IDS,
+  CATEGORY_IDS,
 } from "../config/music-wall.config.js";
-import { makeWorkId, normKeyPart, normText, fnv1a } from "../src/utils/musicWall.js";
+import { makeWorkId, normKeyPart, normText, fnv1a, assignWorkCategories } from "../src/utils/musicWall.js";
 
 export function decodeEntities(s) {
   return String(s || "")
@@ -354,15 +355,19 @@ function escapeRegExp(s) {
   return String(s || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+function uniqueList(a = [], b = []) {
+  return [...new Set([...(a || []), ...(b || [])].filter(Boolean))];
+}
+
 /** Merge one classified result into an existing work (dedup but keep all sources). */
 export function mergeWorkInto(existing, incoming, today) {
-  if (!existing) return { ...incoming, lastSeen: today };
+  if (!existing) return { ...incoming, addedAt: incoming.addedAt || existing?.addedAt || today, lastSeen: today };
   const sources = [...(existing.sources || [])];
   for (const ns of incoming.sources || []) {
-    const idx = sources.findIndex((s) => s.source === ns.source && s.url === ns.url);
+    const idx = sources.findIndex((s) => s.source === ns.source && s.url === ns.url && (ns.url || s.articleTitle === ns.articleTitle));
     if (idx >= 0) {
-      // keep original publishedAt/excerpt if present, refresh missing fields
-      sources[idx] = { ...sources[idx], ...ns, publishedAt: sources[idx].publishedAt || ns.publishedAt };
+      const prevPub = /^\d{4}-\d{2}-\d{2}T/.test(sources[idx].publishedAt || "") ? sources[idx].publishedAt : "";
+      sources[idx] = { ...sources[idx], ...ns, publishedAt: prevPub || ns.publishedAt || "" };
     } else {
       const sameSourceIdx = sources.findIndex((s) => s.source === ns.source && s.articleTitle === ns.articleTitle);
       if (sameSourceIdx >= 0) sources[sameSourceIdx] = { ...sources[sameSourceIdx], ...ns };
@@ -375,15 +380,89 @@ export function mergeWorkInto(existing, incoming, today) {
     title: existing.title || incoming.title,
     workType: existing.workType && existing.workType !== "other" ? existing.workType : incoming.workType,
     releaseDate: existing.releaseDate || incoming.releaseDate || "",
+    year: existing.year || incoming.year || "",
     cover: existing.cover || incoming.cover || "",
-    autoTags: [...new Set([...(existing.autoTags || []), ...(incoming.autoTags || [])])],
-    themes: [...new Set([...(existing.themes || []), ...(incoming.themes || [])])],
-    sourceTags: [...new Set([...(existing.sourceTags || []), ...(incoming.sourceTags || [])])],
+    mbid: existing.mbid || incoming.mbid || "",
+    autoTags: uniqueList(existing.autoTags, incoming.autoTags),
+    tagsEn: uniqueList(existing.tagsEn, incoming.tagsEn),
+    themes: uniqueList(existing.themes, incoming.themes),
+    sourceTags: uniqueList(existing.sourceTags, incoming.sourceTags),
+    categories: uniqueList(existing.categories, incoming.categories),
     editorialPick: !!(existing.editorialPick || incoming.editorialPick),
     review: !!(existing.review || incoming.review),
+    highlight: existing.highlight || incoming.highlight || "",
+    highlightEn: existing.highlightEn || incoming.highlightEn || "",
+    summary: existing.summary || incoming.summary || "",
+    summaryEn: existing.summaryEn || incoming.summaryEn || "",
+    listeners: Math.max(existing.listeners || 0, incoming.listeners || 0),
+    playcount: Math.max(existing.playcount || 0, incoming.playcount || 0),
+    aiScore: existing.aiScore || incoming.aiScore || 0,
+    recommendationTag: existing.recommendationTag || incoming.recommendationTag || "",
+    recommendationTagEn: existing.recommendationTagEn || incoming.recommendationTagEn || "",
+    recommendationTagId: existing.recommendationTagId || incoming.recommendationTagId || "",
+    country: existing.country || incoming.country || "",
+    catalogCategory: existing.catalogCategory || incoming.catalogCategory || "",
     firstSeen: existing.firstSeen || incoming.firstSeen,
+    addedAt: existing.addedAt || incoming.addedAt || today,
     lastSeen: today,
     sources: sources.sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""))),
+  };
+}
+
+/** Convert one legacy Intelligence music.json pick into a Music Wall work. */
+export function convertMusicPick(pick, today) {
+  if (!pick || !pick.title || !pick.artist) return null;
+  const cat = CATEGORY_IDS.includes(pick.recommendationTagId) ? pick.recommendationTagId : "editor";
+  const primary = String(pick.primaryType || "Album").toLowerCase();
+  const workType = primary.includes("ep") ? "ep" : primary.includes("single") ? "single" : "album";
+  const id = makeWorkId(pick.artist, pick.title);
+  const relRaw = String(pick.releaseDate || "");
+  const relYmd = /^\d{4}-\d{2}-\d{2}/.test(relRaw) ? relRaw.slice(0, 10) : `${pick.year || today.slice(0, 4)}-01-01`;
+  const sourceRecord = {
+    source: "music-picks",
+    sourceName: "音乐精选",
+    sourceCategory: pick.recommendationTag || cat,
+    sourceCategories: [pick.recommendationTag || cat],
+    articleTitle: pick.title,
+    url: "",
+    publishedAt: `${relYmd}T00:00:00.000Z`,
+    author: "",
+    excerpt: pick.highlight || pick.summary || "",
+    image: pick.cover || "",
+  };
+  const text = `${pick.title} ${pick.tagsEn?.join(" ") || ""} ${pick.summaryEn || ""}`;
+  return {
+    id,
+    mbid: pick.mbid || "",
+    title: pick.title,
+    artist: pick.artist,
+    workType,
+    releaseDate: pick.releaseDate || "",
+    year: pick.year || String(pick.releaseDate || "").slice(0, 4),
+    cover: pick.cover || "",
+    autoTags: Array.isArray(pick.tags) && pick.tags.length ? pick.tags : inferGenres(text),
+    tagsEn: Array.isArray(pick.tagsEn) ? pick.tagsEn : [],
+    themes: inferThemes(`${pick.title} ${pick.summary || ""}`),
+    sourceTags: [pick.recommendationTag || cat],
+    categories: [cat],
+    sources: [sourceRecord],
+    editorialPick: cat === "editor",
+    review: false,
+    highlight: pick.highlight || "",
+    highlightEn: pick.highlightEn || "",
+    summary: pick.summary || "",
+    summaryEn: pick.summaryEn || "",
+    listeners: pick.listeners || 0,
+    playcount: pick.playcount || 0,
+    aiScore: pick.aiScore || 0,
+    recommendationTag: pick.recommendationTag || "",
+    recommendationTagEn: pick.recommendationTagEn || "",
+    recommendationTagId: cat,
+    country: pick.country || "",
+    catalogCategory: cat,
+    firstSeen: today,
+    addedAt: today,
+    lastSeen: today,
   };
 }
 
@@ -400,12 +479,14 @@ export function mergeWallData({ existing, collected, today }) {
     if (item.kind === "work" && item.work?.id) {
       const old = workMap.get(item.work.id);
       if (old) { workMap.set(item.work.id, mergeWorkInto(old, item.work, today)); updatedWorks++; }
-      else { workMap.set(item.work.id, { ...item.work, lastSeen: today }); newWorks++; }
+      else { workMap.set(item.work.id, { ...item.work, addedAt: item.work.addedAt || today, lastSeen: today }); newWorks++; }
     }
   }
   for (const w of workMap.values()) {
     // If a work's only source was removed? no; keep all history
-    if (!w.sources?.length) workMap.delete(w.id);
+    if (!w.sources?.length) { workMap.delete(w.id); continue; }
+    w.addedAt = w.addedAt || String(w.firstSeen || today).slice(0, 10);
+    w.categories = assignWorkCategories(w);
   }
 
   const mergeByUrl = (oldList, newList) => {
@@ -423,7 +504,7 @@ export function mergeWallData({ existing, collected, today }) {
   const incomingSpecials = collected.filter((c) => c.kind === "special" && c.article).map((c) => c.article);
   const specials = mergeByUrl(existing?.specials, incomingSpecials).slice(0, 400);
   const works = [...workMap.values()].sort((a, b) =>
-    String(b.firstSeen || "").localeCompare(String(a.firstSeen || "")) || String(a.id).localeCompare(String(b.id))
+    String(b.addedAt || b.firstSeen || "").localeCompare(String(a.addedAt || a.firstSeen || "")) || String(a.id).localeCompare(String(b.id))
   );
   return { works, specials, articles, newWorks, updatedWorks };
 }

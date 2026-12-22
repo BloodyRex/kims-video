@@ -10,16 +10,19 @@ import InstallAppButton from "./InstallAppButton";
 import SiteFooter from "./SiteFooter";
 import { MusicSpecialDetailOverlay, MusicWorkDetailView } from "./MusicWallDetailView";
 import { useMusicWallData } from "../hooks/useMusicWallData";
-import { MUSIC_WALL_SOURCES, WORK_TYPE_LABEL } from "../../config/music-wall.config.js";
+import { MUSIC_WALL_SOURCES, MUSIC_WALL_EXTRA_SOURCES, WORK_TYPE_LABEL } from "../../config/music-wall.config.js";
 import { applyAdminState, buildMusicWallView, todayStr } from "../utils/musicWall";
 
 const PAGE_SIZE = 24;
+const CORE_CATEGORY_IDS = ["trending", "editor", "hidden", "world"];
 const TABS = [
-  { id: "daily", zh: "每日精选", en: "Daily Picks" },
-  { id: "new", zh: "近期发现", en: "New Discoveries" },
-  { id: "special", zh: "主题企划", en: "Special Projects" },
-  { id: "source", zh: "按来源", en: "By Source" },
-  { id: "archive", zh: "历史档案", en: "Archive" },
+  { id: "trending", icon: "🔥", zh: "热门趋势", en: "Trending Now" },
+  { id: "editor", icon: "⭐", zh: "编辑推荐", en: "Editor's Pick" },
+  { id: "hidden", icon: "💎", zh: "隐藏宝石", en: "Hidden Gem" },
+  { id: "world", icon: "🌍", zh: "环球音乐", en: "Around the World" },
+  { id: "special", icon: "✦", zh: "特别企划", en: "Special Projects" },
+  { id: "source", icon: "▤", zh: "按来源", en: "By Source" },
+  { id: "archive", icon: "▦", zh: "历史档案", en: "Archive" },
 ];
 const STATUS_LABEL = {
   ok: { zh: "正常", en: "OK", color: "#00ff00" },
@@ -42,7 +45,7 @@ function MusicWallPage() {
   const { locale, toggleLocale } = useLocale();
   const zh = locale === "zh";
   const { base, sourcesDoc, adminState, loading, error, reload } = useMusicWallData();
-  const [tab, setTab] = useState("daily");
+  const [tab, setTab] = useState("trending");
   const [sourceFilter, setSourceFilter] = useState("all");
   const [page, setPage] = useState(1);
   const [selectedWork, setSelectedWork] = useState(null);
@@ -68,9 +71,9 @@ function MusicWallPage() {
     return { merged, view };
   }, [base, adminState]);
 
-  const sourceMeta = useMemo(() => MUSIC_WALL_SOURCES.map((s) => {
-    const stateInfo = sourcesDoc?.sources?.[s.id] || null;
-    const enabled = adminState?.sources?.[s.id]?.enabled !== false;
+  const sourceMeta = useMemo(() => [...MUSIC_WALL_SOURCES, ...MUSIC_WALL_EXTRA_SOURCES].map((s) => {
+    const stateInfo = s.internal ? null : (sourcesDoc?.sources?.[s.id] || null);
+    const enabled = s.internal || adminState?.sources?.[s.id]?.enabled !== false;
     const count = derived ? derived.merged.works.filter((w) => (w.sources || []).some((x) => x.source === s.id)).length : 0;
     return { ...s, stateInfo, enabled, count };
   }), [sourcesDoc, adminState, derived]);
@@ -180,11 +183,26 @@ function MusicWallPage() {
           {TABS.map((t, i) => (
             <button key={t.id} onClick={() => setTab(t.id)}
               className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase transition-colors ${i > 0 ? "border-l-2 border-black" : ""} ${tab === t.id ? "bg-[#ffff00] text-black" : "bg-white text-black hover:bg-gray-100"}`}>
-              {zh ? t.zh : t.en}
+              {t.icon} {zh ? t.zh : t.en}
             </button>
           ))}
         </div>
       </section>
+
+      {/* Pinned Daily Picks — fixed 6 works per day, same position on every tab (mirrors WallPage) */}
+      {derived && derived.view.dailyPicks.length > 0 && (
+        <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-5">
+          <div className="flex items-center gap-2 mb-2">
+            <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ffff00] border-2 border-[#ffff00] shadow-[4px_4px_0_0_#ff00ff]">
+              ★ {zh ? "今日音乐精选" : "Today's Music Picks"}
+            </h3>
+            <span className="ml-auto text-[10px] sm:text-xs text-gray-300 font-bold pixel-font">
+              {zh ? `共 ${derived.view.dailyPicks.length} 部` : `${derived.view.dailyPicks.length} PICKS`}
+            </span>
+          </div>
+          {grid(derived.view.dailyPicks.map((w) => renderWorkCard(w, "pick-")))}
+        </section>
+      )}
 
       {error ? (
         <div className="max-w-4xl mx-auto px-4 py-16 text-center">
@@ -200,38 +218,36 @@ function MusicWallPage() {
         </div>
       ) : (
         <>
-          {tab === "daily" && (
-            <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-6">
-              <div className="mb-3">
-                <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ffff00] border-2 border-[#ffff00] shadow-[4px_4px_0_0_#ff00ff]">
-                  ★ {zh ? "每日精选 · DAILY PICKS" : "DAILY PICKS"}
-                </h3>
-                <p className="text-[10px] text-gray-400 font-bold mt-1.5">
-                  {zh ? "编辑精选 + 多来源推荐 + 近期发布 + 偏好加权，保留约 20% 非个性化探索。" : "Editorial picks, multi-source signals, recency and preference weights — with ~20% non-personalized exploration."}
-                </p>
-              </div>
-              {derived.view.dailyPicks.length ? grid(derived.view.dailyPicks.map((w) => renderWorkCard(w, "daily-"))) : (
-                <p className="text-gray-400 text-xs text-center py-8">{zh ? "暂无推荐" : "No picks yet"}</p>
-              )}
-            </section>
-          )}
-
-          {tab === "new" && (
-            <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-6">
-              <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#00ffff] border-2 border-[#00ffff] shadow-[4px_4px_0_0_#ff00ff] mb-3">
-                ✦ {zh ? "近期发现 · NEW DISCOVERIES" : "NEW DISCOVERIES"}
-              </h3>
-              {derived.view.newDiscoveries.length ? grid(derived.view.newDiscoveries.map((w) => renderWorkCard(w, "new-"))) : (
-                <p className="text-gray-400 text-xs text-center py-8">{zh ? "最近 30 天暂无新发现" : "No new discoveries in the last 30 days"}</p>
-              )}
-            </section>
-          )}
+          {CORE_CATEGORY_IDS.includes(tab) && (() => {
+            const t = TABS.find((x) => x.id === tab);
+            const list = derived.view.categoryLists[tab] || [];
+            return (
+              <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-6">
+                <div className="flex flex-wrap items-center gap-2 mb-3">
+                  <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ffff00] border-2 border-[#ffff00] shadow-[4px_4px_0_0_#ff00ff]">
+                    {t.icon} {zh ? t.zh : t.en}
+                  </h3>
+                  <span className="ml-auto text-[10px] sm:text-xs text-gray-300 font-bold pixel-font">
+                    {zh ? `共 ${list.length} 部` : `${list.length} WORKS`}
+                  </span>
+                </div>
+                {list.length ? grid(list.map((w) => renderWorkCard(w, `${tab}-`))) : (
+                  <p className="text-gray-400 text-xs text-center py-8">{zh ? "本栏目暂无作品" : "No works in this category yet"}</p>
+                )}
+              </section>
+            );
+          })()}
 
           {tab === "special" && (
             <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-6">
-              <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ff00ff] border-2 border-[#ff00ff] shadow-[4px_4px_0_0_#ff00ff] mb-3">
-                ✦ {zh ? "主题企划 · SPECIAL PROJECTS" : "SPECIAL PROJECTS"}
-              </h3>
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ff00ff] border-2 border-[#ff00ff] shadow-[4px_4px_0_0_#ff00ff]">
+                  ✦ {zh ? "特别企划" : "Special Projects"}
+                </h3>
+                <span className="ml-auto text-[10px] sm:text-xs text-gray-300 font-bold pixel-font">
+                  {zh ? `共 ${derived.view.specialProjects.length} 项` : `${derived.view.specialProjects.length} ITEMS`}
+                </span>
+              </div>
               {derived.view.specialProjects.length ? grid(derived.view.specialProjects.map((item, i) =>
                 item.kind === "work" ? renderWorkCard(item.data, "spw-") : renderSpecialCard(item.data, i)
               )) : (
@@ -242,7 +258,7 @@ function MusicWallPage() {
 
           {tab === "source" && (
             <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-4">
-              <div className="flex flex-wrap gap-1.5 mb-3">
+              <div className="flex flex-wrap items-center gap-1.5 mb-3">
                 <button onClick={() => setSourceFilter("all")}
                   className={`px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] ${sourceFilter === "all" ? "bg-[#ff00ff] text-white" : "bg-white text-black hover:bg-gray-100"}`}>
                   {zh ? "全部来源" : "ALL SOURCES"} ({derived.view.ranked.length})
@@ -253,10 +269,13 @@ function MusicWallPage() {
                     {s.name} ({s.count})
                   </button>
                 ))}
+                <span className="ml-auto text-[10px] sm:text-xs text-gray-300 font-bold pixel-font">
+                  {zh ? `共 ${sourceWorks.length} 部` : `${sourceWorks.length} WORKS`}
+                </span>
               </div>
               {sourceFilter !== "all" && (() => {
                 const s = sourceMeta.find((x) => x.id === sourceFilter);
-                if (!s) return null;
+                if (!s || s.internal) return null;
                 const st = STATUS_LABEL[s.stateInfo?.status] || { zh: "未知", en: "UNKNOWN", color: "#999" };
                 return (
                   <div className="bg-black border-2 border-black p-3 mb-3 text-[10px] sm:text-xs text-gray-300 font-bold flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -279,9 +298,9 @@ function MusicWallPage() {
             <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-4">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ffff00] border-2 border-[#ffff00] shadow-[4px_4px_0_0_#ff00ff]">
-                  ▤ {zh ? "历史档案 · ARCHIVE" : "ARCHIVE"}
+                  ▤ {zh ? "历史档案" : "Archive"}
                 </h3>
-                <span className="text-[10px] text-gray-400 font-bold pixel-font">{zh ? `累计 ${derived.view.archive.length} 部作品` : `${derived.view.archive.length} WORKS`}</span>
+                <span className="ml-auto text-[10px] sm:text-xs text-gray-300 font-bold pixel-font">{zh ? `共 ${derived.view.archive.length} 部` : `${derived.view.archive.length} WORKS`}</span>
               </div>
               {pageItems.length ? grid(pageItems.map((w) => renderWorkCard(w, "arc-"))) : (
                 <p className="text-gray-400 text-xs text-center py-8">{zh ? "暂无历史记录" : "No archive yet"}</p>

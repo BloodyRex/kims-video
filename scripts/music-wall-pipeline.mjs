@@ -23,6 +23,7 @@ import {
   inferThemes,
   detectWorkType,
   stripHtml,
+  convertMusicPick,
 } from "./music-wall-lib.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -302,7 +303,18 @@ export async function runMusicWallPipeline({ now = new Date() } = {}) {
   }
 
   const collected = results.flatMap((r) => r.collected);
-  const merged = mergeWallData({ existing, collected, today });
+
+  // Migrate Intelligence music.json picks into Music Wall (four original categories).
+  // Dedup uses the same artist+title work id, so a pick also covered by a source merges.
+  const musicDoc = readJson(join(API_DIR, "music.json"), null);
+  const pickItems = (musicDoc?.picks || [])
+    .map((p) => ({ kind: "work", work: convertMusicPick(p, today), article: null }))
+    .filter((x) => x.work);
+
+  const merged = mergeWallData({ existing, collected: [...collected, ...pickItems], today });
+  const pickWorkCount = merged.works.filter((w) => (w.sources || []).some((s) => s.source === "music-picks")).length;
+  const categoryCounts = {};
+  for (const w of merged.works) for (const c of w.categories || []) categoryCounts[c] = (categoryCounts[c] || 0) + 1;
 
   const sourcesMap = {};
   const failures = [...(prevSourcesDoc.failures || [])];
@@ -334,6 +346,8 @@ export async function runMusicWallPipeline({ now = new Date() } = {}) {
         itemCount: r.status.itemCount,
         workCount: r.status.workCount,
       }])),
+      musicPicks: { itemCount: musicDoc?.picks?.length || 0, totalWorks: pickWorkCount },
+      categories: categoryCounts,
     },
     works: merged.works,
     specials: merged.specials,

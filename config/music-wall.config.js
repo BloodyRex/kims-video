@@ -45,7 +45,36 @@ export const MUSIC_WALL_SOURCES = [
   },
 ];
 
-export const SOURCE_BY_ID = Object.fromEntries(MUSIC_WALL_SOURCES.map((s) => [s.id, s]));
+export const MUSIC_WALL_EXTRA_SOURCES = [
+  { id: "music-picks", name: "音乐精选", nameEn: "Music Picks", home: "/intelligence", color: "#FFFF00", internal: true },
+];
+
+export const SOURCE_BY_ID = Object.fromEntries(
+  [...MUSIC_WALL_SOURCES, ...MUSIC_WALL_EXTRA_SOURCES].map((s) => [s.id, s])
+);
+
+// Four core recommendation categories migrated from Intelligence music picks.
+export const MUSIC_WALL_CATEGORIES = [
+  { id: "trending", zh: "🔥 热门趋势", en: "🔥 Trending Now", shortZh: "热门趋势", shortEn: "Trending" },
+  { id: "editor", zh: "⭐ 编辑推荐", en: "⭐ Editor's Pick", shortZh: "编辑推荐", shortEn: "Editor's Pick" },
+  { id: "hidden", zh: "💎 隐藏宝石", en: "💎 Hidden Gem", shortZh: "隐藏宝石", shortEn: "Hidden Gem" },
+  { id: "world", zh: "🌍 环球音乐", en: "🌍 Around the World", shortZh: "环球音乐", shortEn: "Around the World" },
+];
+export const CATEGORY_IDS = MUSIC_WALL_CATEGORIES.map((c) => c.id);
+export const CATEGORY_BY_ID = Object.fromEntries(MUSIC_WALL_CATEGORIES.map((c) => [c.id, c]));
+
+// Daily display policy (judgement call for continuous daily music wall):
+//  · 6 pinned Daily Picks every day (same for all tabs)
+//  · each core category shows a rolling 14-day pool, capped at 24 works
+//  · at most 8 same-day new works admitted per category (overflow falls to Archive)
+//  · Archive accumulates every unique work from all categories (dedup by work id)
+export const MUSIC_WALL_DISPLAY = Object.freeze({
+  dailyPicks: 6,
+  categoryWindowDays: 14,
+  dailyNewPerCategory: 8,
+  categoryDisplayCap: 24,
+  pageSize: 24,
+});
 
 export const MUSIC_WALL_WORK_TYPES = [
   { id: "album", zh: "专辑", en: "Album" },

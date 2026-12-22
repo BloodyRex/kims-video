@@ -7,6 +7,10 @@ import {
   WORK_TYPE_LABEL,
   MUSIC_THEME_KEYWORDS,
   DEFAULT_MUSIC_WALL_ADMIN_STATE,
+  MUSIC_WALL_CATEGORIES,
+  CATEGORY_IDS,
+  CATEGORY_BY_ID,
+  MUSIC_WALL_DISPLAY,
 } from "../../config/music-wall.config.js";
 
 export function normText(s) {
@@ -39,6 +43,45 @@ export function makeWorkId(artist, title) {
 
 export function workKey(artist, title) {
   return `${normKeyPart(artist)}|${normKeyPart(title)}`;
+}
+
+export function workAddedDate(work) {
+  return String(work?.addedAt || work?.firstSeen || work?.releaseDate || "").slice(0, 10);
+}
+
+export function hasWorldSignal(work) {
+  const tags = [...(work.autoTags || []), ...(work.tagsEn || []), ...(work.sourceTags || [])].join(" ").toLowerCase();
+  if (/\b(world|global|latin|afro|reggae|dub|gamelan|celtic|bossa|cumbia|salsa|highlife|ethio|flamenco|fado|klezmer|traditional)\b/.test(tags)) return true;
+  const text = `${work.title || ""} ${work.summary || ""} ${(work.sources || []).map((s) => `${s.sourceCategory || ""} ${s.excerpt || ""}`).join(" ")}`.toLowerCase();
+  return /\b(world music|latin|afro|cumbia|salsa|bossa nova|gamelan|reggae|celtic|french music|central and eastern europe|portuguese|nigerian|south african|indian classical|japanese|korean|brazilian|turkish|arabic|macedonian)\b/.test(text);
+}
+
+/**
+ * Map a work into the four core categories. Intelligence music picks keep their
+ * original recommendationTagId; new source works are folded by transparent rules:
+ *   multi-source → trending; world signals → world; editorial pick → editor;
+ *   remaining reviews/discoveries → hidden.
+ */
+export function assignWorkCategories(work) {
+  if (!work || typeof work !== "object") return [];
+  const cats = new Set((Array.isArray(work.categories) ? work.categories : []).filter((id) => CATEGORY_IDS.includes(id)));
+  if (CATEGORY_IDS.includes(work.recommendationTagId)) cats.add(work.recommendationTagId);
+  if (CATEGORY_IDS.includes(work.category)) cats.add(work.category);
+  const externalSources = new Set((work.sources || []).map((s) => s?.source).filter((s) => s && s !== "music-picks"));
+  if (externalSources.size > 0) {
+    if (externalSources.size >= 2) cats.add("trending");
+    else if (hasWorldSignal(work)) cats.add("world");
+    else if (work.editorialPick) cats.add("editor");
+    else cats.add("hidden");
+  }
+  if (!cats.size) cats.add(work.manual || work.editorialPick ? "editor" : "hidden");
+  return CATEGORY_IDS.filter((id) => cats.has(id));
+}
+
+export function categoryLabel(categoryId, locale = "zh") {
+  const c = CATEGORY_BY_ID[categoryId];
+  if (!c) return categoryId;
+  return locale === "zh" ? c.shortZh : c.shortEn;
 }
 
 export function todayStr(now = new Date()) {
@@ -237,7 +280,7 @@ function seededShuffle(arr, seedStr) {
  * Daily Picks: top scored works + source diversity (max 3 per primary source)
  * + a fixed exploration share (~20%) of works that match no preference.
  */
-export function selectDailyPicks(works, prefs, today = todayStr(), count = 8) {
+export function selectDailyPicks(works, prefs, today = todayStr(), count = MUSIC_WALL_DISPLAY.dailyPicks) {
   const ranked = rankWorks(works, prefs, today).filter((w) => !w.hidden);
   const exploreTarget = Math.max(1, Math.round(count * 0.2));
   const mainTarget = Math.max(0, count - exploreTarget);
@@ -287,22 +330,54 @@ export function sourceBadgeLabel(sourceId) {
   return SOURCE_BY_ID[sourceId]?.name || "Manual";
 }
 
+/** Per-category daily capped pool (rolling window + daily intake cap + total cap). */
+export function buildCategoryPool(categoryId, works, prefs, today = todayStr()) {
+  const allRanked = rankWorks((works || []).filter((w) => !w.hidden && assignWorkCategories(w).includes(categoryId)), prefs, today);
+  const eligible = allRanked.filter((w) => {
+    const age = daysSince(workAddedDate(w), today);
+    return Number.isFinite(age) && age <= MUSIC_WALL_DISPLAY.categoryWindowDays;
+  });
+  const pool = eligible.length ? eligible : allRanked;
+  const todayAll = pool.filter((w) => workAddedDate(w) === today);
+  const admittedToday = todayAll.slice(0, MUSIC_WALL_DISPLAY.dailyNewPerCategory);
+  const admittedIds = new Set(admittedToday.map((w) => w.id));
+  const carry = pool.filter((w) => workAddedDate(w) !== today);
+  const combined = [...admittedToday, ...carry].slice(0, MUSIC_WALL_DISPLAY.categoryDisplayCap);
+  return combined.sort((a, b) =>
+    String(workAddedDate(b)).localeCompare(String(workAddedDate(a))) ||
+    (b._rank?.score || 0) - (a._rank?.score || 0) ||
+    String(a.id).localeCompare(String(b.id))
+  );
+}
+
 /** Full derived lists for the Music Wall page. */
 export function buildMusicWallView({ works, specials, preferences, today = todayStr() }) {
-  const ranked = rankWorks(works, preferences, today);
-  const dailyPicks = selectDailyPicks(works, preferences, today, 8);
-  const newDiscoveries = ranked
-    .filter((w) => isNewDiscovery(w, today, 30))
-    .slice(0, 24);
+  const uniqueMap = new Map();
+  for (const w of works || []) if (w?.id && !uniqueMap.has(w.id)) uniqueMap.set(w.id, w);
+  const uniqueWorks = [...uniqueMap.values()];
+  const ranked = rankWorks(uniqueWorks, preferences, today);
+
+  const categoryLists = {};
+  for (const id of CATEGORY_IDS) categoryLists[id] = buildCategoryPool(id, uniqueWorks, preferences, today);
+
+  // Daily Picks: 6 works per day, chosen from the active category pools
+  const activeMap = new Map();
+  for (const id of CATEGORY_IDS) for (const w of categoryLists[id]) if (!activeMap.has(w.id)) activeMap.set(w.id, w);
+  const activePool = [...activeMap.values()];
+  const dailySource = activePool.length >= MUSIC_WALL_DISPLAY.dailyPicks ? activePool : uniqueWorks;
+  const dailyPicks = selectDailyPicks(dailySource, preferences, today, MUSIC_WALL_DISPLAY.dailyPicks);
+
   const specialWorks = ranked.filter(isSpecialWork).slice(0, 12).map((w) => ({ kind: "work", data: w }));
   const specialArticles = [...(specials || [])]
     .sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")))
     .slice(0, 20)
     .map((a) => ({ kind: "article", data: a }));
   const specialProjects = [...specialWorks, ...specialArticles];
-  const archive = [...ranked].sort((a, b) =>
-    String(b.firstSeen || b.releaseDate || "").localeCompare(String(a.firstSeen || a.releaseDate || "")) ||
+
+  // Archive accumulates every unique work across all categories (dedup by id)
+  const archive = [...uniqueWorks].sort((a, b) =>
+    String(workAddedDate(b) || b.releaseDate || "").localeCompare(String(workAddedDate(a) || a.releaseDate || "")) ||
     String(a.id).localeCompare(String(b.id))
   );
-  return { ranked, dailyPicks, newDiscoveries, specialProjects, archive };
+  return { ranked, categoryLists, dailyPicks, specialProjects, archive };
 }

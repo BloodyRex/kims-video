@@ -141,7 +141,7 @@ function ScrollManager() {
                           <Route path="/intelligence" element={<IntelligencePage />} />
                           <Route path="/intelligence/movies" element={<IntelligencePage />} />
                           <Route path="/intelligence/tv" element={<IntelligencePage />} />
-                          <Route path="/intelligence/music" element={<IntelligencePage />} />
+                          <Route path="/intelligence/music" element={<Navigate to="/music-wall" replace />} />
                           <Route path="/intelligence/coming" element={<IntelligencePage />} />
                           <Route path="/intelligence/weekly" element={<IntelligencePage />} />
                           <Route path="/intelligence/search" element={<IntelligencePage />} />

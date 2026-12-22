@@ -29,14 +29,7 @@ function DataError({ locale, onRetry }) {
 
 function OverviewView({ locale, onViewDetail }) {
   const { data, loading, error, retry } = useJsonData("/api/overview.json");
-  const { data: musicData } = useJsonData("/api/music.json");
   const { data: digestData } = useJsonData("/api/digest.json");
-  
-  const musicSix = useMemo(() => {
-    return [...(musicData?.picks || [])]
-      .sort((a, b) => (b.listeners || 0) - (a.listeners || 0))
-      .slice(0, 6);
-  }, [musicData]);
 
   if (loading) return <LoadingSpinner locale={locale} />;
   if (error) return <DataError locale={locale} onRetry={retry} />;
@@ -88,9 +81,9 @@ function OverviewView({ locale, onViewDetail }) {
         </section>
       )}
 
-      {(editorMovies.length > 0 || hotTv.length > 0 || musicSix.length > 0) && (
+      {(editorMovies.length > 0 || hotTv.length > 0) && (
         <section>
-          <SectionHeader label={locale === "zh" ? "★ 编辑精选" : "★ Editor's Picks"} count={editorMovies.length + hotTv.length + musicSix.length} color="#ff00ff" />
+          <SectionHeader label={locale === "zh" ? "★ 编辑精选" : "★ Editor's Picks"} count={editorMovies.length + hotTv.length} color="#ff00ff" />
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 max-sm:gap-2">
             {editorMovies.map((p, i) => (
               <WallStyleCard key={`m-${p.tmdbId}-${i}`} item={p} locale={locale}
@@ -101,11 +94,6 @@ function OverviewView({ locale, onViewDetail }) {
               <WallStyleCard key={`tv-${s.tmdbId}-${i}`} item={s} locale={locale}
                 subBadge={zhLocale ? "剧集" : "TV"} subBadgeColor="#00ffff"
                 onClick={(item) => onViewDetail(item, "tv")} />
-            ))}
-            {musicSix.map((a, i) => (
-              <WallStyleCard key={`mu-${a.mbid || a.title}-${i}`} item={a} locale={locale}
-                subBadge={zhLocale ? "音乐" : "MUSIC"} subBadgeColor="#ffff00"
-                onClick={(item) => onViewDetail(item, "album")} />
             ))}
           </div>
         </section>
