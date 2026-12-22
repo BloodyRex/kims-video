@@ -50,13 +50,15 @@ export default function SiteFooter({ locale, activeId } = {}) {
             </Fragment>
           );
         })}
-        <span className="text-gray-800 mx-0.5 sm:mx-1">·</span>
+        {/* Admin entry — a single dot with a real tap target (was a 2px-wide
+            dot next to a decorative dot, so clicks often hit the non-link dot). */}
         <Link
           to="/admin"
-          className="text-[8px] opacity-20 hover:opacity-100 hover:text-[#ffff00] transition-colors"
           aria-label="Admin"
+          title="Admin"
+          className="group inline-flex items-center justify-center w-5 h-5 flex-shrink-0 transition-colors"
         >
-          ·
+          <span className="block w-1.5 h-1.5 rounded-full bg-gray-600 group-hover:bg-[#ffff00] transition-colors" />
         </Link>
       </div>
     </footer>

@@ -4,6 +4,7 @@ import {
   MUSIC_WALL_SOURCES,
   MUSIC_GENRE_KEYWORDS,
   MUSIC_THEME_KEYWORDS,
+  MUSIC_THEME_LABEL,
   WORK_TYPE_IDS,
   WORK_TYPE_LABEL,
 } from "../../config/music-wall.config.js";
@@ -87,16 +88,40 @@ export default function MusicWallAdminPanel({ token, locale }) {
 
   const suggestions = useMemo(() => {
     const artists = [...new Set((base?.works || []).map((w) => w.artist).filter(Boolean))].sort();
+    const themeKeys = Object.keys(MUSIC_THEME_KEYWORDS);
     return {
       artists,
       genres: Object.keys(MUSIC_GENRE_KEYWORDS),
       types: WORK_TYPE_IDS.map((id) => WORK_TYPE_LABEL[id]?.zh || id),
-      themes: Object.keys(MUSIC_THEME_KEYWORDS).map((k) => THEME_ZH[k] || k),
+      themes: [...new Set([...themeKeys, ...themeKeys.map((k) => THEME_ZH[k] || k)])],
     };
   }, [base]);
 
+  // Store canonical IDs: themes must be keys (film/game/...) to match work.themes,
+  // work types canonicalised to album/ep/... — accept both labels and keys as input.
+  const normalizePref = (key, input) => {
+    const s = String(input || "").trim();
+    if (!s) return "";
+    const lower = s.toLowerCase();
+    if (key === "themes") {
+      const hit = Object.entries(THEME_ZH).find(([k, label]) =>
+        k === lower || String(label).toLowerCase() === lower ||
+        (MUSIC_THEME_LABEL[k]?.zh || "").toLowerCase() === lower ||
+        (MUSIC_THEME_LABEL[k]?.en || "").toLowerCase() === lower
+      );
+      return hit ? hit[0] : s;
+    }
+    if (key === "types") {
+      const hit = WORK_TYPE_IDS.find((id) =>
+        id === lower || (WORK_TYPE_LABEL[id]?.zh || "").toLowerCase() === lower || (WORK_TYPE_LABEL[id]?.en || "").toLowerCase() === lower
+      );
+      return hit || s;
+    }
+    return s;
+  };
+
   const addPref = (key) => {
-    const raw = (drafts[key] || "").trim();
+    const raw = normalizePref(key, drafts[key]);
     if (!raw) return;
     const next = [...new Set([...(prefs[key] || []), raw])];
     setDrafts((d) => ({ ...d, [key]: "" }));
@@ -130,6 +155,7 @@ export default function MusicWallAdminPanel({ token, locale }) {
     save({ overrides: { works: ovWorks, manualWorks: [...manualWorks, item] } }, zh ? "已手动加入作品" : "Manual work added");
   };
   const removeManual = (id) => {
+    if (!confirm(zh ? "确认移除这部手动作品？" : "Remove this manual work?")) return;
     save({ overrides: { works: ovWorks, manualWorks: manualWorks.filter((m) => m.id !== id) } }, zh ? "已移除手动作品" : "Manual work removed");
   };
 
@@ -173,8 +199,12 @@ export default function MusicWallAdminPanel({ token, locale }) {
               <div className="flex flex-wrap gap-1.5 mb-2 min-h-[26px]">
                 {(prefs[p.key] || []).map((val) => (
                   <span key={val} className="inline-flex items-center gap-1 text-[10px] font-bold bg-black text-white px-2 py-0.5 border border-black">
-                    {p.key === "types" ? (WORK_TYPE_LABEL[val]?.zh || val) : p.key === "themes" ? (THEME_ZH[val] || val) : val}
-                    <button type="button" onClick={() => removePref(p.key, val)} className="text-[#ff00ff] hover:text-white font-black" aria-label="remove">×</button>
+                    {p.key === "types"
+                      ? (WORK_TYPE_LABEL[val]?.[zh ? "zh" : "en"] || val)
+                      : p.key === "themes"
+                        ? (zh ? (THEME_ZH[val] || MUSIC_THEME_LABEL[val]?.zh || val) : (MUSIC_THEME_LABEL[val]?.en || val))
+                        : val}
+                    <button type="button" onClick={() => removePref(p.key, val)} className="text-[#ff00ff] hover:text-white font-black" aria-label={zh ? `移除 ${val}` : `Remove ${val}`}>×</button>
                   </span>
                 ))}
                 {!(prefs[p.key] || []).length && <span className="text-[10px] text-gray-400">{zh ? "暂无（点击下方添加）" : "None yet"}</span>}
@@ -245,7 +275,14 @@ export default function MusicWallAdminPanel({ token, locale }) {
 
       <section className="bg-white text-black border-4 border-black p-4">
         <h2 className="text-sm font-black uppercase mb-1">{zh ? "作品管理（人工覆盖层，独立于自动采集）" : "Work management (manual overlay, separate from auto data)"}</h2>
-        <p className="text-[11px] text-gray-600 mb-3">{zh ? "排除、置顶、重点推荐、人工标签与手动加入均写入 KV，不会被每日自动更新覆盖。" : "Hidden / pinned / featured / manual tags / manual works are stored in KV and survive daily auto updates."}</p>
+        <p className="text-[11px] text-gray-600 mb-2">
+          {zh ? "排除、置顶、重点推荐、人工标签与手动加入均写入 KV，不会被每日自动更新覆盖。" : "Hidden / pinned / featured / manual tags / manual works are stored in KV and survive daily auto updates."}
+        </p>
+        <div className="text-[11px] text-gray-600 mb-2">
+          {zh
+            ? `自动采集 ${base?.works?.length || 0} 部 · 手动 ${manualWorks.length} 部 · 当前筛选 ${autoWorks.length} 部`
+            : `Auto ${base?.works?.length || 0} · Manual ${manualWorks.length} · Matching ${autoWorks.length}`}
+        </div>
         <input value={workSearch} onChange={(e) => setWorkSearch(e.target.value)}
           placeholder={zh ? "搜索作品名 / 艺人 / 标签..." : "Search title / artist / tags..."}
           className="w-full border-2 border-black px-2 py-1.5 text-xs font-bold mb-2" />

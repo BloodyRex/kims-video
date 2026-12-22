@@ -231,6 +231,12 @@ export default function IntelConfigPanel({ token, locale, onToast }) {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState("");
 
+  const friendlyError = (msg) => {
+    if (msg === "Unauthorized") return locale === "zh" ? "登录已过期，请重新登录" : "Session expired — please sign in again";
+    if (msg === "Failed to load config") return locale === "zh" ? "加载配置失败" : "Failed to load config";
+    return msg;
+  };
+
   useEffect(() => {
     (async () => {
       try {
@@ -242,12 +248,12 @@ export default function IntelConfigPanel({ token, locale, onToast }) {
     })();
   }, [token]);
 
-  if (loading) return <p className="text-center text-gray-500 py-8">Loading config…</p>;
-  if (error) return <div className="bg-red-500 border-4 border-black p-3 text-white font-bold text-sm mb-4">{error}</div>;
+  if (loading) return <p className="text-center text-gray-400 py-8 text-xs">{locale === "zh" ? "正在加载配置…" : "Loading config…"}</p>;
+  if (error) return <div className="bg-red-500 border-4 border-black p-3 text-white font-bold text-sm mb-4">{friendlyError(error)}</div>;
   if (!cfg) return null;
 
   const handleSave = async () => {
-    setSaving(true); setSaved("");
+    setSaving(true); setSaved(""); setError("");
     try {
       const res = await adminSaveConfig(token, cfg);
       if (res.error) { setError(res.error); }
@@ -257,23 +263,26 @@ export default function IntelConfigPanel({ token, locale, onToast }) {
   };
 
   const upd = (path, val) => setCfg((c) => setPath(c, path, val));
+  const saveButton = (
+    <button
+      onClick={handleSave}
+      disabled={saving}
+      className="text-sm bg-[#00ff00] text-black border-2 border-black px-4 py-1.5 font-black hover:bg-[#40ff40] disabled:opacity-50 transition-colors shadow-[3px_3px_0_0_#000] active:translate-y-1 active:shadow-none flex-shrink-0"
+    >
+      {saving ? "..." : (locale === "en" ? "Save all" : "保存全部")}
+    </button>
+  );
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <p className="text-xs text-gray-400">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs text-gray-300 leading-relaxed flex-1 min-w-[200px]">
           {locale === "en" ? "Editable knobs for the intelligence engine. Descriptions shown under each param; formulas update live. Changes go live within ~60s." : "智能引擎各可调参数。每个参数下方直接显示作用说明，公式随数值实时变化。保存后约60秒内生效。"}
         </p>
-        <button
-          onClick={handleSave}
-          disabled={saving}
-          className="text-sm bg-[#00ff00] text-black border-2 border-black px-4 py-1.5 font-black hover:bg-[#40ff40] disabled:opacity-50 transition-colors shadow-[3px_3px_0_0_#000] active:translate-y-1 active:shadow-none"
-        >
-          {saving ? "..." : (locale === "en" ? "Save all" : "保存全部")}
-        </button>
+        {saveButton}
       </div>
       {saved && <div className="bg-[#00ff00] text-black border-4 border-black p-3 font-bold text-sm">{saved}</div>}
-      {error && <div className="bg-red-500 border-4 border-black p-3 text-white font-bold text-sm">{error}</div>}
+      {error && <div className="bg-red-500 border-4 border-black p-3 text-white font-bold text-sm">{friendlyError(error)}</div>}
 
       {GROUPS.map((grp) => (
         <div key={grp.title} className="bg-white text-black border-4 border-black p-4 mb-6 shadow-[8px_8px_0_0_rgba(0,255,255,1)]">
@@ -286,9 +295,9 @@ export default function IntelConfigPanel({ token, locale, onToast }) {
               return (
                 <div key={f.code} className="flex items-center gap-2 min-w-0">
                   <div className="flex-1 min-w-0">
-                    <div className="font-mono text-[11px] text-[#ff00ff] font-bold truncate">{f.code}</div>
-                    <div className="text-[11px] text-gray-500">{locale === "en" ? f.labelEn : f.label}</div>
-                    {f.desc && <div className="text-[10px] text-gray-400 mt-0.5 leading-snug">{f.desc}</div>}
+                    <div className="font-mono text-[11px] text-[#c000c0] font-bold truncate">{f.code}</div>
+                    <div className="text-[11px] text-gray-700 font-bold">{locale === "en" ? f.labelEn : f.label}</div>
+                    {f.desc && <div className="text-[10px] text-gray-500 mt-0.5 leading-snug">{f.desc}</div>}
                   </div>
                   <div className="shrink-0 w-24">
                     {f.type === "checkbox" ? (
@@ -333,7 +342,7 @@ export default function IntelConfigPanel({ token, locale, onToast }) {
               {extra.map((f) => (
                 <div key={f.dot} className="flex items-center gap-2 min-w-0">
                   <div className="flex-1 min-w-0">
-                    <div className="font-mono text-[11px] text-[#ff00ff] font-bold truncate">{f.dot}</div>
+                    <div className="font-mono text-[11px] text-[#c000c0] font-bold truncate">{f.dot}</div>
                   </div>
                   <div className="shrink-0 w-28">
                     <input
@@ -352,6 +361,9 @@ export default function IntelConfigPanel({ token, locale, onToast }) {
           </div>
         );
       })()}
+
+      {/* Bottom save — avoids scrolling back to the top on this long form */}
+      <div className="flex justify-end pb-2">{saveButton}</div>
     </div>
   );
 }
