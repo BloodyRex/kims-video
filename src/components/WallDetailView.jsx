@@ -34,13 +34,14 @@ export default function WallDetailView({ item, locale, onClose }) {
 
   return (
     <div>
-      {/* Bar */}
-      <div className="flex items-center justify-between bg-black border-4 border-[#ff00ff] px-4 sm:px-6 py-3 mb-6 shadow-[6px_6px_0_0_#ff00ff]">
+      {/* Bar — sticky so mobile users can close from anywhere in a long detail view */}
+      <div className="sticky top-0 z-30 flex items-center justify-between bg-black border-4 border-[#ff00ff] px-4 sm:px-6 py-3 mb-6 shadow-[6px_6px_0_0_#ff00ff]">
         <span className="font-black pixel-font text-[#ff00ff] text-xs sm:text-sm flex-shrink-0">
           {zh ? "作品详情" : "DETAILS"}
         </span>
         <button onClick={onClose}
-          className="w-7 h-7 sm:w-8 sm:h-8 bg-[#ff00ff] border-2 border-black text-black flex items-center justify-center font-black text-xs sm:text-sm hover:bg-black hover:text-[#ff00ff] transition-colors pixel-font flex-shrink-0">
+          aria-label={zh ? "关闭详情" : "Close details"}
+          className="w-9 h-9 sm:w-8 sm:h-8 bg-[#ff00ff] border-2 border-black text-black flex items-center justify-center font-black text-sm sm:text-xs hover:bg-black hover:text-[#ff00ff] transition-colors pixel-font flex-shrink-0">
           X
         </button>
       </div>

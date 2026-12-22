@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Icons } from "./Icons";
 import { useLocale } from "../i18n";
 import { StarRating, RatingBadge, TrailerButtons, FavoriteButton, makeEntry, GENRE_ZH } from "./IntelCards";
+import SafeCover from "./SafeCover";
 import { posterUrl } from "../utils/poster";
 
 // ── CountdownCard (Coming Soon) ──
@@ -307,15 +308,15 @@ export function WallStyleCard({ item, locale, badge, badgeColor = "#ffff00", sub
     <div onClick={() => onClick && onClick(item)}
       className="bg-white border-2 border-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:-translate-y-1 hover:shadow-[6px_6px_0_0_#ff00ff] transition-all group cursor-pointer">
       <div className="relative overflow-hidden border-b-2 border-black bg-black">
-        {item.poster ? (
-          <img src={posterUrl(item.poster)} alt={title} loading="lazy" decoding="async" className="w-full aspect-[2/3] object-cover group-hover:scale-105 transition-transform duration-300" />
-        ) : item.cover ? (
-          <img src={posterUrl(item.cover)} alt={title} loading="lazy" decoding="async" className="w-full h-full aspect-[2/3] object-contain group-hover:scale-105 transition-transform duration-300" />
-        ) : (
-          <div className="w-full aspect-[2/3] bg-gray-800 flex items-center justify-center text-gray-500">
-            <Icons.Film className="w-8 h-8" />
-          </div>
-        )}
+        <SafeCover
+          src={item.poster ? posterUrl(item.poster) : item.cover ? posterUrl(item.cover) : ""}
+          alt={title}
+          icon={(item.mbid || item.artist) ? "music" : "film"}
+          label={title}
+          className={item.poster
+            ? "w-full aspect-[2/3] object-cover group-hover:scale-105 transition-transform duration-300"
+            : "w-full h-full aspect-[2/3] object-contain group-hover:scale-105 transition-transform duration-300"}
+        />
         {(badge || subBadge) && (
           <div className="absolute top-1.5 left-1.5 flex gap-1">
             {badge && (

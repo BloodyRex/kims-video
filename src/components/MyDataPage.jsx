@@ -188,7 +188,7 @@ export default function MyDataPage() {
       </header>
 
       <div className="mx-auto w-full max-w-4xl px-2 max-sm:px-3 sm:px-4 pt-4">
-        <button onClick={() => window.history.back()} className="pixel-font text-[10px] font-bold border-4 border-black bg-white px-3 py-2 shadow-[3px_3px_0_0_#000] mb-4 hover:-translate-y-0.5 transition-transform inline-flex items-center gap-1">
+        <button onClick={() => window.history.back()} className="pixel-font text-[10px] font-bold text-black border-4 border-black bg-white px-3 py-2 shadow-[3px_3px_0_0_#000] mb-4 hover:-translate-y-0.5 transition-transform inline-flex items-center gap-1">
           {t("mydata.back")}
         </button>
 

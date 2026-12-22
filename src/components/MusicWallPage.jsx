@@ -219,7 +219,7 @@ function MusicWallPage() {
 
   // Filter chip helpers — identical visual/interaction language to WallPage.
   const chipCls = (active) =>
-    `px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] active:translate-y-0.5 active:shadow-none transition-all ${
+    `whitespace-nowrap flex-shrink-0 px-2.5 py-1 text-[10px] sm:text-xs font-black pixel-font uppercase border-2 border-black shadow-[2px_2px_0_0_#000] active:translate-y-0.5 active:shadow-none transition-all ${
       active ? "bg-[#ff00ff] text-white" : "bg-white text-black hover:bg-gray-100"
     }`;
   const specialTypeBtn = (id, label) => (
@@ -237,6 +237,21 @@ function MusicWallPage() {
 
   const searchCls = "w-40 sm:w-56 px-2.5 py-1 text-xs font-bold bg-white text-black border-2 border-black shadow-[2px_2px_0_0_#000] focus:border-[#ff00ff] outline-none pixel-font placeholder:text-gray-400";
   const clearBtnCls = "absolute right-1.5 top-1/2 -translate-y-1/2 text-[11px] font-black text-gray-500 hover:text-black leading-none";
+  const searchBox = (value, setter, placeholder, mobile = false) => (
+    <div className={`relative ${mobile ? "flex-1 min-w-0" : ""}`}>
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => setter(e.target.value)}
+        onCompositionEnd={(e) => setter(e.target.value)}
+        placeholder={placeholder}
+        className={mobile ? searchCls.replace("w-40 sm:w-56", "w-full") : searchCls}
+      />
+      {value && (
+        <button onClick={() => setter("")} aria-label={zh ? "清除搜索" : "Clear search"} className={clearBtnCls}>×</button>
+      )}
+    </div>
+  );
 
   const pagination = () => totalPages > 1 && (
     <div className="max-w-4xl mx-auto px-4 pt-8 pb-4 flex items-center justify-center gap-1.5 flex-wrap">
@@ -365,9 +380,28 @@ function MusicWallPage() {
 
           {tab === "special" && (
             <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-6">
-              {/* Two-row filter bar copied from WallPage: row 1 = work types + count,
+              {/* Mobile compact filters: search + count row, then horizontally
+                  scrollable type/theme rows (keeps first card above the fold) */}
+              <div className="sm:hidden mb-4 space-y-2">
+                <div className="flex items-center gap-2">
+                  {searchBox(specialQuery, setSpecialQuery, zh ? "搜作品/艺人/主题…" : "TITLE · ARTIST · THEME…", true)}
+                  <span className="text-[10px] text-gray-400 font-bold pixel-font whitespace-nowrap">
+                    {zh ? `共 ${specialFiltered.length} 项` : `${specialFiltered.length} ITEMS`}
+                  </span>
+                </div>
+                <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar">
+                  {specialTypeBtn("all", zh ? "全部类型" : "ALL TYPES")}
+                  {WORK_TYPE_IDS.map((id) => specialTypeBtn(id, zh ? (WORK_TYPE_LABEL[id]?.zh || id) : (WORK_TYPE_LABEL[id]?.en || id)))}
+                </div>
+                <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar">
+                  {specialThemeBtn("all", zh ? "全部主题" : "ALL THEMES")}
+                  {MUSIC_THEME_FILTER_IDS.map((id) => specialThemeBtn(id, zh ? (MUSIC_THEME_LABEL[id]?.zh || id) : (MUSIC_THEME_LABEL[id]?.en || id)))}
+                </div>
+              </div>
+
+              {/* Desktop two-row filter bar: row 1 = work types + count,
                   row 2 = theme quick filters + search at the row's end */}
-              <div className="mb-4">
+              <div className="hidden sm:block mb-4">
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   {specialTypeBtn("all", zh ? "全部类型" : "ALL TYPES")}
                   {WORK_TYPE_IDS.map((id) => specialTypeBtn(id, zh ? (WORK_TYPE_LABEL[id]?.zh || id) : (WORK_TYPE_LABEL[id]?.en || id)))}
@@ -378,19 +412,7 @@ function MusicWallPage() {
                 <div className="flex flex-wrap items-center gap-1.5">
                   {specialThemeBtn("all", zh ? "全部主题" : "ALL THEMES")}
                   {MUSIC_THEME_FILTER_IDS.map((id) => specialThemeBtn(id, zh ? (MUSIC_THEME_LABEL[id]?.zh || id) : (MUSIC_THEME_LABEL[id]?.en || id)))}
-                  <div className="relative">
-                    <input
-                      type="text"
-                      value={specialQuery}
-                      onChange={(e) => setSpecialQuery(e.target.value)}
-                      onCompositionEnd={(e) => setSpecialQuery(e.target.value)}
-                      placeholder={zh ? "搜作品/艺人/主题…" : "TITLE · ARTIST · THEME…"}
-                      className={searchCls}
-                    />
-                    {specialQuery && (
-                      <button onClick={() => setSpecialQuery("")} aria-label={zh ? "清除搜索" : "Clear search"} className={clearBtnCls}>×</button>
-                    )}
-                  </div>
+                  {searchBox(specialQuery, setSpecialQuery, zh ? "搜作品/艺人/主题…" : "TITLE · ARTIST · THEME…")}
                 </div>
               </div>
 
@@ -404,25 +426,33 @@ function MusicWallPage() {
 
           {tab === "archive" && (
             <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-4">
-              {/* Archive filter bar — copied from WallPage: row 1 category chips + search + count, row 2 type chips */}
-              <div className="mb-4">
+              {/* Mobile compact filters: search + count row, then horizontally
+                  scrollable category/type rows */}
+              <div className="sm:hidden mb-4 space-y-2">
+                <div className="flex items-center gap-2">
+                  {searchBox(archiveQuery, setArchiveQuery, zh ? "搜作品/艺人/标签…" : "TITLE · ARTIST · TAG…", true)}
+                  <span className="text-[10px] text-gray-400 font-bold pixel-font whitespace-nowrap">
+                    {zh ? `共 ${archiveFiltered.length} 部` : `${archiveFiltered.length} WORKS`}
+                  </span>
+                </div>
+                <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar">
+                  {archiveCatBtn("all", zh ? "全部栏目" : "ALL CATEGORIES")}
+                  {MUSIC_WALL_CATEGORIES.map((c) => archiveCatBtn(c.id, zh ? c.shortZh : c.shortEn))}
+                  {archiveCatBtn("special", zh ? "特别企划" : "SPECIAL PROJECTS")}
+                </div>
+                <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar">
+                  {archiveTypeBtn("all", zh ? "全部类型" : "ALL GENRES")}
+                  {WORK_TYPE_IDS.map((id) => archiveTypeBtn(id, zh ? (WORK_TYPE_LABEL[id]?.zh || id) : (WORK_TYPE_LABEL[id]?.en || id)))}
+                </div>
+              </div>
+
+              {/* Desktop filter bar — copied from WallPage: row 1 category chips + search + count, row 2 type chips */}
+              <div className="hidden sm:block mb-4">
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   {archiveCatBtn("all", zh ? "全部栏目" : "ALL CATEGORIES")}
                   {MUSIC_WALL_CATEGORIES.map((c) => archiveCatBtn(c.id, zh ? c.shortZh : c.shortEn))}
                   {archiveCatBtn("special", zh ? "特别企划" : "SPECIAL PROJECTS")}
-                  <div className="relative">
-                    <input
-                      type="text"
-                      value={archiveQuery}
-                      onChange={(e) => setArchiveQuery(e.target.value)}
-                      onCompositionEnd={(e) => setArchiveQuery(e.target.value)}
-                      placeholder={zh ? "搜作品/艺人/标签…" : "TITLE · ARTIST · TAG…"}
-                      className={searchCls}
-                    />
-                    {archiveQuery && (
-                      <button onClick={() => setArchiveQuery("")} aria-label={zh ? "清除搜索" : "Clear search"} className={clearBtnCls}>×</button>
-                    )}
-                  </div>
+                  {searchBox(archiveQuery, setArchiveQuery, zh ? "搜作品/艺人/标签…" : "TITLE · ARTIST · TAG…")}
                   <span className="ml-auto text-[10px] sm:text-xs text-gray-400 font-bold pixel-font">
                     {zh ? `共 ${archiveFiltered.length} 部` : `${archiveFiltered.length} WORKS`}
                   </span>

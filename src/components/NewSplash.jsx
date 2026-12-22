@@ -206,18 +206,18 @@ const NewSplash = ({ onEnterAI }) => {
           像素字体，不改动既有四张卡片。徽章用 NEW 而非 SEC.05，避免打乱 SEC.01–04 编号） */}
       <Link
         to="/festivals"
-        className="group mb-6 relative flex flex-col items-stretch bg-black border-4 border-[#ff00ff] h-[220px] transition-transform duration-300 hover:-translate-y-1"
+        className="group mb-4 sm:mb-6 relative flex flex-col items-stretch bg-black border-4 border-[#ff00ff] h-[164px] sm:h-[186px] md:h-[200px] transition-transform duration-300 hover:-translate-y-1"
         style={{ boxShadow: "12px 12px 0 0 #00ffff" }}
       >
-        <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-between">
-          <div className="min-w-0 mt-[20px]">
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight leading-tight pixel-font text-white drop-shadow-[3px_3px_0_#ff00ff] whitespace-normal break-words">
+        <div className="absolute inset-0 p-4 sm:p-5 md:p-8 flex flex-col justify-between">
+          <div className="min-w-0 mt-0.5 sm:mt-3">
+            <h3 className="text-xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight leading-tight pixel-font text-white drop-shadow-[3px_3px_0_#ff00ff] whitespace-normal break-words">
               {FESTIVAL_ENTRY.title}
             </h3>
-            <h4 className="text-sm md:text-base font-bold text-[#00ffff] mb-3">
+            <h4 className="text-xs sm:text-sm md:text-base font-bold text-[#00ffff] mb-1.5 sm:mb-3">
               {FESTIVAL_ENTRY.subtitleZh}
             </h4>
-            <p className="text-gray-300 text-xs md:text-sm font-medium line-clamp-2 bg-black/60 p-2.5 border-l-4 border-[#ff00ff]">
+            <p className="text-gray-300 text-[11px] sm:text-xs md:text-sm font-medium line-clamp-1 sm:line-clamp-2 bg-black/60 p-1.5 sm:p-2.5 border-l-4 border-[#ff00ff]">
               {zh ? FESTIVAL_ENTRY.descZh : FESTIVAL_ENTRY.descEn}
             </p>
           </div>

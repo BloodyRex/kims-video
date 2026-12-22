@@ -190,6 +190,23 @@ const MyDataPanel = () => {
   const [deviceId, setDeviceId] = useState("");
   const [ready, setReady] = useState(false);
   const [expanded, setExpanded] = useState(null);
+  // 像素游戏在手机上几乎无法操作 → 手机端不显示（并且不挂载游戏组件）
+  const [showPixelGame, setShowPixelGame] = useState(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return true;
+    return window.matchMedia("(min-width: 640px)").matches;
+  });
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return undefined;
+    const mq = window.matchMedia("(min-width: 640px)");
+    const onChange = () => setShowPixelGame(mq.matches);
+    onChange();
+    if (mq.addEventListener) mq.addEventListener("change", onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+    return () => {
+      if (mq.removeEventListener) mq.removeEventListener("change", onChange);
+      else if (mq.removeListener) mq.removeListener(onChange);
+    };
+  }, []);
 
   const [modal, setModal] = useState(null); // "transfer" | "clear" | null
   const isTouch = typeof window !== "undefined" && ("ontouchstart" in window || navigator.maxTouchPoints > 0);
@@ -551,7 +568,8 @@ const MyDataPanel = () => {
               )}
             </PixelSection>
 
-            {/* 3. 像素游戏（Rex 2026-12-17：下移到存储概览上方） */}
+            {/* 3. 像素游戏（Rex 2026-12-17：下移到存储概览上方；2026-12-22：手机端不显示） */}
+            {showPixelGame && (
             <PixelSection
               icon={<Icons.User className="w-4 h-4" />}
               title={t("pixel.avatar.title")}
@@ -572,6 +590,7 @@ const MyDataPanel = () => {
                 startEnergy={gameStart.energy}
               />
             </PixelSection>
+            )}
 
             {/* 4. 存储概览 */}
             <PixelSection icon={<Icons.Target className="w-4 h-4" />} title={t("mydata.stats.title")}><div className="grid grid-cols-2 gap-3 sm:gap-4">

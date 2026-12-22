@@ -9,10 +9,10 @@ export function DailyPickDetailOverlay({ pick, locale, onClose }) {
   const title = zh ? pick.title : (pick.titleEn || pick.title);
   useOverlayLock(onClose);
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick={onClose}>
-      <div className="relative w-full max-w-md bg-white border-4 border-black shadow-[8px_8px_0_0_rgba(0,255,255,1)]" onClick={e => e.stopPropagation()}>
-        <button onClick={onClose}
-          className="absolute -top-3 -right-3 w-8 h-8 bg-[#ff00ff] border-2 border-black text-white font-black flex items-center justify-center hover:bg-black hover:text-[#ff00ff] transition-colors z-10">×</button>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 overflow-y-auto" onClick={onClose}>
+      <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-white border-4 border-black shadow-[8px_8px_0_0_rgba(0,255,255,1)]" onClick={e => e.stopPropagation()}>
+        <button onClick={onClose} aria-label={zh ? "关闭详情" : "Close details"}
+          className="sticky top-0 float-right z-20 m-2 w-9 h-9 bg-[#ff00ff] border-2 border-black text-white font-black flex items-center justify-center hover:bg-black hover:text-[#ff00ff] transition-colors">×</button>
         <div className="flex gap-3 p-4 max-sm:p-3">
           {pick.poster ? (
             <img src={posterUrl(pick.poster)} alt={title} className="w-24 h-36 object-cover border-2 border-black flex-shrink-0" />

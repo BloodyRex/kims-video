@@ -4,6 +4,17 @@
   font-family: 'Press Start 2P', 'Courier New', Courier, system-ui, sans-serif;
 }
 
+/* Horizontal chip/tab rows on mobile: scrollable without visible scrollbar */
+.nav-scroll-x,
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.nav-scroll-x::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @layer utilities {
   /* Unified English pixel-font standard across every sub-page (Rex 2026-12-22):
      · h1–h4 keep their own responsive sizes (page / column headings)

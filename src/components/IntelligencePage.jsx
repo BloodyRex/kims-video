@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import { Icons } from "./Icons";
 import { useLocale } from "../i18n";
@@ -14,6 +14,7 @@ import TVView from "./IntelViews/TVView";
 import FestivalPicksView from "./IntelViews/FestivalPicksView";
 import SearchView from "./IntelViews/SearchView";
 import { IntelDetailModal } from "./DetailModals";
+import { useActiveTabScroll } from "../hooks/useActiveTabScroll";
 
 const LANG_BUTTON_STYLE = {
   fontFamily: "'Press Start 2P', 'Courier New', Courier, monospace",
@@ -34,6 +35,8 @@ function IntelligencePage() {
   const match = location.pathname.match(/^\/intelligence(?:\/(\w+))?/);
   const sectionId = match?.[1] || "overview";
   const activeNav = NAV_ITEMS.some(n => n.id === sectionId) ? sectionId : "overview";
+  const navRef = useRef(null);
+  useActiveTabScroll(navRef, activeNav);
   const [detailItem, setDetailItem] = useState(null);
   const [detailType, setDetailType] = useState("movie");
 
@@ -77,20 +80,26 @@ function IntelligencePage() {
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row gap-0">
         {/* Sidebar - always visible, scrollable on mobile */}
         <aside className="sticky top-0 z-20 bg-black/90 sm:bg-black/60 sm:static sm:w-48 sm:min-h-[calc(100vh-200px)] sm:block sm:border-r-4 sm:border-[#ff00ff]">
-          <nav className="flex sm:flex-col overflow-x-auto sm:overflow-x-visible px-4 py-2 sm:p-0 gap-1">
-            {NAV_ITEMS.map((item) => {
-              const Icon = IconComp(item.icon);
-              const active = activeNav === item.id;
-              return (
-                <button key={item.id} onClick={() => { navigate(item.id === "overview" ? "/intelligence" : `/intelligence/${item.id}`); }}
-                  className={`flex items-center gap-2 px-3 py-2.5 sm:py-3 w-full text-left transition-colors border-l-4 ${active ? "bg-gray-900 border-[#ffff00] text-white" : "border-transparent text-gray-400 hover:bg-gray-900/50 hover:text-white"}`}
-                >
-                  <span className={`w-5 h-5 flex-shrink-0 ${active ? "text-white" : "text-gray-600"}`}><Icon className="w-5 h-5" /></span>
-                  <span className="text-[10px] sm:text-xs font-black pixel-font whitespace-nowrap">{locale === "zh" ? item.zh : item.en}</span>
-                </button>
-              );
-            })}
-          </nav>
+          <div className="relative">
+            <nav ref={navRef} className="nav-scroll-x flex sm:flex-col overflow-x-auto sm:overflow-x-visible pl-4 pr-6 sm:px-0 py-2 sm:p-0 gap-1">
+              {NAV_ITEMS.map((item) => {
+                const Icon = IconComp(item.icon);
+                const active = activeNav === item.id;
+                return (
+                  <button key={item.id} onClick={() => { navigate(item.id === "overview" ? "/intelligence" : `/intelligence/${item.id}`); }}
+                    aria-current={active ? "page" : undefined}
+                    data-nav-active={active ? "true" : undefined}
+                    className={`flex items-center gap-2 px-3 py-2.5 sm:py-3 sm:w-full flex-shrink-0 text-left transition-colors border-l-4 ${active ? "bg-gray-900 border-[#ffff00] text-white" : "border-transparent text-gray-400 hover:bg-gray-900/50 hover:text-white"}`}
+                  >
+                    <span className={`w-5 h-5 flex-shrink-0 ${active ? "text-white" : "text-gray-600"}`}><Icon className="w-5 h-5" /></span>
+                    <span className="text-[10px] sm:text-xs font-black pixel-font whitespace-nowrap">{locale === "zh" ? item.zh : item.en}</span>
+                  </button>
+                );
+              })}
+            </nav>
+            {/* Mobile scroll hint: fades the right edge when more tabs exist */}
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-5 bg-gradient-to-l from-black to-transparent sm:hidden" />
+          </div>
         </aside>
 
         {/* Main content — list stays mounted; detail renders as a full-screen

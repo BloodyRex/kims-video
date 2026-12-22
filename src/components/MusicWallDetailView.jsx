@@ -4,20 +4,19 @@ import { useLocale } from "../i18n";
 import { WORK_TYPE_LABEL } from "../../config/music-wall.config.js";
 import { scoreWork, assignWorkCategories, categoryLabel, isSpecialWork } from "../utils/musicWall";
 import PlatformLink from "./PlatformLink";
+import SafeCover from "./SafeCover";
 
 function Cover({ work, locale }) {
   const zh = locale === "zh";
   const title = work.title || work.artist || "";
-  const cls = "w-full aspect-square object-cover border-4 border-black";
-  if (work.cover || work.poster) {
-    return <img src={work.cover || work.poster} alt={title} className={cls} loading="lazy" />;
-  }
   return (
-    <div className={`${cls} bg-gradient-to-br from-[#ff00ff] via-[#111] to-[#00ffff] flex flex-col items-center justify-center text-white p-3 text-center shadow-[4px_4px_0_0_#000]`}>
-      <Icons.Music className="w-10 h-10 mb-2 opacity-80" />
-      <span className="text-[11px] font-black line-clamp-3">{title}</span>
-      <span className="text-[9px] text-white/70 mt-1">{zh ? "程序生成封面" : "Generated cover"}</span>
-    </div>
+    <SafeCover
+      src={work.cover || work.poster || ""}
+      alt={title}
+      icon="music"
+      label={title}
+      className="w-full aspect-square object-cover border-4 border-black"
+    />
   );
 }
 
@@ -43,14 +42,15 @@ export function MusicWorkDetailView({ work, preferences, locale, onClose }) {
 
   return (
     <div>
-      {/* Bar — same as Intelligence detail modal */}
-      <div className="flex items-center justify-between bg-black border-4 border-[#ff00ff] px-4 sm:px-6 py-3 mb-6 shadow-[6px_6px_0_0_#ff00ff]">
+      {/* Bar — same as Intelligence detail modal; sticky for long mobile views */}
+      <div className="sticky top-0 z-30 flex items-center justify-between bg-black border-4 border-[#ff00ff] px-4 sm:px-6 py-3 mb-6 shadow-[6px_6px_0_0_#ff00ff]">
         <span className="font-black pixel-font text-[#ff00ff] text-xs sm:text-sm flex-shrink-0">
           {zh ? "专辑详情" : "ALBUM DETAILS"}
         </span>
         <button
           onClick={onClose}
-          className="w-7 h-7 sm:w-8 sm:h-8 bg-[#ff00ff] border-2 border-black text-black flex items-center justify-center font-black text-xs sm:text-sm hover:bg-black hover:text-[#ff00ff] transition-colors pixel-font flex-shrink-0">
+          aria-label={zh ? "关闭详情" : "Close details"}
+          className="w-9 h-9 sm:w-8 sm:h-8 bg-[#ff00ff] border-2 border-black text-black flex items-center justify-center font-black text-sm sm:text-xs hover:bg-black hover:text-[#ff00ff] transition-colors pixel-font flex-shrink-0">
           X
         </button>
       </div>
@@ -171,10 +171,16 @@ export function MusicSpecialDetailOverlay({ article, locale, onClose }) {
   const zh = locale === "zh";
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick={onClose}>
-      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white border-4 border-black shadow-[8px_8px_0_0_#00ffff]" onClick={(e) => e.stopPropagation()}>
-        <button onClick={onClose}
-          className="absolute top-2 right-2 z-10 w-8 h-8 bg-[#ff00ff] border-2 border-black text-white font-black flex items-center justify-center hover:bg-black hover:text-[#ff00ff] transition-colors">×</button>
-        <div className="p-5 max-sm:p-4">
+      <div className="relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-white border-4 border-black shadow-[8px_8px_0_0_#00ffff]" onClick={(e) => e.stopPropagation()}>
+        {/* Persistent header bar: close button stays visible while the article scrolls */}
+        <div className="flex items-center justify-between gap-2 bg-black border-b-4 border-[#ff00ff] px-4 py-2 flex-shrink-0">
+          <span className="text-[10px] font-black pixel-font text-[#ff00ff] uppercase truncate">
+            {zh ? "专题 / 来源记录" : "SPECIAL / FEATURE"}
+          </span>
+          <button onClick={onClose} aria-label={zh ? "关闭专题" : "Close feature"}
+            className="w-9 h-9 sm:w-8 sm:h-8 bg-[#ff00ff] border-2 border-black text-white font-black flex items-center justify-center hover:bg-black hover:text-[#ff00ff] transition-colors flex-shrink-0">×</button>
+        </div>
+        <div className="p-5 max-sm:p-4 overflow-y-auto">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <span className="text-[10px] font-black px-2 py-1 bg-black text-white">📰 {zh ? "专题 / 来源记录" : "SPECIAL / FEATURE"}</span>
             <span className="text-[10px] font-black px-2 py-1 bg-[#ffff00] text-black border border-black">{article.sourceName || article.source}</span>

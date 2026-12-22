@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useLocale } from "../i18n";
 import { Icons } from "./Icons";
@@ -8,6 +8,7 @@ import WallDetailView from "./WallDetailView";
 import DetailOverlay from "./DetailOverlay";
 import { setSocialMeta } from "../services/seo";
 import { usePeopleSearch } from "../hooks/usePeopleSearch";
+import { useActiveTabScroll } from "../hooks/useActiveTabScroll";
 import { CITY_ZH, COUNTRY_ZH, SECTION_ZH, VENUE_ZH, glossSourceLabel } from "./festivalGlossary.js";
 import SiteFooter from "./SiteFooter";
 import SubscribeSection from "./SubscribeSection";
@@ -1656,6 +1657,8 @@ export default function FestivalCalendarPage() {
   const rawSlug = tabId ? null : decodeURIComponent(path.replace(/^\/festivals\/?/, ""));
   const slug = rawSlug && /^[a-z0-9][a-z0-9-]*$/.test(rawSlug) && !TAB_IDS.has(rawSlug) ? rawSlug : null;
   const active = tabId || (slug ? "festivals" : "today");
+  const navRef = useRef(null);
+  useActiveTabScroll(navRef, active);
 
   useEffect(() => {
     if (slug) return;
@@ -1690,24 +1693,29 @@ export default function FestivalCalendarPage() {
 
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row">
         <aside className="sticky top-0 z-20 bg-black/90 sm:bg-black/60 sm:static sm:w-48 sm:min-h-[calc(100vh-200px)] sm:block sm:border-r-4 sm:border-[#ff00ff]">
-          <nav className="flex sm:flex-col overflow-x-auto sm:overflow-x-visible px-4 py-2 sm:p-0 gap-1">
-            {TABS.map((item) => {
-              const Icon = IconComp(item.icon);
-              const isActive = active === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => navigate(item.path)}
-                  className={`flex items-center gap-2 px-3 py-2.5 sm:py-3 w-full text-left transition-colors border-l-4 ${
-                    isActive ? "bg-gray-900 border-[#ffff00] text-white" : "border-transparent text-gray-400 hover:bg-gray-900/50 hover:text-white"
-                  }`}
-                >
-                  <span className={`w-5 h-5 flex-shrink-0 ${isActive ? "text-white" : "text-gray-600"}`}><Icon className="w-5 h-5" /></span>
-                  <span className="text-[10px] sm:text-xs font-black pixel-font whitespace-nowrap">{locale === "zh" ? item.zh : item.en}</span>
-                </button>
-              );
-            })}
-          </nav>
+          <div className="relative">
+            <nav ref={navRef} className="nav-scroll-x flex sm:flex-col overflow-x-auto sm:overflow-x-visible pl-4 pr-6 sm:px-0 py-2 sm:p-0 gap-1">
+              {TABS.map((item) => {
+                const Icon = IconComp(item.icon);
+                const isActive = active === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => navigate(item.path)}
+                    aria-current={isActive ? "page" : undefined}
+                    data-nav-active={isActive ? "true" : undefined}
+                    className={`flex items-center gap-2 px-3 py-2.5 sm:py-3 sm:w-full flex-shrink-0 text-left transition-colors border-l-4 ${
+                      isActive ? "bg-gray-900 border-[#ffff00] text-white" : "border-transparent text-gray-400 hover:bg-gray-900/50 hover:text-white"
+                    }`}
+                  >
+                    <span className={`w-5 h-5 flex-shrink-0 ${isActive ? "text-white" : "text-gray-600"}`}><Icon className="w-5 h-5" /></span>
+                    <span className="text-[10px] sm:text-xs font-black pixel-font whitespace-nowrap">{locale === "zh" ? item.zh : item.en}</span>
+                  </button>
+                );
+              })}
+            </nav>
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-5 bg-gradient-to-l from-black to-transparent sm:hidden" />
+          </div>
         </aside>
 
         <main className="flex-1 px-3 sm:px-6 py-4 sm:py-6 min-w-0">

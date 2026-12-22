@@ -1,6 +1,7 @@
 import React from "react";
 import { Icons } from "./Icons";
 import { FavoriteButton, makeEntry } from "./IntelCards";
+import SafeCover from "./SafeCover";
 
 /**
  * Shared "我收藏的卡片" (MyDataPanel FavoriteCard) presentation, reused by
@@ -35,13 +36,13 @@ export function FavStyleCard({
         className="block w-full text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffff00]"
       >
         <div className="relative h-28 sm:h-36 w-full overflow-hidden bg-[#1a1a1a]">
-          {cover ? (
-            <img src={cover} alt={title || ""} loading="lazy" decoding="async" className="w-full h-full object-cover" />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-[#ffff00]">
-              {icon === "music" ? <Icons.Music className="w-6 h-6" /> : <Icons.Film className="w-6 h-6" />}
-            </div>
-          )}
+          <SafeCover
+            src={cover}
+            alt={title || ""}
+            icon={icon}
+            label={title || ""}
+            className="w-full h-full object-cover"
+          />
         </div>
         <div className="px-1.5 py-1">
           <div className="text-[10px] sm:text-xs font-bold truncate text-white">{title || "—"}</div>

@@ -112,8 +112,9 @@ function FestivalPicksView({ locale, onViewDetail }) {
         </Link>
       </div>
 
-      {/* One button per festival recorded on the /festivals page */}
-      <div className="flex flex-wrap gap-1.5 sm:gap-2">
+      {/* One button per festival recorded on the /festivals page — single
+          horizontally scrollable row on mobile, wrapped grid on desktop */}
+      <div className="nav-scroll-x flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-2 overflow-x-auto sm:overflow-visible pr-4 sm:pr-0 pb-1 sm:pb-0">
         {festivals.map((f) => {
           const active = activeFestival && activeFestival.id === f.id;
           const n = counts[f.id] || 0;
@@ -121,7 +122,7 @@ function FestivalPicksView({ locale, onViewDetail }) {
             <button
               key={`${f.id}-${f.slug}`}
               onClick={() => setFestivalId(f.id)}
-              className={`px-3 py-1.5 text-[10px] font-black pixel-font uppercase border-2 border-black transition-colors ${
+              className={`flex-shrink-0 whitespace-nowrap px-3 py-1.5 text-[10px] font-black pixel-font uppercase border-2 border-black transition-colors ${
                 active ? "bg-black text-white" : "bg-white text-black hover:bg-gray-100"
               }`}
             >

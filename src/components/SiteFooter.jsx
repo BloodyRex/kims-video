@@ -50,15 +50,15 @@ export default function SiteFooter({ locale, activeId } = {}) {
             </Fragment>
           );
         })}
-        {/* Admin entry — a single dot with a real tap target (was a 2px-wide
-            dot next to a decorative dot, so clicks often hit the non-link dot). */}
+        {/* Admin entry — visually a near-invisible 2px pixel dot (dark on black),
+            still tappable via a 20×20 hit area; reveals yellow only on hover. */}
         <Link
           to="/admin"
           aria-label="Admin"
           title="Admin"
           className="group inline-flex items-center justify-center w-5 h-5 flex-shrink-0 transition-colors"
         >
-          <span className="block w-1.5 h-1.5 rounded-full bg-gray-600 group-hover:bg-[#ffff00] transition-colors" />
+          <span className="block w-0.5 h-0.5 bg-gray-800 group-hover:bg-[#ffff00] transition-colors" />
         </Link>
       </div>
     </footer>
