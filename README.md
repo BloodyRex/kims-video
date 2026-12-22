@@ -19,16 +19,20 @@
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/home.jpg" alt="首页 — AI 推荐 / 精选 / 情报 / 影视墙入口" /><br/><sub><b>首页 Home</b> — 电影节日历横幅 + 4 张功能卡（AI Search / Discover / Intelligence / Movie Wall）+ My Data 面板</sub></td>
-    <td width="50%"><img src="docs/screenshots/festivals.jpg" alt="电影节日历" /><br/><sub><b>电影节日历 Festivals</b> — 覆盖 11 个国际电影节（今日 4 个在展 · 38 场放映 · 4 场活动），每日摘要 + 精选单元 + 月历/变更记录</sub></td>
+    <td width="50%"><img src="docs/screenshots/home.jpg" alt="首页 — AI 推荐 / 周情报 / 影视墙 / 音乐墙入口" /><br/><sub><b>首页 Home</b> — 电影节入口 + 4 张功能卡（SEC.01 AI 推荐 / SEC.02 周情报 / SEC.03 影视墙 / SEC.04 音乐墙）+ 我的数据面板</sub></td>
+    <td width="50%"><img src="docs/screenshots/music-wall.jpg" alt="音乐墙" /><br/><sub><b>音乐墙 Music Wall</b> — 今日音乐精选 6 项（4 发现 + 1 特别企划 + 1 专题）+ 音乐发现四分类折叠卡（每日累加 / 每周循环）+ 特别企划 + 音乐墙档案筛选搜索</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/wall.jpg" alt="影视墙" /><br/><sub><b>影视墙 Wall</b> — 每日累积 2100+ 部（电影墙 / 剧集墙切换、状态与 9 类类型筛选、来自社区筛选）</sub></td>
-    <td width="50%"><img src="docs/screenshots/intelligence.jpg" alt="情报中心" /><br/><sub><b>情报中心 Intelligence</b> — 每日摘要 + 编辑精选 + 电影 / 剧集 / 音乐 / 搜索（本周热榜 · 即将上映内嵌子标签）</sub></td>
+    <td width="50%"><img src="docs/screenshots/intelligence.jpg" alt="周情报" /><br/><sub><b>周情报 Intelligence</b> — 每日摘要 + 今日精选 + 即将上映 + 电影 / 剧集 / 电影节精选 / 搜索</sub></td>
+    <td width="50%"><img src="docs/screenshots/wall.jpg" alt="影视墙" /><br/><sub><b>影视墙 Wall</b> — 电影墙 / 剧集墙 / 社区墙三墙合一，今日电影 / 剧集精选 + 状态、类型与来源筛选</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/festivals.jpg" alt="电影节" /><br/><sub><b>电影节 Festivals</b> — 11 个国际电影节排片：今天 / 本周 / 月历 / 电影节库 / 变更记录 + 每日摘要与精选单元</sub></td>
+    <td width="50%"><img src="docs/screenshots/my-data.jpg" alt="我的数据" /><br/><sub><b>我的数据 My Data</b> — 收藏（想看 ★ / 喜欢 ♥）、搜索与推荐历史、加密导出 / 导入、跨设备迁移码</sub></td>
   </tr>
 </table>
 
-> 截图取自线上 [bloodyrex.xyz](https://bloodyrex.xyz)（2026-12-19），已含最新版：AI 推荐问答、双态收藏、11 站电影节日历、PWA 安装、新分享面板。
+> 截图取自线上 [bloodyrex.xyz](https://bloodyrex.xyz)（2026-12-22），已含最新版：音乐墙（四来源采集 + 今日音乐精选 + 每周循环 / 每日累加 + 特别企划）、折叠卡片收藏、影视墙今日精选、电影节今日折叠分组、周情报电影节精选、移动端适配与 PWA 安装。
 
 ---
 
@@ -49,12 +53,12 @@
 
 | 页面 / Page | 路由 / Route | 角色 / Role | 数据来源 / Data |
 |---|---|---|---|
-| **首页 AI 推荐** | `/` `/search` | 输入 1–2 部参考片 → 渐进式 AI 问答 → 5 张定制推荐（2 热门 + 2 冷门 + 1 惊喜） | DeepSeek + TMDB（实时） |
-| **Discover 精选合辑** | `/discover` | 按类型/主题/情绪浏览预设推荐对，一键回填首页 | `src/data/discover.json` + 社区提交（KV） |
-| **Intelligence 情报中心** | `/intelligence` | 影视音乐每日数据中心：总览 / 电影 / 剧集 / 音乐 / 搜索（本周热榜、即将上映为电影/剧集内嵌子标签） | `public/api/*.json`（每日流水线生成） |
-| **Wall 影视墙** | `/wall` | 按上线日期累积的电影墙 + 剧集墙（模式同步 URL），自动收录、分页、状态与类型筛选 | `public/api/wall.json` / `tvwall.json`（每日增长） |
-| **Festivals 电影节日历** | `/festivals` | 全球 11 个国际电影节排片：今天 / 本周 / 月历 / 电影节库 / 变更记录 | `public/api/festivals*.json`（Worker Cron 每 30 分钟触发抓取） |
-| **My Data 我的数据** | `/my-data` | 收藏（想看 ★ / 喜欢 ♥ 两态）、搜索与推荐历史、加密导出/导入、跨设备迁移码 | 浏览器本地存储 + discover worker |
+| **首页 AI 推荐** | `/` `/search` | 输入 1–2 部参考片 → 渐进式 AI 问答 → 定制推荐；首页含电影节入口 + SEC.01–04 四张功能卡 | DeepSeek + TMDB（实时） |
+| **音乐墙 Music Wall** | `/music-wall` | 音乐发现（今日音乐精选 6 项 + 四分类折叠卡：每类每日 +3、每周最多 18，周日暂停）/ 特别企划（每日 +6、每周最多 36）/ 音乐墙档案（全量去重、筛选、搜索、分页） | `public/api/music-wall.json`（每日管道）+ Admin KV 覆盖层 |
+| **周情报 Intelligence** | `/intelligence` | 每日摘要 / 今日精选 / 即将上映，总览 / 电影 / 剧集 / 电影节精选 / 搜索 | `public/api/*.json`（每日流水线生成） |
+| **影视墙 Wall** | `/wall` | 电影墙 / 剧集墙 / 社区墙（`?type=tv` / `?type=community`），今日电影 / 剧集精选、搜索与筛选、分页 | `public/api/wall.json` / `tvwall.json` + 社区 KV |
+| **电影节 Festivals** | `/festivals` | 11 个国际电影节排片：今天 / 本周 / 月历 / 电影节库 / 变更记录 + 单届详情 | `public/api/festivals*.json`（Worker Cron 每 30 分钟触发抓取） |
+| **我的数据 My Data** | `/my-data` | 收藏（想看 ★ / 喜欢 ♥ 两态）、搜索与推荐历史、加密导出 / 导入、跨设备迁移码 | 浏览器本地存储 + discover worker |
 
 另有 `/admin`（管理后台，口令登录）与 `/entry`（开屏四图入口）。
 
@@ -68,7 +72,7 @@
 
 API 层：api.bloodyrex.xyz → Router Worker「kims-video」(workers/router.js)
   ├── 内置 /poster-proxy（TMDB / coverartarchive 图片代理 + 边缘缓存）
-  ├── /discover/*  /wall/*  /migrate/*  → kims-video-discover
+  ├── /discover/*  /wall/*  /migrate/*  → kims-video-discover（含公开 /wall/music-wall/state）
   ├── /admin/*                          → kims-video-admin
   ├── /api/wall/*                       → kims-video-wall
   ├── /intelligence/{digest,subscribe,send-digest,send-test,unsubscribe} → kims-video-digest
@@ -76,7 +80,7 @@ API 层：api.bloodyrex.xyz → Router Worker「kims-video」(workers/router.js)
   └── POST /*（AI 推荐 / AI 搜索）        → kims-video-intel（通用 AI 代理）
 
 存储：Cloudflare KV（DISCOVER_KV / SUBSCRIBE_KV）+ 边缘缓存 + 仓库内静态 JSON（public/api/、data/festivals/）
-外部：DeepSeek（AI）、TMDB v4（影视）、MusicBrainz + ListenBrainz（音乐热度，Last.fm 为 legacy fallback）、Resend（邮件）、电影节官方站点
+外部：DeepSeek（AI）、TMDB v4（影视）、MusicBrainz + ListenBrainz（音乐热度，Last.fm 为 legacy fallback）、Bandcamp Daily / Pitchfork / The Quietus / Stereogum（音乐墙 RSS）、Resend（邮件）、电影节官方站点
 ```
 
 6 个 Worker 均为**自包含机械切片**（不互相 import，避免 KV 前缀漂移）。部署顺序固定：5 个子 worker（`workers_dev=false`，无公网路由）→ router（保住 `api.bloodyrex.xyz` 自定义域名）。
@@ -88,8 +92,9 @@ API 层：api.bloodyrex.xyz → Router Worker「kims-video」(workers/router.js)
 | 任务 | 时间（北京） | 触发 |
 |---|---|---|
 | 情报数据抓取（movies / tv / music / coming / wall / digest） | 01:28 | `intelligence-daily.yml` cron `28 17 * * *`，失败重试 3 次 |
+| 音乐墙采集（Bandcamp / Pitchfork / Quietus / Stereogum） | 01:28 | `intelligence-daily.yml` 内独立 step（`scripts/music-wall-pipeline.mjs`，四来源隔离） |
 | 电影节日历抓取 | 每 30 分钟（:07 / :37） | Cloudflare Worker Cron（`kims-video-discover`）→ `workflow_dispatch` 触发 `festival-daily.yml`；脚本按站点状态节流，无变化不 commit |
-| 每日邮件摘要（主） | 06:28 | `digest-backup.yml` 调 Worker `/intelligence/send-digest` |
+| 每日邮件摘要（主） | 06:28 | `digest-backup.yml` 调 Worker `/intelligence/send-digest`（音乐板块取音乐墙今日精选） |
 | 每日邮件摘要（备） | 06:35 | digest worker Cron `35 22 * * *`，KV 幂等标记防重发 |
 | 前端部署 | push 后 | `deploy-frontend.yml`：`verify.mjs` 门禁 → build → Cloudflare Pages |
 | Worker 部署 | push 后 | `deploy-worker.yml`（Node 24）：5 子 worker + router |
@@ -102,28 +107,31 @@ API 层：api.bloodyrex.xyz → Router Worker「kims-video」(workers/router.js)
 
 ```
 src/
-├── App.jsx                       # 路由表（/ /discover /intelligence /wall /festivals /my-data /admin /entry）
+├── App.jsx                       # 路由表（/ /music-wall /intelligence /wall /festivals /my-data /admin /entry）
 ├── i18n.jsx                      # zh-CN / en-US 双语
 ├── components/
 │   ├── NewHomePage.jsx           # 首页（AI 推荐 + 内嵌面板）
-│   ├── DiscoverPage.jsx          # 精选合辑（DiscoverComponents/）
-│   ├── IntelligencePage.jsx      # 情报中心（IntelViews/ 六个子视图）
-│   ├── WallPage.jsx              # 影视墙（WallCards / WallDetailView）
-│   ├── FestivalCalendarPage.jsx  # 电影节日历（5 个 tab + 详情页）
+│   ├── NewSplash.jsx             # 首页四宫格卡片 + 电影节入口
+│   ├── MusicWallPage.jsx         # 音乐墙（音乐发现 / 特别企划 / 音乐墙档案）
+│   ├── IntelligencePage.jsx      # 周情报（总览 / 电影 / 剧集 / 电影节精选 / 搜索）
+│   ├── IntelViews/FestivalPicksView.jsx  # 周情报 · 电影节精选（按电影节来源筛选）
+│   ├── WallPage.jsx              # 影视墙（电影墙 / 剧集墙 / 社区墙）
+│   ├── FestivalCalendarPage.jsx  # 电影节（今天 / 本周 / 月历 / 电影节库 / 变更 + 详情）
 │   ├── MyDataPage.jsx / MyDataPanel.jsx  # 我的数据：独立页 + 首页内嵌版，共享逻辑需同步改
-│   ├── AdminPage.jsx             # 管理后台（intel 配置、结果审核）
-│   ├── PixelAvatar.jsx           # 像素分身（内嵌 public/pixel-avatar-v16.html）
+│   ├── AdminPage.jsx             # 管理后台（卡片审核 / 参数配置 / 电影节授权 / 音乐墙覆盖层）
+│   ├── FavGroup.jsx / SafeCover.jsx / PlatformLink.jsx  # 折叠收藏卡 / 封面降级 / 平台 App 深链
+│   ├── PixelAvatar.jsx           # 像素分身（仅桌面端显示，内嵌 public/pixel-avatar-v16.html）
 │   └── Cards.jsx / IntelCards.jsx / DetailModals.jsx / SiteFooter.jsx ...
-├── hooks/                        # useMovieDetail / useJsonData / useDiscoverData / useOverlayLock
+├── hooks/                        # useMovieDetail / useJsonData / useMusicWallData / usePeopleSearch / useActiveTabScroll / useOverlayLock
 ├── logic/useMovieEngine.js       # 推荐引擎
 ├── services/                     # api / adminApi / discoverApi / migrationApi / prompts / seo / aiConfig
-└── utils/                        # personalStore（本地数据）/ poster / cache / stylePreference / url
+└── utils/                        # personalStore / musicWall / appLinks / poster / cache / stylePreference / url
 
 workers/                          # 6 个 Worker 源码：router + discover / intel / digest / admin / wall
 wrangler.toml                     # router（[[services]] 绑定 5 个子 worker）
 wrangler.{discover,intel,digest,admin,wall}.toml
-config/                           # intelligence.config.js（抓取源与开关）、壁纸主题/尺寸
-scripts/                          # fetch-intelligence-data.js、music-pipeline.js、festivals/*（11 站 adapter）
+config/                           # music-wall.config.js、intelligence.config.js、壁纸主题/尺寸
+scripts/                          # fetch-intelligence-data.js、music-wall-pipeline.mjs、music-pipeline.js、festivals/*（11 站 adapter）
 data/festivals/                   # registry / snapshots / changes / raw 快照
 public/api/                       # 线上消费的静态 JSON 快照
 public/entry/                     # 开屏四图（横/竖屏）
@@ -160,7 +168,7 @@ npm run build        # prebuild 生成 sitemap，postbuild 生成类型页/详�
 
 | 层 | 技术 |
 |---|---|
-| 构建 | Vite 6（CI 前端 Node 20，Worker 部署 Node 24） |
+| 构建 | Vite 6（CI Node 24） |
 | 前端 | React 18.3 + React Router 7 + Tailwind CSS 4 |
 | 后端 | Cloudflare Workers ×6（ESM + Service Bindings） |
 | 存储 | Cloudflare KV + 边缘缓存 + 仓库静态 JSON |
