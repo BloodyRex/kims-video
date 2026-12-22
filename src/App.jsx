@@ -108,15 +108,38 @@ function ScrollManager() {
 
   // 记录当前 pathname 的滚动位置; 跳转瞬间 pendingKey 为 null(见上), 不写槽;
   // 恢复期产生的钳制滚动不回写, 保住原恢复位。
+  // 滚动事件在手机端每帧都会触发: 对 sessionStorage 的同步写入做 120ms 节流,
+  // 并在 pagehide/beforeunload/卸载时兜底落盘, 避免长列表滚动卡顿 (Rex 2026-12-22)。
   useEffect(() => {
     pendingKey.current = loc.pathname || "/";
-    const save = () => {
-      if (restoring.current) return;
+    let timer = 0;
+    const write = () => {
       const k = pendingKey.current;
       if (k) sessionStorage.setItem("kv:scroll:" + k, String(window.scrollY));
     };
+    const save = () => {
+      if (restoring.current || timer) return;
+      timer = window.setTimeout(() => {
+        timer = 0;
+        if (!restoring.current) write();
+      }, 120);
+    };
+    const flush = () => {
+      if (timer) {
+        window.clearTimeout(timer);
+        timer = 0;
+      }
+      if (!restoring.current) write();
+    };
     window.addEventListener("scroll", save, { passive: true });
-    return () => window.removeEventListener("scroll", save);
+    window.addEventListener("pagehide", flush);
+    window.addEventListener("beforeunload", flush);
+    return () => {
+      window.removeEventListener("scroll", save);
+      window.removeEventListener("pagehide", flush);
+      window.removeEventListener("beforeunload", flush);
+      flush();
+    };
   }, [loc.key]);
 
   return null;

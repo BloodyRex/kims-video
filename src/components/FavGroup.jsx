@@ -33,7 +33,7 @@ export function FavStyleCard({
       >
         <div className="relative h-28 sm:h-36 w-full overflow-hidden bg-[#1a1a1a]">
           {cover ? (
-            <img src={cover} alt={title || ""} loading="lazy" className="w-full h-full object-cover" />
+            <img src={cover} alt={title || ""} loading="lazy" decoding="async" className="w-full h-full object-cover" />
           ) : (
             <div className="w-full h-full flex items-center justify-center text-[#ffff00]">
               {icon === "music" ? <Icons.Music className="w-6 h-6" /> : <Icons.Film className="w-6 h-6" />}
