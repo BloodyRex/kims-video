@@ -12,14 +12,17 @@ import {
   CATEGORY_BY_ID,
   MUSIC_WALL_DISPLAY,
 } from "../../config/music-wall.config.js";
+import { toSimplified } from "./zhVariants.js";
 
 export function normText(s) {
-  return String(s || "")
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/\s+/g, " ")
-    .trim();
+  return toSimplified(
+    String(s || "")
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim()
+  );
 }
 
 export function normKeyPart(s) {

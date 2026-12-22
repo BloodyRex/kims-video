@@ -692,3 +692,50 @@ test("music detail platform links: Bandcamp web search with mobile app hand-off"
   assert.equal(ios.mode, "ios-web");
   assert.equal(ios.href, web);
 });
+
+test("cross-script and alias duplicates merge into one work with all sources", () => {
+  // Traditional / simplified Chinese produce the same normalized key & id.
+  assert.equal(makeWorkId("徐佳瑩", "聲音的隱喻"), makeWorkId("徐佳莹", "声音的隐喻"));
+  assert.equal(appleChartKey({ artist: "徐佳瑩", title: "聲音的隱喻" }), appleChartKey({ artist: "徐佳莹", title: "声音的隐喻" }));
+  assert.equal(appleChartKey({ artist: "王菲", title: "是名王菲 - EP" }), appleChartKey({ artist: "王菲", title: "是名王菲" }));
+
+  const mk = ({ id, artist, title, date, source, cat, extra = {} }) => ({
+    id, artist, title, workType: "album", releaseDate: date, firstSeen: "2026-12-23", addedAt: "2026-12-23",
+    autoTags: ["Pop"], themes: [], sourceTags: [cat],
+    sources: [{ source, sourceName: source, sourceCategory: cat, articleTitle: `${title} — ${artist}`, url: `https://${source}/${encodeURIComponent(artist + title)}`, publishedAt: `${date}T00:00:00.000Z` }],
+    editorialPick: false, review: false, ...extra,
+  });
+  const existing = { works: [
+    mk({ id: "mw-trad", artist: "徐佳瑩", title: "聲音的隱喻", date: "2026-12-04", source: "applemusic", cat: "Most-Played Albums · TW #3" }),
+    mk({ id: makeWorkId("徐佳莹", "声音的隐喻"), artist: "徐佳莹", title: "声音的隐喻", date: "2026-12-04", source: "applemusic", cat: "Most-Played Albums · CN #3" }),
+    mk({ id: "mw-pick", artist: "LaLa Hsu", title: "聲音的隱喻", date: "2026-12-04", source: "music-picks", cat: "🌍 环球音乐", extra: { recommendationTagId: "world", categories: ["world"], summary: "摘要", highlight: "亮点" } }),
+    mk({ id: "mw-hk", artist: "太妍", title: "Unspecial - The 4th Album", date: "2026-11-30", source: "applemusic", cat: "Most-Played Albums · HK #5" }),
+    mk({ id: "mw-tw2", artist: "TAEYEON", title: "Unspecial - The 4th Album", date: "2026-11-30", source: "applemusic", cat: "Most-Played Albums · TW #5" }),
+    mk({ id: "mw-pick2", artist: "TAEYEON", title: "Unspecial", date: "2026-11-30", source: "music-picks", cat: "🔥 热门趋势", extra: { recommendationTagId: "trending", categories: ["trending"] } }),
+    mk({ id: "keep", artist: "Other", title: "Different", date: "2026-12-04", source: "pitchfork", cat: "Album Reviews" }),
+  ], specials: [], articles: [] };
+  const merged = mergeWallData({ existing, collected: [], today: "2026-12-23" });
+  assert.equal(merged.works.length, 3, "two duplicate groups collapsed + unrelated kept");
+  const xuList = merged.works.filter((w) => /声音的隐喻/.test(w.title));
+  assert.equal(xuList.length, 1);
+  const xu = xuList[0];
+  assert.equal(xu.artist, "徐佳莹", "simplified Chinese record is the canonical display");
+  assert.equal(xu.id, makeWorkId("徐佳莹", "声音的隐喻"));
+  assert.deepEqual(new Set(xu.sources.map((s) => s.source)), new Set(["applemusic", "music-picks"]));
+  assert.equal(xu.sources.length, 3, "CN + TW chart records + legacy pick all kept as source records");
+  assert.equal(xu.summary, "摘要");
+  assert.deepEqual(assignWorkCategories(xu), ["trending"], "multi-source trending beats the legacy world pick");
+
+  const taeyeon = merged.works.find((w) => /unspecial/i.test(w.title));
+  assert.equal(taeyeon.artist, "太妍");
+  assert.equal(taeyeon.sources.length, 3);
+  assert.deepEqual(assignWorkCategories(taeyeon), ["trending"]);
+  // Idempotent on the next pipeline run and never appears in two categories.
+  const rerun = mergeWallData({ existing: { ...existing, works: merged.works }, collected: [], today: "2026-12-24" });
+  assert.equal(rerun.works.length, 3);
+  for (const re of [/声音的隐喻/, /unspecial/i]) {
+    const hits = rerun.works.filter((w) => re.test(w.title));
+    assert.equal(hits.length, 1, `${re} appears once only`);
+    assert.deepEqual(assignWorkCategories(hits[0]), ["trending"]);
+  }
+});

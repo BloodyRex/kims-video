@@ -10,6 +10,7 @@ import {
   CATEGORY_IDS,
 } from "../config/music-wall.config.js";
 import { makeWorkId, normKeyPart, normText, fnv1a, assignWorkCategories } from "../src/utils/musicWall.js";
+import { toSimplified } from "../src/utils/zhVariants.js";
 
 export function decodeEntities(s) {
   return String(s || "")
@@ -250,10 +251,18 @@ export function appleChartToItems(json, label = "US", today = new Date().toISOSt
   return out;
 }
 
+/** Normalized title with common edition/format suffixes stripped (dedup only). */
+function baseDedupTitle(title) {
+  return normKeyPart(String(title || "")
+    .replace(/\s*[-–—]\s*(EP|Single)\s*$/i, "")
+    .replace(/\s*[-–—]\s*The\s+\d+(?:st|nd|rd|th)\s+Album\s*$/i, "")
+    .replace(/\s*\((?:EP|Deluxe|Expanded|Special|Bonus)[^)]*\)\s*$/i, "")
+    .replace(/\s*\[(?:Deluxe|Expanded|Special|Bonus)[^\]]*\]\s*$/i, ""));
+}
+
 /** Region-independent dedup key for an Apple chart item (ignores " - EP"/" - Single"). */
 export function appleChartKey(item) {
-  const name = String(item?.title || "").replace(/\s*[-–—]\s*(EP|Single)\s*$/i, "").replace(/\s*\((EP)\)\s*$/i, "");
-  return `${normKeyPart(item?.artist || "")}|${normKeyPart(name)}`;
+  return `${normKeyPart(item?.artist || "")}|${baseDedupTitle(item?.title || "")}`;
 }
 
 const BLOW_GENERIC_TAGS = new Set([
@@ -763,6 +772,96 @@ export function convertMusicPick(pick, today) {
   };
 }
 
+function hasCjkChars(s) {
+  return /[\u3400-\u9fff]/.test(String(s || ""));
+}
+
+function isSimplifiedScript(...parts) {
+  return parts.every((p) => {
+    const s = String(p || "");
+    return !s || toSimplified(s) === s;
+  });
+}
+
+/**
+ * Grouping keys for cross-script / alias duplicates:
+ *  · `at:` normalized artist + title (normKeyPart folds traditional → simplified)
+ *  · `td:` normalized title + exact release date — catches the same release
+ *    credited under different artist spellings (e.g. 徐佳瑩 vs LaLa Hsu,
+ *    太妍 vs TAEYEON) across Apple storefronts / legacy music picks.
+ */
+function workGroupKeys(w) {
+  const keys = [];
+  const artist = normKeyPart(w.artist || "");
+  const title = normKeyPart(w.title || "");
+  if (title) keys.push(`at:${artist}|${title}`);
+  const date = /^\d{4}-\d{2}-\d{2}/.test(String(w.releaseDate || "")) ? String(w.releaseDate).slice(0, 10) : "";
+  const baseTitle = baseDedupTitle(w.title || "");
+  if (date && baseTitle.length >= 2) keys.push(`td:${baseTitle}|${date}`);
+  return keys;
+}
+
+/**
+ * Merge duplicate works that share a grouping key (transitive across keys) and
+ * re-key the survivor to the normalized work id so later runs merge by id.
+ */
+export function dedupeWorks(works, today) {
+  const list = (Array.isArray(works) ? works : []).filter((w) => w && w.id);
+  if (list.length < 2) return list;
+  const parent = list.map((_, i) => i);
+  const find = (i) => {
+    let cur = i;
+    while (parent[cur] !== cur) {
+      parent[cur] = parent[parent[cur]];
+      cur = parent[cur];
+    }
+    return cur;
+  };
+  const union = (a, b) => {
+    const ra = find(a);
+    const rb = find(b);
+    if (ra !== rb) parent[rb] = ra;
+  };
+  const seen = new Map();
+  list.forEach((w, i) => {
+    for (const key of workGroupKeys(w)) {
+      if (seen.has(key)) union(seen.get(key), i);
+      else seen.set(key, i);
+    }
+  });
+  const groups = new Map();
+  list.forEach((w, i) => {
+    const root = find(i);
+    if (!groups.has(root)) groups.set(root, []);
+    groups.get(root).push(w);
+  });
+  const out = [];
+  for (const group of groups.values()) {
+    if (group.length === 1) { out.push(group[0]); continue; }
+    // Canonical pick: CJK artist > simplified script > richer sources >
+    // non-legacy source > earlier record > stable id.
+    const sorted = [...group].sort((a, b) =>
+      (hasCjkChars(b.artist) ? 1 : 0) - (hasCjkChars(a.artist) ? 1 : 0) ||
+      (isSimplifiedScript(b.artist, b.title) ? 1 : 0) - (isSimplifiedScript(a.artist, a.title) ? 1 : 0) ||
+      (b.sources?.length || 0) - (a.sources?.length || 0) ||
+      ((b.sources || []).some((s) => s && s.source !== "music-picks") ? 1 : 0) - ((a.sources || []).some((s) => s && s.source !== "music-picks") ? 1 : 0) ||
+      String(a.addedAt || a.firstSeen || "").localeCompare(String(b.addedAt || b.firstSeen || "")) ||
+      String(a.id).localeCompare(String(b.id))
+    );
+    let canonical = { ...sorted[0] };
+    for (const other of sorted.slice(1)) canonical = mergeWorkInto(canonical, other, today);
+    canonical.id = makeWorkId(canonical.artist || "", canonical.title || "");
+    out.push(canonical);
+  }
+  // Final safety net in case a re-keyed id collides with another survivor.
+  const byId = new Map();
+  for (const w of out) {
+    const prev = byId.get(w.id);
+    byId.set(w.id, prev ? mergeWorkInto(prev, w, today) : w);
+  }
+  return [...byId.values()];
+}
+
 /**
  * Merge this run's classified items into the persisted wall.
  * @returns {{ works: object[], specials: object[], articles: object[], newWorks: number, updatedWorks: number }}
@@ -779,11 +878,13 @@ export function mergeWallData({ existing, collected, today }) {
       else { workMap.set(item.work.id, { ...item.work, addedAt: item.work.addedAt || today, lastSeen: today }); newWorks++; }
     }
   }
-  for (const w of workMap.values()) {
-    // If a work's only source was removed? no; keep all history
-    if (!w.sources?.length) { workMap.delete(w.id); continue; }
+  const deduped = dedupeWorks([...workMap.values()], today);
+  const keptWorks = [];
+  for (const w of deduped) {
+    if (!w.sources?.length) continue;
     w.addedAt = w.addedAt || String(w.firstSeen || today).slice(0, 10);
     w.categories = assignWorkCategories(w);
+    keptWorks.push(w);
   }
 
   const mergeByUrl = (oldList, newList) => {
@@ -800,7 +901,7 @@ export function mergeWallData({ existing, collected, today }) {
   const articles = mergeByUrl(existing?.articles, incomingArticles).slice(0, 900);
   const incomingSpecials = collected.filter((c) => c.kind === "special" && c.article).map((c) => c.article);
   const specials = mergeByUrl(existing?.specials, incomingSpecials).slice(0, 400);
-  const works = [...workMap.values()].sort((a, b) =>
+  const works = keptWorks.sort((a, b) =>
     String(b.addedAt || b.firstSeen || "").localeCompare(String(a.addedAt || a.firstSeen || "")) || String(a.id).localeCompare(String(b.id))
   );
   return { works, specials, articles, newWorks, updatedWorks };

@@ -1,13 +1,13 @@
 {
   "updated": "2026-12-23",
-  "updatedAt": "2026-12-22T16:48:31.422Z",
+  "updatedAt": "2026-12-22T17:15:42.703Z",
   "schemaVersion": 1,
   "stats": {
-    "works": 172,
-    "specials": 113,
-    "articles": 317,
-    "newWorks": 44,
-    "updatedWorks": 119,
+    "works": 168,
+    "specials": 115,
+    "articles": 319,
+    "newWorks": 14,
+    "updatedWorks": 147,
     "bySource": {
       "bandcamp": {
         "status": "ok",
@@ -27,7 +27,7 @@
       "stereogum": {
         "status": "ok",
         "itemCount": 40,
-        "workCount": 7
+        "workCount": 6
       },
       "blow": {
         "status": "ok",
@@ -41,8 +41,8 @@
       },
       "applemusic": {
         "status": "ok",
-        "itemCount": 33,
-        "workCount": 33
+        "itemCount": 32,
+        "workCount": 32
       }
     },
     "musicPicks": {
@@ -50,13 +50,73 @@
       "totalWorks": 39
     },
     "categories": {
+      "trending": 38,
       "editor": 61,
-      "trending": 41,
       "hidden": 40,
-      "world": 10
+      "world": 9
     }
   },
   "works": [
+    {
+      "id": "mw-10onywt",
+      "title": "要去什麼地方",
+      "artist": "田馥甄",
+      "workType": "album",
+      "releaseDate": "2026-09-24",
+      "year": "2026",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/64/49/4c/64494cca-8338-c4d2-7225-951b8d183cd3/cover.jpg/600x600bb.jpg",
+      "autoTags": [
+        "Pop"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "Most-Played Albums · TW #2",
+        "華語流行樂",
+        "音樂",
+        "流行樂"
+      ],
+      "sources": [
+        {
+          "source": "applemusic",
+          "sourceName": "Apple Music",
+          "sourceCategory": "Most-Played Albums · TW #2",
+          "sourceCategories": [
+            "Most-Played Albums · TW #2",
+            "華語流行樂",
+            "音樂",
+            "流行樂"
+          ],
+          "articleTitle": "要去什麼地方 — 田馥甄",
+          "url": "https://music.apple.com/tw/album/%E8%A6%81%E5%8E%BB%E4%BB%80%E9%BA%BC%E5%9C%B0%E6%96%B9/6812635395",
+          "publishedAt": "2026-12-23T00:00:00.000Z",
+          "author": "",
+          "excerpt": "Apple Music TW Most-Played Albums chart #2",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/64/49/4c/64494cca-8338-c4d2-7225-951b8d183cd3/cover.jpg/100x100bb.jpg"
+        }
+      ],
+      "editorialPick": false,
+      "review": false,
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "addedAt": "2026-12-23",
+      "mbid": "",
+      "tagsEn": [],
+      "categories": [
+        "trending"
+      ],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
+    },
     {
       "id": "mw-12sho9b",
       "title": "The Big Band Theory",
@@ -95,7 +155,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "editor"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-13tjg19",
@@ -135,7 +209,81 @@
       "addedAt": "2026-12-23",
       "categories": [
         "editor"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
+    },
+    {
+      "id": "mw-14ys12u",
+      "title": "E=MCz",
+      "artist": "MC 張天賦",
+      "workType": "album",
+      "releaseDate": "2026-12-01",
+      "year": "2026",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/95/1d/f2/951df2b4-f12d-6177-e9cb-098b605cf9c5/1200220425037.jpg/600x600bb.jpg",
+      "autoTags": [
+        "Pop"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "Most-Played Albums · HK #4",
+        "廣東歌/香港流行樂",
+        "音樂",
+        "流行樂"
+      ],
+      "sources": [
+        {
+          "source": "applemusic",
+          "sourceName": "Apple Music",
+          "sourceCategory": "Most-Played Albums · HK #4",
+          "sourceCategories": [
+            "Most-Played Albums · HK #4",
+            "廣東歌/香港流行樂",
+            "音樂",
+            "流行樂"
+          ],
+          "articleTitle": "E=MCz — MC 張天賦",
+          "url": "https://music.apple.com/hk/album/e-mcz/6836319742",
+          "publishedAt": "2026-12-23T00:00:00.000Z",
+          "author": "",
+          "excerpt": "Apple Music HK Most-Played Albums chart #4",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/95/1d/f2/951df2b4-f12d-6177-e9cb-098b605cf9c5/1200220425037.jpg/100x100bb.jpg"
+        }
+      ],
+      "editorialPick": false,
+      "review": false,
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "addedAt": "2026-12-23",
+      "mbid": "",
+      "tagsEn": [],
+      "categories": [
+        "trending"
+      ],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-154pkvw",
@@ -179,7 +327,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-17762v9",
@@ -223,7 +385,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-1fqmb91",
@@ -267,7 +443,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-1ivihdu",
@@ -308,53 +498,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "editor"
-      ]
-    },
-    {
-      "id": "mw-1jrh6ky",
-      "title": "聲音的隱喻",
-      "artist": "徐佳瑩",
-      "workType": "album",
-      "releaseDate": "2026-12-04",
-      "year": "2026",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/51/38/e9/5138e99a-5a56-3c55-4304-29fde4a47dff/4711720353227.jpg/600x600bb.jpg",
-      "autoTags": [
-        "Pop"
       ],
-      "themes": [],
-      "sourceTags": [
-        "Most-Played Albums · TW #3",
-        "華語流行樂",
-        "音樂",
-        "流行樂"
-      ],
-      "sources": [
-        {
-          "source": "applemusic",
-          "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · TW #3",
-          "sourceCategories": [
-            "Most-Played Albums · TW #3",
-            "華語流行樂",
-            "音樂",
-            "流行樂"
-          ],
-          "articleTitle": "聲音的隱喻 — 徐佳瑩",
-          "url": "https://music.apple.com/tw/album/%E8%81%B2%E9%9F%B3%E7%9A%84%E9%9A%B1%E5%96%BB/6835774178",
-          "publishedAt": "2026-12-23T00:00:00.000Z",
-          "author": "",
-          "excerpt": "Apple Music TW Most-Played Albums chart #3",
-          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/51/38/e9/5138e99a-5a56-3c55-4304-29fde4a47dff/4711720353227.jpg/100x100bb.jpg"
-        }
-      ],
-      "editorialPick": false,
-      "review": false,
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
-      "addedAt": "2026-12-23",
-      "categories": [
-        "trending"
-      ]
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-1kijk7a",
@@ -398,53 +556,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
-    },
-    {
-      "id": "mw-1nlqa8x",
-      "title": "要去什麼地方",
-      "artist": "田馥甄",
-      "workType": "album",
-      "releaseDate": "2026-09-24",
-      "year": "2026",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/64/49/4c/64494cca-8338-c4d2-7225-951b8d183cd3/cover.jpg/600x600bb.jpg",
-      "autoTags": [
-        "Pop"
       ],
-      "themes": [],
-      "sourceTags": [
-        "Most-Played Albums · TW #2",
-        "華語流行樂",
-        "音樂",
-        "流行樂"
-      ],
-      "sources": [
-        {
-          "source": "applemusic",
-          "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · TW #2",
-          "sourceCategories": [
-            "Most-Played Albums · TW #2",
-            "華語流行樂",
-            "音樂",
-            "流行樂"
-          ],
-          "articleTitle": "要去什麼地方 — 田馥甄",
-          "url": "https://music.apple.com/tw/album/%E8%A6%81%E5%8E%BB%E4%BB%80%E9%BA%BC%E5%9C%B0%E6%96%B9/6812635395",
-          "publishedAt": "2026-12-23T00:00:00.000Z",
-          "author": "",
-          "excerpt": "Apple Music TW Most-Played Albums chart #2",
-          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/64/49/4c/64494cca-8338-c4d2-7225-951b8d183cd3/cover.jpg/100x100bb.jpg"
-        }
-      ],
-      "editorialPick": false,
-      "review": false,
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
-      "addedAt": "2026-12-23",
-      "categories": [
-        "trending"
-      ]
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-1np8ya2",
@@ -484,7 +610,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "editor"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-1p03h6c",
@@ -528,7 +668,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-1p71qzn",
@@ -570,7 +724,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "editor"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-1qotgpd",
@@ -610,7 +778,21 @@
       "firstSeen": "2026-10-19",
       "lastSeen": "2026-12-23",
       "addedAt": "2026-12-23",
-      "categories": []
+      "categories": [],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-1ssd3ho",
@@ -654,7 +836,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-1tw59vn",
@@ -698,7 +894,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-1ujtn9d",
@@ -739,7 +949,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "hidden"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-1uz6fda",
@@ -785,59 +1009,24 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
-      "id": "mw-1vtvf6t",
-      "title": "My Story",
-      "artist": "Niki the Unicorn & 林靜翬",
-      "workType": "single",
-      "releaseDate": "",
-      "year": "2026",
-      "cover": "https://blow.streetvoice.com/wp-content/uploads/2026/12/Niki-the-Unicorn_宣傳照4-1-683x1024.jpg",
-      "autoTags": [
-        "Pop",
-        "R&B/Soul",
-        "Country",
-        "Indie"
-      ],
-      "themes": [],
-      "sourceTags": [
-        "新聞",
-        "新歌",
-        "Niki the Unicorn",
-        "林靜翬"
-      ],
-      "sources": [
-        {
-          "source": "blow",
-          "sourceName": "Blow 吹音乐",
-          "sourceCategory": "新聞",
-          "sourceCategories": [
-            "新聞",
-            "新歌",
-            "Niki the Unicorn",
-            "林靜翬"
-          ],
-          "articleTitle": "Niki the Unicorn與澳門創作歌手林靜翬共同打造跨國單曲〈My Story〉MV同步上線",
-          "url": "https://blow.streetvoice.com/92387/",
-          "publishedAt": "2026-12-18T06:19:44.000Z",
-          "author": "吹編輯",
-          "excerpt": "鄉村創作女聲 Niki the Unicorn 近期持續展開跨國音樂企劃，繼先前接連推出跨界合作單曲後，第三波合作單曲已於各大數位平台上線，本次作品攜手澳門獨立唱作女歌手、同時也是樂團「#FFFF99香檳黃」主唱的「林靜翬 winifai」",
-          "image": "https://blow.streetvoice.com/wp-content/uploads/2026/12/Niki-the-Unicorn_宣傳照4-1-683x1024.jpg"
-        }
-      ],
-      "editorialPick": true,
-      "review": false,
-      "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-23",
-      "addedAt": "2026-12-23",
-      "categories": [
-        "editor"
-      ]
-    },
-    {
-      "id": "mw-1xhus7i",
+      "id": "mw-1yponu3",
       "title": "Me Then / Who I am",
       "artist": "二宮和也",
       "workType": "album",
@@ -878,53 +1067,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
-    },
-    {
-      "id": "mw-1ylsu9w",
-      "title": "Unspecial - The 4th Album",
-      "artist": "TAEYEON",
-      "workType": "album",
-      "releaseDate": "2026-11-30",
-      "year": "2026",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/56/b1/9256b135-a929-bfc4-607a-b37dd3ea74cc/888735957604.png/600x600bb.jpg",
-      "autoTags": [
-        "Pop"
       ],
-      "themes": [],
-      "sourceTags": [
-        "Most-Played Albums · TW #5",
-        "韓國流行樂",
-        "音樂",
-        "流行樂"
-      ],
-      "sources": [
-        {
-          "source": "applemusic",
-          "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · TW #5",
-          "sourceCategories": [
-            "Most-Played Albums · TW #5",
-            "韓國流行樂",
-            "音樂",
-            "流行樂"
-          ],
-          "articleTitle": "Unspecial - The 4th Album — TAEYEON",
-          "url": "https://music.apple.com/tw/album/unspecial-the-4th-album/6835781570",
-          "publishedAt": "2026-12-23T00:00:00.000Z",
-          "author": "",
-          "excerpt": "Apple Music TW Most-Played Albums chart #5",
-          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/56/b1/9256b135-a929-bfc4-607a-b37dd3ea74cc/888735957604.png/100x100bb.jpg"
-        }
-      ],
-      "editorialPick": false,
-      "review": false,
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
-      "addedAt": "2026-12-23",
-      "categories": [
-        "trending"
-      ]
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-7ibh47",
@@ -968,7 +1125,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-89i8ez",
@@ -1012,7 +1183,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-c74paf",
@@ -1055,7 +1240,21 @@
       "firstSeen": "2026-12-15",
       "lastSeen": "2026-12-23",
       "addedAt": "2026-12-23",
-      "categories": []
+      "categories": [],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-dgnbyr",
@@ -1099,53 +1298,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
-    },
-    {
-      "id": "mw-dygsuu",
-      "title": "ARIRANG",
-      "artist": "防彈少年團",
-      "workType": "album",
-      "releaseDate": "2026-03-20",
-      "year": "2026",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/83/cb/bc/83cbbc49-cfad-aeaf-3292-0dd428290d81/198704942365_Cover.jpg/600x600bb.jpg",
-      "autoTags": [
-        "Pop"
       ],
-      "themes": [],
-      "sourceTags": [
-        "Most-Played Albums · TW #6",
-        "流行樂",
-        "音樂",
-        "韓國流行樂"
-      ],
-      "sources": [
-        {
-          "source": "applemusic",
-          "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · TW #6",
-          "sourceCategories": [
-            "Most-Played Albums · TW #6",
-            "流行樂",
-            "音樂",
-            "韓國流行樂"
-          ],
-          "articleTitle": "ARIRANG — 防彈少年團",
-          "url": "https://music.apple.com/tw/album/arirang/1868862375",
-          "publishedAt": "2026-12-23T00:00:00.000Z",
-          "author": "",
-          "excerpt": "Apple Music TW Most-Played Albums chart #6",
-          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/83/cb/bc/83cbbc49-cfad-aeaf-3292-0dd428290d81/198704942365_Cover.jpg/100x100bb.jpg"
-        }
-      ],
-      "editorialPick": false,
-      "review": false,
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
-      "addedAt": "2026-12-23",
-      "categories": [
-        "trending"
-      ]
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-edo67x",
@@ -1156,13 +1323,21 @@
       "year": "2026",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/48/ea/25/48ea25f6-bb34-3b22-4f71-bd4aeba880c0/4711720353234.jpg/600x600bb.jpg",
       "autoTags": [
-        "Pop"
+        "Pop",
+        "华语流行",
+        "抒情",
+        "独立流行"
       ],
       "themes": [],
       "sourceTags": [
         "Most-Played Albums · CN #3",
         "音乐",
-        "国际流行"
+        "国际流行",
+        "Most-Played Albums · TW #3",
+        "華語流行樂",
+        "音樂",
+        "流行樂",
+        "🌍 环球音乐"
       ],
       "sources": [
         {
@@ -1180,6 +1355,37 @@
           "author": "",
           "excerpt": "Apple Music CN Most-Played Albums chart #3",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/48/ea/25/48ea25f6-bb34-3b22-4f71-bd4aeba880c0/4711720353234.jpg/100x100bb.jpg"
+        },
+        {
+          "source": "applemusic",
+          "sourceName": "Apple Music",
+          "sourceCategory": "Most-Played Albums · TW #3",
+          "sourceCategories": [
+            "Most-Played Albums · TW #3",
+            "華語流行樂",
+            "音樂",
+            "流行樂"
+          ],
+          "articleTitle": "聲音的隱喻 — 徐佳瑩",
+          "url": "https://music.apple.com/tw/album/%E8%81%B2%E9%9F%B3%E7%9A%84%E9%9A%B1%E5%96%BB/6835774178",
+          "publishedAt": "2026-12-23T00:00:00.000Z",
+          "author": "",
+          "excerpt": "Apple Music TW Most-Played Albums chart #3",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/51/38/e9/5138e99a-5a56-3c55-4304-29fde4a47dff/4711720353227.jpg/100x100bb.jpg"
+        },
+        {
+          "source": "music-picks",
+          "sourceName": "音乐精选",
+          "sourceCategory": "🌍 环球音乐",
+          "sourceCategories": [
+            "🌍 环球音乐"
+          ],
+          "articleTitle": "聲音的隱喻",
+          "url": "",
+          "publishedAt": "2026-12-04T00:00:00.000Z",
+          "author": "",
+          "excerpt": "以声音写诗，隐喻与情绪层层铺陈，一部细腻的华语流行长篇。",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/51/38/e9/5138e99a-5a56-3c55-4304-29fde4a47dff/4711720353227.jpg/600x600bb.jpg"
         }
       ],
       "editorialPick": false,
@@ -1189,7 +1395,25 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "38407684-3642-43b1-ab05-4551b6c20545",
+      "tagsEn": [
+        "Mandopop",
+        "Ballad",
+        "Indie Pop"
+      ],
+      "highlight": "以声音写诗，隐喻与情绪层层铺陈，一部细腻的华语流行长篇。",
+      "highlightEn": "Poetry written in sound: metaphor and emotion unfold across a finely crafted Mandopop album.",
+      "summary": "金曲歌后的完整专辑，词曲细腻、编曲克制，兼具大众流行度与文学质感。",
+      "summaryEn": "A full album from an award-winning Mandopop singer: delicate songwriting, restrained arrangements, both accessible and literary.",
+      "listeners": 1353,
+      "playcount": 56051,
+      "aiScore": 8,
+      "recommendationTag": "🌍 环球音乐",
+      "recommendationTagEn": "Around the World",
+      "recommendationTagId": "world",
+      "country": "TW",
+      "catalogCategory": "world"
     },
     {
       "id": "mw-ej5tcu",
@@ -1231,7 +1455,79 @@
       "firstSeen": "2026-12-23",
       "lastSeen": "2026-12-23",
       "addedAt": "2026-12-23",
-      "categories": []
+      "categories": [],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
+    },
+    {
+      "id": "mw-f3we7g",
+      "title": "別把 I 留到明天",
+      "artist": "粗大Band",
+      "workType": "ep",
+      "releaseDate": "",
+      "year": "2026",
+      "cover": "https://blow.streetvoice.com/wp-content/uploads/2026/12/8888-scaled.jpg",
+      "autoTags": [
+        "Rock"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "新聞",
+        "新歌",
+        "粗大Band"
+      ],
+      "sources": [
+        {
+          "source": "blow",
+          "sourceName": "Blow 吹音乐",
+          "sourceCategory": "新聞",
+          "sourceCategories": [
+            "新聞",
+            "新歌",
+            "粗大Band"
+          ],
+          "articleTitle": "粗大Band釋出新歌〈抱歉我不是那麼完美〉宣布1/8推出EP《別把 I 留到明天》",
+          "url": "https://blow.streetvoice.com/92419/",
+          "publishedAt": "2026-12-22T03:42:15.000Z",
+          "author": "吹編輯",
+          "excerpt": "人氣搖滾樂團粗大Band 宣布將於 2027 年 1 月 8 日推出成立音樂品牌後的首張力作《別把 I 留到明天》，這張以英文字母「I」諧音「愛」為名的概念 EP，顧名思義從人生各種形式的感情去探討延伸，透過歌曲把平常沒說出口的「愛」勇敢講",
+          "image": "https://blow.streetvoice.com/wp-content/uploads/2026/12/8888-scaled.jpg"
+        }
+      ],
+      "editorialPick": true,
+      "review": false,
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-23",
+      "addedAt": "2026-12-23",
+      "mbid": "",
+      "tagsEn": [],
+      "categories": [
+        "editor"
+      ],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-fcysrh",
@@ -1271,7 +1567,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "editor"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-ffsd9",
@@ -1315,7 +1625,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-h1ijh1",
@@ -1359,7 +1683,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-hpqrxu",
@@ -1403,7 +1741,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-hsm1gf",
@@ -1447,7 +1799,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-hspurq",
@@ -1458,14 +1824,20 @@
       "year": "2026",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/56/b1/9256b135-a929-bfc4-607a-b37dd3ea74cc/888735957604.png/600x600bb.jpg",
       "autoTags": [
-        "Pop"
+        "Pop",
+        "K-Pop",
+        "抒情",
+        "R&B",
+        "节奏布鲁斯"
       ],
       "themes": [],
       "sourceTags": [
         "Most-Played Albums · HK #5",
         "韓國流行樂",
         "音樂",
-        "流行樂"
+        "流行樂",
+        "Most-Played Albums · TW #5",
+        "🔥 热门趋势"
       ],
       "sources": [
         {
@@ -1484,6 +1856,37 @@
           "author": "",
           "excerpt": "Apple Music HK Most-Played Albums chart #5",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/56/b1/9256b135-a929-bfc4-607a-b37dd3ea74cc/888735957604.png/100x100bb.jpg"
+        },
+        {
+          "source": "applemusic",
+          "sourceName": "Apple Music",
+          "sourceCategory": "Most-Played Albums · TW #5",
+          "sourceCategories": [
+            "Most-Played Albums · TW #5",
+            "韓國流行樂",
+            "音樂",
+            "流行樂"
+          ],
+          "articleTitle": "Unspecial - The 4th Album — TAEYEON",
+          "url": "https://music.apple.com/tw/album/unspecial-the-4th-album/6835781570",
+          "publishedAt": "2026-12-23T00:00:00.000Z",
+          "author": "",
+          "excerpt": "Apple Music TW Most-Played Albums chart #5",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/56/b1/9256b135-a929-bfc4-607a-b37dd3ea74cc/888735957604.png/100x100bb.jpg"
+        },
+        {
+          "source": "music-picks",
+          "sourceName": "音乐精选",
+          "sourceCategory": "🔥 热门趋势",
+          "sourceCategories": [
+            "🔥 热门趋势"
+          ],
+          "articleTitle": "Unspecial",
+          "url": "",
+          "publishedAt": "2026-11-30T00:00:00.000Z",
+          "author": "",
+          "excerpt": "少女时代主唱的个人新作，声线控制愈发成熟，旋律干净直白，把平凡心事唱得格外动人。",
+          "image": ""
         }
       ],
       "editorialPick": false,
@@ -1493,10 +1896,83 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "1719cf06-6107-4027-8f7a-58989b877bff",
+      "tagsEn": [
+        "K-Pop",
+        "Ballad",
+        "R&B"
+      ],
+      "highlight": "顶级女声新作，细腻声线驾驭抒情与R&B，情绪层层推进。",
+      "highlightEn": "A powerhouse vocalist's new set: supple phrasing across ballads and R&B, emotion building track by track.",
+      "summary": "以成熟唱功演绎抒情与R&B，弦乐与钢琴编配突出人声质感，国民级女声保障。",
+      "summaryEn": "Mature vocals across ballads and R&B, string and piano arrangements foregrounding the voice — national-treasure pedigree.",
+      "listeners": 3668,
+      "playcount": 341992,
+      "aiScore": 8,
+      "recommendationTag": "🔥 热门趋势",
+      "recommendationTagEn": "Trending Now",
+      "recommendationTagId": "trending",
+      "country": "KR",
+      "catalogCategory": "trending"
     },
     {
-      "id": "mw-i19c5v",
+      "id": "mw-iaal3h",
+      "title": "First Chorus",
+      "artist": "Jacob Do",
+      "workType": "album",
+      "releaseDate": "",
+      "year": "2026",
+      "cover": "https://i0.wp.com/modernjazztoday.com/wp-content/uploads/2026/10/Jacob-Do-Feature-Placard.png?fit=768%2C768&ssl=1",
+      "autoTags": [
+        "Jazz",
+        "Classical"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "Featured Release"
+      ],
+      "sources": [
+        {
+          "source": "modernjazztoday",
+          "sourceName": "Modern Jazz Today",
+          "sourceCategory": "Featured Release",
+          "sourceCategories": [
+            "Featured Release"
+          ],
+          "articleTitle": "First Chorus, Jacob Do",
+          "url": "https://modernjazztoday.com/album/first-chorus-jacob-do/",
+          "publishedAt": "2026-10-26T01:14:51.000Z",
+          "author": "",
+          "excerpt": "Featured Release Jacob Do — First Chorus Album Overview Tenor saxophonist and composer Jacob Do brings together the language of bebop, the interplay of …",
+          "image": "https://i0.wp.com/modernjazztoday.com/wp-content/uploads/2026/10/Jacob-Do-Feature-Placard.png?fit=768%2C768&ssl=1"
+        }
+      ],
+      "editorialPick": true,
+      "review": true,
+      "firstSeen": "2026-10-26",
+      "lastSeen": "2026-12-23",
+      "addedAt": "2026-12-23",
+      "categories": [
+        "editor"
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
+    },
+    {
+      "id": "mw-n629p7",
       "title": "About Live (Live)",
       "artist": "劉德華",
       "workType": "live",
@@ -1539,95 +2015,24 @@
       "firstSeen": "2026-12-23",
       "lastSeen": "2026-12-23",
       "addedAt": "2026-12-23",
-      "categories": []
+      "categories": [],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
-      "id": "mw-iaal3h",
-      "title": "First Chorus",
-      "artist": "Jacob Do",
-      "workType": "album",
-      "releaseDate": "",
-      "year": "2026",
-      "cover": "https://i0.wp.com/modernjazztoday.com/wp-content/uploads/2026/10/Jacob-Do-Feature-Placard.png?fit=768%2C768&ssl=1",
-      "autoTags": [
-        "Jazz",
-        "Classical"
-      ],
-      "themes": [],
-      "sourceTags": [
-        "Featured Release"
-      ],
-      "sources": [
-        {
-          "source": "modernjazztoday",
-          "sourceName": "Modern Jazz Today",
-          "sourceCategory": "Featured Release",
-          "sourceCategories": [
-            "Featured Release"
-          ],
-          "articleTitle": "First Chorus, Jacob Do",
-          "url": "https://modernjazztoday.com/album/first-chorus-jacob-do/",
-          "publishedAt": "2026-10-26T01:14:51.000Z",
-          "author": "",
-          "excerpt": "Featured Release Jacob Do — First Chorus Album Overview Tenor saxophonist and composer Jacob Do brings together the language of bebop, the interplay of …",
-          "image": "https://i0.wp.com/modernjazztoday.com/wp-content/uploads/2026/10/Jacob-Do-Feature-Placard.png?fit=768%2C768&ssl=1"
-        }
-      ],
-      "editorialPick": true,
-      "review": true,
-      "firstSeen": "2026-10-26",
-      "lastSeen": "2026-12-23",
-      "addedAt": "2026-12-23",
-      "categories": [
-        "editor"
-      ]
-    },
-    {
-      "id": "mw-nhi9pu",
-      "title": "別把 I 留到明天",
-      "artist": "粗大Band",
-      "workType": "ep",
-      "releaseDate": "",
-      "year": "2026",
-      "cover": "https://blow.streetvoice.com/wp-content/uploads/2026/12/8888-scaled.jpg",
-      "autoTags": [
-        "Rock"
-      ],
-      "themes": [],
-      "sourceTags": [
-        "新聞",
-        "新歌",
-        "粗大Band"
-      ],
-      "sources": [
-        {
-          "source": "blow",
-          "sourceName": "Blow 吹音乐",
-          "sourceCategory": "新聞",
-          "sourceCategories": [
-            "新聞",
-            "新歌",
-            "粗大Band"
-          ],
-          "articleTitle": "粗大Band釋出新歌〈抱歉我不是那麼完美〉宣布1/8推出EP《別把 I 留到明天》",
-          "url": "https://blow.streetvoice.com/92419/",
-          "publishedAt": "2026-12-22T03:42:15.000Z",
-          "author": "吹編輯",
-          "excerpt": "人氣搖滾樂團粗大Band 宣布將於 2027 年 1 月 8 日推出成立音樂品牌後的首張力作《別把 I 留到明天》，這張以英文字母「I」諧音「愛」為名的概念 EP，顧名思義從人生各種形式的感情去探討延伸，透過歌曲把平常沒說出口的「愛」勇敢講",
-          "image": "https://blow.streetvoice.com/wp-content/uploads/2026/12/8888-scaled.jpg"
-        }
-      ],
-      "editorialPick": true,
-      "review": false,
-      "firstSeen": "2026-12-22",
-      "lastSeen": "2026-12-23",
-      "addedAt": "2026-12-23",
-      "categories": [
-        "editor"
-      ]
-    },
-    {
-      "id": "mw-qay2j9",
+      "id": "mw-ppj7bz",
       "title": "Prema",
       "artist": "藤井 風",
       "workType": "album",
@@ -1666,9 +2071,23 @@
       "firstSeen": "2026-12-23",
       "lastSeen": "2026-12-23",
       "addedAt": "2026-12-23",
+      "mbid": "",
+      "tagsEn": [],
       "categories": [
         "trending"
-      ]
+      ],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-rcod4r",
@@ -1710,43 +2129,57 @@
       "addedAt": "2026-12-23",
       "categories": [
         "editor"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
-      "id": "mw-rehtqa",
-      "title": "E=MCz",
-      "artist": "MC 張天賦",
+      "id": "mw-s9xxd9",
+      "title": "ARIRANG",
+      "artist": "防彈少年團",
       "workType": "album",
-      "releaseDate": "2026-12-01",
+      "releaseDate": "2026-03-20",
       "year": "2026",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/95/1d/f2/951df2b4-f12d-6177-e9cb-098b605cf9c5/1200220425037.jpg/600x600bb.jpg",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/83/cb/bc/83cbbc49-cfad-aeaf-3292-0dd428290d81/198704942365_Cover.jpg/600x600bb.jpg",
       "autoTags": [
         "Pop"
       ],
       "themes": [],
       "sourceTags": [
-        "Most-Played Albums · HK #4",
-        "廣東歌/香港流行樂",
+        "Most-Played Albums · TW #6",
+        "流行樂",
         "音樂",
-        "流行樂"
+        "韓國流行樂"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · HK #4",
+          "sourceCategory": "Most-Played Albums · TW #6",
           "sourceCategories": [
-            "Most-Played Albums · HK #4",
-            "廣東歌/香港流行樂",
+            "Most-Played Albums · TW #6",
+            "流行樂",
             "音樂",
-            "流行樂"
+            "韓國流行樂"
           ],
-          "articleTitle": "E=MCz — MC 張天賦",
-          "url": "https://music.apple.com/hk/album/e-mcz/6836319742",
+          "articleTitle": "ARIRANG — 防彈少年團",
+          "url": "https://music.apple.com/tw/album/arirang/1868862375",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music HK Most-Played Albums chart #4",
-          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/95/1d/f2/951df2b4-f12d-6177-e9cb-098b605cf9c5/1200220425037.jpg/100x100bb.jpg"
+          "excerpt": "Apple Music TW Most-Played Albums chart #6",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/83/cb/bc/83cbbc49-cfad-aeaf-3292-0dd428290d81/198704942365_Cover.jpg/100x100bb.jpg"
         }
       ],
       "editorialPick": false,
@@ -1756,7 +2189,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-sgbkpd",
@@ -1800,7 +2247,21 @@
       "firstSeen": "2026-12-23",
       "lastSeen": "2026-12-23",
       "addedAt": "2026-12-23",
-      "categories": []
+      "categories": [],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-tc5ry2",
@@ -1844,7 +2305,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-ue2ax4",
@@ -1890,7 +2365,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-uyiog6",
@@ -1934,7 +2423,21 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-v2a1br",
@@ -1983,7 +2486,84 @@
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
-      ]
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
+    },
+    {
+      "id": "mw-v3rzx2",
+      "title": "My Story",
+      "artist": "Niki the Unicorn & 林靜翬",
+      "workType": "single",
+      "releaseDate": "",
+      "year": "2026",
+      "cover": "https://blow.streetvoice.com/wp-content/uploads/2026/12/Niki-the-Unicorn_宣傳照4-1-683x1024.jpg",
+      "autoTags": [
+        "Pop",
+        "R&B/Soul",
+        "Country",
+        "Indie"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "新聞",
+        "新歌",
+        "Niki the Unicorn",
+        "林靜翬"
+      ],
+      "sources": [
+        {
+          "source": "blow",
+          "sourceName": "Blow 吹音乐",
+          "sourceCategory": "新聞",
+          "sourceCategories": [
+            "新聞",
+            "新歌",
+            "Niki the Unicorn",
+            "林靜翬"
+          ],
+          "articleTitle": "Niki the Unicorn與澳門創作歌手林靜翬共同打造跨國單曲〈My Story〉MV同步上線",
+          "url": "https://blow.streetvoice.com/92387/",
+          "publishedAt": "2026-12-18T06:19:44.000Z",
+          "author": "吹編輯",
+          "excerpt": "鄉村創作女聲 Niki the Unicorn 近期持續展開跨國音樂企劃，繼先前接連推出跨界合作單曲後，第三波合作單曲已於各大數位平台上線，本次作品攜手澳門獨立唱作女歌手、同時也是樂團「#FFFF99香檳黃」主唱的「林靜翬 winifai」",
+          "image": "https://blow.streetvoice.com/wp-content/uploads/2026/12/Niki-the-Unicorn_宣傳照4-1-683x1024.jpg"
+        }
+      ],
+      "editorialPick": true,
+      "review": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-23",
+      "addedAt": "2026-12-23",
+      "categories": [
+        "editor"
+      ],
+      "mbid": "",
+      "tagsEn": [],
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": ""
     },
     {
       "id": "mw-108a4ri",
@@ -2041,124 +2621,56 @@
       "addedAt": "2026-12-22"
     },
     {
-      "id": "mw-158guma",
-      "mbid": "b00a7c66-8e1f-4e3b-b75d-ad88c33ffdd8",
-      "title": "Tokyo = 東京",
-      "artist": "サニーデイ・サービス",
+      "id": "mw-12fmppd",
+      "title": "崩れた記録 Kuzureta Kiroku",
+      "artist": "Scotch Rolex",
       "workType": "album",
-      "releaseDate": "2026",
+      "releaseDate": "",
       "year": "2026",
-      "cover": "",
-      "autoTags": [
-        "日式独立摇滚",
-        "民谣流行",
-        "新迷幻"
-      ],
-      "tagsEn": [
-        "Japanese Indie Rock",
-        "Folk Pop",
-        "Neo-Psychedelia"
-      ],
+      "cover": "https://f4.bcbits.com/img/0048942359_10.jpg",
+      "autoTags": [],
       "themes": [],
       "sourceTags": [
-        "🌍 环球音乐"
-      ],
-      "categories": [
-        "world"
+        "Album of the Day"
       ],
       "sources": [
         {
-          "source": "music-picks",
-          "sourceName": "音乐精选",
-          "sourceCategory": "🌍 环球音乐",
+          "source": "bandcamp",
+          "sourceName": "Bandcamp Daily",
+          "sourceCategory": "Album of the Day",
           "sourceCategories": [
-            "🌍 环球音乐"
+            "Album of the Day"
           ],
-          "articleTitle": "Tokyo = 東京",
-          "url": "",
-          "publishedAt": "2026-01-01T00:00:00.000Z",
-          "author": "",
-          "excerpt": "东京街头怀旧流行，粗粝吉他音墙配慵懒旋律，日光般的都市温度。",
-          "image": ""
+          "articleTitle": "Scotch Rolex, “崩れた記録 Kuzureta Kiroku”",
+          "url": "https://daily.bandcamp.com/album-of-the-day/scotch-rolex-kuzureta-kiroku-review",
+          "publishedAt": "2026-12-08T14:47:16.000Z",
+          "author": "Joseph Francis",
+          "excerpt": "A dramatic departure for the typically irreverent producer, the album finds menace and majesty in its spartan arrangements. Read full story on the Bandcamp Daily .",
+          "image": "https://f4.bcbits.com/img/0048942359_10.jpg"
         }
       ],
-      "editorialPick": false,
-      "review": false,
-      "highlight": "东京街头怀旧流行，粗粝吉他音墙配慵懒旋律，日光般的都市温度。",
-      "highlightEn": "Nostalgic Tokyo pop: scruffy guitar walls and lazy melodies, urban warmth like afternoon sun.",
-      "summary": "日本传奇独立乐队回归，简约旋律与复古录音讲述东京日常，城市民谣气息浓厚。",
-      "summaryEn": "A legendary Japanese indie band returns: spare melodies and retro recording capture everyday Tokyo in a city-folk glow.",
-      "listeners": 646,
-      "playcount": 15526,
-      "aiScore": 7.9,
-      "recommendationTag": "🌍 环球音乐",
-      "recommendationTagEn": "Around the World",
-      "recommendationTagId": "world",
-      "country": "XW",
-      "catalogCategory": "world",
-      "firstSeen": "2026-12-22",
-      "addedAt": "2026-12-22",
-      "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "mw-15jr27n",
-      "mbid": "74aaac6c-f65d-4522-878f-fe1a49488ea7",
-      "title": "＿風吹又生",
-      "artist": "吾橋有水",
-      "workType": "album",
-      "releaseDate": "2026-12-18",
-      "year": "2026",
-      "cover": "https://coverartarchive.org/release/74aaac6c-f65d-4522-878f-fe1a49488ea7/front-250.jpg",
-      "autoTags": [
-        "独立流行",
-        "后摇滚",
-        "民谣"
-      ],
-      "tagsEn": [
-        "Indie Pop",
-        "Post-Rock",
-        "Folk"
-      ],
-      "themes": [],
-      "sourceTags": [
-        "🌍 环球音乐"
-      ],
+      "editorialPick": true,
+      "review": true,
+      "firstSeen": "2026-12-08",
+      "lastSeen": "2026-12-23",
+      "mbid": "",
+      "tagsEn": [],
       "categories": [
-        "world"
+        "editor"
       ],
-      "sources": [
-        {
-          "source": "music-picks",
-          "sourceName": "音乐精选",
-          "sourceCategory": "🌍 环球音乐",
-          "sourceCategories": [
-            "🌍 环球音乐"
-          ],
-          "articleTitle": "＿風吹又生",
-          "url": "",
-          "publishedAt": "2026-12-18T00:00:00.000Z",
-          "author": "",
-          "excerpt": "台湾独立乐团的完整长篇，「风吹又生」的意象里藏着民谣与后摇的层层推进，情绪克制而动人。",
-          "image": "https://coverartarchive.org/release/74aaac6c-f65d-4522-878f-fe1a49488ea7/front-250.jpg"
-        }
-      ],
-      "editorialPick": false,
-      "review": false,
-      "highlight": "台湾独立乐团的完整长篇，「风吹又生」的意象里藏着民谣与后摇的层层推进，情绪克制而动人。",
-      "highlightEn": "A full-length from Taiwan's indie scene: folk and post-rock unfold beneath 'the wind blows again' imagery — restrained yet moving.",
-      "summary": "台湾独立乐团新作，民谣与后摇交织，编曲层层推进，中文演唱带有土地气息。",
-      "summaryEn": "New from a Taiwanese indie band: folk and post-rock entwine, arrangements build layer by layer, vocals rooted in local soil.",
+      "highlight": "",
+      "highlightEn": "",
+      "summary": "",
+      "summaryEn": "",
       "listeners": 0,
       "playcount": 0,
-      "aiScore": 7,
-      "recommendationTag": "🌍 环球音乐",
-      "recommendationTagEn": "Around the World",
-      "recommendationTagId": "world",
-      "country": "TW",
-      "catalogCategory": "world",
-      "firstSeen": "2026-12-22",
-      "addedAt": "2026-12-22",
-      "lastSeen": "2026-12-23"
+      "aiScore": 0,
+      "recommendationTag": "",
+      "recommendationTagEn": "",
+      "recommendationTagId": "",
+      "country": "",
+      "catalogCategory": "",
+      "addedAt": "2026-12-22"
     },
     {
       "id": "mw-15k1j7j",
@@ -2724,6 +3236,66 @@
       "lastSeen": "2026-12-23"
     },
     {
+      "id": "mw-1bpfhlr",
+      "mbid": "b00a7c66-8e1f-4e3b-b75d-ad88c33ffdd8",
+      "title": "Tokyo = 東京",
+      "artist": "サニーデイ・サービス",
+      "workType": "album",
+      "releaseDate": "2026",
+      "year": "2026",
+      "cover": "",
+      "autoTags": [
+        "日式独立摇滚",
+        "民谣流行",
+        "新迷幻"
+      ],
+      "tagsEn": [
+        "Japanese Indie Rock",
+        "Folk Pop",
+        "Neo-Psychedelia"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "🌍 环球音乐"
+      ],
+      "categories": [
+        "world"
+      ],
+      "sources": [
+        {
+          "source": "music-picks",
+          "sourceName": "音乐精选",
+          "sourceCategory": "🌍 环球音乐",
+          "sourceCategories": [
+            "🌍 环球音乐"
+          ],
+          "articleTitle": "Tokyo = 東京",
+          "url": "",
+          "publishedAt": "2026-01-01T00:00:00.000Z",
+          "author": "",
+          "excerpt": "东京街头怀旧流行，粗粝吉他音墙配慵懒旋律，日光般的都市温度。",
+          "image": ""
+        }
+      ],
+      "editorialPick": false,
+      "review": false,
+      "highlight": "东京街头怀旧流行，粗粝吉他音墙配慵懒旋律，日光般的都市温度。",
+      "highlightEn": "Nostalgic Tokyo pop: scruffy guitar walls and lazy melodies, urban warmth like afternoon sun.",
+      "summary": "日本传奇独立乐队回归，简约旋律与复古录音讲述东京日常，城市民谣气息浓厚。",
+      "summaryEn": "A legendary Japanese indie band returns: spare melodies and retro recording capture everyday Tokyo in a city-folk glow.",
+      "listeners": 646,
+      "playcount": 15526,
+      "aiScore": 7.9,
+      "recommendationTag": "🌍 环球音乐",
+      "recommendationTagEn": "Around the World",
+      "recommendationTagId": "world",
+      "country": "XW",
+      "catalogCategory": "world",
+      "firstSeen": "2026-12-22",
+      "addedAt": "2026-12-22",
+      "lastSeen": "2026-12-23"
+    },
+    {
       "id": "mw-1c9ukrz",
       "title": "Alchemical Sisters",
       "artist": "Alchemical Sisters",
@@ -2776,66 +3348,6 @@
       "country": "",
       "catalogCategory": "",
       "addedAt": "2026-12-22"
-    },
-    {
-      "id": "mw-1cndk04",
-      "mbid": "721c972a-a998-46d7-8a5c-28398aa8331d",
-      "title": "你也是夢想家",
-      "artist": "滅火器",
-      "workType": "album",
-      "releaseDate": "2026-12-12",
-      "year": "2026",
-      "cover": "",
-      "autoTags": [
-        "朋克摇滚",
-        "台湾摇滚",
-        "热血"
-      ],
-      "tagsEn": [
-        "Punk Rock",
-        "Taiwanese Rock",
-        "Anthemic"
-      ],
-      "themes": [],
-      "sourceTags": [
-        "🌍 环球音乐"
-      ],
-      "categories": [
-        "world"
-      ],
-      "sources": [
-        {
-          "source": "music-picks",
-          "sourceName": "音乐精选",
-          "sourceCategory": "🌍 环球音乐",
-          "sourceCategories": [
-            "🌍 环球音乐"
-          ],
-          "articleTitle": "你也是夢想家",
-          "url": "",
-          "publishedAt": "2026-12-12T00:00:00.000Z",
-          "author": "",
-          "excerpt": "台湾庞克的青春宣言，粗粝吉他配母语呐喊，热血而直白。",
-          "image": ""
-        }
-      ],
-      "editorialPick": false,
-      "review": false,
-      "highlight": "台湾庞克的青春宣言，粗粝吉他配母语呐喊，热血而直白。",
-      "highlightEn": "Taiwanese punk's youth manifesto: raw guitars and mother-tongue shouts, fierce and direct.",
-      "summary": "台湾乐队以母语书写梦想与土地，快节奏庞克编曲、合唱式副歌，现场感染力强。",
-      "summaryEn": "Taiwanese band writing about dreams and homeland in their own language: fast punk arrangements with shout-along hooks.",
-      "listeners": 93,
-      "playcount": 4969,
-      "aiScore": 7.2,
-      "recommendationTag": "🌍 环球音乐",
-      "recommendationTagEn": "Around the World",
-      "recommendationTagId": "world",
-      "country": "TW",
-      "catalogCategory": "world",
-      "firstSeen": "2026-12-22",
-      "addedAt": "2026-12-22",
-      "lastSeen": "2026-12-23"
     },
     {
       "id": "mw-1dg8rm0",
@@ -3405,58 +3917,6 @@
       "firstSeen": "2026-12-22",
       "addedAt": "2026-12-22",
       "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "mw-1j3lo7w",
-      "title": "崩れた記録 Kuzureta Kiroku",
-      "artist": "Scotch Rolex",
-      "workType": "album",
-      "releaseDate": "",
-      "year": "2026",
-      "cover": "https://f4.bcbits.com/img/0048942359_10.jpg",
-      "autoTags": [],
-      "themes": [],
-      "sourceTags": [
-        "Album of the Day"
-      ],
-      "sources": [
-        {
-          "source": "bandcamp",
-          "sourceName": "Bandcamp Daily",
-          "sourceCategory": "Album of the Day",
-          "sourceCategories": [
-            "Album of the Day"
-          ],
-          "articleTitle": "Scotch Rolex, “崩れた記録 Kuzureta Kiroku”",
-          "url": "https://daily.bandcamp.com/album-of-the-day/scotch-rolex-kuzureta-kiroku-review",
-          "publishedAt": "2026-12-08T14:47:16.000Z",
-          "author": "Joseph Francis",
-          "excerpt": "A dramatic departure for the typically irreverent producer, the album finds menace and majesty in its spartan arrangements. Read full story on the Bandcamp Daily .",
-          "image": "https://f4.bcbits.com/img/0048942359_10.jpg"
-        }
-      ],
-      "editorialPick": true,
-      "review": true,
-      "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-23",
-      "mbid": "",
-      "tagsEn": [],
-      "categories": [
-        "editor"
-      ],
-      "highlight": "",
-      "highlightEn": "",
-      "summary": "",
-      "summaryEn": "",
-      "listeners": 0,
-      "playcount": 0,
-      "aiScore": 0,
-      "recommendationTag": "",
-      "recommendationTagEn": "",
-      "recommendationTagId": "",
-      "country": "",
-      "catalogCategory": "",
-      "addedAt": "2026-12-22"
     },
     {
       "id": "mw-1j7vnu4",
@@ -4313,66 +4773,6 @@
       "addedAt": "2026-12-22"
     },
     {
-      "id": "mw-1pklyp2",
-      "mbid": "38407684-3642-43b1-ab05-4551b6c20545",
-      "title": "聲音的隱喻",
-      "artist": "LaLa Hsu",
-      "workType": "album",
-      "releaseDate": "2026-12-04",
-      "year": "2026",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/51/38/e9/5138e99a-5a56-3c55-4304-29fde4a47dff/4711720353227.jpg/600x600bb.jpg",
-      "autoTags": [
-        "华语流行",
-        "抒情",
-        "独立流行"
-      ],
-      "tagsEn": [
-        "Mandopop",
-        "Ballad",
-        "Indie Pop"
-      ],
-      "themes": [],
-      "sourceTags": [
-        "🌍 环球音乐"
-      ],
-      "categories": [
-        "world"
-      ],
-      "sources": [
-        {
-          "source": "music-picks",
-          "sourceName": "音乐精选",
-          "sourceCategory": "🌍 环球音乐",
-          "sourceCategories": [
-            "🌍 环球音乐"
-          ],
-          "articleTitle": "聲音的隱喻",
-          "url": "",
-          "publishedAt": "2026-12-04T00:00:00.000Z",
-          "author": "",
-          "excerpt": "以声音写诗，隐喻与情绪层层铺陈，一部细腻的华语流行长篇。",
-          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/51/38/e9/5138e99a-5a56-3c55-4304-29fde4a47dff/4711720353227.jpg/600x600bb.jpg"
-        }
-      ],
-      "editorialPick": false,
-      "review": false,
-      "highlight": "以声音写诗，隐喻与情绪层层铺陈，一部细腻的华语流行长篇。",
-      "highlightEn": "Poetry written in sound: metaphor and emotion unfold across a finely crafted Mandopop album.",
-      "summary": "金曲歌后的完整专辑，词曲细腻、编曲克制，兼具大众流行度与文学质感。",
-      "summaryEn": "A full album from an award-winning Mandopop singer: delicate songwriting, restrained arrangements, both accessible and literary.",
-      "listeners": 1353,
-      "playcount": 56051,
-      "aiScore": 8,
-      "recommendationTag": "🌍 环球音乐",
-      "recommendationTagEn": "Around the World",
-      "recommendationTagId": "world",
-      "country": "TW",
-      "catalogCategory": "world",
-      "firstSeen": "2026-12-22",
-      "addedAt": "2026-12-22",
-      "lastSeen": "2026-12-23"
-    },
-    {
       "id": "mw-1pu82j7",
       "title": "Punching the Clown",
       "artist": "Lambchop",
@@ -4718,62 +5118,61 @@
       "lastSeen": "2026-12-23"
     },
     {
-      "id": "mw-1ui90xw",
-      "mbid": "1719cf06-6107-4027-8f7a-58989b877bff",
-      "title": "Unspecial",
-      "artist": "TAEYEON",
+      "id": "mw-1uj446w",
+      "mbid": "721c972a-a998-46d7-8a5c-28398aa8331d",
+      "title": "你也是夢想家",
+      "artist": "滅火器",
       "workType": "album",
-      "releaseDate": "2026-11-30",
+      "releaseDate": "2026-12-12",
       "year": "2026",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/56/b1/9256b135-a929-bfc4-607a-b37dd3ea74cc/888735957604.png/600x600bb.jpg",
+      "cover": "",
       "autoTags": [
-        "K-Pop",
-        "抒情",
-        "R&B",
-        "节奏布鲁斯"
+        "朋克摇滚",
+        "台湾摇滚",
+        "热血"
       ],
       "tagsEn": [
-        "K-Pop",
-        "Ballad",
-        "R&B"
+        "Punk Rock",
+        "Taiwanese Rock",
+        "Anthemic"
       ],
       "themes": [],
       "sourceTags": [
-        "🔥 热门趋势"
+        "🌍 环球音乐"
       ],
       "categories": [
-        "trending"
+        "world"
       ],
       "sources": [
         {
           "source": "music-picks",
           "sourceName": "音乐精选",
-          "sourceCategory": "🔥 热门趋势",
+          "sourceCategory": "🌍 环球音乐",
           "sourceCategories": [
-            "🔥 热门趋势"
+            "🌍 环球音乐"
           ],
-          "articleTitle": "Unspecial",
+          "articleTitle": "你也是夢想家",
           "url": "",
-          "publishedAt": "2026-11-30T00:00:00.000Z",
+          "publishedAt": "2026-12-12T00:00:00.000Z",
           "author": "",
-          "excerpt": "少女时代主唱的个人新作，声线控制愈发成熟，旋律干净直白，把平凡心事唱得格外动人。",
+          "excerpt": "台湾庞克的青春宣言，粗粝吉他配母语呐喊，热血而直白。",
           "image": ""
         }
       ],
       "editorialPick": false,
       "review": false,
-      "highlight": "顶级女声新作，细腻声线驾驭抒情与R&B，情绪层层推进。",
-      "highlightEn": "A powerhouse vocalist's new set: supple phrasing across ballads and R&B, emotion building track by track.",
-      "summary": "以成熟唱功演绎抒情与R&B，弦乐与钢琴编配突出人声质感，国民级女声保障。",
-      "summaryEn": "Mature vocals across ballads and R&B, string and piano arrangements foregrounding the voice — national-treasure pedigree.",
-      "listeners": 3668,
-      "playcount": 341992,
-      "aiScore": 8,
-      "recommendationTag": "🔥 热门趋势",
-      "recommendationTagEn": "Trending Now",
-      "recommendationTagId": "trending",
-      "country": "KR",
-      "catalogCategory": "trending",
+      "highlight": "台湾庞克的青春宣言，粗粝吉他配母语呐喊，热血而直白。",
+      "highlightEn": "Taiwanese punk's youth manifesto: raw guitars and mother-tongue shouts, fierce and direct.",
+      "summary": "台湾乐队以母语书写梦想与土地，快节奏庞克编曲、合唱式副歌，现场感染力强。",
+      "summaryEn": "Taiwanese band writing about dreams and homeland in their own language: fast punk arrangements with shout-along hooks.",
+      "listeners": 93,
+      "playcount": 4969,
+      "aiScore": 7.2,
+      "recommendationTag": "🌍 环球音乐",
+      "recommendationTagEn": "Around the World",
+      "recommendationTagId": "world",
+      "country": "TW",
+      "catalogCategory": "world",
       "firstSeen": "2026-12-22",
       "addedAt": "2026-12-22",
       "lastSeen": "2026-12-23"
@@ -6283,6 +6682,66 @@
       "lastSeen": "2026-12-23"
     },
     {
+      "id": "mw-al9pwv",
+      "mbid": "74aaac6c-f65d-4522-878f-fe1a49488ea7",
+      "title": "＿風吹又生",
+      "artist": "吾橋有水",
+      "workType": "album",
+      "releaseDate": "2026-12-18",
+      "year": "2026",
+      "cover": "https://coverartarchive.org/release/74aaac6c-f65d-4522-878f-fe1a49488ea7/front-250.jpg",
+      "autoTags": [
+        "独立流行",
+        "后摇滚",
+        "民谣"
+      ],
+      "tagsEn": [
+        "Indie Pop",
+        "Post-Rock",
+        "Folk"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "🌍 环球音乐"
+      ],
+      "categories": [
+        "world"
+      ],
+      "sources": [
+        {
+          "source": "music-picks",
+          "sourceName": "音乐精选",
+          "sourceCategory": "🌍 环球音乐",
+          "sourceCategories": [
+            "🌍 环球音乐"
+          ],
+          "articleTitle": "＿風吹又生",
+          "url": "",
+          "publishedAt": "2026-12-18T00:00:00.000Z",
+          "author": "",
+          "excerpt": "台湾独立乐团的完整长篇，「风吹又生」的意象里藏着民谣与后摇的层层推进，情绪克制而动人。",
+          "image": "https://coverartarchive.org/release/74aaac6c-f65d-4522-878f-fe1a49488ea7/front-250.jpg"
+        }
+      ],
+      "editorialPick": false,
+      "review": false,
+      "highlight": "台湾独立乐团的完整长篇，「风吹又生」的意象里藏着民谣与后摇的层层推进，情绪克制而动人。",
+      "highlightEn": "A full-length from Taiwan's indie scene: folk and post-rock unfold beneath 'the wind blows again' imagery — restrained yet moving.",
+      "summary": "台湾独立乐团新作，民谣与后摇交织，编曲层层推进，中文演唱带有土地气息。",
+      "summaryEn": "New from a Taiwanese indie band: folk and post-rock entwine, arrangements build layer by layer, vocals rooted in local soil.",
+      "listeners": 0,
+      "playcount": 0,
+      "aiScore": 7,
+      "recommendationTag": "🌍 环球音乐",
+      "recommendationTagEn": "Around the World",
+      "recommendationTagId": "world",
+      "country": "TW",
+      "catalogCategory": "world",
+      "firstSeen": "2026-12-22",
+      "addedAt": "2026-12-22",
+      "lastSeen": "2026-12-23"
+    },
+    {
       "id": "mw-asm3yt",
       "title": "Lost Weekend",
       "artist": "Phoebe Bridgers",
@@ -7303,66 +7762,6 @@
       "addedAt": "2026-12-22"
     },
     {
-      "id": "mw-julye0",
-      "mbid": "06a5450d-b958-4216-991b-3717790136d4",
-      "title": "ほとんど祈り",
-      "artist": "長瀬有花",
-      "workType": "album",
-      "releaseDate": "2026-11-25",
-      "year": "2026",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/61/ba/65/61ba6512-00fc-ed44-ad11-5d6d859ecb50/4550797393237_cover.png/600x600bb.jpg",
-      "autoTags": [
-        "日系流行",
-        "氛围流行",
-        "唱作"
-      ],
-      "tagsEn": [
-        "J-Pop",
-        "Ambient Pop",
-        "Singer-Songwriter"
-      ],
-      "themes": [],
-      "sourceTags": [
-        "🌍 环球音乐"
-      ],
-      "categories": [
-        "world"
-      ],
-      "sources": [
-        {
-          "source": "music-picks",
-          "sourceName": "音乐精选",
-          "sourceCategory": "🌍 环球音乐",
-          "sourceCategories": [
-            "🌍 环球音乐"
-          ],
-          "articleTitle": "ほとんど祈り",
-          "url": "",
-          "publishedAt": "2026-11-25T00:00:00.000Z",
-          "author": "",
-          "excerpt": "長瀬有花以日语吟唱与细腻编曲铺开祈祷般的氛围，声音轻柔，适合深夜独处时聆听，值得细品。",
-          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/61/ba/65/61ba6512-00fc-ed44-ad11-5d6d859ecb50/4550797393237_cover.png/600x600bb.jpg"
-        }
-      ],
-      "editorialPick": false,
-      "review": false,
-      "highlight": "長瀬有花以日语吟唱与细腻编曲铺开祈祷般的氛围，声音轻柔，适合深夜独处时聆听，值得细品。",
-      "highlightEn": "Nagase Yuka's Japanese vocals and delicate arrangements create a prayer-like mood for solitary late nights.",
-      "summary": "日语专辑，吟唱轻柔、编曲细腻，带有祈祷般的静谧氛围，适合深夜独处与情绪沉淀。",
-      "summaryEn": "A Japanese-language album with gentle vocals and delicate arrangements, prayer-like and quiet for late-night solitude.",
-      "listeners": 472,
-      "playcount": 9556,
-      "aiScore": 7.4,
-      "recommendationTag": "🌍 环球音乐",
-      "recommendationTagEn": "Around the World",
-      "recommendationTagId": "world",
-      "country": "XW",
-      "catalogCategory": "world",
-      "firstSeen": "2026-12-22",
-      "addedAt": "2026-12-22",
-      "lastSeen": "2026-12-23"
-    },
-    {
       "id": "mw-l1mnot",
       "title": "NITROUS",
       "artist": "Don Toliver",
@@ -8103,6 +8502,66 @@
       "recommendationTagId": "trending",
       "country": "JP",
       "catalogCategory": "trending",
+      "firstSeen": "2026-12-22",
+      "addedAt": "2026-12-22",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "mw-u8d59c",
+      "mbid": "06a5450d-b958-4216-991b-3717790136d4",
+      "title": "ほとんど祈り",
+      "artist": "長瀬有花",
+      "workType": "album",
+      "releaseDate": "2026-11-25",
+      "year": "2026",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/61/ba/65/61ba6512-00fc-ed44-ad11-5d6d859ecb50/4550797393237_cover.png/600x600bb.jpg",
+      "autoTags": [
+        "日系流行",
+        "氛围流行",
+        "唱作"
+      ],
+      "tagsEn": [
+        "J-Pop",
+        "Ambient Pop",
+        "Singer-Songwriter"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "🌍 环球音乐"
+      ],
+      "categories": [
+        "world"
+      ],
+      "sources": [
+        {
+          "source": "music-picks",
+          "sourceName": "音乐精选",
+          "sourceCategory": "🌍 环球音乐",
+          "sourceCategories": [
+            "🌍 环球音乐"
+          ],
+          "articleTitle": "ほとんど祈り",
+          "url": "",
+          "publishedAt": "2026-11-25T00:00:00.000Z",
+          "author": "",
+          "excerpt": "長瀬有花以日语吟唱与细腻编曲铺开祈祷般的氛围，声音轻柔，适合深夜独处时聆听，值得细品。",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/61/ba/65/61ba6512-00fc-ed44-ad11-5d6d859ecb50/4550797393237_cover.png/600x600bb.jpg"
+        }
+      ],
+      "editorialPick": false,
+      "review": false,
+      "highlight": "長瀬有花以日语吟唱与细腻编曲铺开祈祷般的氛围，声音轻柔，适合深夜独处时聆听，值得细品。",
+      "highlightEn": "Nagase Yuka's Japanese vocals and delicate arrangements create a prayer-like mood for solitary late nights.",
+      "summary": "日语专辑，吟唱轻柔、编曲细腻，带有祈祷般的静谧氛围，适合深夜独处与情绪沉淀。",
+      "summaryEn": "A Japanese-language album with gentle vocals and delicate arrangements, prayer-like and quiet for late-night solitude.",
+      "listeners": 472,
+      "playcount": 9556,
+      "aiScore": 7.4,
+      "recommendationTag": "🌍 环球音乐",
+      "recommendationTagEn": "Around the World",
+      "recommendationTagId": "world",
+      "country": "XW",
+      "catalogCategory": "world",
       "firstSeen": "2026-12-22",
       "addedAt": "2026-12-22",
       "lastSeen": "2026-12-23"
@@ -9057,6 +9516,50 @@
   ],
   "specials": [
     {
+      "id": "art-stereogum-16ttusv",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "New Music",
+      "sourceCategories": [
+        "New Music",
+        "Petey USA"
+      ],
+      "title": "Petey USA – “Lighthouse”",
+      "url": "https://stereogum.com/2636193/petey-usa-lighthouse/music/",
+      "publishedAt": "2026-12-22T17:04:27.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "All year long, the LA YouTube comedian-turned-musical artist Petey USA has been trickling out songs from a new album called oooo. That project is complete today with the release of one last single. Closing track “Lighthouse” is another fine instance of Petey’s approach, bringing ",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/unnamed-2026-12-22T115251.407-1.jpg?w=564",
+      "kind": "article",
+      "autoTags": [
+        "Folk"
+      ],
+      "themes": [],
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "art-stereogum-qvq7wc",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "New Music",
+      "sourceCategories": [
+        "New Music",
+        "Sad13"
+      ],
+      "title": "Sad13 – “Bank Holiday”",
+      "url": "https://stereogum.com/2636112/sad13-bank-holiday/music/",
+      "publishedAt": "2026-12-22T16:48:39.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "We love new Sadie Dupius music, don’t we, folks? Back in July, the Speedy Ortiz leader shared her latest solo album as Sad13, a Whack World-inspired collection of “1-minute-long-ish” tracks called 1331. Now she’s back with a new Christmas song — two new Christmas songs if you don",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/a3138224203_10.jpg?w=564",
+      "kind": "article",
+      "autoTags": [],
+      "themes": [],
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-23"
+    },
+    {
       "id": "art-stereogum-1k59qa6",
       "source": "stereogum",
       "sourceName": "Stereogum",
@@ -9087,10 +9590,10 @@
       "sourceCategories": [
         "新聞",
         "新歌",
+        "巨大的轟鳴",
         "Line Today",
         "傻子與白痴",
-        "滾石撞樂隊2",
-        "巨大的轟鳴"
+        "滾石撞樂隊2"
       ],
       "title": "「滾石撞樂隊2」迎來最終章 傻子與白痴挑戰劉若英〈後來〉、巨大的轟鳴演繹竇唯〈噢！乖〉",
       "url": "https://blow.streetvoice.com/92425/",
@@ -12133,6 +12636,50 @@
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5b/21/31/5b21317e-a5d3-800e-39b5-b4d4c69af2b1/4547366860191.jpg/100x100bb.jpg"
     },
     {
+      "id": "art-stereogum-16ttusv",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "New Music",
+      "sourceCategories": [
+        "New Music",
+        "Petey USA"
+      ],
+      "title": "Petey USA – “Lighthouse”",
+      "url": "https://stereogum.com/2636193/petey-usa-lighthouse/music/",
+      "publishedAt": "2026-12-22T17:04:27.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "All year long, the LA YouTube comedian-turned-musical artist Petey USA has been trickling out songs from a new album called oooo. That project is complete today with the release of one last single. Closing track “Lighthouse” is another fine instance of Petey’s approach, bringing ",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/unnamed-2026-12-22T115251.407-1.jpg?w=564",
+      "kind": "article",
+      "autoTags": [
+        "Folk"
+      ],
+      "themes": [],
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "art-stereogum-qvq7wc",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "New Music",
+      "sourceCategories": [
+        "New Music",
+        "Sad13"
+      ],
+      "title": "Sad13 – “Bank Holiday”",
+      "url": "https://stereogum.com/2636112/sad13-bank-holiday/music/",
+      "publishedAt": "2026-12-22T16:48:39.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "We love new Sadie Dupius music, don’t we, folks? Back in July, the Speedy Ortiz leader shared her latest solo album as Sad13, a Whack World-inspired collection of “1-minute-long-ish” tracks called 1331. Now she’s back with a new Christmas song — two new Christmas songs if you don",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/a3138224203_10.jpg?w=564",
+      "kind": "article",
+      "autoTags": [],
+      "themes": [],
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-23"
+    },
+    {
       "id": "art-pitchfork-1d3xl61",
       "source": "pitchfork",
       "sourceName": "Pitchfork",
@@ -12250,10 +12797,10 @@
       "id": "art-blow-1iccsuu",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
-      "sourceCategory": "新聞",
+      "sourceCategory": "音樂節｜現場",
       "sourceCategories": [
-        "新聞",
         "音樂節｜現場",
+        "新聞",
         "國語作業簿"
       ],
       "title": "國語作業簿「台北歡樂耶誕城」12/26、12/27登場！鄭雙雙、美麗本人參與AUTOTUNE歌唱大賽",
@@ -12320,10 +12867,10 @@
       "sourceCategories": [
         "新聞",
         "新歌",
+        "巨大的轟鳴",
         "Line Today",
         "傻子與白痴",
-        "滾石撞樂隊2",
-        "巨大的轟鳴"
+        "滾石撞樂隊2"
       ],
       "title": "「滾石撞樂隊2」迎來最終章 傻子與白痴挑戰劉若英〈後來〉、巨大的轟鳴演繹竇唯〈噢！乖〉",
       "url": "https://blow.streetvoice.com/92425/",
@@ -12760,10 +13307,10 @@
       "id": "art-blow-18d4i9n",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
-      "sourceCategory": "新聞",
+      "sourceCategory": "音樂節｜現場",
       "sourceCategories": [
-        "新聞",
         "音樂節｜現場",
+        "新聞",
         "田馥甄"
       ],
       "title": "田馥甄《要去什麼地方》小巨蛋演唱會最終場落幕 宣布籌辦簽唱會",
@@ -13580,10 +14127,10 @@
       "id": "art-blow-1tmu5u9",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
-      "sourceCategory": "新聞",
+      "sourceCategory": "音樂節｜現場",
       "sourceCategories": [
-        "新聞",
         "音樂節｜現場",
+        "新聞",
         "花冷え。"
       ],
       "title": "日本金屬樂團花冷え。攜新專輯《UMAMI》重返台北 首次專場3/19 SUB登場",
