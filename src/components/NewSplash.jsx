@@ -186,7 +186,7 @@ const NewSplash = ({ onEnterAI }) => {
   return (
     <div className="mx-auto py-8 min-h-[85vh] flex flex-col justify-center">
       {/* 顶栏精简标题 */}
-      <div className="text-center mb-12">
+      <div className="text-center mb-4 sm:mb-6">
         <h2
           className="text-2xl md:text-4xl font-black text-white tracking-wider uppercase pixel-font mb-6"
           style={{ textShadow: "3px 3px 0 #ff00ff" }}
@@ -209,15 +209,17 @@ const NewSplash = ({ onEnterAI }) => {
         className="group mb-4 sm:mb-6 relative flex flex-col items-stretch bg-black border-4 border-[#ff00ff] h-[164px] sm:h-[186px] md:h-[200px] transition-transform duration-300 hover:-translate-y-1"
         style={{ boxShadow: "12px 12px 0 0 #00ffff" }}
       >
-        <div className="absolute inset-0 p-4 sm:p-5 md:p-8 flex flex-col justify-between">
+        <div className="absolute inset-0 p-3 sm:p-5 md:p-8 flex flex-col justify-between">
           <div className="min-w-0 mt-0.5 sm:mt-3">
-            <h3 className="text-xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight leading-tight pixel-font text-white drop-shadow-[3px_3px_0_#ff00ff] whitespace-normal break-words">
+            {/* Keeps the same type scale as the four SEC cards below; only the
+                box height / padding / line clamp are tightened. */}
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight leading-tight pixel-font text-white drop-shadow-[3px_3px_0_#ff00ff] whitespace-normal break-words">
               {FESTIVAL_ENTRY.title}
             </h3>
-            <h4 className="text-xs sm:text-sm md:text-base font-bold text-[#00ffff] mb-1.5 sm:mb-3">
+            <h4 className="text-sm md:text-base font-bold text-[#00ffff] mb-1.5 sm:mb-3">
               {FESTIVAL_ENTRY.subtitleZh}
             </h4>
-            <p className="text-gray-300 text-[11px] sm:text-xs md:text-sm font-medium line-clamp-1 sm:line-clamp-2 bg-black/60 p-1.5 sm:p-2.5 border-l-4 border-[#ff00ff]">
+            <p className="text-gray-300 text-xs md:text-sm font-medium line-clamp-1 sm:line-clamp-2 bg-black/60 px-1.5 py-1 sm:p-2.5 border-l-4 border-[#ff00ff]">
               {zh ? FESTIVAL_ENTRY.descZh : FESTIVAL_ENTRY.descEn}
             </p>
           </div>

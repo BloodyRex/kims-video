@@ -50,7 +50,7 @@ const NewInputPage = ({
   }, [quotes]);
 
   return (
-    <div className="w-full bg-white border-8 max-sm:border-4 border-black p-8 max-sm:px-0 max-sm:py-4 shadow-[16px_16px_0_0_rgba(0,0,0,1)] max-sm:shadow-[8px_8px_0_0_rgba(0,0,0,1)] relative retro-container">
+    <div className="w-full bg-white border-8 max-sm:border-4 border-black p-8 max-sm:px-3 max-sm:py-4 shadow-[16px_16px_0_0_rgba(0,0,0,1)] max-sm:shadow-[8px_8px_0_0_rgba(0,0,0,1)] relative retro-container">
       <div className="absolute -top-10 -right-10 w-40 h-40 bg-[#ff00ff] rounded-full mix-blend-multiply filter blur-2xl opacity-50 pointer-events-none"></div>
       <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-[#00ffff] rounded-full mix-blend-multiply filter blur-2xl opacity-50 pointer-events-none"></div>
 
@@ -178,7 +178,7 @@ const NewInputPage = ({
 
         {/* 附加参考作品 */}
         <div className="bg-[#f0f0f0] p-5 max-sm:p-3 border-4 max-sm:border-2 border-black border-dashed shadow-[6px_6px_0_0_#00ffff]">
-          <label className={`block text-gray-600 font-black mb-3 flex items-center uppercase pixel-font ${locale === "en" ? "text-xs" : ""}`}>
+          <label className="block text-gray-600 font-black mb-3 flex items-center uppercase pixel-font text-xs sm:text-sm">
             <span className="mr-2 text-[#00ffff]">
               <Icons.Film />
             </span>{" "}
