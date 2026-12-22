@@ -370,49 +370,57 @@ export function sourceBadgeLabel(sourceId) {
   return SOURCE_BY_ID[sourceId]?.name || "Manual";
 }
 
-/** Monday-based week anchors in Beijing date space (for weekly rotation seeds). */
-export function weekAnchor(today = todayStr()) {
+const WEEK_ANCHOR_MS = Date.UTC(2026, 0, 5); // a Monday, used only to count week cycles
+
+/** Monday-based week metadata in Beijing date space (for weekly-cycle accumulation). */
+export function weekMeta(today = todayStr()) {
   const d = new Date(`${today}T00:00:00Z`);
-  if (Number.isNaN(d.getTime())) return { weekStart: "1970-01-01", dow: 0 };
+  if (Number.isNaN(d.getTime())) {
+    return { weekStart: "1970-01-01", dow: 0, weekIndex: 0, activeDays: 1 };
+  }
   const dow = (d.getUTCDay() + 6) % 7; // Monday = 0 … Sunday = 6
-  const weekStart = new Date(d.getTime() - dow * 86400000).toISOString().slice(0, 10);
-  return { weekStart, dow };
+  const startMs = d.getTime() - dow * 86400000;
+  const weekStart = new Date(startMs).toISOString().slice(0, 10);
+  const weekIndex = Math.floor((startMs - WEEK_ANCHOR_MS) / (7 * 86400000));
+  // Sunday adds nothing — it keeps Saturday's full 6-day accumulation.
+  const activeDays = Math.min(dow + 1, 6);
+  return { weekStart, dow, weekIndex, activeDays };
+}
+
+export function weekAnchor(today = todayStr()) {
+  const { weekStart, dow, weekIndex } = weekMeta(today);
+  return { weekStart, dow, weekIndex };
 }
 
 /**
- * Deterministic weekly rotation window (≤ count items):
- *  · pool > count: each weekday gets a distinct contiguous window, so the
- *    displayed set differs every day inside the week; seeded by the Monday
- *    week start, so the rotation resets/changes every week.
- *  · pool ≤ count: every item is shown; display order rotates daily.
+ * Weekly-cycle + daily-accumulation selector (mimics Intelligence's weekly lock):
+ *  · every Monday starts a new week from a rotated slice of the pool;
+ *  · each day adds up to `perDay` new items from that week's ordered batch and
+ *    keeps all earlier days of the week (Mon 3 → Tue 6 → … → Sat 18);
+ *  · Sunday adds nothing (stays at Saturday's total); the next Monday resets;
+ *  · total per week is capped at `weeklyMax` (18 for discovery categories).
  */
-export function selectDailyWindow(pool, seedKey, today = todayStr(), count = MUSIC_WALL_DISPLAY.dailyCategoryDisplay) {
+export function selectWeeklyAccumulated(
+  pool,
+  seedKey,
+  today = todayStr(),
+  perDay = MUSIC_WALL_DISPLAY.categoryDailyAdd,
+  weeklyMax = MUSIC_WALL_DISPLAY.categoryWeeklyMax
+) {
   const items = Array.isArray(pool) ? pool : [];
   const n = items.length;
-  if (!n || count <= 0) return [];
-  const { weekStart, dow } = weekAnchor(today);
-  const base = fnv1a(`${weekStart}:${seedKey}`) % n;
-  if (n <= count) {
-    const shift = (base + dow) % n;
-    return [...items.slice(shift), ...items.slice(0, shift)];
-  }
-  let step = Math.max(1, Math.floor(n / 7));
-  const wider = Math.max(1, Math.round(n / 7));
-  if (wider > step) {
-    // Prefer a wider daily step for more variety when all 7 weekday starts stay distinct.
-    const seen = new Set();
-    let distinct = true;
-    for (let d = 0; d < 7; d++) {
-      const s = (d * wider) % n;
-      if (seen.has(s)) { distinct = false; break; }
-      seen.add(s);
-    }
-    if (distinct) step = wider;
-  }
-  const start = (base + dow * step) % n;
-  const out = [];
-  for (let i = 0; i < count && i < n; i++) out.push(items[(start + i) % n]);
-  return out;
+  if (!n || perDay <= 0 || weeklyMax <= 0) return [];
+  const { weekIndex, activeDays } = weekMeta(today);
+  const weekSize = Math.min(n, weeklyMax);
+  // Pools larger than a week move on by one full week batch each week;
+  // smaller pools rotate by one day's batch so every week starts differently.
+  const weekStep = n > weeklyMax ? weeklyMax : perDay;
+  const seed = fnv1a(seedKey) % n;
+  const start = (((seed + weekIndex * weekStep) % n) + n) % n;
+  const weekOrder = [];
+  for (let i = 0; i < weekSize; i++) weekOrder.push(items[(start + i) % n]);
+  const target = Math.min(weekSize, activeDays * perDay);
+  return weekOrder.slice(0, target);
 }
 
 /** Full eligible pool for one mutually-exclusive category (ranked, capped for rotation). */
@@ -426,51 +434,91 @@ export function buildCategoryPool(categoryId, works, prefs, today = todayStr()) 
 }
 
 /**
- * Daily 音乐发现 category window: at most 6 works per category per day; the
- * window rotates across weekdays (guaranteed different each day within a week
- * when the pool has more than 6 works) and resets from a new week seed Monday.
+ * 音乐发现 category list — weekly cycle + daily accumulation:
+ * +3 works per day per category (Mon 3 → Tue 6 → … → Sat 18), skipped on
+ * Sunday, capped at 18 per category per week, reset/rotated every Monday.
  */
 export function buildCategoryDailyList(categoryId, works, prefs, today = todayStr()) {
-  const pool = buildCategoryPool(categoryId, works, prefs, today);
-  return selectDailyWindow(pool, `category:${categoryId}`, today, MUSIC_WALL_DISPLAY.dailyCategoryDisplay);
+  // Rank with the week's Monday as reference so the weekly order stays stable
+  // Mon–Sun (daily accumulation never reshuffles earlier days mid-week).
+  const { weekStart } = weekMeta(today);
+  const pool = buildCategoryPool(categoryId, works, prefs, weekStart);
+  return selectWeeklyAccumulated(
+    pool,
+    `category:${categoryId}`,
+    today,
+    MUSIC_WALL_DISPLAY.categoryDailyAdd,
+    MUSIC_WALL_DISPLAY.categoryWeeklyMax
+  );
 }
 
 /**
- * 特别企划 daily list: at most 12 mixed items (special works + special-topic
- * articles). Mix target = up to 4 works + the rest articles, both rotated
- * deterministically by day so content changes daily without requiring a full
- * week of all-different items. Missing items from one kind are filled by the other.
+ * 特别企划 daily list — weekly cycle + daily accumulation, same model as the
+ * discovery categories: adds up to 6 items per day (2 special works + 4 topic
+ * articles, interleaved), Mon 6 → Tue 12 → … → Sat 36, Sunday skipped, weekly
+ * max 36 items; reset/rotated every Monday. Missing items from one kind are
+ * filled by the other so the daily batch stays full when possible.
  */
-export function selectDailySpecialProjects(works, specials, prefs, today = todayStr(), count = MUSIC_WALL_DISPLAY.dailySpecialProjects) {
-  const specialWorks = rankWorks((works || []).filter((w) => !w.hidden && isSpecialWork(w)), prefs, today)
-    .slice(0, 24)
-    .map((w) => ({ kind: "work", data: w }));
-  const specialArticles = [...(specials || [])]
+export function selectDailySpecialProjects(
+  works,
+  specials,
+  prefs,
+  today = todayStr(),
+  dailyAdd = MUSIC_WALL_DISPLAY.specialDailyAdd,
+  weeklyMax = MUSIC_WALL_DISPLAY.specialWeeklyMax
+) {
+  const { weekIndex, activeDays, weekStart } = weekMeta(today);
+  // Monday-stable ranking so the special weekly batch does not reshuffle mid-week.
+  const worksPool = rankWorks((works || []).filter((w) => !w.hidden && isSpecialWork(w)), prefs, weekStart).slice(0, 24);
+  const articlesPool = [...(specials || [])]
     .filter((a) => a && !a.hidden)
     .sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")) || String(a.id || "").localeCompare(String(b.id || "")))
-    .slice(0, 60)
-    .map((a) => ({ kind: "article", data: a }));
-  if (!specialWorks.length && !specialArticles.length) return [];
+    .slice(0, 60);
+  if (!worksPool.length && !articlesPool.length) return [];
 
-  const worksAll = selectDailyWindow(specialWorks, "special:works", today, Math.min(specialWorks.length, count));
-  const articlesAll = selectDailyWindow(specialArticles, "special:articles", today, Math.min(specialArticles.length, count));
-  const workTarget = Math.min(
-    worksAll.length,
-    specialArticles.length ? MUSIC_WALL_DISPLAY.specialWorkQuota : count
-  );
-  const chosenWorks = worksAll.slice(0, workTarget);
-  const chosenArticles = articlesAll.slice(0, Math.min(articlesAll.length, count - chosenWorks.length));
-  const shortfall = count - chosenWorks.length - chosenArticles.length;
-  if (shortfall > 0) chosenWorks.push(...worksAll.slice(workTarget, workTarget + shortfall));
+  const maxDays = 6; // Mon–Sat; Sunday is skipped and reuses Saturday's list
+  const workStep = MUSIC_WALL_DISPLAY.specialWorkPerDay * maxDays; // 12 works/week
+  const articleStep = MUSIC_WALL_DISPLAY.specialArticlePerDay * maxDays; // 24 articles/week
+  const rotate = (pool, seedKey, step) => {
+    const n = pool.length;
+    if (!n) return [];
+    const seed = fnv1a(seedKey) % n;
+    const start = (((seed + weekIndex * step) % n) + n) % n;
+    const out = [];
+    for (let i = 0; i < Math.min(n, weeklyMax); i++) out.push(pool[(start + i) % n]);
+    return out;
+  };
+  const workOrder = rotate(worksPool, "special:works", workStep).map((w) => ({ kind: "work", data: w }));
+  const articleOrder = rotate(articlesPool, "special:articles", articleStep).map((a) => ({ kind: "article", data: a }));
 
-  // Interleave works and articles so the grid mixes both kinds.
-  const ordered = [];
-  const maxLen = Math.max(chosenWorks.length, chosenArticles.length);
-  for (let i = 0; i < maxLen; i++) {
-    if (i < chosenWorks.length) ordered.push(chosenWorks[i]);
-    if (i < chosenArticles.length) ordered.push(chosenArticles[i]);
+  const stream = [];
+  let wi = 0;
+  let ai = 0;
+  for (let day = 0; day < maxDays; day++) {
+    const dw = [];
+    const da = [];
+    const workTarget = Math.min(MUSIC_WALL_DISPLAY.specialWorkPerDay, dailyAdd);
+    const articleTarget = Math.min(MUSIC_WALL_DISPLAY.specialArticlePerDay, Math.max(0, dailyAdd - workTarget));
+    while (dw.length < workTarget && wi < workOrder.length) dw.push(workOrder[wi++]);
+    while (da.length < articleTarget && ai < articleOrder.length) da.push(articleOrder[ai++]);
+    while (dw.length + da.length < dailyAdd) {
+      if (wi < workOrder.length) dw.push(workOrder[wi++]);
+      else if (ai < articleOrder.length) da.push(articleOrder[ai++]);
+      else break;
+    }
+    // Interleave works & articles: work, article, article, work, article, article…
+    const dayItems = [];
+    let x = 0;
+    let y = 0;
+    while (x < dw.length || y < da.length) {
+      if (x < dw.length) dayItems.push(dw[x++]);
+      if (y < da.length) dayItems.push(da[y++]);
+      if (y < da.length) dayItems.push(da[y++]);
+    }
+    stream.push(...dayItems);
+    if (wi >= workOrder.length && ai >= articleOrder.length) break;
   }
-  return ordered;
+  return stream.slice(0, activeDays * dailyAdd);
 }
 
 /** Full derived lists for the Music Wall page (方案 A: 音乐发现 / 特别企划 / 历史档案). */
@@ -480,16 +528,16 @@ export function buildMusicWallView({ works, specials, preferences, today = today
   const uniqueWorks = [...uniqueMap.values()];
   const ranked = rankWorks(uniqueWorks, preferences, today);
 
-  // Four discovery categories: mutually exclusive, each a daily window of ≤6.
+  // Four discovery categories: mutually exclusive, weekly cycle + daily accumulation.
   const categoryPools = {};
   const categoryLists = {};
   for (const id of CATEGORY_IDS) {
     categoryPools[id] = buildCategoryPool(id, uniqueWorks, preferences, today);
-    categoryLists[id] = selectDailyWindow(categoryPools[id], `category:${id}`, today, MUSIC_WALL_DISPLAY.dailyCategoryDisplay);
+    categoryLists[id] = buildCategoryDailyList(id, uniqueWorks, preferences, today);
   }
 
   // Daily Picks: exactly 6 works/day, shown only inside 音乐发现, drawn from the
-  // union of the four category pools so they are not limited to that day's windows.
+  // union of the four category pools; weekly accumulation does not affect it.
   const activeMap = new Map();
   for (const id of CATEGORY_IDS) for (const w of categoryPools[id]) if (!activeMap.has(w.id)) activeMap.set(w.id, w);
   const activePool = [...activeMap.values()];
@@ -498,8 +546,8 @@ export function buildMusicWallView({ works, specials, preferences, today = today
     : uniqueWorks.filter((w) => !isSpecialWork(w));
   const dailyPicks = selectDailyPicks(dailySource, preferences, today, MUSIC_WALL_DISPLAY.dailyPicks);
 
-  // 特别企划: ≤12 mixed items per day (special works + special-topic articles).
-  const specialProjects = selectDailySpecialProjects(uniqueWorks, specials, preferences, today, MUSIC_WALL_DISPLAY.dailySpecialProjects);
+  // 特别企划: weekly cycle + daily accumulation (6 items/day, max 36/week).
+  const specialProjects = selectDailySpecialProjects(uniqueWorks, specials, preferences, today);
 
   // Archive accumulates every unique work across all categories (dedup by id).
   const archive = [...uniqueWorks].sort((a, b) =>

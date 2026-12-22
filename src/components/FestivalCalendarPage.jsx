@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useLocale } from "../i18n";
 import { Icons } from "./Icons";
-import { SectionHeader, WallStyleCard } from "./Cards";
+import { SectionHeader } from "./Cards";
+import { FavGroup, FavGrid, FavStyleCard } from "./FavGroup";
 import WallDetailView from "./WallDetailView";
 import DetailOverlay from "./DetailOverlay";
 import { setSocialMeta } from "../services/seo";
@@ -560,6 +561,10 @@ function TodayView({ locale, onOpen }) {
   const { data, loading, error, retry } = useJsonData("/api/festivals.json");
   const { data: moviesData } = useJsonData("/api/movies.json");
   const [detailItem, setDetailItem] = useState(null);
+  // Three 今天 categories use the same collapsible FavoriteCard-style group
+  // (default expanded) as Intelligence 总览 / 音乐发现 (Rex 2026-12-22).
+  const [openToday, setOpenToday] = useState({ picks: true, live: true, ended: true });
+  const toggleToday = (key) => setOpenToday((prev) => ({ ...prev, [key]: !prev[key] }));
   if (loading) return <LoadingSpinner locale={locale} />;
   if (error) return <DataError locale={locale} onRetry={retry} />;
   if (!data) return <Empty locale={locale} />;
@@ -629,26 +634,47 @@ function TodayView({ locale, onOpen }) {
         </div>
       </section>
 
-      {/* 精选单元 —— 格式完全对齐 Intelligence「编辑精选」；6 部每日轮换 */}
+      {/* 精选单元 — collapsible FavoriteCard-style group; 6 部每日轮换 */}
       {picks.length > 0 && (
         <section>
-          <SectionHeader label={locale === "zh" ? "★ 精选单元" : "★ Curated Selection"} count={picks.length} color="#ff00ff" />
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 max-sm:gap-2">
-            {picks.map((p, i) => (
-              <WallStyleCard key={`fp-${p.tmdbId}-${i}`} item={p} locale={locale}
-                subBadge={locale === "zh" ? "电影" : "MOVIE"} subBadgeColor="#ff00ff"
-                onClick={(item) => setDetailItem(item)} />
-            ))}
-          </div>
+          <FavGroup
+            title={zh ? "★ 精选单元" : "★ Curated Selection"}
+            countText={zh ? `共 ${picks.length} 部` : `${picks.length} FILMS`}
+            open={openToday.picks}
+            onToggle={() => toggleToday("picks")}
+          >
+            <FavGrid>
+              {picks.map((p, i) => {
+                const title = zh ? p.title : (p.titleEn || p.title);
+                return (
+                  <FavStyleCard
+                    key={`fp-${p.tmdbId}-${i}`}
+                    title={title}
+                    subtitle={p.year || (p.releaseDate || "").slice(0, 4) || ""}
+                    cover={p.poster || ""}
+                    badge={zh ? "电影" : "MOVIE"}
+                    badgeColor="#ff00ff"
+                    onClick={() => setDetailItem(p)}
+                  />
+                );
+              })}
+            </FavGrid>
+          </FavGroup>
         </section>
       )}
 
       {live.length ? (
         <section>
-          <SectionHeader label={locale === "zh" ? "正在举行" : "HAPPENING NOW"} count={live.length} color="#00ffff" />
-          <div className="space-y-4">
-            {live.map((c) => <FestivalCard key={c.slug} card={c} locale={locale} onOpen={onOpen} />)}
-          </div>
+          <FavGroup
+            title={zh ? "正在举行" : "HAPPENING NOW"}
+            countText={zh ? `共 ${live.length} 个` : `${live.length} LIVE`}
+            open={openToday.live}
+            onToggle={() => toggleToday("live")}
+          >
+            <div className="space-y-4">
+              {live.map((c) => <FestivalCard key={c.slug} card={c} locale={locale} onOpen={onOpen} />)}
+            </div>
+          </FavGroup>
         </section>
       ) : (
         <Empty locale={locale} text={locale === "zh" ? "今天没有已收录的电影节在举行" : "No tracked festival is running today"} />
@@ -693,32 +719,38 @@ function TodayView({ locale, onOpen }) {
 
       {ended.length ? (
         <section>
-          <SectionHeader label={locale === "zh" ? "已结束" : "ENDED"} count={ended.length} color="#9ca3af" />
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
-            {ended.map((c) => {
-              const s = STATUS[c.status] || STATUS.TBC;
-              return (
-                <button
-                  key={c.slug}
-                  onClick={() => onOpen(c.slug)}
-                  className="text-left border-4 border-black bg-black max-sm:p-0 sm:p-3 hover:bg-gray-950 transition-colors opacity-80"
-                  style={{ boxShadow: `4px 4px 0 0 ${s.color}` }}
-                >
-                  <div className="flex items-center gap-2 mb-1">
-                    <StatusBadge status={c.status} locale={locale} small />
-                    <span className="text-[9px] pixel-font text-gray-500">
-                      {locale === "zh"
-                        ? `已结束 · 距今 ${Math.max(0, Math.round((Date.parse(data.today) - Date.parse(c.endDate)) / 86400000))} 天`
-                        : `ENDED · ${Math.max(0, Math.round((Date.parse(data.today) - Date.parse(c.endDate)) / 86400000))} DAYS AGO`}
-                    </span>
-                  </div>
-                  <div className="text-sm font-black text-white break-words">{fname(c.name, locale)}</div>
-                  <div className="text-[10px] text-gray-400">{card_city(c, locale)}</div>
-                  <div className="text-[10px] text-[#00ffff] pixel-font mt-0.5">{fmtDateRange(c.startDate, c.endDate, locale)}</div>
-                </button>
-              );
-            })}
-          </div>
+          <FavGroup
+            title={zh ? "已结束" : "ENDED"}
+            countText={zh ? `共 ${ended.length} 个` : `${ended.length} ENDED`}
+            open={openToday.ended}
+            onToggle={() => toggleToday("ended")}
+          >
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
+              {ended.map((c) => {
+                const s = STATUS[c.status] || STATUS.TBC;
+                return (
+                  <button
+                    key={c.slug}
+                    onClick={() => onOpen(c.slug)}
+                    className="text-left border-4 border-black bg-black max-sm:p-0 sm:p-3 hover:bg-gray-950 transition-colors opacity-80"
+                    style={{ boxShadow: `4px 4px 0 0 ${s.color}` }}
+                  >
+                    <div className="flex items-center gap-2 mb-1">
+                      <StatusBadge status={c.status} locale={locale} small />
+                      <span className="text-[9px] pixel-font text-gray-500">
+                        {locale === "zh"
+                          ? `已结束 · 距今 ${Math.max(0, Math.round((Date.parse(data.today) - Date.parse(c.endDate)) / 86400000))} 天`
+                          : `ENDED · ${Math.max(0, Math.round((Date.parse(data.today) - Date.parse(c.endDate)) / 86400000))} DAYS AGO`}
+                      </span>
+                    </div>
+                    <div className="text-sm font-black text-white break-words">{fname(c.name, locale)}</div>
+                    <div className="text-[10px] text-gray-400">{card_city(c, locale)}</div>
+                    <div className="text-[10px] text-[#00ffff] pixel-font mt-0.5">{fmtDateRange(c.startDate, c.endDate, locale)}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </FavGroup>
         </section>
       ) : null}
 

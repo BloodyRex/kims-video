@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState } from "react";
 import { useJsonData } from "../../hooks/useJsonData";
-import { SectionHeader, WallStyleCard } from "../Cards";
+import { SectionHeader } from "../Cards";
+import { FavGroup, FavGrid, FavStyleCard } from "../FavGroup";
 import { useLocale } from "../../i18n";
 
 function LoadingSpinner({ locale }) {
@@ -30,6 +31,8 @@ function DataError({ locale, onRetry }) {
 function OverviewView({ locale, onViewDetail }) {
   const { data, loading, error, retry } = useJsonData("/api/overview.json");
   const { data: digestData } = useJsonData("/api/digest.json");
+  // Collapsible groups (same design as MyDataPanel "我收藏的卡片" / FavGroup): expanded by default.
+  const [openGroups, setOpenGroups] = useState({ picks: true, coming: true });
 
   if (loading) return <LoadingSpinner locale={locale} />;
   if (error) return <DataError locale={locale} onRetry={retry} />;
@@ -40,19 +43,19 @@ function OverviewView({ locale, onViewDetail }) {
   const comingMovies = data?.comingSoon || [];
   const comingTv = data?.comingSoonTv || [];
 
-  const wallGrid = "grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 max-sm:gap-2";
-
-  const countdownRibbon = (days) => {
+  const countdownLabel = (days) => {
     if (typeof days !== "number") return undefined;
     if (days === 0) return zhLocale ? "今天" : "TODAY";
     if (days === 1) return zhLocale ? "明天" : "1D";
     return zhLocale ? `${Math.min(days, 99)} 天后` : `${Math.min(days, 99)}D`;
   };
-
-  const detailTypeOf = (pickCategory) => (pickCategory === "tvhot" ? "tv" : "movie");
+  const toggle = (key) => setOpenGroups((prev) => ({ ...prev, [key]: !prev[key] }));
+  const countText = (n) => (zhLocale ? `共 ${n} 部` : `${n} TITLES`);
+  const yearOf = (x) => x.year || (x.releaseDate || "").slice(0, 4) || "";
+  const titleOf = (x) => (zhLocale ? x.title : (x.titleEn || x.title));
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {(digestData?.headline || digestData?.topTrends?.length > 0) && (
         <section>
           <SectionHeader label={locale === "zh" ? "☎ 每日摘要" : "☎ Daily Digest"} color="#ff00ff" />
@@ -81,41 +84,81 @@ function OverviewView({ locale, onViewDetail }) {
         </section>
       )}
 
+      {/* 今日精选 — collapsible FavoriteCard-style group (default expanded) */}
       {(editorMovies.length > 0 || hotTv.length > 0) && (
         <section>
-          <SectionHeader label={locale === "zh" ? "★ 今日精选" : "★ Today's Picks"} count={editorMovies.length + hotTv.length} color="#ff00ff" />
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 max-sm:gap-2">
-            {editorMovies.map((p, i) => (
-              <WallStyleCard key={`m-${p.tmdbId}-${i}`} item={p} locale={locale}
-                subBadge={zhLocale ? "电影" : "MOVIE"} subBadgeColor="#ff00ff"
-                onClick={(item) => onViewDetail(item, "movie")} />
-            ))}
-            {hotTv.map((s, i) => (
-              <WallStyleCard key={`tv-${s.tmdbId}-${i}`} item={s} locale={locale}
-                subBadge={zhLocale ? "剧集" : "TV"} subBadgeColor="#00ffff"
-                onClick={(item) => onViewDetail(item, "tv")} />
-            ))}
-          </div>
+          <FavGroup
+            title={zhLocale ? "★ 今日精选" : "★ Today's Picks"}
+            countText={countText(editorMovies.length + hotTv.length)}
+            open={openGroups.picks}
+            onToggle={() => toggle("picks")}
+          >
+            <FavGrid>
+              {editorMovies.map((p, i) => (
+                <FavStyleCard
+                  key={`m-${p.tmdbId}-${i}`}
+                  title={titleOf(p)}
+                  subtitle={yearOf(p)}
+                  cover={p.poster || ""}
+                  badge={zhLocale ? "电影" : "MOVIE"}
+                  badgeColor="#ff00ff"
+                  onClick={() => onViewDetail(p, "movie")}
+                />
+              ))}
+              {hotTv.map((s, i) => (
+                <FavStyleCard
+                  key={`tv-${s.tmdbId}-${i}`}
+                  title={titleOf(s)}
+                  subtitle={yearOf(s)}
+                  cover={s.poster || ""}
+                  badge={zhLocale ? "剧集" : "TV"}
+                  badgeColor="#00ffff"
+                  onClick={() => onViewDetail(s, "tv")}
+                />
+              ))}
+            </FavGrid>
+          </FavGroup>
         </section>
       )}
 
+      {/* 即将上映 — same collapsible FavoriteCard-style group */}
       {(comingMovies.length > 0 || comingTv.length > 0) && (
         <section>
-          <SectionHeader label={locale === "zh" ? "▶ 即将上映" : "▶ Coming Soon"} count={comingMovies.length + comingTv.length} color="#ffff00" />
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 max-sm:gap-2">
-            {comingMovies.map((m, i) => (
-              <WallStyleCard key={`cm-${m.tmdbId}-${i}`} item={m} locale={locale}
-                ribbon={(m.daysUntil === 0 ? (zhLocale ? "今天" : "TODAY") : m.daysUntil === 1 ? (zhLocale ? "明天" : "1D") : zhLocale ? `${m.daysUntil} 天后` : `${m.daysUntil}D`)} ribbonColor="#ff00ff"
-                subBadge={zhLocale ? "电影" : "MOVIE"} subBadgeColor="#ff00ff"
-                onClick={(item) => onViewDetail(item, "movie")} />
-            ))}
-            {comingTv.map((s, i) => (
-              <WallStyleCard key={`ct-${s.tmdbId}-${i}`} item={s} locale={locale}
-                ribbon={(s.daysUntil === 0 ? (zhLocale ? "今天" : "TODAY") : s.daysUntil === 1 ? (zhLocale ? "明天" : "1D") : zhLocale ? `${s.daysUntil} 天后` : `${s.daysUntil}D`)} ribbonColor="#00ffff"
-                subBadge={zhLocale ? "剧集" : "TV"} subBadgeColor="#00ffff"
-                onClick={(item) => onViewDetail(item, "tv")} />
-            ))}
-          </div>
+          <FavGroup
+            title={zhLocale ? "▶ 即将上映" : "▶ Coming Soon"}
+            countText={countText(comingMovies.length + comingTv.length)}
+            open={openGroups.coming}
+            onToggle={() => toggle("coming")}
+          >
+            <FavGrid>
+              {comingMovies.map((m, i) => (
+                <FavStyleCard
+                  key={`cm-${m.tmdbId}-${i}`}
+                  title={titleOf(m)}
+                  subtitle={yearOf(m)}
+                  cover={m.poster || ""}
+                  badge={zhLocale ? "电影" : "MOVIE"}
+                  badgeColor="#ff00ff"
+                  corner={countdownLabel(m.daysUntil)}
+                  cornerColor="#ff00ff"
+                  onClick={() => onViewDetail(m, "movie")}
+                />
+              ))}
+              {comingTv.map((s, i) => (
+                <FavStyleCard
+                  key={`ct-${s.tmdbId}-${i}`}
+                  title={titleOf(s)}
+                  subtitle={yearOf(s)}
+                  cover={s.poster || ""}
+                  badge={zhLocale ? "剧集" : "TV"}
+                  badgeColor="#00ffff"
+                  corner={countdownLabel(s.daysUntil)}
+                  cornerColor="#00ffff"
+                  onClick={() => onViewDetail(s, "tv")}
+                />
+              ))}
+            </FavGrid>
+          </FavGroup>
         </section>
       )}
     </div>

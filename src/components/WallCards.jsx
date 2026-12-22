@@ -425,9 +425,12 @@ function AIScoreBadge() {
 // ── Section Header ──
 
 export function SectionHeader({ label, count, color = "#ff00ff", className = "" }) {
+  // English / Latin-only column headings render smaller than CJK ones
+  // (Rex 2026-12-22: English labels looked oversized on the Intelligence page).
+  const latinOnly = !/[\u3400-\u9fff]/.test(String(label || ""));
   return (
     <h2
-      className={`text-lg sm:text-xl font-black mb-4 pixel-font inline-block px-4 py-1.5 border-4 border-black intel-title max-sm:text-xs ${className}`}
+      className={`${latinOnly ? "text-sm sm:text-base" : "text-lg sm:text-xl"} font-black mb-4 pixel-font inline-block px-4 py-1.5 border-4 border-black intel-title max-sm:text-xs ${className}`}
       style={{ color: "#fff", backgroundColor: color, boxShadow: "6px 6px 0 0 #000", textShadow: "2px 2px 0 rgba(0,0,0,0.3)" }}
     >
       {label}

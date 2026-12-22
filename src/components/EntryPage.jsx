@@ -24,19 +24,19 @@ const CARDS = [
     zh: "AI 搜索", en: "AI SEARCH",
   },
   {
-    id: "music-wall", to: "/music-wall",
-    h: "/entry/discover-h.png", v: "/entry/discover-v.png",
-    zh: "音乐墙", en: "MUSIC WALL",
-  },
-  {
     id: "intelligence", to: "/intelligence",
     h: "/entry/intelligence-h.png", v: "/entry/intelligence-v.png",
-    zh: "全球影音", en: "INTELLIGENCE",
+    zh: "周情报", en: "WEEKLY",
   },
   {
     id: "wall", to: "/wall",
     h: "/entry/wall-h.png", v: "/entry/wall-v.png",
     zh: "影视墙", en: "MOVIE WALL",
+  },
+  {
+    id: "music-wall", to: "/music-wall",
+    h: "/entry/discover-h.png", v: "/entry/discover-v.png",
+    zh: "音乐墙", en: "MUSIC WALL",
   },
 ];
 

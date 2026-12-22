@@ -2,13 +2,14 @@ import { Fragment } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { useLocale } from "../i18n";
 
-/* 站点统一页脚：固定 6 个入口，当前页 aria-current="page" + cyan 高亮 */
+/* 站点统一页脚：固定 5 个入口，顺序与首页板块一致（AI 推荐 → 周情报 → 影视墙 → 音乐墙 → 电影节）；
+   当前页 aria-current="page" + cyan 高亮 */
 const FOOTER_LINKS = [
   { id: "home", key: "footer.home", to: "/search" },
-  { id: "music", key: "footer.music", to: "/music-wall" },
   { id: "intel", key: "footer.intel", to: "/intelligence" },
-  { id: "festivals", key: "footer.festivals", to: "/festivals" },
   { id: "wall", key: "footer.wall", to: "/wall" },
+  { id: "music", key: "footer.music", to: "/music-wall" },
+  { id: "festivals", key: "footer.festivals", to: "/festivals" },
 ];
 
 function isActive(link, pathname, searchParams, activeId) {

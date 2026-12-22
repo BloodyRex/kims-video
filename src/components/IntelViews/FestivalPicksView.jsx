@@ -108,7 +108,7 @@ function FestivalPicksView({ locale, onViewDetail }) {
           to="/festivals"
           className="ml-auto inline-block px-3 py-1.5 text-[10px] font-black pixel-font uppercase bg-white text-black border-2 border-black shadow-[2px_2px_0_0_#000] hover:bg-[#ffff00] transition-colors"
         >
-          {zh ? "电影节日历 →" : "FESTIVAL CALENDAR →"}
+          {zh ? "电影节 →" : "FESTIVALS →"}
         </Link>
       </div>
 

@@ -9,6 +9,8 @@ import MyDataPanel from "./MyDataPanel";
  * 移植自 kim_s_video_application.html 的 renderSplash。
  * AI Search 卡片进入引擎（onEnterAI），其余三张链接到现有路由。
  */
+// Card order = homepage section order SEC.01–04 (Rex 2026-12-22: 周情报 and
+// 影视墙 swapped; Music Wall is now live and links to /music-wall).
 const CARDS = [
   {
     id: "ai-search",
@@ -28,6 +30,21 @@ const CARDS = [
     to: null, // handled by onEnterAI
   },
   {
+    id: "intelligence",
+    targetStep: "intelligence",
+    title: "Intelligence",
+    subtitleZh: "周情报",
+    descZh: "每周影讯、剧集与音乐情报速览，一页看懂本周看点。",
+    descEn: "Your weekly briefing on films, TV and music.",
+    bgImg: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=80",
+    h: "/entry/intelligence-h.png",
+    v: "/entry/intelligence-v.png",
+    badgeBg: "bg-[#ffff00]",
+    shadowColor: "#ffff00",
+    accent: "text-[#ffffff]",
+    to: "/intelligence",
+  },
+  {
     id: "movie-wall",
     targetStep: "wall",
     title: "Movie Wall",
@@ -44,43 +61,26 @@ const CARDS = [
     to: "/wall",
   },
   {
-    id: "intelligence",
-    targetStep: "intelligence",
-    title: "Intelligence",
-    subtitleZh: "全球影音",
-    descZh: "影讯、剧集、音乐与每周情报速览。",
-    descEn: "Movie, TV & music news at a glance.",
-    bgImg: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=80",
-    h: "/entry/intelligence-h.png",
-    v: "/entry/intelligence-v.png",
-    badgeBg: "bg-[#ffff00]",
-    shadowColor: "#ffff00",
-    accent: "text-[#ffffff]",
-    to: "/intelligence",
-  },
-  {
     id: "music-wall",
     targetStep: "music-wall",
     title: "Music Wall",
     subtitleZh: "音乐墙",
-    descZh: "音乐墙测试页面，内容与交互即将上线。",
-    descEn: "A new Music Wall test page — coming soon.",
+    descZh: "每日音乐精选、新作发现与专题，一墙尽览。",
+    descEn: "Daily music picks, new releases & features.",
     bgImg: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=80",
     h: "/entry/discover-h.png",
     v: "/entry/discover-v.png",
     badgeBg: "bg-[#00ffff]",
     shadowColor: "#ffff00",
     accent: "text-[#ffffff]",
-    to: null, // coming soon — page construction is the next work item
-    soon: true,
+    to: "/music-wall",
   },
 ];
 
-// 电影节日历入口文案（2026-10-14）—— 与 CARDS 同一套字段：中文名 + 一句话简介。
-// 原副标题「全球电影节排片日历 · 官方一手数据」是标语、不是中文名，已并入简介句。
+// Festival entry copy (2026-10-14; renamed 电影节 2026-12-22) — same fields as CARDS.
 const FESTIVAL_ENTRY = {
   title: "Festival Calendar",
-  subtitleZh: "电影节日历",
+  subtitleZh: "电影节",
   descZh: "全球电影节排片日历 · 官方一手数据。",
   descEn: "Global film festival schedules, straight from official sources.",
 };

@@ -16,7 +16,8 @@ import {
   scoreWork,
   rankWorks,
   selectDailyPicks,
-  selectDailyWindow,
+  selectWeeklyAccumulated,
+  weekMeta,
   buildMusicWallView,
   preferenceMatch,
   assignWorkCategories,
@@ -292,7 +293,7 @@ test("theme quick filters match works and articles by explicit themes or keyword
   assert.equal(articleMatchesTheme({ title: "Year in Review", excerpt: "Indie records", autoTags: [] }, "film"), false);
 });
 
-test("daily display policy: 6 picks, ≤6 per discovery category, ≤12 special items, archive dedup", () => {
+test("daily display policy (Tuesday): 6 picks, 3/day accumulated → 6 per category, special ≤12, archive dedup", () => {
   const works = [];
   for (let i = 0; i < 12; i++) {
     works.push(sampleWork({
@@ -315,20 +316,22 @@ test("daily display policy: 6 picks, ≤6 per discovery category, ≤12 special 
       sources: [{ source: "quietus", url: "https://score/1", publishedAt: "2026-12-10T00:00:00Z" }],
     }),
   });
-  // duplicate id must not duplicate in archive/categories
   works.push({ ...works[0] });
   const specials = [{ id: "sp1", source: "pitchfork", title: "Year in Review", publishedAt: "2026-12-18T00:00:00Z" }];
   const view = buildMusicWallView({ works, specials, preferences: {}, today: TODAY });
-  assert.equal(view.dailyPicks.length, MUSIC_WALL_DISPLAY.dailyPicks); // exactly 6
+  // Daily Picks stay exactly 6, independent of weekly accumulation
+  assert.equal(view.dailyPicks.length, MUSIC_WALL_DISPLAY.dailyPicks);
   assert.equal(MUSIC_WALL_DISPLAY.dailyPicks, 6);
-  // Each discovery category shows at most 6 works per day; special works are excluded
-  for (const id of ["trending", "editor", "hidden", "world"]) {
-    assert.ok(view.categoryLists[id].length <= 6, `${id} must be capped at 6 per day`);
-    assert.ok(view.categoryLists[id].every((w) => assignWorkCategories(w)[0] === id));
-  }
+  assert.equal(MUSIC_WALL_DISPLAY.categoryDailyAdd, 3);
+  assert.equal(MUSIC_WALL_DISPLAY.categoryWeeklyMax, 18);
+  // Tuesday = Monday 3 + Tuesday 3 = 6 works in the editor category
   assert.equal(view.categoryLists.editor.length, 6);
   assert.ok(view.categoryLists.editor.every((w) => w.title.startsWith("Today Work")));
   assert.ok(view.categoryLists.editor.every((w) => w.workType !== "soundtrack"));
+  for (const id of ["trending", "editor", "hidden", "world"]) {
+    assert.ok(view.categoryLists[id].length <= 6, `${id} must respect Tuesday accumulation (6)`);
+    assert.ok(view.categoryLists[id].every((w) => assignWorkCategories(w)[0] === id));
+  }
   // Categories are mutually exclusive: no work appears in two discovery categories
   const seen = new Set();
   for (const id of ["trending", "editor", "hidden", "world"]) {
@@ -337,16 +340,16 @@ test("daily display policy: 6 picks, ≤6 per discovery category, ≤12 special 
       seen.add(w.id);
     }
   }
-  // Special projects: at most 12 mixed items per day, works stay out of discovery pools
+  // Special: Tuesday = 6 + 6 = 12 max; with only 1 work + 1 article available both are kept
   assert.ok(view.specialProjects.length > 0 && view.specialProjects.length <= 12);
   assert.ok(view.specialProjects.some((x) => x.kind === "work" && x.data.title === "Film Score"));
   assert.ok(view.specialProjects.some((x) => x.kind === "article"));
-  // archive accumulates all unique works from all categories (12 today + 4 old + 1 score = 17)
+  // Archive accumulates all unique works across all categories (12 today + 4 old + 1 score = 17)
   assert.equal(view.archive.length, 17);
   assert.equal(new Set(view.archive.map((w) => w.id)).size, 17);
 });
 
-test("weekly rotation: each day within a week differs, ≤6 per category, special ≤12 and changes daily", () => {
+test("weekly cycle + daily accumulation: 3/day per category, Sunday skipped, max 18/week, reset next Monday", () => {
   const works = [];
   const mkCats = (prefix, n, overrides) => {
     for (let i = 0; i < n; i++) {
@@ -356,46 +359,111 @@ test("weekly rotation: each day within a week differs, ≤6 per category, specia
       }));
     }
   };
-  mkCats("Editor", 14, { editorialPick: true, review: true, sources: [{ source: "pitchfork", url: "e", publishedAt: `${TODAY}T00:00:00Z` }] });
+  mkCats("Editor", 20, { editorialPick: true, review: true, sources: [{ source: "pitchfork", url: "e", publishedAt: `${TODAY}T00:00:00Z` }] });
   mkCats("Hidden", 12, { editorialPick: false, review: true, sources: [{ source: "pitchfork", url: "h", publishedAt: `${TODAY}T00:00:00Z` }] });
-  mkCats("Trend", 9, {
+  mkCats("Trend", 20, {
     editorialPick: false, review: false,
     sources: [
       { source: "pitchfork", url: "t1", publishedAt: `${TODAY}T00:00:00Z` },
       { source: "quietus", url: "t2", publishedAt: `${TODAY}T00:00:00Z` },
     ],
   });
-  mkCats("World", 8, { editorialPick: false, review: true, autoTags: ["World"], sources: [{ source: "pitchfork", url: "w", publishedAt: `${TODAY}T00:00:00Z` }] });
-  mkCats("Special", 10, { editorialPick: false, review: true, workType: "live", sources: [{ source: "stereogum", url: "s", publishedAt: `${TODAY}T00:00:00Z` }] });
-  const specials = Array.from({ length: 20 }, (_, i) => ({
+  mkCats("World", 9, { editorialPick: false, review: true, autoTags: ["World"], sources: [{ source: "pitchfork", url: "w", publishedAt: `${TODAY}T00:00:00Z` }] });
+  mkCats("Special", 16, { editorialPick: false, review: true, workType: "live", sources: [{ source: "stereogum", url: "s", publishedAt: `${TODAY}T00:00:00Z` }] });
+  const specials = Array.from({ length: 40 }, (_, i) => ({
     id: `art-${i}`, source: "pitchfork", title: `Special Topic ${i}`,
-    publishedAt: `2026-12-${String(20 - (i % 10)).padStart(2, "0")}T00:00:00Z`, autoTags: ["Ambient"],
+    publishedAt: `2026-12-${String(28 - (i % 20)).padStart(2, "0")}T00:00:00Z`, autoTags: ["Ambient"],
   }));
+  // Mon 2026-12-21 … Sun 2026-12-27 (same week), then next Mon/Tue
   const days = ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27"];
   const perDay = days.map((today) => buildMusicWallView({ works, specials, preferences: {}, today }));
+  const countOf = (v, id) => v.categoryLists[id].map((w) => w.id);
+
+  // Monday 3 → Tue 6 → Wed 9 → Thu 12 → Fri 15 → Sat 18; Sunday adds nothing (stays 18)
+  assert.deepEqual(perDay.map((v) => countOf(v, "editor").length), [3, 6, 9, 12, 15, 18, 18]);
+  assert.deepEqual(perDay.map((v) => countOf(v, "trending").length), [3, 6, 9, 12, 15, 18, 18]);
+  // Pool smaller than the weekly cap stops once all available works are accumulated
+  assert.deepEqual(perDay.map((v) => countOf(v, "hidden").length), [3, 6, 9, 12, 12, 12, 12]);
+  assert.deepEqual(perDay.map((v) => countOf(v, "world").length), [3, 6, 9, 9, 9, 9, 9]);
   for (const id of ["trending", "editor", "hidden", "world"]) {
-    const sets = perDay.map((v) => (v.categoryLists[id] || []).map((w) => w.id).sort().join(","));
-    for (const v of perDay) {
-      assert.ok((v.categoryLists[id] || []).length <= 6, `${id} daily cap`);
-      assert.ok((v.categoryLists[id] || []).length > 0, `${id} has works`);
+    // Daily accumulation: each day keeps all previous days' works as a prefix
+    for (let d = 1; d < 5; d++) {
+      const prev = countOf(perDay[d - 1], id);
+      const cur = countOf(perDay[d], id);
+      if (cur.length > prev.length) assert.deepEqual(cur.slice(0, prev.length), prev, `${id} day ${d} keeps earlier works`);
     }
-    // Every day of the same week shows a different set (for pools with > 6 works)
-    assert.equal(new Set(sets).size, 7, `${id} should differ each day of the week`);
+    // Sunday equals Saturday (no new additions)
+    assert.deepEqual(countOf(perDay[6], id), countOf(perDay[5], id), `${id} Sunday should stay at Saturday's list`);
+    // Mon–Sat are all distinct while the pool supports growth
+    const growthDays = perDay.slice(0, 6).filter((v, i, arr) => i === 0 || countOf(v, id).length > countOf(arr[i - 1], id).length);
+    const sets = growthDays.map((v) => countOf(v, id).join(","));
+    assert.equal(new Set(sets).size, sets.length, `${id} each accumulating day differs`);
+    // Every category list stays within the 18/week cap and only contains its own category
+    for (const v of perDay) {
+      const list = v.categoryLists[id];
+      assert.ok(list.length <= 18);
+      assert.equal(new Set(list.map((w) => w.id)).size, list.length, `${id} has no duplicates`);
+      assert.ok(list.every((w) => assignWorkCategories(w)[0] === id));
+    }
   }
-  const spSets = perDay.map((v) => v.specialProjects.map((x) => x.kind + ":" + x.data.id).sort().join(","));
-  for (const v of perDay) {
-    assert.ok(v.specialProjects.length <= MUSIC_WALL_DISPLAY.dailySpecialProjects);
-    assert.ok(v.specialProjects.some((x) => x.kind === "work"));
-    assert.ok(v.specialProjects.some((x) => x.kind === "article"));
+  // Next Monday resets to 3 works from a rotated weekly batch (different from last Monday)
+  const nextMon = buildMusicWallView({ works, specials, preferences: {}, today: "2026-12-28" });
+  const nextTue = buildMusicWallView({ works, specials, preferences: {}, today: "2026-12-29" });
+  assert.equal(nextMon.categoryLists.editor.length, 3);
+  assert.equal(nextTue.categoryLists.editor.length, 6);
+  assert.notDeepEqual(countOf(nextMon, "editor"), countOf(perDay[0], "editor"));
+  assert.notDeepEqual(countOf(nextMon, "editor").concat(countOf(nextTue, "editor").slice(3)), countOf(perDay[0], "editor"));
+  // Daily Picks remain 6 and unaffected by accumulation
+  for (const v of [...perDay, nextMon, nextTue]) assert.equal(v.dailyPicks.length, 6);
+
+  // Special Projects: 6/day accumulation → 6, 12, 18, 24, 30, 36, 36 (Sunday skip), 2 works + 4 articles/day
+  const spKeyList = (v) => v.specialProjects.map((x) => `${x.kind}:${x.data.id}`);
+  assert.deepEqual(perDay.map((v) => v.specialProjects.length), [6, 12, 18, 24, 30, 36, 36]);
+  for (let d = 1; d < 7; d++) {
+    const prev = spKeyList(perDay[d - 1]);
+    const cur = spKeyList(perDay[d]);
+    assert.deepEqual(cur.slice(0, prev.length), prev, `special day ${d} is cumulative`);
   }
-  assert.equal(new Set(spSets).size, 7, "special projects should change daily");
-  // Weekly reset: the same weekday in the next week gets a different window
-  const nextWeek = buildMusicWallView({ works, specials, preferences: {}, today: "2026-12-28" });
-  const thisMonday = perDay[0].categoryLists.editor.map((w) => w.id).sort().join(",");
-  const nextMonday = nextWeek.categoryLists.editor.map((w) => w.id).sort().join(",");
-  assert.notEqual(nextMonday, thisMonday);
-  // selectDailyWindow edge cases: small pool shows all items, daily order rotates
-  const small = [1, 2, 3];
-  assert.equal(selectDailyWindow(small, "x", days[0], 6).length, 3);
-  assert.notDeepEqual(selectDailyWindow(small, "x", days[0], 6), selectDailyWindow(small, "x", days[1], 6));
+  for (let d = 1; d < 6; d++) {
+    const prev = perDay[d - 1].specialProjects;
+    const delta = perDay[d].specialProjects.slice(prev.length);
+    assert.equal(delta.length, 6, "each Mon–Sat adds 6 special items");
+    assert.equal(delta.filter((x) => x.kind === "work").length, 2, "2 new special works per day");
+    assert.equal(delta.filter((x) => x.kind === "article").length, 4, "4 new topic articles per day");
+  }
+  const spIds = (v) => v.specialProjects.map((x) => x.kind + ":" + x.data.id).join(",");
+  assert.equal(spIds(perDay[6]), spIds(perDay[5]), "special Sunday stays at Saturday's list");
+  assert.equal(new Set(perDay.slice(0, 6).map(spIds)).size, 6, "each special day differs");
+  assert.equal(new Set(perDay[5].specialProjects.map((x) => x.data.id)).size, 36, "36 unique items in a full week");
+  // Next week special resets to 6 items with a rotated batch
+  assert.equal(nextMon.specialProjects.length, 6);
+  assert.equal(nextTue.specialProjects.length, 12);
+  assert.notDeepEqual(spIds(nextMon), spIds(perDay[0]));
+});
+
+test("weekMeta & selectWeeklyAccumulated edge cases", () => {
+  const tue = weekMeta("2026-12-22");
+  assert.equal(tue.dow, 1);
+  assert.equal(tue.activeDays, 2);
+  const sun = weekMeta("2026-12-27");
+  assert.equal(sun.dow, 6);
+  assert.equal(sun.activeDays, 6, "Sunday adds nothing, keeps Saturday total");
+  const monNext = weekMeta("2026-12-28");
+  assert.equal(monNext.activeDays, 1);
+  assert.equal(monNext.weekIndex, tue.weekIndex + 1);
+  assert.equal(monNext.weekStart, "2026-12-28");
+  assert.equal(tue.weekStart, "2026-12-21");
+  // Small pool: accumulation stops when the pool is exhausted and never duplicates
+  const small = ["a", "b", "c", "d", "e"];
+  assert.deepEqual(selectWeeklyAccumulated(small, "x", "2026-12-21", 3, 18), small.slice(0, 3));
+  const tueList = selectWeeklyAccumulated(small, "x", "2026-12-22", 3, 18);
+  assert.equal(tueList.length, 5);
+  assert.equal(new Set(tueList).size, 5);
+  // Large pool: capped at 18/week; Sunday equals Saturday; empty pool returns []
+  const large = Array.from({ length: 30 }, (_, i) => i);
+  const sat = selectWeeklyAccumulated(large, "y", "2026-12-26", 3, 18);
+  const sunday = selectWeeklyAccumulated(large, "y", "2026-12-27", 3, 18);
+  assert.equal(sat.length, 18);
+  assert.deepEqual(sunday, sat);
+  assert.deepEqual(selectWeeklyAccumulated([], "z", TODAY, 3, 18), []);
 });

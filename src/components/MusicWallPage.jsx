@@ -9,12 +9,13 @@ import SubscribeSection from "./SubscribeSection";
 import InstallAppButton from "./InstallAppButton";
 import SiteFooter from "./SiteFooter";
 import { MusicSpecialDetailOverlay, MusicWorkDetailView } from "./MusicWallDetailView";
+import { FavGroup, FavGrid, FavStyleCard } from "./FavGroup";
 import { useMusicWallData } from "../hooks/useMusicWallData";
 import {
   WORK_TYPE_LABEL,
   WORK_TYPE_IDS,
   MUSIC_WALL_CATEGORIES,
-  MUSIC_THEME_IDS,
+  MUSIC_THEME_FILTER_IDS,
   MUSIC_THEME_LABEL,
 } from "../../config/music-wall.config.js";
 import {
@@ -44,46 +45,6 @@ function buildPages(current, total) {
   if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
   const set = new Set([1, total, current - 1, current, current + 1]);
   return [...set].filter((p) => p >= 1 && p <= total).sort((a, b) => a - b);
-}
-
-/**
- * Music discovery category card — transplanted from the homepage "我收藏的卡片"
- * (MyDataPanel FavoriteCard): dark card, thick black border, yellow hard shadow,
- * poster header + compact white title + mono meta line.
- */
-function MusicFavCard({ work, locale, onClick }) {
-  const zh = locale === "zh";
-  const t = WORK_TYPE_LABEL[work.workType] || WORK_TYPE_LABEL.other;
-  const cover = work.cover || work.poster || "";
-  const year = work.year || (work.releaseDate || "").slice(0, 4) || "";
-  const meta = [work.artist, year].filter(Boolean).join(" · ");
-  return (
-    <div className="relative group border-4 border-black bg-[#111] shadow-[4px_4px_0_0_#ffff00] hover:translate-y-0.5 hover:shadow-[3px_3px_0_0_#ffff00] active:translate-y-1 active:shadow-none transition-all">
-      <button
-        type="button"
-        onClick={onClick}
-        aria-label={work.title || work.artist || "—"}
-        className="block w-full text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffff00]"
-      >
-        <div className="relative h-28 sm:h-36 w-full overflow-hidden bg-[#1a1a1a]">
-          {cover ? (
-            <img src={cover} alt={work.title || work.artist || ""} loading="lazy" className="w-full h-full object-cover" />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-[#ffff00]">
-              <Icons.Music className="w-6 h-6" />
-            </div>
-          )}
-        </div>
-        <div className="px-1.5 py-1">
-          <div className="text-[10px] sm:text-xs font-bold truncate text-white">{work.title || "—"}</div>
-          <div className="text-[9px] text-gray-200 font-mono truncate">{meta}</div>
-        </div>
-      </button>
-      <span className="absolute top-1 left-1 px-1.5 py-0.5 text-[8px] font-black pixel-font uppercase bg-black/85 border-2 border-white text-[#ffff00] leading-none pointer-events-none">
-        {zh ? t.zh : t.en}
-      </span>
-    </div>
-  );
 }
 
 function MusicWallPage() {
@@ -181,6 +142,15 @@ function MusicWallPage() {
   const totalPages = pagedList ? Math.max(1, Math.ceil(pagedList.length / PAGE_SIZE)) : 1;
   const safePage = Math.min(page, totalPages);
   const pageItems = pagedList ? pagedList.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE) : null;
+
+  const workBadge = (w) => {
+    const t = WORK_TYPE_LABEL[w.workType] || WORK_TYPE_LABEL.other;
+    return zh ? t.zh : t.en;
+  };
+  const workMeta = (w) => {
+    const year = w.year || (w.releaseDate || "").slice(0, 4) || "";
+    return [w.artist, year].filter(Boolean).join(" · ");
+  };
 
   const renderWorkCard = (w, prefix = "") => {
     const t = WORK_TYPE_LABEL[w.workType] || WORK_TYPE_LABEL.other;
@@ -289,9 +259,8 @@ function MusicWallPage() {
         <h2 className="text-xl sm:text-2xl font-black text-white drop-shadow-[3px_3px_0_#ff00ff] pixel-font" style={{ wordSpacing: "-0.28em" }}>
           {zh ? "🎵 音乐墙" : "🎵 MUSIC WALL"}
         </h2>
-        <p className="text-gray-200 text-sm sm:text-base font-bold italic mt-2">Discover music worth your attention.</p>
-        <p className="text-gray-400 text-[11px] sm:text-xs max-w-xl mx-auto leading-relaxed mt-1">
-          {zh ? "每天从 Bandcamp Daily、Pitchfork、The Quietus 与 Stereogum 发现值得关注的新作与专题。" : "Daily discoveries from Bandcamp Daily, Pitchfork, The Quietus and Stereogum."}
+        <p className="text-gray-300 text-sm max-w-xl mx-auto leading-relaxed mt-3">
+          {zh ? "每天发现值得关注的新作与专题。" : "Daily discoveries worth your attention."}
         </p>
         <div className="inline-flex flex-wrap justify-center mt-4 border-2 border-black shadow-[3px_3px_0_0_#000] bg-white">
           {TABS.map((t, i) => (
@@ -338,34 +307,32 @@ function MusicWallPage() {
                 const list = derived.view.categoryLists[c.id] || [];
                 const open = openGroups[c.id] !== false;
                 return (
-                  <div key={c.id} className="mb-4">
-                    {/* Collapsible group header — mirrors MyDataPanel "我收藏的卡片" groups */}
-                    <button
-                      type="button"
-                      aria-expanded={open ? "true" : "false"}
-                      onClick={() => setOpenGroups((prev) => ({ ...prev, [c.id]: !(prev[c.id] !== false) }))}
-                      className="w-full flex items-center justify-between gap-2 border-2 border-[#ffff00]/70 bg-black text-white px-2 py-1.5 mb-2 hover:bg-[#ffff00]/10 transition-colors"
-                    >
-                      <span className="flex items-center gap-2 text-xs sm:text-sm font-black tracking-wider pixel-font">
-                        <span className={`inline-flex transition-transform ${open ? "rotate-90" : ""}`}>
-                          <Icons.ChevronRight className="w-4 h-4" />
-                        </span>
-                        {zh ? c.zh : c.en}
-                      </span>
-                      <span className="text-[10px] sm:text-xs font-black text-[#00ffff] bg-black border-2 border-[#00ffff] px-2 py-0.5 whitespace-nowrap">
-                        {zh ? `共 ${list.length} 部` : `${list.length} WORKS`}
-                      </span>
-                    </button>
-                    {open && (list.length ? (
-                      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 sm:gap-3">
+                  <FavGroup
+                    key={c.id}
+                    className="mb-4"
+                    title={zh ? c.zh : c.en}
+                    countText={zh ? `共 ${list.length} 部` : `${list.length} WORKS`}
+                    open={open}
+                    onToggle={() => setOpenGroups((prev) => ({ ...prev, [c.id]: !(prev[c.id] !== false) }))}
+                  >
+                    {list.length ? (
+                      <FavGrid>
                         {list.map((w) => (
-                          <MusicFavCard key={`${c.id}-${w.id}`} work={w} locale={locale} onClick={() => setSelectedWork(w)} />
+                          <FavStyleCard
+                            key={`${c.id}-${w.id}`}
+                            title={w.title}
+                            subtitle={workMeta(w)}
+                            cover={w.cover || w.poster || ""}
+                            badge={workBadge(w)}
+                            icon="music"
+                            onClick={() => setSelectedWork(w)}
+                          />
                         ))}
-                      </div>
+                      </FavGrid>
                     ) : (
                       <p className="py-3 text-center text-[11px] text-gray-300 font-bold">{zh ? "本栏目暂无作品" : "No works in this category yet"}</p>
-                    ))}
-                  </div>
+                    )}
+                  </FavGroup>
                 );
               })}
             </section>
@@ -373,14 +340,9 @@ function MusicWallPage() {
 
           {tab === "special" && (
             <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-6">
-              <div className="flex items-center gap-2 mb-3">
-                <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ff00ff] border-2 border-[#ff00ff] shadow-[4px_4px_0_0_#ff00ff]">
-                  ✦ {zh ? "特别企划" : "Special Projects"}
-                </h3>
-                <span className="ml-auto text-[10px] sm:text-xs text-gray-300 font-bold pixel-font">
-                  {zh ? `今日共 ${derived.view.specialProjects.length} 项` : `${derived.view.specialProjects.length} ITEMS TODAY`}
-                </span>
-              </div>
+              <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ff00ff] border-2 border-[#ff00ff] shadow-[4px_4px_0_0_#ff00ff] mb-3">
+                ✦ {zh ? "特别企划" : "Special Projects"}
+              </h3>
 
               {/* Two-row filter bar copied from WallPage: work types + theme quick filters + search */}
               <div className="mb-4">
@@ -406,7 +368,7 @@ function MusicWallPage() {
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
                   {specialThemeBtn("all", zh ? "全部主题" : "ALL THEMES")}
-                  {MUSIC_THEME_IDS.map((id) => specialThemeBtn(id, zh ? (MUSIC_THEME_LABEL[id]?.zh || id) : (MUSIC_THEME_LABEL[id]?.en || id)))}
+                  {MUSIC_THEME_FILTER_IDS.map((id) => specialThemeBtn(id, zh ? (MUSIC_THEME_LABEL[id]?.zh || id) : (MUSIC_THEME_LABEL[id]?.en || id)))}
                 </div>
               </div>
 
@@ -420,12 +382,9 @@ function MusicWallPage() {
 
           {tab === "archive" && (
             <section className="max-w-4xl mx-auto px-4 max-sm:px-3 mb-4">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ffff00] border-2 border-[#ffff00] shadow-[4px_4px_0_0_#ff00ff]">
-                  ▤ {zh ? "历史档案" : "Archive"}
-                </h3>
-                <span className="ml-auto text-[10px] sm:text-xs text-gray-300 font-bold pixel-font">{zh ? `共 ${archiveFiltered.length} 部` : `${archiveFiltered.length} WORKS`}</span>
-              </div>
+              <h3 className="inline-block px-4 py-1.5 text-xs sm:text-sm font-black pixel-font uppercase tracking-widest bg-black text-[#ffff00] border-2 border-[#ffff00] shadow-[4px_4px_0_0_#ff00ff] mb-3">
+                ▤ {zh ? "历史档案" : "Archive"}
+              </h3>
 
               {/* Archive filter bar — copied from WallPage: row 1 category chips + search + count, row 2 type chips */}
               <div className="mb-4">

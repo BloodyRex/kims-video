@@ -455,18 +455,17 @@ const WallPage = () => {
   const pageItems = activeList.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
   const zh = locale === "zh";
 
-  // Pinned daily picks — same fixed position under the switcher for every wall:
-  // movie wall syncs overview editorsPicks, TV wall syncs overview weeklyHotTv.
-  const pinnedPicks = wallType === "tv"
-    ? overviewPicks.tv.map((s) => ({ ...s, mediaType: "tv" }))
-    : wallType === "community"
-      ? dailyPicks
+  // Pinned daily picks — movie wall syncs overview editorsPicks (今日电影精选),
+  // TV wall syncs overview weeklyHotTv (今日剧集精选); the community wall no
+  // longer shows a pinned editor-picks row (Rex 2026-12-22).
+  const pinnedPicks = wallType === "community"
+    ? []
+    : wallType === "tv"
+      ? overviewPicks.tv.map((s) => ({ ...s, mediaType: "tv" }))
       : (overviewPicks.movies.length ? overviewPicks.movies : dailyPicks);
   const pinnedTitle = wallType === "tv"
     ? (zh ? "★ 今日剧集精选" : "★ Today's TV Picks")
-    : wallType === "community"
-      ? (zh ? "★ 今日编辑精选" : "★ Today's Editor's Picks")
-      : (zh ? "★ 今日电影精选" : "★ Today's Movie Picks");
+    : (zh ? "★ 今日电影精选" : "★ Today's Movie Picks");
 
   // 2026-08-24: shrunk to match Discover page chips (text-[10px] sm:text-xs,
   // border-2) — Rex flagged the size mismatch between wall and discover.

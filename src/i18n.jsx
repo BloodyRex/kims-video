@@ -116,7 +116,7 @@ const messages = {
 
     // ---- WallPage ----
     "wall.desc": "每日收录全球新片，按上线日期排布，累积成一面持续生长的电影墙。",
-    "wall.community.desc": "来自社区的 AI 推荐发现——影迷分享的推荐结果与今日编辑精选，都在这里。",
+    "wall.community.desc": "来自社区的 AI 推荐发现——影迷分享的推荐结果都在这里。",
     "wall.loading": "正在加载影视墙...",
     "wall.error": "影视墙加载失败，请重试。",
     "wall.empty": "暂无符合条件的影片",
@@ -126,9 +126,9 @@ const messages = {
     // ---- Footer ----
     "footer.home": "AI 推荐",
     "footer.music": "音乐墙",
-    "footer.intel": "全球影音",
+    "footer.intel": "周情报",
     "footer.wall": "影视墙",
-    "footer.festivals": "电影节日历",
+    "footer.festivals": "电影节",
     "festivals.title": "全球电影节排片日历",
     "festivals.subtitle": "全球电影节排片日历 · 官方一手数据",
     "footer.mydata": "我的数据",
@@ -366,7 +366,7 @@ const messages = {
 
     // ---- WallPage ----
     "wall.desc": "New films collected daily, arranged by release date — a wall that keeps growing.",
-    "wall.community.desc": "AI picks shared by the community, plus today's editor's picks.",
+    "wall.community.desc": "AI picks shared by the community.",
     "wall.loading": "Loading the movie wall...",
     "wall.error": "Failed to load the wall. Please retry.",
     "wall.empty": "No films match your filters",
@@ -374,12 +374,12 @@ const messages = {
     "wall.next": "NEXT →",
 
     // ---- Footer ----
-    // EN labels mirror the four home-grid card TITLES (AI Search / Movie Wall /
-    // Intelligence / Music Wall) — only Intelligence abbreviates to Intel.
-    "footer.home": "AI Search",
-    "footer.music": "Music Wall",
-    "footer.intel": "Intel",
-    "footer.wall": "Movie Wall",
+    // EN labels are intentionally short so all five fit on one mobile row;
+    // order mirrors the homepage sections (AI → 周情报 → 影视墙 → 音乐墙 → 电影节).
+    "footer.home": "AI recommend",
+    "footer.music": "Music",
+    "footer.intel": "Weekly",
+    "footer.wall": "Walls",
     "footer.festivals": "Festivals",
     "festivals.title": "Global Festival Calendar",
     "festivals.subtitle": "GLOBAL FESTIVAL CALENDAR · OFFICIAL SOURCES",

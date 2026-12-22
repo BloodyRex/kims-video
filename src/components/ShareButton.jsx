@@ -149,7 +149,7 @@ function getPageTitle(locale, pathname) {
     return locale === "zh" ? "Kim's Video 影视墙" : "Kim's Video Movie Wall";
   }
   if (pathname.startsWith("/festivals")) {
-    return locale === "zh" ? "Kim's Video 电影节日历" : "Kim's Video Festival Calendar";
+    return locale === "zh" ? "Kim's Video 电影节" : "Kim's Video Festivals";
   }
   if (pathname.startsWith("/my-data")) {
     return locale === "zh" ? "Kim's Video 我的数据" : "Kim's Video My Data";

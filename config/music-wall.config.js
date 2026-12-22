@@ -64,36 +64,42 @@ export const CATEGORY_IDS = MUSIC_WALL_CATEGORIES.map((c) => c.id);
 export const CATEGORY_BY_ID = Object.fromEntries(MUSIC_WALL_CATEGORIES.map((c) => [c.id, c]));
 
 // Theme quick-filter labels (keys mirror MUSIC_THEME_KEYWORDS).
+// Only topic themes without a duplicate work-type equivalent are offered as
+// quick filters (Rex 2026-12-22): concept / live / soundtrack / collaboration
+// already exist in the work-type row, so they are excluded to keep the two
+// filter rows complementary and combinable.
 export const MUSIC_THEME_LABEL = {
   film: { zh: "影视配乐", en: "Film" },
   animation: { zh: "动画", en: "Animation" },
   game: { zh: "游戏", en: "Game" },
-  festival: { zh: "电影节/现场", en: "Festival" },
+  festival: { zh: "电影节", en: "Festival" },
   anniversary: { zh: "周年纪念", en: "Anniversary" },
   collaboration: { zh: "合作", en: "Collab" },
   concept: { zh: "概念专辑", en: "Concept" },
   live: { zh: "现场", en: "Live" },
   soundtrack: { zh: "原声", en: "Soundtrack" },
 };
+export const MUSIC_THEME_FILTER_IDS = ["film", "animation", "game", "festival", "anniversary"];
 
-// Daily display policy (judgement call for continuous daily music wall):
-//  · 方案 A top tabs: 音乐发现 / 特别企划 / 历史档案
-//  · Daily Picks (6) live inside 音乐发现 only
-//  · each of the four discovery categories shows a deterministic daily window
-//    of at most 6 works; the window rotates within the week so each day of the
-//    same week differs, and reshuffles from the week seed every Monday
-//  · 特别企划 shows at most 12 mixed items per day (special works + topic articles)
-//  · Archive accumulates every unique work across all categories (dedup by id)
+// Daily display policy — 方案 A (Rex 2026-12-22 v2):
+//  · Top tabs: 音乐发现 / 特别企划 / 历史档案
+//  · Daily Picks (6) live inside 音乐发现 only, unaffected by accumulation
+//  · 音乐发现 four categories: weekly cycle + daily accumulation, mimicking
+//    Intelligence weekly lock — each category adds 3 works per day
+//    (Mon 3 → Tue 6 → … → Sat 18), Sunday adds nothing (stays 18), then a
+//    new week starts over with a rotated weekly batch; max 18 works/week.
+//  · 特别企划: same weekly cycle + daily accumulation, adds up to 6 items/day
+//    (2 special works + 4 topic articles; Mon–Sat, Sunday skipped), max 36/week.
+//  · Archive accumulates every unique work across all categories (dedup by id).
 export const MUSIC_WALL_DISPLAY = Object.freeze({
   dailyPicks: 6,
-  dailyCategoryDisplay: 6,
+  categoryDailyAdd: 3,
+  categoryWeeklyMax: 18,
+  specialDailyAdd: 6,
+  specialWeeklyMax: 36,
+  specialWorkPerDay: 2,
+  specialArticlePerDay: 4,
   rotationPoolSize: 42,
-  rotationWindowDays: 7,
-  dailySpecialProjects: 12,
-  specialWorkQuota: 4,
-  categoryWindowDays: 14,
-  dailyNewPerCategory: 8,
-  categoryDisplayCap: 24,
   pageSize: 24,
 });
 
