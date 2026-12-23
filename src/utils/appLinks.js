@@ -88,7 +88,8 @@ const SERVICES = {
     },
   },
   bandcamp: {
-    web: (q) => `https://bandcamp.com/search?q=${encodeURIComponent(q)}`,
+    web: (q, opts = {}) =>
+      opts.directUrl || `https://bandcamp.com/search?q=${encodeURIComponent(q)}`,
     androidPackage: "com.bandcamp.android",
     iosScheme: null,
   },

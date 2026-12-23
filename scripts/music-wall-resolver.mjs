@@ -19,6 +19,7 @@
  * Results are cached for 14 days; network errors leave that platform unchecked
  * so the next run retries. No Last.fm / MusicBrainz popularity data involved.
  */
+import { execFileSync } from "child_process";
 import { baseDedupTitle } from "./music-wall-lib.mjs";
 import { normKeyPart } from "../src/utils/musicWall.js";
 
@@ -108,6 +109,47 @@ export function pickApplePreviewTrack(work, lookupResults = []) {
   return tracks.find((t) => baseDedupTitle(t.trackName || "") === target) || tracks[0];
 }
 
+/**
+ * Pick a Bandcamp search result for a work. Matching reuses the strict
+ * artist + title scorer (no fuzzy single-field matches); result URLs must be
+ * real bandcamp.com album/track pages.
+ */
+export function pickBandcampMatch(work, results = [], kind = "album") {
+  const wantType = kind === "track" ? "t" : "a";
+  let best = null;
+  let bestScore = 0;
+  for (const r of results || []) {
+    if (!r || (r.type && r.type !== wantType)) continue;
+    const url = String(r.item_url_path || "");
+    // Accept bandcamp.com pages and artist custom domains (e.g. rosettaband.com)
+    // only when the API's item_url_root confirms the same origin.
+    try {
+      const u = new URL(url);
+      if (u.protocol !== "https:") continue;
+      const host = u.hostname.toLowerCase();
+      const isBandcamp = host === "bandcamp.com" || host.endsWith(".bandcamp.com");
+      let rootOk = false;
+      if (r.item_url_root) {
+        try { rootOk = new URL(r.item_url_root).origin === u.origin; } catch { rootOk = false; }
+      }
+      if (!isBandcamp && !rootOk) continue;
+      if (!/^\/(?:album|track)\/[a-z0-9_-]+/i.test(u.pathname)) continue;
+    } catch { continue; }
+    // Reject edited/unofficial variants unless the work title itself says so.
+    const variantRe = /\b(?:chopped|screwed|remix|rmx|cover|tribute|karaoke|instrumental|sped\s*up|slowed|nightcore|mashup|bootleg|fan\s*made|parody)\b/i;
+    if ((variantRe.test(String(r.name || "")) || /(?:chopped|screwed|remix|rmx|karaoke|instrumental|sped-up|slowed|nightcore|mashup|bootleg)/i.test(url)) && !variantRe.test(String(work.title || ""))) continue;
+    let sc = scoreAppleCandidate(work, r.name, r.band_name);
+    if (!sc && kind === "track" && r.album_name) {
+      sc = scoreAppleCandidate(work, r.album_name, r.band_name) - 1;
+    }
+    if (sc > bestScore) {
+      best = { ...r, _url: url, _score: sc };
+      bestScore = sc;
+    }
+  }
+  return best && bestScore >= 12 ? best : null;
+}
+
 export function pickNeteaseMatch(work, json, kind = "song") {
   const result = json?.result;
   const items = kind === "album" ? result?.albums : result?.songs;
@@ -185,12 +227,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 let nextItunesAt = 0;
 let nextNeteaseAt = 0;
+let nextBandcampAt = 0;
 async function gate(kind, intervalMs) {
   const now = Date.now();
-  const isApple = kind === "apple";
-  const nextAt = isApple ? nextItunesAt : nextNeteaseAt;
+  const nextAt = kind === "apple" ? nextItunesAt : kind === "bandcamp" ? nextBandcampAt : nextNeteaseAt;
   const slot = Math.max(now, nextAt);
-  if (isApple) nextItunesAt = slot + intervalMs;
+  if (kind === "apple") nextItunesAt = slot + intervalMs;
+  else if (kind === "bandcamp") nextBandcampAt = slot + intervalMs;
   else nextNeteaseAt = slot + intervalMs;
   if (slot > now) await sleep(slot - now);
 }
@@ -444,6 +487,169 @@ async function searchApplePreviewOnly(work, ctx, order) {
   return out;
 }
 
+/* ── Bandcamp ───────────────────────────────────────────────────────── */
+
+function noteBandcampError(ctx, e) {
+  if (ctx.bandcampErrorLogged) return;
+  ctx.bandcampErrorLogged = true;
+  console.warn(`[links] bandcamp search failed: ${e.status ? `HTTP ${e.status} ` : ""}${e.message || e}`);
+}
+
+const BANDCAMP_SEARCH_URL = "https://bandcamp.com/api/bcsearch_public_api/1/autocomplete_elastic";
+
+function bandcampPayloadResults(txt) {
+  const raw = String(txt || "").trim();
+  if (!raw.startsWith("{")) throw new Error("non-JSON response (challenge page)");
+  const j = JSON.parse(raw);
+  return Array.isArray(j?.auto?.results) ? j.auto.results : (Array.isArray(j?.results) ? j.results : []);
+}
+
+function searchBandcampViaCurl(term, filter) {
+  const body = JSON.stringify({ search_text: term, search_filter: filter, full_page: true, fan_id: null });
+  const out = execFileSync("curl", [
+    "-sS", "--max-time", "22", "--compressed",
+    "-A", UA,
+    "-H", "Content-Type: application/json",
+    "-H", "Accept: application/json",
+    "-H", "Origin: https://bandcamp.com",
+    "-H", "Referer: https://bandcamp.com/",
+    "-X", "POST", "--data-binary", body,
+    BANDCAMP_SEARCH_URL,
+  ], { encoding: "utf8", maxBuffer: 4 * 1024 * 1024, timeout: 26000 });
+  return bandcampPayloadResults(out);
+}
+
+/**
+ * Bandcamp's own public search endpoint (POST JSON) — the HTML search page
+ * sits behind a JS challenge. Node's fetch TLS fingerprint is also challenged
+ * on some networks, so try curl first (works in CI and locally) and fall back
+ * to fetch. `filter`: "a" albums/releases, "t" tracks.
+ */
+async function searchBandcamp(term, filter) {
+  await gate("bandcamp", 520);
+  let lastErr = null;
+  try {
+    return searchBandcampViaCurl(term, filter);
+  } catch (e) {
+    lastErr = e;
+  }
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const res = await fetch(BANDCAMP_SEARCH_URL, {
+      method: "POST",
+      signal: ctl.signal,
+      headers: {
+        "User-Agent": UA,
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Origin": "https://bandcamp.com",
+        "Referer": "https://bandcamp.com/",
+      },
+      body: JSON.stringify({ search_text: term, search_filter: filter, full_page: true, fan_id: null }),
+    });
+    if (!res.ok) {
+      const err = new Error(`HTTP ${res.status}`);
+      err.status = res.status;
+      throw err;
+    }
+    const ct = res.headers.get("content-type") || "";
+    if (!/json/i.test(ct)) throw new Error("non-JSON response (challenge page)");
+    const j = await res.json();
+    return Array.isArray(j?.auto?.results) ? j.auto.results : (Array.isArray(j?.results) ? j.results : []);
+  } catch (e) {
+    throw lastErr || e;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function bandcampLink(match, kind) {
+  return {
+    url: match._url,
+    kind,
+    name: match.name || "",
+    artist: match.band_name || "",
+    root: match.item_url_root || "",
+  };
+}
+
+async function bandcampArticleLinks(work) {
+  const src = (work.sources || []).map((s) => String(s?.url || "")).find((u) => /^https:\/\/daily\.bandcamp\.com\/album-of-the-day\//i.test(u));
+  if (!src) return [];
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 15000);
+    const res = await fetch(src, { signal: ctl.signal, headers: { "User-Agent": UA, Accept: "text/html" } });
+    clearTimeout(timer);
+    if (!res.ok) return [];
+    let html = await res.text();
+    if (!html || html.length < 5000 || /Client Challenge/i.test(html)) {
+      try {
+        html = execFileSync("curl", ["-sSL", "--max-time", "22", "--compressed", "-A", UA, src], {
+          encoding: "utf8", maxBuffer: 8 * 1024 * 1024, timeout: 26000,
+        });
+      } catch (e) { /* keep the fetch result (empty) */ }
+    }
+    if (!html) return [];
+    const links = [...new Set([...html.matchAll(/https?:\/\/[a-z0-9.-]+\.[a-z]{2,}\/(?:album|track)\/[a-z0-9_-]+/gi)].map((m) => m[0]))];
+    if (links.length <= 1) return links;
+    const nt = normKeyPart(work.title || "");
+    const na = normKeyPart(work.artist || "");
+    const scored = links.map((u) => {
+      const slug = normKeyPart(u);
+      let score = 0;
+      if (nt.length >= 4 && slug.includes(nt)) score += 3;
+      if (na.length >= 3 && slug.includes(na)) score += 1;
+      return { u, score };
+    }).sort((a, b) => b.score - a.score);
+    return scored[0]?.score >= 3 ? [scored[0].u] : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+async function resolveBandcamp(work, ctx) {
+  if (ctx.bandcampAbort) return { bandcamp: null, checked: false };
+  const term = `${work.artist || ""} ${work.title || ""}`.trim();
+  if (!term) return { bandcamp: null, checked: false };
+  let hadError = false;
+  try {
+    const results = await searchBandcamp(term, "a");
+    const match = pickBandcampMatch(work, results, "album");
+    if (match) return { bandcamp: bandcampLink(match, "album"), checked: true };
+  } catch (e) {
+    hadError = true;
+    noteBandcampError(ctx, e);
+    if (e.status === 403 || e.status === 429) ctx.bandcampAbort = true;
+  }
+  // Singles often exist only as track-level entries; try a track search too.
+  if (!ctx.bandcampAbort && work.workType === "single") {
+    try {
+      const results = await searchBandcamp(term, "t");
+      const match = pickBandcampMatch(work, results, "track");
+      if (match) return { bandcamp: bandcampLink(match, "track"), checked: true };
+    } catch (e) {
+      hadError = true;
+      noteBandcampError(ctx, e);
+      if (e.status === 403 || e.status === 429) ctx.bandcampAbort = true;
+    }
+  }
+  // Bandcamp Daily source articles sometimes embed the release link directly
+  // (also covers artist custom domains the search API may not rank first).
+  if (!ctx.bandcampAbort) {
+    const links = await bandcampArticleLinks(work);
+    if (links.length) {
+      const url = links[0];
+      return {
+        bandcamp: { url, kind: /\/track\//i.test(url) ? "track" : "album", name: work.title || "", artist: work.artist || "", root: "" },
+        checked: true,
+      };
+    }
+  }
+  return { bandcamp: null, checked: !hadError && !ctx.bandcampAbort };
+}
+
 async function resolveNetease(work, ctx) {
   if (ctx.neteaseAbort) return { netease: null, checked: false };
   const q = `${work.artist || ""} ${work.title || ""}`.trim();
@@ -477,7 +683,8 @@ export function needsResolution(work, today, refreshDays = RESOLVER_REFRESH_DAYS
   const links = work.links || {};
   const appleStale = !links.appleCheckedAt || ageDays(links.appleCheckedAt, today) >= refreshDays;
   const neteaseStale = !links.neteaseCheckedAt || ageDays(links.neteaseCheckedAt, today) >= refreshDays;
-  return appleStale || neteaseStale;
+  const bandcampStale = !links.bandcampCheckedAt || ageDays(links.bandcampCheckedAt, today) >= refreshDays;
+  return appleStale || neteaseStale || bandcampStale;
 }
 
 async function mapLimit(items, limit, fn) {
@@ -496,16 +703,17 @@ async function mapLimit(items, limit, fn) {
 
 /** Aggregate link/preview coverage for stats. */
 export function summarizeLinks(works = []) {
-  let checked = 0, apple = 0, preview = 0, netease = 0, missingBoth = 0;
+  let checked = 0, apple = 0, preview = 0, netease = 0, bandcamp = 0, missingBoth = 0;
   for (const w of works) {
     const l = w?.links || {};
     if (l.appleCheckedAt && l.neteaseCheckedAt) checked++;
     if (l.apple) apple++;
     if (l.apple?.previewUrl) preview++;
     if (l.netease) netease++;
+    if (l.bandcamp?.url) bandcamp++;
     if (l.appleCheckedAt && l.neteaseCheckedAt && !l.apple && !l.netease) missingBoth++;
   }
-  return { total: works.length, checked, apple, preview, netease, missingBoth };
+  return { total: works.length, checked, apple, preview, netease, bandcamp, missingBoth };
 }
 
 /**
@@ -523,14 +731,15 @@ export async function resolveWorkLinks(works, { today, limit = 80, refreshDays =
     return al - bl || String(b.addedAt || b.firstSeen || "").localeCompare(String(a.addedAt || a.firstSeen || ""));
   });
   const batch = candidates.slice(0, maxWorks);
-  const ctx = { appleAbort: false, neteaseAbort: false };
-  let resolved = 0, appleCount = 0, previewCount = 0, neteaseCount = 0, failed = 0;
+  const ctx = { appleAbort: false, neteaseAbort: false, bandcampAbort: false };
+  let resolved = 0, appleCount = 0, previewCount = 0, neteaseCount = 0, bandcampCount = 0, failed = 0;
 
   await mapLimit(batch, concurrency, async (work) => {
     const links = { ...(work.links || {}) };
     let touched = false;
     const needApple = !links.appleCheckedAt || ageDays(links.appleCheckedAt, today) >= refreshDays;
     const needNetease = !links.neteaseCheckedAt || ageDays(links.neteaseCheckedAt, today) >= refreshDays;
+    const needBandcamp = !links.bandcampCheckedAt || ageDays(links.bandcampCheckedAt, today) >= refreshDays;
     if (needApple && !ctx.appleAbort) {
       const r = await resolveApple(work, ctx);
       if (r.checked || r.apple) {
@@ -561,6 +770,18 @@ export async function resolveWorkLinks(works, { today, limit = 80, refreshDays =
         failed++;
       }
     }
+    if (needBandcamp && !ctx.bandcampAbort) {
+      const r = await resolveBandcamp(work, ctx);
+      if (r.checked || r.bandcamp) {
+        links.bandcamp = r.bandcamp || null;
+        if (r.checked) links.bandcampCheckedAt = today;
+        touched = true;
+        if (r.bandcamp) bandcampCount++;
+        if (!r.checked) failed++;
+      } else {
+        failed++;
+      }
+    }
     if (touched) {
       work.links = links;
       resolved++;
@@ -573,6 +794,6 @@ export async function resolveWorkLinks(works, { today, limit = 80, refreshDays =
   } catch (e) {
     log?.(`links storefronts failed: ${e.message}`);
   }
-  log(`links resolved=${resolved}/${batch.length} apple=${appleCount} preview=${previewCount} netease=${neteaseCount} failed=${failed} storefronts=${storefronts}`);
-  return { resolved, apple: appleCount, preview: previewCount, netease: neteaseCount, failed, examined: candidates.length, storefronts };
+  log(`links resolved=${resolved}/${batch.length} apple=${appleCount} preview=${previewCount} netease=${neteaseCount} bandcamp=${bandcampCount} failed=${failed} storefronts=${storefronts}`);
+  return { resolved, apple: appleCount, preview: previewCount, netease: neteaseCount, bandcamp: bandcampCount, failed, examined: candidates.length, storefronts };
 }

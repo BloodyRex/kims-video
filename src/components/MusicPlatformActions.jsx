@@ -100,8 +100,10 @@ export default function MusicPlatformActions({ work, query, locale }) {
   const q = String(query || `${work?.artist || ""} ${work?.title || ""}`).trim();
   const apple = links?.apple || null;
   const netease = links?.netease || null;
+  const bandcamp = links?.bandcamp || null;
   const appleMissing = !apple && !!(links && links.appleCheckedAt);
   const neteaseMissing = !netease && !!(links && links.neteaseCheckedAt);
+  const bandcampMissing = !bandcamp && !!(links && links.bandcampCheckedAt);
   const [inApp, setInApp] = useState(false);
   useEffect(() => {
     try { setInApp(isInAppBrowser(typeof navigator !== "undefined" ? navigator.userAgent : "")); } catch { setInApp(false); }
@@ -115,7 +117,7 @@ export default function MusicPlatformActions({ work, query, locale }) {
   const appleLinkTitle = !apple ? "" : appleDirectUrl
     ? (zh ? "在 Apple Music 打开" : "Open in Apple Music")
     : (zh ? "当前区域暂无直链，在 Apple Music 搜索" : "No direct link in this region — search Apple Music");
-  const noDirectPlatform = appleMissing && neteaseMissing;
+  const noDirectPlatform = appleMissing && neteaseMissing && bandcampMissing;
 
   return (
     <div className="space-y-2">
@@ -154,15 +156,25 @@ export default function MusicPlatformActions({ work, query, locale }) {
           </PlatformLink>
         )}
 
-        <PlatformLink service="bandcamp" query={q}
-          className={`${BTN} bg-[#1DA0C3] hover:bg-[#1788a8]`} title={zh ? "在 Bandcamp 搜索" : "Open in Bandcamp"}>
-          <Icons.Bandcamp className="w-full h-full" />
-        </PlatformLink>
+        {bandcampMissing ? (
+          <DisabledPlatform label="Bandcamp" zh={zh}>
+            <Icons.Bandcamp className="w-full h-full" />
+          </DisabledPlatform>
+        ) : (
+          <PlatformLink service="bandcamp" query={q}
+            directUrl={bandcamp?.url || undefined}
+            className={`${BTN} bg-[#1DA0C3] hover:bg-[#1788a8]`}
+            title={bandcamp?.url
+              ? (zh ? "在 Bandcamp 打开作品" : "Open on Bandcamp")
+              : (zh ? "在 Bandcamp 搜索" : "Search on Bandcamp")}>
+            <Icons.Bandcamp className="w-full h-full" />
+          </PlatformLink>
+        )}
       </div>
 
       {noDirectPlatform && (
         <p className="text-[11px] font-bold text-gray-500">
-          {zh ? "暂未在 Apple Music / 网易云音乐找到匹配作品（可能尚未上架），可通过下方来源记录查看。" : "No Apple Music / NetEase match found (the release may not be streaming yet) — see the source records below."}
+          {zh ? "暂未在 Apple Music / 网易云音乐 / Bandcamp 找到匹配作品（可能尚未上架），可通过下方来源记录查看。" : "No Apple Music / NetEase / Bandcamp match found (the release may not be streaming yet) — see the source records below."}
         </p>
       )}
       {inApp && !noDirectPlatform && (

@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-23",
-  "updatedAt": "2026-12-23T18:11:15.335Z",
+  "updatedAt": "2026-12-23T18:37:42.101Z",
   "schemaVersion": 1,
   "stats": {
     "works": 136,
@@ -46,16 +46,18 @@
       }
     },
     "links": {
-      "resolved": 3,
+      "resolved": 136,
       "apple": 119,
       "preview": 117,
       "netease": 116,
       "failed": 0,
-      "examined": 3,
+      "examined": 136,
       "total": 136,
       "checked": 136,
       "missingBoth": 9,
-      "storefronts": 119
+      "storefronts": 119,
+      "bandcamp": 68,
+      "bandcampResolved": 68
     },
     "categories": {
       "world": 28,
@@ -150,7 +152,9 @@
           "artist": "田馥甄",
           "url": "https://music.163.com/album?id=399723430"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -230,7 +234,15 @@
           "artist": "astral RIDDIMS",
           "url": "https://music.163.com/album?id=396686103"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://astralriddims.bandcamp.com/album/the-big-band-theory",
+          "kind": "album",
+          "name": "The Big Band Theory",
+          "artist": "astral RIDDIMS",
+          "root": "https://astralriddims.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -312,7 +324,15 @@
           "artist": "Eric Alexander",
           "url": "https://music.163.com/album?id=398488705"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://ericalexanderjazz.bandcamp.com/album/fifth-quadrant",
+          "kind": "album",
+          "name": "Fifth Quadrant",
+          "artist": "Eric Alexander",
+          "root": "https://ericalexanderjazz.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -389,7 +409,15 @@
           "artist": "Matilda Tjäder",
           "url": "https://music.163.com/album?id=402587373"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://doyenne-books.bandcamp.com/album/d-14-matilda-tj-der-shelf-life",
+          "kind": "album",
+          "name": "D-14: Matilda Tjäder - SHELF LIFE",
+          "artist": "Matilda Tjäder",
+          "root": "https://doyenne-books.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       },
       "tagsEn": []
     },
@@ -478,7 +506,9 @@
           "artist": "MC 张天赋",
           "url": "https://music.163.com/album?id=412554674"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -553,7 +583,9 @@
         },
         "appleCheckedAt": "2026-12-23",
         "netease": null,
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -640,7 +672,9 @@
           "artist": "Fuerza Regida",
           "url": "https://music.163.com/album?id=415921677"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -718,7 +752,9 @@
           "artist": "王菲",
           "url": "https://music.163.com/album?id=415044138"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -804,7 +840,9 @@
           "artist": "スピッツ",
           "url": "https://music.163.com/album?id=411844209"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       },
       "tagsEn": []
     },
@@ -886,7 +924,9 @@
           "artist": "John Sneider",
           "url": "https://music.163.com/album?id=394086816"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -972,7 +1012,9 @@
           "artist": "Drake",
           "url": "https://music.163.com/album?id=401615073"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -1057,7 +1099,9 @@
           "artist": "单依纯",
           "url": "https://music.163.com/album?id=415798798"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -1139,7 +1183,9 @@
           "artist": "Joshua Redman",
           "url": "https://music.163.com/album?id=410918883"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -1221,7 +1267,15 @@
           "artist": "Yosef Gutman",
           "url": "https://music.163.com/album?id=372501985"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://yosefgutman.bandcamp.com/album/perfect-traveler",
+          "kind": "album",
+          "name": "Perfect Traveler",
+          "artist": "Yosef Gutman",
+          "root": "https://yosefgutman.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -1303,7 +1357,9 @@
           "artist": "Jakob Manz",
           "url": "https://music.163.com/album?id=392215569"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -1390,7 +1446,9 @@
           "artist": "YFN Lucci",
           "url": "https://music.163.com/album?id=410383429"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -1476,7 +1534,9 @@
           "artist": "Hey! Say! JUMP",
           "url": "https://music.163.com/album?id=406062431"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -1559,7 +1619,15 @@
           "artist": "Girl Ultra",
           "url": "https://music.163.com/album?id=403146639"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://girlultra.bandcamp.com/album/rrromeo",
+          "kind": "album",
+          "name": "RRRomeo",
+          "artist": "girl ultra",
+          "root": "https://girlultra.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -1648,7 +1716,9 @@
           "artist": "Kiri T",
           "url": "https://music.163.com/album?id=412900360"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -1735,7 +1805,9 @@
           "artist": "二宮和也",
           "url": "https://music.163.com/album?id=413122678"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -1812,7 +1884,9 @@
           "artist": "单依纯",
           "url": "https://music.163.com/album?id=616776511"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -1884,7 +1958,9 @@
         },
         "appleCheckedAt": "2026-12-23",
         "netease": null,
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -1963,7 +2039,9 @@
         },
         "appleCheckedAt": "2026-12-23",
         "netease": null,
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -2043,7 +2121,15 @@
           "artist": "Qasu",
           "url": "https://music.163.com/album?id=406823687"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://qasu.bandcamp.com/album/serpent-of-the-invisible",
+          "kind": "album",
+          "name": "Serpent of the Invisible",
+          "artist": "Qasu",
+          "root": "https://qasu.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       },
       "tagsEn": []
     },
@@ -2130,7 +2216,9 @@
           "artist": "John Legend / Peanuts",
           "url": "https://music.163.com/song?id=3453862974"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -2217,7 +2305,9 @@
           "artist": "Number_i",
           "url": "https://music.163.com/album?id=616397169"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -2323,7 +2413,9 @@
           "artist": "徐佳莹",
           "url": "https://music.163.com/album?id=413468783"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -2407,7 +2499,9 @@
           "artist": "Michael Bublé",
           "url": "https://music.163.com/album?id=255642263"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -2458,7 +2552,9 @@
         "apple": null,
         "appleCheckedAt": "2026-12-23",
         "netease": null,
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -2540,7 +2636,9 @@
           "artist": "Steven Feifke",
           "url": "https://music.163.com/album?id=380025659"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -2627,7 +2725,9 @@
           "artist": "Snow Man",
           "url": "https://music.163.com/album?id=393563434"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -2713,7 +2813,9 @@
           "artist": "Lil Baby",
           "url": "https://music.163.com/album?id=413654515"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -2799,7 +2901,9 @@
           "artist": "Jeezy",
           "url": "https://music.163.com/album?id=416262280"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -2885,7 +2989,15 @@
           "artist": "Drake",
           "url": "https://music.163.com/album?id=376435141"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://missingpapers20.bandcamp.com/album/iceman",
+          "kind": "album",
+          "name": "ICEMAN",
+          "artist": "Drake",
+          "root": "https://missingpapers20.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -2998,7 +3110,9 @@
           "artist": "太妍",
           "url": "https://music.163.com/album?id=412878260"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -3079,7 +3193,15 @@
           "artist": "Jacob Do",
           "url": "https://music.163.com/album?id=403176896"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://jacobdo.bandcamp.com/album/first-chorus",
+          "kind": "album",
+          "name": "First Chorus",
+          "artist": "Jacob Do",
+          "root": "https://jacobdo.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -3159,7 +3281,9 @@
         },
         "appleCheckedAt": "2026-12-23",
         "netease": null,
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -3246,7 +3370,9 @@
           "artist": "藤井風",
           "url": "https://music.163.com/album?id=284062766"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -3332,7 +3458,9 @@
           "artist": "ちゃんみな",
           "url": "https://music.163.com/album?id=402611217"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       },
       "tagsEn": []
     },
@@ -3412,7 +3540,9 @@
         },
         "appleCheckedAt": "2026-12-23",
         "netease": null,
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -3488,7 +3618,15 @@
           "artist": "Shuteen Erdenebaatar",
           "url": "https://music.163.com/album?id=410550830"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://shuteenerdenebaatar.bandcamp.com/album/bright-folk",
+          "kind": "album",
+          "name": "Bright Folk",
+          "artist": "Shuteen Erdenebaatar",
+          "root": "https://shuteenerdenebaatar.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -3574,7 +3712,9 @@
           "artist": "BTS (防弹少年团)",
           "url": "https://music.163.com/album?id=367133720"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -3661,7 +3801,9 @@
           "artist": "Ariana Grande",
           "url": "https://music.163.com/album?id=415246156"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -3746,7 +3888,9 @@
           "artist": "Stray Kids",
           "url": "https://music.163.com/album?id=415968903"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -3833,7 +3977,9 @@
           "artist": "Mrs. GREEN APPLE",
           "url": "https://music.163.com/album?id=400908030"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -3925,7 +4071,9 @@
           "artist": "Code Kunst",
           "url": "https://music.163.com/album?id=413025534"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -4017,7 +4165,9 @@
           "artist": "Niki the Unicorn / 林静翬",
           "url": "https://music.163.com/song?id=3454337060"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -4100,7 +4250,15 @@
           "artist": "Armand Hammer",
           "url": "https://music.163.com/album?id=405687455"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://armandhammer.bandcamp.com/album/snakes-ladders",
+          "kind": "album",
+          "name": "Snakes & Ladders",
+          "artist": "Armand Hammer",
+          "root": "https://armandhammer.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -4154,7 +4312,9 @@
         },
         "neteaseCheckedAt": "2026-12-23",
         "apple": null,
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -4238,7 +4398,9 @@
           "artist": "heavensouls",
           "url": "https://music.163.com/song?id=3413519558"
         },
-        "neteaseCheckedAt": "2026-12-23"
+        "neteaseCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -4285,7 +4447,15 @@
         "netease": null,
         "neteaseCheckedAt": "2026-12-23",
         "apple": null,
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://pen-pals.bandcamp.com/album/penp4ls",
+          "kind": "album",
+          "name": "PENP4LS",
+          "artist": "PENPALS",
+          "root": "https://pen-pals.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -4352,7 +4522,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://analogafrica.bandcamp.com/album/sound-city-joburg-south-africas-township-soul-1969-1981-analog-africa-nr-47",
+          "kind": "album",
+          "name": "Sound City Joburg: South Africa’s Township Soul 1969-1981",
+          "artist": "Various Artists",
+          "root": ""
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -4432,7 +4610,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://atlas-sound.bandcamp.com/album/thanatos",
+          "kind": "album",
+          "name": "Thanatos",
+          "artist": "Atlas Sound",
+          "root": "https://atlas-sound.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -4514,7 +4700,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://marinaherlop.bandcamp.com/album/dja-dja",
+          "kind": "album",
+          "name": "Dja Dja",
+          "artist": "Marina Herlop",
+          "root": "https://marinaherlop.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -4596,7 +4790,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://alchemicalsisters.bandcamp.com/album/alchemical-sisters-it-57",
+          "kind": "album",
+          "name": "Alchemical Sisters [IT 57]",
+          "artist": "Alchemical Sisters",
+          "root": "https://alchemicalsisters.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -4676,7 +4878,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://cutedoor.bandcamp.com/album/impossible-moose",
+          "kind": "album",
+          "name": "Impossible Moose",
+          "artist": "Cute Door",
+          "root": "https://cutedoor.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -4756,7 +4966,9 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -4838,7 +5050,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://lrain.bandcamp.com/album/fata-morgana",
+          "kind": "album",
+          "name": "fata morgana",
+          "artist": "L'Rain",
+          "root": "https://lrain.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -4920,7 +5140,9 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -5005,7 +5227,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://ulyssa.bandcamp.com/album/my-skyscraper",
+          "kind": "album",
+          "name": "MY SKYSCRAPER",
+          "artist": "Nirosta Steel",
+          "root": "https://ulyssa.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -5088,7 +5318,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://300skullsandcounting.bandcamp.com/album/this-is-spa-town",
+          "kind": "album",
+          "name": "THIS IS SPA TOWN!",
+          "artist": "300SkullsAndCounting & Jenny Sparks",
+          "root": "https://300skullsandcounting.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -5168,7 +5406,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://boardsofcanada.bandcamp.com/album/inferno",
+          "kind": "album",
+          "name": "Inferno",
+          "artist": "Boards of Canada",
+          "root": "https://boardsofcanada.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -5264,7 +5510,9 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -5347,7 +5595,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://vanishingtwinmusic.bandcamp.com/album/archives",
+          "kind": "album",
+          "name": "Archives",
+          "artist": "Vanishing Twin",
+          "root": "https://vanishingtwinmusic.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -5430,7 +5686,9 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -5512,7 +5770,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://shanesbutler.bandcamp.com/album/heavy-debt",
+          "kind": "album",
+          "name": "Heavy Debt",
+          "artist": "Shane Butler",
+          "root": "https://shanesbutler.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -5599,7 +5865,9 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -5683,7 +5951,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://etjusticepourtous.bandcamp.com/album/grand-theft-auto-vi-original-score-by-justice",
+          "kind": "album",
+          "name": "Grand Theft Auto VI: Original Score by Justice",
+          "artist": "Justice, Grand Theft Auto VI",
+          "root": "https://etjusticepourtous.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -5763,7 +6039,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://cameronwinter.bandcamp.com/album/live-at-carnegie-hall",
+          "kind": "album",
+          "name": "Live at Carnegie Hall",
+          "artist": "Cameron Winter",
+          "root": "https://cameronwinter.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -5849,7 +6133,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://surfgangrecords.bandcamp.com/album/exit-2b",
+          "kind": "album",
+          "name": "EXIT 2B",
+          "artist": "B0YG1RL & NOVAGANG",
+          "root": "https://surfgangrecords.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -5929,7 +6221,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://catherineelicson.bandcamp.com/album/river-of-fat",
+          "kind": "album",
+          "name": "River Of Fat",
+          "artist": "Catherine Elicson",
+          "root": "https://catherineelicson.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -6003,7 +6303,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://lambchop.bandcamp.com/album/punching-the-clown",
+          "kind": "album",
+          "name": "Punching the Clown",
+          "artist": "Lambchop",
+          "root": "https://lambchop.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -6085,7 +6393,9 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -6165,7 +6475,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://aldousharding.bandcamp.com/album/train-on-the-island",
+          "kind": "album",
+          "name": "Train on the Island",
+          "artist": "Aldous Harding",
+          "root": "https://aldousharding.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -6221,7 +6539,9 @@
         "netease": null,
         "neteaseCheckedAt": "2026-12-23",
         "apple": null,
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -6310,7 +6630,9 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -6392,7 +6714,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://fennelily.bandcamp.com/album/win-win",
+          "kind": "album",
+          "name": "Win Win",
+          "artist": "Fenne Lily",
+          "root": "https://fennelily.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -6473,7 +6803,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://antonanishchanka.bandcamp.com/album/im-ara",
+          "kind": "album",
+          "name": "IMŠARA",
+          "artist": "Anton Anishchanka",
+          "root": "https://antonanishchanka.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -6520,7 +6858,9 @@
         "netease": null,
         "neteaseCheckedAt": "2026-12-23",
         "apple": null,
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -6604,7 +6944,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://youthagainstsatan.bandcamp.com/album/ultimate-love-forever",
+          "kind": "album",
+          "name": "ULTIMATE LOVE FOREVER",
+          "artist": "Lex Walton",
+          "root": "https://youthagainstsatan.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -6686,7 +7034,9 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -6734,7 +7084,9 @@
         "netease": null,
         "neteaseCheckedAt": "2026-12-23",
         "apple": null,
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -6815,7 +7167,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://freedomtospend.bandcamp.com/album/concern-and-simplicity-volume-1-original-recordings-1981-1986",
+          "kind": "album",
+          "name": "Concern and Simplicity Volume 1: Original Recordings, 1981–1986",
+          "artist": "Lotti Tauber",
+          "root": "https://freedomtospend.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -6893,7 +7253,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://sabalou.bandcamp.com/album/nothing-but-love",
+          "kind": "album",
+          "name": "Nothing But Love",
+          "artist": "Saba Lou",
+          "root": "https://sabalou.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -6948,7 +7316,9 @@
         },
         "neteaseCheckedAt": "2026-12-23",
         "apple": null,
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -7030,7 +7400,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://purplepilgrims.bandcamp.com/album/given-to-the-night",
+          "kind": "album",
+          "name": "Given to the Night",
+          "artist": "Purple Pilgrims",
+          "root": "https://purplepilgrims.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -7107,7 +7485,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://popolvuh.bandcamp.com/album/the-great-ecstasy-of-woodcarver-steiner-original-score-variations",
+          "kind": "album",
+          "name": "The Great Ecstasy of Woodcarver Steiner (Original Score & Variations)",
+          "artist": "Popol Vuh, james K, ML Buch and Lorenzo Senni",
+          "root": "https://popolvuh.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -7189,7 +7575,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://finefinefinefine.bandcamp.com/album/jazz-dreams",
+          "kind": "album",
+          "name": "Jazz dreams",
+          "artist": "Fine",
+          "root": "https://finefinefinefine.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -7272,7 +7666,9 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -7351,7 +7747,9 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -7405,7 +7803,9 @@
         },
         "neteaseCheckedAt": "2026-12-23",
         "apple": null,
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -7477,7 +7877,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://intlanthem.bandcamp.com/album/spontaneous-music-live",
+          "kind": "album",
+          "name": "Spontaneous Music Live",
+          "artist": "SML",
+          "root": "https://intlanthem.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -7552,7 +7960,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://jesswilliamson.bandcamp.com/album/a-mile-south-of-heaven",
+          "kind": "album",
+          "name": "A Mile South of Heaven",
+          "artist": "Jess Williamson",
+          "root": "https://jesswilliamson.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -7609,7 +8025,9 @@
         },
         "neteaseCheckedAt": "2026-12-23",
         "apple": null,
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -7693,7 +8111,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://gillaband.bandcamp.com/album/pugnello",
+          "kind": "album",
+          "name": "Pugnello",
+          "artist": "Gilla Band",
+          "root": "https://gillaband.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -7773,7 +8199,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://phoebebridgers.bandcamp.com/album/lost-weekend",
+          "kind": "album",
+          "name": "Lost Weekend",
+          "artist": "Phoebe Bridgers",
+          "root": "https://phoebebridgers.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -7846,7 +8280,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://morphineofficial.bandcamp.com/album/cocoon",
+          "kind": "album",
+          "name": "Cocoon",
+          "artist": "Morphine",
+          "root": "https://morphineofficial.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -7928,7 +8370,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://pppicture.bandcamp.com/album/uuuuuuuu",
+          "kind": "album",
+          "name": "Uuuuuuuu",
+          "artist": "Picture",
+          "root": "https://pppicture.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -8010,7 +8460,9 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -8092,7 +8544,9 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -8193,7 +8647,9 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -8275,7 +8731,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://joannerobertson.bandcamp.com/album/wildflower",
+          "kind": "album",
+          "name": "Wildflower",
+          "artist": "Joanne Robertson",
+          "root": "https://joannerobertson.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -8350,7 +8814,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://intlanthem.bandcamp.com/album/dawning",
+          "kind": "album",
+          "name": "Dawning",
+          "artist": "Damon Locks & D-Composed",
+          "root": "https://intlanthem.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -8432,7 +8904,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://nowhereelsetobe.bandcamp.com/album/nowhere-else-to-be",
+          "kind": "album",
+          "name": "nowhere else to be",
+          "artist": "nowhere else to be",
+          "root": "https://nowhereelsetobe.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -8514,7 +8994,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://teamdresch.bandcamp.com/album/furthermore",
+          "kind": "album",
+          "name": "Furthermore",
+          "artist": "Team Dresch",
+          "root": "https://teamdresch.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -8568,7 +9056,9 @@
         },
         "neteaseCheckedAt": "2026-12-23",
         "apple": null,
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -8648,7 +9138,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://ablebaker.bandcamp.com/album/able-baker-2",
+          "kind": "album",
+          "name": "Able Baker",
+          "artist": "Able Baker",
+          "root": "https://ablebaker.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -8749,7 +9247,9 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -8794,7 +9294,9 @@
         "netease": null,
         "neteaseCheckedAt": "2026-12-23",
         "apple": null,
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -8877,7 +9379,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://dannypaulgrody.bandcamp.com/album/furniture-music-iii",
+          "kind": "album",
+          "name": "Furniture Music III",
+          "artist": "Danny Paul Grody",
+          "root": "https://dannypaulgrody.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -8959,7 +9469,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://sup3rfan.bandcamp.com/album/my-piledriver-heart-2",
+          "kind": "album",
+          "name": "My Piledriver Heart",
+          "artist": "Superfan",
+          "root": "https://sup3rfan.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -9040,7 +9558,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://djrum.bandcamp.com/album/dj-kicks-djrum-2",
+          "kind": "album",
+          "name": "DJ-Kicks: Djrum",
+          "artist": "Djrum",
+          "root": "https://djrum.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -9095,7 +9621,9 @@
         },
         "neteaseCheckedAt": "2026-12-23",
         "apple": null,
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -9172,7 +9700,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://yumakoda.bandcamp.com/album/amid-kinos",
+          "kind": "album",
+          "name": "Amid Kinos",
+          "artist": "Yuma Koda",
+          "root": "https://yumakoda.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -9254,7 +9790,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://rosettaband.com/album/temporal-lapse-3",
+          "kind": "album",
+          "name": "Temporal Lapse",
+          "artist": "Rosetta",
+          "root": "https://rosettaband.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -9337,7 +9881,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://worldpeacedmt.bandcamp.com/album/stick-around-for-tea",
+          "kind": "album",
+          "name": "Stick Around For Tea",
+          "artist": "Worldpeace DMT",
+          "root": "https://worldpeacedmt.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -9420,7 +9972,9 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -9500,7 +10054,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://svbkvlt.bandcamp.com/album/kuzureta-kiroku",
+          "kind": "album",
+          "name": "崩れた記録 Kuzureta Kiroku",
+          "artist": "Scotch Rolex",
+          "root": "https://svbkvlt.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -9580,7 +10142,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://tyondai.bandcamp.com/album/splayed-werks",
+          "kind": "album",
+          "name": "Splayed Werks",
+          "artist": "Tyondai Braxton",
+          "root": "https://tyondai.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -9664,7 +10234,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://flora-hibberd.bandcamp.com/album/mammoth",
+          "kind": "album",
+          "name": "Mammoth",
+          "artist": "Flora Hibberd",
+          "root": "https://flora-hibberd.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -9751,7 +10329,9 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -9831,7 +10411,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://pandabearmusic.bandcamp.com/album/pb-band-live-25-at-power-station",
+          "kind": "album",
+          "name": "pb band live 25 at power station",
+          "artist": "Panda Bear",
+          "root": "https://pandabearmusic.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -9918,7 +10506,9 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -9987,7 +10577,15 @@
         "netease": null,
         "neteaseCheckedAt": "2026-12-23",
         "apple": null,
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://convulserecords.bandcamp.com/album/public-relations",
+          "kind": "album",
+          "name": "Public Relations",
+          "artist": "How Much Art",
+          "root": "https://convulserecords.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -10065,7 +10663,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://kemiallisetystavat.bandcamp.com/album/joskussaaret",
+          "kind": "album",
+          "name": "Joskussaaret",
+          "artist": "Kemialliset Ystävät",
+          "root": "https://kemiallisetystavat.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -10145,7 +10751,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://kalimalone.bandcamp.com/album/burning-song",
+          "kind": "album",
+          "name": "Burning Song",
+          "artist": "KALI MALONE",
+          "root": "https://kalimalone.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -10191,7 +10805,9 @@
         "netease": null,
         "neteaseCheckedAt": "2026-12-23",
         "apple": null,
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -10269,7 +10885,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://onfillmore.bandcamp.com/album/inferno",
+          "kind": "album",
+          "name": "Inferno",
+          "artist": "On Fillmore",
+          "root": "https://onfillmore.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -10347,7 +10971,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://niknakdjmusic.bandcamp.com/album/azul",
+          "kind": "album",
+          "name": "Azul",
+          "artist": "NikNak",
+          "root": "https://niknakdjmusic.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -10427,7 +11059,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://mayothompson.bandcamp.com/album/quiet-days-in-clich",
+          "kind": "album",
+          "name": "Quiet Days in Cliché",
+          "artist": "Mayo Thompson",
+          "root": "https://mayothompson.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -10485,7 +11125,9 @@
         },
         "neteaseCheckedAt": "2026-12-23",
         "apple": null,
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": null,
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -10565,7 +11207,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://pharaohoverlord.bandcamp.com/album/7",
+          "kind": "album",
+          "name": "7",
+          "artist": "Pharaoh Overlord",
+          "root": "https://pharaohoverlord.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -10647,7 +11297,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://orenambarchi.bandcamp.com/album/prophetic-perfect-tense",
+          "kind": "album",
+          "name": "Prophetic Perfect Tense",
+          "artist": "Oren Ambarchi",
+          "root": "https://orenambarchi.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -10696,7 +11354,15 @@
         "netease": null,
         "neteaseCheckedAt": "2026-12-23",
         "apple": null,
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://brucegilbert.bandcamp.com/album/london-orbital",
+          "kind": "album",
+          "name": "London Orbital",
+          "artist": "Bruce Gilbert",
+          "root": "https://brucegilbert.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -10750,7 +11416,15 @@
         },
         "neteaseCheckedAt": "2026-12-23",
         "apple": null,
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://alwayspartyperfect.bandcamp.com/album/pp-19-cord-collisions",
+          "kind": "album",
+          "name": "PP-19: Cord Collisions",
+          "artist": "Tom Mudd",
+          "root": "https://alwayspartyperfect.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     },
     {
@@ -10822,7 +11496,15 @@
           "storefrontsVersion": 1,
           "storefrontsCheckedAt": "2026-12-24"
         },
-        "appleCheckedAt": "2026-12-23"
+        "appleCheckedAt": "2026-12-23",
+        "bandcamp": {
+          "url": "https://karlbjora.bandcamp.com/album/power-chords",
+          "kind": "album",
+          "name": "Power Chords",
+          "artist": "Power Chords",
+          "root": "https://karlbjora.bandcamp.com"
+        },
+        "bandcampCheckedAt": "2026-12-24"
       }
     }
   ],

@@ -38,6 +38,7 @@ import {
   pickAppleTrackFromSearch,
   pickApplePreviewTrack,
   pickNeteaseMatch,
+  pickBandcampMatch,
   appleStorefrontOrder,
 } from "../../scripts/music-wall-resolver.mjs";
 import { buildPlatformLink, pickAppleMusicUrl } from "../../src/utils/appLinks.js";
@@ -694,6 +695,17 @@ test("music detail platform links: Bandcamp search + region-aware Apple Music + 
   assert.equal(cn.web, `https://music.apple.com/cn/search?term=${encodeURIComponent(aq)}`);
   const tw = buildPlatformLink("appleMusic", aq, { platform: "desktop", storefront: "tw" });
   assert.equal(tw.web, `https://music.apple.com/tw/search?term=${encodeURIComponent(aq)}`);
+  // Bandcamp direct album link (resolved) replaces the challenged search page.
+  const bcDirect = "https://pen-pals.bandcamp.com/album/penp4ls";
+  const bcDesktop = buildPlatformLink("bandcamp", q, { platform: "desktop", directUrl: bcDirect });
+  assert.equal(bcDesktop.web, bcDirect);
+  assert.equal(bcDesktop.href, bcDirect);
+  const bcAndroid = buildPlatformLink("bandcamp", q, { platform: "android", directUrl: bcDirect });
+  assert.ok(bcAndroid.href.startsWith("intent://pen-pals.bandcamp.com/album/penp4ls#Intent;"));
+  assert.ok(bcAndroid.href.includes("package=com.bandcamp.android"));
+  const bcFallback = buildPlatformLink("bandcamp", q, { platform: "desktop" });
+  assert.equal(bcFallback.web, web);
+
   const direct = "https://music.apple.com/tw/album/x/6835774178";
   const appleMobile = buildPlatformLink("appleMusic", aq, { platform: "android", directUrl: direct });
   assert.ok(appleMobile.href.startsWith("intent://music.apple.com/tw/album/x/6835774178#Intent;"));
@@ -729,6 +741,35 @@ test("music detail platform links: Bandcamp search + region-aware Apple Music + 
   assert.equal(neIOS.mode, "ios-scheme");
   assert.equal(neIOS.href, "orpheus://album/413468783");
   assert.equal(neIOS.web, neUrl);
+});
+
+test("resolver matching: Bandcamp album/track strict artist+title + safe URL", () => {
+  const work = { artist: "Justice", title: "Grand Theft Auto VI: Original Score", workType: "soundtrack" };
+  const hit = pickBandcampMatch(work, [
+    { type: "a", name: "Wrong Album", band_name: "Other Artist", item_url_path: "https://other.bandcamp.com/album/wrong" },
+    { type: "a", name: "Grand Theft Auto VI: Original Score by Justice", band_name: "Justice, Grand Theft Auto VI", item_url_path: "https://etjusticepourtous.bandcamp.com/album/grand-theft-auto-vi-original-score-by-justice" },
+  ], "album");
+  assert.equal(hit.item_url_path, "https://etjusticepourtous.bandcamp.com/album/grand-theft-auto-vi-original-score-by-justice");
+  // Reject a title-only match from a different artist / non-bandcamp URL.
+  assert.equal(pickBandcampMatch(work, [
+    { type: "a", name: "Grand Theft Auto VI: Original Score", band_name: "Random Cover Band", item_url_path: "https://random.bandcamp.com/album/x" },
+  ], "album"), null);
+  assert.equal(pickBandcampMatch(work, [
+    { type: "a", name: "Grand Theft Auto VI: Original Score", band_name: "Justice", item_url_path: "https://evil.example/album/x" },
+  ], "album"), null);
+  // Artist custom domain is accepted only when item_url_root confirms it (Rosetta case).
+  const custom = pickBandcampMatch({ artist: "Rosetta", title: "Temporal Lapse" }, [
+    { type: "a", name: "Temporal Lapse", band_name: "Rosetta", item_url_root: "https://rosettaband.com", item_url_path: "https://rosettaband.com/album/temporal-lapse-3" },
+  ], "album");
+  assert.equal(custom.item_url_path, "https://rosettaband.com/album/temporal-lapse-3");
+  assert.equal(pickBandcampMatch({ artist: "Rosetta", title: "Temporal Lapse" }, [
+    { type: "a", name: "Temporal Lapse", band_name: "Rosetta", item_url_root: "https://other.example", item_url_path: "https://rosettaband.com/album/temporal-lapse-3" },
+  ], "album"), null);
+  // Track fallback can match the release album name.
+  const tr = pickBandcampMatch({ artist: "On Fillmore", title: "Inferno" }, [
+    { type: "t", name: "Inferno", band_name: "On Fillmore", album_name: "Inferno", item_url_path: "https://onfillmore.bandcamp.com/track/inferno" },
+  ], "track");
+  assert.equal(tr.item_url_path, "https://onfillmore.bandcamp.com/track/inferno");
 });
 
 test("resolver matching: Apple Music album/track/preview and NetEase entity picks", () => {
