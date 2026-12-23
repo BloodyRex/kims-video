@@ -1,13 +1,13 @@
 {
   "updated": "2026-12-23",
-  "updatedAt": "2026-12-23T06:15:17.514Z",
+  "updatedAt": "2026-12-23T14:23:36.830Z",
   "schemaVersion": 1,
   "stats": {
-    "works": 133,
-    "specials": 118,
-    "articles": 329,
-    "newWorks": 1,
-    "updatedWorks": 117,
+    "works": 136,
+    "specials": 119,
+    "articles": 335,
+    "newWorks": 4,
+    "updatedWorks": 107,
     "bySource": {
       "bandcamp": {
         "status": "stale",
@@ -35,29 +35,29 @@
         "workCount": 1
       },
       "modernjazztoday": {
-        "status": "ok",
-        "itemCount": 10,
-        "workCount": 10
+        "status": "stale",
+        "itemCount": 0,
+        "workCount": 0
       },
       "applemusic": {
         "status": "ok",
-        "itemCount": 31,
-        "workCount": 31
+        "itemCount": 34,
+        "workCount": 34
       }
     },
     "links": {
-      "resolved": 0,
-      "apple": 116,
-      "preview": 116,
-      "netease": 114,
+      "resolved": 3,
+      "apple": 119,
+      "preview": 117,
+      "netease": 116,
       "failed": 0,
-      "examined": 0,
-      "total": 133,
-      "checked": 133,
+      "examined": 3,
+      "total": 136,
+      "checked": 136,
       "missingBoth": 9
     },
     "categories": {
-      "world": 25,
+      "world": 28,
       "editor": 50,
       "hidden": 32,
       "trending": 7
@@ -464,15 +464,16 @@
       "sourceTags": [
         "Most-Played Albums · US #10",
         "Music",
-        "Latin"
+        "Latin",
+        "Most-Played Albums · US #9"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · US #10",
+          "sourceCategory": "Most-Played Albums · US #9",
           "sourceCategories": [
-            "Most-Played Albums · US #10",
+            "Most-Played Albums · US #9",
             "Music",
             "Latin"
           ],
@@ -480,7 +481,7 @@
           "url": "https://music.apple.com/us/album/pisteando-con-la-regida-vol-4/6847755966",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music US Most-Played Albums chart #10",
+          "excerpt": "Apple Music US Most-Played Albums chart #9",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/03/31/c4/0331c42c-8c7b-6322-f652-38a125b66f83/196875106548.jpg/100x100bb.jpg"
         }
       ],
@@ -598,15 +599,16 @@
       "sourceTags": [
         "Most-Played Albums · JP #6",
         "ロック",
-        "ミュージック"
+        "ミュージック",
+        "Most-Played Albums · JP #8"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · JP #6",
+          "sourceCategory": "Most-Played Albums · JP #8",
           "sourceCategories": [
-            "Most-Played Albums · JP #6",
+            "Most-Played Albums · JP #8",
             "ロック",
             "ミュージック"
           ],
@@ -614,7 +616,7 @@
           "url": "https://music.apple.com/jp/album/kettle/6826973471",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music JP Most-Played Albums chart #6",
+          "excerpt": "Apple Music JP Most-Played Albums chart #8",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/82/02/33/820233c2-db70-976c-3244-1c7fc1ea0e48/26UM1IM35069.rgb.jpg/100x100bb.jpg"
         }
       ],
@@ -777,6 +779,72 @@
           "name": "HABIBTI (FOMO)",
           "artist": "Drake",
           "url": "https://music.163.com/album?id=401615073"
+        },
+        "neteaseCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "mw-1mobugj",
+      "title": "纯妹妹2.0巡回演唱会LIVE专辑",
+      "artist": "单依纯",
+      "workType": "album",
+      "releaseDate": "2026-12-20",
+      "year": "2026",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c7/51/6c/c7516c10-4ae3-3cdf-c7cc-c139df4e73ba/196875105145.jpg/600x600bb.jpg",
+      "autoTags": [
+        "Pop"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "Most-Played Albums · CN #5",
+        "音乐",
+        "国际流行"
+      ],
+      "sources": [
+        {
+          "source": "applemusic",
+          "sourceName": "Apple Music",
+          "sourceCategory": "Most-Played Albums · CN #5",
+          "sourceCategories": [
+            "Most-Played Albums · CN #5",
+            "音乐",
+            "国际流行"
+          ],
+          "articleTitle": "纯妹妹2.0巡回演唱会LIVE专辑 — 单依纯",
+          "url": "https://music.apple.com/cn/album/%E7%BA%AF%E5%A6%B9%E5%A6%B92-0%E5%B7%A1%E5%9B%9E%E6%BC%94%E5%94%B1%E4%BC%9Alive%E4%B8%93%E8%BE%91/6847556894",
+          "publishedAt": "2026-12-23T00:00:00.000Z",
+          "author": "",
+          "excerpt": "Apple Music CN Most-Played Albums chart #5",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c7/51/6c/c7516c10-4ae3-3cdf-c7cc-c139df4e73ba/196875105145.jpg/100x100bb.jpg"
+        }
+      ],
+      "editorialPick": false,
+      "review": false,
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "addedAt": "2026-12-23",
+      "categories": [
+        "world"
+      ],
+      "links": {
+        "apple": {
+          "storefront": "cn",
+          "albumId": "6847556894",
+          "albumUrl": "https://music.apple.com/cn/album/%E7%BA%AF%E5%A6%B9%E5%A6%B92-0%E5%B7%A1%E5%9B%9E%E6%BC%94%E5%94%B1%E4%BC%9Alive%E4%B8%93%E8%BE%91/6847556894",
+          "trackId": "6847556898",
+          "trackName": "七彩光",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cd/cd/1a/cdcd1ae8-8f6d-6a03-b6f9-6b9cc56c6967/mzaf_16779561234410880232.plus.aac.p.m4a",
+          "previewStorefront": "tw",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c7/51/6c/c7516c10-4ae3-3cdf-c7cc-c139df4e73ba/196875105145.jpg/600x600bb.jpg"
+        },
+        "appleCheckedAt": "2026-12-23",
+        "netease": {
+          "kind": "album",
+          "id": "415798798",
+          "albumId": "415798798",
+          "name": "纯妹妹2.0巡回演唱会LIVE专辑",
+          "artist": "单依纯",
+          "url": "https://music.163.com/album?id=415798798"
         },
         "neteaseCheckedAt": "2026-12-23"
       }
@@ -987,15 +1055,16 @@
       "sourceTags": [
         "Most-Played Albums · US #9",
         "Hip-Hop/Rap",
-        "Music"
+        "Music",
+        "Most-Played Albums · US #10"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · US #9",
+          "sourceCategory": "Most-Played Albums · US #10",
           "sourceCategories": [
-            "Most-Played Albums · US #9",
+            "Most-Played Albums · US #10",
             "Hip-Hop/Rap",
             "Music"
           ],
@@ -1003,7 +1072,7 @@
           "url": "https://music.apple.com/us/album/everything-i-said-i-am-everything-she-said-she-is/6834596383",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music US Most-Played Albums chart #9",
+          "excerpt": "Apple Music US Most-Played Albums chart #10",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/34/e2/4f/34e24f49-2675-8572-e1a9-4f982f2b2ca1/075679546210.jpg/100x100bb.jpg"
         }
       ],
@@ -1186,15 +1255,16 @@
         "Most-Played Albums · HK #3",
         "廣東歌/香港流行樂",
         "音樂",
-        "流行樂"
+        "流行樂",
+        "Most-Played Albums · HK #1"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · HK #3",
+          "sourceCategory": "Most-Played Albums · HK #1",
           "sourceCategories": [
-            "Most-Played Albums · HK #3",
+            "Most-Played Albums · HK #1",
             "廣東歌/香港流行樂",
             "音樂",
             "流行樂"
@@ -1203,7 +1273,7 @@
           "url": "https://music.apple.com/hk/album/live-session-on-a-bus-live-ep/6841591052",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music HK Most-Played Albums chart #3",
+          "excerpt": "Apple Music HK Most-Played Albums chart #1",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ef/ff/21/efff2111-e3f3-1a60-cb43-1182b31ad57d/1200220569687.jpg/100x100bb.jpg"
         }
       ],
@@ -1254,15 +1324,16 @@
       "sourceTags": [
         "Most-Played Albums · JP #4",
         "J-Pop",
-        "ミュージック"
+        "ミュージック",
+        "Most-Played Albums · JP #5"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · JP #4",
+          "sourceCategory": "Most-Played Albums · JP #5",
           "sourceCategories": [
-            "Most-Played Albums · JP #4",
+            "Most-Played Albums · JP #5",
             "J-Pop",
             "ミュージック"
           ],
@@ -1270,7 +1341,7 @@
           "url": "https://music.apple.com/jp/album/me-then-who-i-am/6841452435",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music JP Most-Played Albums chart #4",
+          "excerpt": "Apple Music JP Most-Played Albums chart #5",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/52/0b/35/520b35f9-f2bd-d878-170d-6f1e0b0e2879/4517331102441.jpg/100x100bb.jpg"
         }
       ],
@@ -1307,13 +1378,13 @@
       }
     },
     {
-      "id": "mw-7ibh47",
-      "title": "太阳之子",
-      "artist": "周杰伦",
-      "workType": "album",
-      "releaseDate": "2026-05-25",
+      "id": "mw-53gk6v",
+      "title": "独白",
+      "artist": "单依纯",
+      "workType": "ep",
+      "releaseDate": "2026-12-20",
       "year": "2026",
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ce/56/90/ce5690ac-67d8-49e7-b047-a01afacfd1d2/4000x4000_fa.jpg/600x600bb.jpg",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/08/a4/53/08a453a8-ffd6-266e-2531-0414b22e853c/196875121268.jpg/600x600bb.jpg",
       "autoTags": [
         "Pop"
       ],
@@ -1333,11 +1404,78 @@
             "音乐",
             "国际流行"
           ],
+          "articleTitle": "独白 — 单依纯",
+          "url": "https://music.apple.com/cn/album/%E7%8B%AC%E7%99%BD-ep/6850182010",
+          "publishedAt": "2026-12-23T00:00:00.000Z",
+          "author": "",
+          "excerpt": "Apple Music CN Most-Played Albums chart #7",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/08/a4/53/08a453a8-ffd6-266e-2531-0414b22e853c/196875121268.jpg/100x100bb.jpg"
+        }
+      ],
+      "editorialPick": false,
+      "review": false,
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "addedAt": "2026-12-23",
+      "categories": [
+        "world"
+      ],
+      "links": {
+        "apple": {
+          "storefront": "cn",
+          "albumId": "6850182010",
+          "albumUrl": "https://music.apple.com/cn/album/%E7%8B%AC%E7%99%BD-ep/6850182010",
+          "trackId": "",
+          "trackName": "",
+          "previewUrl": "",
+          "previewStorefront": "cn",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/08/a4/53/08a453a8-ffd6-266e-2531-0414b22e853c/196875121268.jpg/600x600bb.jpg"
+        },
+        "appleCheckedAt": "2026-12-23",
+        "netease": {
+          "kind": "album",
+          "id": "616776511",
+          "albumId": "616776511",
+          "name": "独白",
+          "artist": "单依纯",
+          "url": "https://music.163.com/album?id=616776511"
+        },
+        "neteaseCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "mw-7ibh47",
+      "title": "太阳之子",
+      "artist": "周杰伦",
+      "workType": "album",
+      "releaseDate": "2026-05-25",
+      "year": "2026",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ce/56/90/ce5690ac-67d8-49e7-b047-a01afacfd1d2/4000x4000_fa.jpg/600x600bb.jpg",
+      "autoTags": [
+        "Pop"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "Most-Played Albums · CN #7",
+        "音乐",
+        "国际流行",
+        "Most-Played Albums · CN #9"
+      ],
+      "sources": [
+        {
+          "source": "applemusic",
+          "sourceName": "Apple Music",
+          "sourceCategory": "Most-Played Albums · CN #9",
+          "sourceCategories": [
+            "Most-Played Albums · CN #9",
+            "音乐",
+            "国际流行"
+          ],
           "articleTitle": "太阳之子 — 周杰伦",
           "url": "https://music.apple.com/cn/album/%E5%A4%AA%E9%98%B3%E4%B9%8B%E5%AD%90/6771326786",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music CN Most-Played Albums chart #7",
+          "excerpt": "Apple Music CN Most-Played Albums chart #9",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ce/56/90/ce5690ac-67d8-49e7-b047-a01afacfd1d2/4000x4000_fa.jpg/100x100bb.jpg"
         }
       ],
@@ -1572,15 +1710,16 @@
       "sourceTags": [
         "Most-Played Albums · JP #8",
         "ヒップホップ／ラップ",
-        "ミュージック"
+        "ミュージック",
+        "Most-Played Albums · JP #9"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · JP #8",
+          "sourceCategory": "Most-Played Albums · JP #9",
           "sourceCategories": [
-            "Most-Played Albums · JP #8",
+            "Most-Played Albums · JP #9",
             "ヒップホップ／ラップ",
             "ミュージック"
           ],
@@ -1588,7 +1727,7 @@
           "url": "https://music.apple.com/jp/album/rebon-bugs-life-digital-girl-deluxe/6842926845",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music JP Most-Played Albums chart #8",
+          "excerpt": "Apple Music JP Most-Played Albums chart #9",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/26/b4/3c/26b43cfe-8ee3-8c9f-3949-d600ff4c1f78/1200220588107.jpg/100x100bb.jpg"
         }
       ],
@@ -1913,15 +2052,16 @@
       "sourceTags": [
         "Most-Played Albums · JP #7",
         "J-Pop",
-        "ミュージック"
+        "ミュージック",
+        "Most-Played Albums · JP #4"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · JP #7",
+          "sourceCategory": "Most-Played Albums · JP #4",
           "sourceCategories": [
-            "Most-Played Albums · JP #7",
+            "Most-Played Albums · JP #4",
             "J-Pop",
             "ミュージック"
           ],
@@ -1929,7 +2069,7 @@
           "url": "https://music.apple.com/jp/album/amenity/6802879262",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music JP Most-Played Albums chart #7",
+          "excerpt": "Apple Music JP Most-Played Albums chart #4",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ab/0a/6e/ab0a6ec4-38a9-d18a-109b-f67758daf7cb/ANTCD-A0000020952.jpg/100x100bb.jpg"
         }
       ],
@@ -2187,7 +2327,8 @@
         "韓國流行樂",
         "音樂",
         "流行樂",
-        "Most-Played Albums · TW #5"
+        "Most-Played Albums · TW #5",
+        "Most-Played Albums · TW #4"
       ],
       "sources": [
         {
@@ -2210,9 +2351,9 @@
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · TW #5",
+          "sourceCategory": "Most-Played Albums · TW #4",
           "sourceCategories": [
-            "Most-Played Albums · TW #5",
+            "Most-Played Albums · TW #4",
             "韓國流行樂",
             "音樂",
             "流行樂"
@@ -2221,7 +2362,7 @@
           "url": "https://music.apple.com/tw/album/unspecial-the-4th-album/6835781570",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music TW Most-Played Albums chart #5",
+          "excerpt": "Apple Music TW Most-Played Albums chart #4",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/56/b1/9256b135-a929-bfc4-607a-b37dd3ea74cc/888735957604.png/100x100bb.jpg"
         }
       ],
@@ -2343,15 +2484,16 @@
         "Most-Played Albums · HK #6",
         "廣東歌/香港流行樂",
         "音樂",
-        "流行樂"
+        "流行樂",
+        "Most-Played Albums · HK #7"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · HK #6",
+          "sourceCategory": "Most-Played Albums · HK #7",
           "sourceCategories": [
-            "Most-Played Albums · HK #6",
+            "Most-Played Albums · HK #7",
             "廣東歌/香港流行樂",
             "音樂",
             "流行樂"
@@ -2360,7 +2502,7 @@
           "url": "https://music.apple.com/hk/album/about-live-live/6847485924",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music HK Most-Played Albums chart #6",
+          "excerpt": "Apple Music HK Most-Played Albums chart #7",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a4/76/c8/a476c827-13d8-aee5-52e4-b3865aab0b31/646492897881.jpg/100x100bb.jpg"
         }
       ],
@@ -2402,15 +2544,16 @@
       "sourceTags": [
         "Most-Played Albums · JP #5",
         "ポップ",
-        "ミュージック"
+        "ミュージック",
+        "Most-Played Albums · JP #6"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · JP #5",
+          "sourceCategory": "Most-Played Albums · JP #6",
           "sourceCategories": [
-            "Most-Played Albums · JP #5",
+            "Most-Played Albums · JP #6",
             "ポップ",
             "ミュージック"
           ],
@@ -2418,7 +2561,7 @@
           "url": "https://music.apple.com/jp/album/prema/1819419299",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music JP Most-Played Albums chart #5",
+          "excerpt": "Apple Music JP Most-Played Albums chart #6",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/66/16/6a/66166a67-597d-5444-4983-9c7701ec6b54/25UMGIM80468.rgb.jpg/100x100bb.jpg"
         }
       ],
@@ -2469,15 +2612,16 @@
       "sourceTags": [
         "Most-Played Albums · JP #9",
         "J-Pop",
-        "ミュージック"
+        "ミュージック",
+        "Most-Played Albums · JP #7"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · JP #9",
+          "sourceCategory": "Most-Played Albums · JP #7",
           "sourceCategories": [
-            "Most-Played Albums · JP #9",
+            "Most-Played Albums · JP #7",
             "J-Pop",
             "ミュージック"
           ],
@@ -2485,7 +2629,7 @@
           "url": "https://music.apple.com/jp/album/legend/6827473825",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music JP Most-Played Albums chart #9",
+          "excerpt": "Apple Music JP Most-Played Albums chart #7",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5b/21/31/5b21317e-a5d3-800e-39b5-b4d4c69af2b1/4547366860191.jpg/100x100bb.jpg"
         }
       ],
@@ -2520,6 +2664,68 @@
         "neteaseCheckedAt": "2026-12-23"
       },
       "tagsEn": []
+    },
+    {
+      "id": "mw-r8lp0q",
+      "title": "2026 Megamix: Powered by AutoMix (DJ Mix)",
+      "artist": "群星",
+      "workType": "album",
+      "releaseDate": "2026-12-18",
+      "year": "2026",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/44/8e/e9/448ee92b-3a2b-7edc-b341-f0d01de3b040/a207de86-1b23-45aa-b017-6baf80d824e9.png/600x600bb.jpg",
+      "autoTags": [
+        "Electronic",
+        "Pop"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "Most-Played Albums · TW #10",
+        "舞曲",
+        "音樂",
+        "流行樂"
+      ],
+      "sources": [
+        {
+          "source": "applemusic",
+          "sourceName": "Apple Music",
+          "sourceCategory": "Most-Played Albums · TW #10",
+          "sourceCategories": [
+            "Most-Played Albums · TW #10",
+            "舞曲",
+            "音樂",
+            "流行樂"
+          ],
+          "articleTitle": "2026 Megamix: Powered by AutoMix (DJ Mix) — 群星",
+          "url": "https://music.apple.com/tw/album/2026-megamix-powered-by-automix-dj-mix/6847835970",
+          "publishedAt": "2026-12-23T00:00:00.000Z",
+          "author": "",
+          "excerpt": "Apple Music TW Most-Played Albums chart #10",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/44/8e/e9/448ee92b-3a2b-7edc-b341-f0d01de3b040/a207de86-1b23-45aa-b017-6baf80d824e9.png/100x100bb.jpg"
+        }
+      ],
+      "editorialPick": false,
+      "review": false,
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "addedAt": "2026-12-23",
+      "categories": [
+        "world"
+      ],
+      "links": {
+        "apple": {
+          "storefront": "tw",
+          "albumId": "6847835970",
+          "albumUrl": "https://music.apple.com/tw/album/2026-megamix-powered-by-automix-dj-mix/6847835970",
+          "trackId": "",
+          "trackName": "",
+          "previewUrl": "",
+          "previewStorefront": "tw",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/44/8e/e9/448ee92b-3a2b-7edc-b341-f0d01de3b040/a207de86-1b23-45aa-b017-6baf80d824e9.png/600x600bb.jpg"
+        },
+        "appleCheckedAt": "2026-12-23",
+        "netease": null,
+        "neteaseCheckedAt": "2026-12-23"
+      }
     },
     {
       "id": "mw-rcod4r",
@@ -2672,15 +2878,16 @@
       "sourceTags": [
         "Most-Played Albums · TW #8",
         "流行樂",
-        "音樂"
+        "音樂",
+        "Most-Played Albums · TW #9"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · TW #8",
+          "sourceCategory": "Most-Played Albums · TW #9",
           "sourceCategories": [
-            "Most-Played Albums · TW #8",
+            "Most-Played Albums · TW #9",
             "流行樂",
             "音樂"
           ],
@@ -2688,7 +2895,7 @@
           "url": "https://music.apple.com/tw/album/the-eternal-sunshine-tour-live/6839351321",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music TW Most-Played Albums chart #8",
+          "excerpt": "Apple Music TW Most-Played Albums chart #9",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5d/4e/8f/5d4e8f4e-8567-d4ff-ca01-320480dad109/26UM1IM51134.rgb.jpg/100x100bb.jpg"
         }
       ],
@@ -2738,15 +2945,16 @@
         "Most-Played Albums · TW #7",
         "韓國流行樂",
         "音樂",
-        "流行樂"
+        "流行樂",
+        "Most-Played Albums · TW #8"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · TW #7",
+          "sourceCategory": "Most-Played Albums · TW #8",
           "sourceCategories": [
-            "Most-Played Albums · TW #7",
+            "Most-Played Albums · TW #8",
             "韓國流行樂",
             "音樂",
             "流行樂"
@@ -2755,7 +2963,7 @@
           "url": "https://music.apple.com/tw/album/skz-replay-2026-pt-2/6844828720",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music TW Most-Played Albums chart #7",
+          "excerpt": "Apple Music TW Most-Played Albums chart #8",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8b/28/3a/8b283a10-46ec-fb86-b8d1-1ffc4d67f386/8809928959849_Cover.jpg/100x100bb.jpg"
         }
       ],
@@ -2806,15 +3014,16 @@
       "sourceTags": [
         "Most-Played Albums · JP #2",
         "ロック",
-        "ミュージック"
+        "ミュージック",
+        "Most-Played Albums · JP #1"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · JP #2",
+          "sourceCategory": "Most-Played Albums · JP #1",
           "sourceCategories": [
-            "Most-Played Albums · JP #2",
+            "Most-Played Albums · JP #1",
             "ロック",
             "ミュージック"
           ],
@@ -2822,7 +3031,7 @@
           "url": "https://music.apple.com/jp/album/pops/6808172946",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music JP Most-Played Albums chart #2",
+          "excerpt": "Apple Music JP Most-Played Albums chart #1",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d9/cc/da/d9ccdae5-6251-b671-dbf3-5b0508dc52ad/26UM1IM13923.rgb.jpg/100x100bb.jpg"
         }
       ],
@@ -2876,15 +3085,16 @@
         "韓國流行樂",
         "音樂",
         "流行樂",
-        "R&B/靈魂樂"
+        "R&B/靈魂樂",
+        "Most-Played Albums · TW #7"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · TW #9",
+          "sourceCategory": "Most-Played Albums · TW #7",
           "sourceCategories": [
-            "Most-Played Albums · TW #9",
+            "Most-Played Albums · TW #7",
             "韓國流行樂",
             "音樂",
             "流行樂",
@@ -2894,7 +3104,7 @@
           "url": "https://music.apple.com/tw/album/prankstar/6841269747",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music TW Most-Played Albums chart #9",
+          "excerpt": "Apple Music TW Most-Played Albums chart #7",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5b/7d/f8/5b7df8d8-091e-748c-f992-5994f9650738/FrontCoverImage_1.jpg/100x100bb.jpg"
         }
       ],
@@ -8486,6 +8696,28 @@
   ],
   "specials": [
     {
+      "id": "art-quietus-zjsdi4",
+      "source": "quietus",
+      "sourceName": "The Quietus",
+      "sourceCategory": "Books",
+      "sourceCategories": [
+        "Books"
+      ],
+      "title": "Sounds from the Underground: a Shamanic Journey via the Music of Kristin Hayter",
+      "url": "https://thequietus.com/culture/books/lingua-ignota-shaman/",
+      "publishedAt": "2026-12-23T09:03:06.000Z",
+      "author": "John Doran",
+      "excerpt": "In an extract from his new book, Ghosts Of The Medicine Show, David Bramwell considers Lingua Ignota as a shaman archetype with reference to Rogan Taylor’s The Death and Resurrection Show Lingua Ignota by Lisa Birds David Bramwell is a BBC broadcaster and author of several books,",
+      "image": "https://thequietus.com/app/uploads/2026/12/LINGUAIGNOTA_LISA_BIRDS_ASHLEYROSE_COUTURE-700x466.jpg",
+      "kind": "article",
+      "autoTags": [
+        "Indie"
+      ],
+      "themes": [],
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23"
+    },
+    {
       "id": "art-blow-1npxlvg",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
@@ -8493,9 +8725,9 @@
       "sourceCategories": [
         "新聞",
         "新歌",
-        "ゲシュタルト乙女",
         "陳以恆",
-        "格式塔少女"
+        "格式塔少女",
+        "ゲシュタルト乙女"
       ],
       "title": "格式塔少女攜手陳以恆赴嘉義拍攝〈灯り雪〉MV 跨海邀日本團隊合作",
       "url": "https://blow.streetvoice.com/92472/",
@@ -11105,17 +11337,75 @@
   ],
   "articles": [
     {
+      "id": "art-pitchfork-1ue9mcc",
+      "source": "pitchfork",
+      "sourceName": "Pitchfork",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News"
+      ],
+      "title": "Charli XCX Rebukes Sky Ferreira’s “Destructive” Claims Over Wuthering Heights Demo",
+      "url": "https://pitchfork.com/story/charli-xcx-rebukes-sky-ferreiras-destructive-claims-over-wuthering-heights-demos/",
+      "publishedAt": "2026-12-23T12:25:25.000Z",
+      "author": "Jazz Monroe",
+      "excerpt": "After Ferreira claimed “Chains of Love” was her demo, Charli said co-writer Justin Raisen sent her the track two years before Ferreira’s involvement",
+      "image": "https://media.pitchfork.com/photos/6b2bbc35769d1c563997e7d9/master/pass/charli-xcx-sky-ferreira-demos-beef.jpg"
+    },
+    {
+      "id": "art-quietus-zjsdi4",
+      "source": "quietus",
+      "sourceName": "The Quietus",
+      "sourceCategory": "Books",
+      "sourceCategories": [
+        "Books"
+      ],
+      "title": "Sounds from the Underground: a Shamanic Journey via the Music of Kristin Hayter",
+      "url": "https://thequietus.com/culture/books/lingua-ignota-shaman/",
+      "publishedAt": "2026-12-23T09:03:06.000Z",
+      "author": "John Doran",
+      "excerpt": "In an extract from his new book, Ghosts Of The Medicine Show, David Bramwell considers Lingua Ignota as a shaman archetype with reference to Rogan Taylor’s The Death and Resurrection Show Lingua Ignota by Lisa Birds David Bramwell is a BBC broadcaster and author of several books,",
+      "image": "https://thequietus.com/app/uploads/2026/12/LINGUAIGNOTA_LISA_BIRDS_ASHLEYROSE_COUTURE-700x466.jpg",
+      "kind": "article",
+      "autoTags": [
+        "Indie"
+      ],
+      "themes": [],
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "art-blow-140p9xw",
+      "source": "blow",
+      "sourceName": "Blow 吹音乐",
+      "sourceCategory": "新聞",
+      "sourceCategories": [
+        "新聞",
+        "議題",
+        "台鐵台南站",
+        "中華音樂著作權協會",
+        "公共鋼琴",
+        "著作權法",
+        "MÜST"
+      ],
+      "title": "琴聲與著作權如何並存？台鐵台南站公共鋼琴爭議討論",
+      "url": "https://blow.streetvoice.com/92483/",
+      "publishedAt": "2026-12-23T06:51:05.000Z",
+      "author": "宜蓁",
+      "excerpt": "台鐵台南新站於 2026 年 10 月啟用後，設置於 B1 穿堂層的公共鋼琴，因旅客即興演奏而聲名大噪，吸引不少民眾聞聲前來，也讓公共鋼琴文化受到更多關注。 然而，近期中華音樂著作權協會（以下簡稱 MÜST）發函至台鐵台南站，提醒公共空間演",
+      "image": "https://blow.streetvoice.com/wp-content/uploads/2026/12/888-1-scaled.jpg"
+    },
+    {
       "id": "art-blow-1eup5a0",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
-      "sourceCategory": "音樂節｜現場",
+      "sourceCategory": "新聞",
       "sourceCategories": [
-        "音樂節｜現場",
         "新聞",
-        "海豚刑警",
+        "音樂節｜現場",
         "Cicada",
         "百合花",
-        "淺堤"
+        "淺堤",
+        "海豚刑警"
       ],
       "title": "淺堤攜11人大編制登上北藝球劇場！《劇作》音樂廳巡迴12/26、12/27倒數開演",
       "url": "https://blow.streetvoice.com/92476/",
@@ -11147,9 +11437,9 @@
       "sourceCategories": [
         "新聞",
         "新歌",
-        "ゲシュタルト乙女",
         "陳以恆",
-        "格式塔少女"
+        "格式塔少女",
+        "ゲシュタルト乙女"
       ],
       "title": "格式塔少女攜手陳以恆赴嘉義拍攝〈灯り雪〉MV 跨海邀日本團隊合作",
       "url": "https://blow.streetvoice.com/92472/",
@@ -11271,9 +11561,9 @@
       "id": "art-applemusic-15z1o5f",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · US #9",
+      "sourceCategory": "Most-Played Albums · US #10",
       "sourceCategories": [
-        "Most-Played Albums · US #9",
+        "Most-Played Albums · US #10",
         "Hip-Hop/Rap",
         "Music"
       ],
@@ -11281,7 +11571,7 @@
       "url": "https://music.apple.com/us/album/everything-i-said-i-am-everything-she-said-she-is/6834596383",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music US Most-Played Albums chart #9",
+      "excerpt": "Apple Music US Most-Played Albums chart #10",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/34/e2/4f/34e24f49-2675-8572-e1a9-4f982f2b2ca1/075679546210.jpg/100x100bb.jpg"
     },
     {
@@ -11305,9 +11595,9 @@
       "id": "art-applemusic-16qp652",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · US #10",
+      "sourceCategory": "Most-Played Albums · US #9",
       "sourceCategories": [
-        "Most-Played Albums · US #10",
+        "Most-Played Albums · US #9",
         "Music",
         "Latin"
       ],
@@ -11315,7 +11605,7 @@
       "url": "https://music.apple.com/us/album/pisteando-con-la-regida-vol-4/6847755966",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music US Most-Played Albums chart #10",
+      "excerpt": "Apple Music US Most-Played Albums chart #9",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/03/31/c4/0331c42c-8c7b-6322-f652-38a125b66f83/196875106548.jpg/100x100bb.jpg"
     },
     {
@@ -11373,9 +11663,9 @@
       "id": "art-applemusic-cff7ow",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · CN #7",
+      "sourceCategory": "Most-Played Albums · CN #9",
       "sourceCategories": [
-        "Most-Played Albums · CN #7",
+        "Most-Played Albums · CN #9",
         "音乐",
         "国际流行"
       ],
@@ -11383,7 +11673,7 @@
       "url": "https://music.apple.com/cn/album/%E5%A4%AA%E9%98%B3%E4%B9%8B%E5%AD%90/6771326786",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music CN Most-Played Albums chart #7",
+      "excerpt": "Apple Music CN Most-Played Albums chart #9",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ce/56/90/ce5690ac-67d8-49e7-b047-a01afacfd1d2/4000x4000_fa.jpg/100x100bb.jpg"
     },
     {
@@ -11443,9 +11733,9 @@
       "id": "art-applemusic-1u43lct",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · TW #5",
+      "sourceCategory": "Most-Played Albums · TW #4",
       "sourceCategories": [
-        "Most-Played Albums · TW #5",
+        "Most-Played Albums · TW #4",
         "韓國流行樂",
         "音樂",
         "流行樂"
@@ -11454,7 +11744,7 @@
       "url": "https://music.apple.com/tw/album/unspecial-the-4th-album/6835781570",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music TW Most-Played Albums chart #5",
+      "excerpt": "Apple Music TW Most-Played Albums chart #4",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/56/b1/9256b135-a929-bfc4-607a-b37dd3ea74cc/888735957604.png/100x100bb.jpg"
     },
     {
@@ -11479,9 +11769,9 @@
       "id": "art-applemusic-vb1ris",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · TW #7",
+      "sourceCategory": "Most-Played Albums · TW #8",
       "sourceCategories": [
-        "Most-Played Albums · TW #7",
+        "Most-Played Albums · TW #8",
         "韓國流行樂",
         "音樂",
         "流行樂"
@@ -11490,16 +11780,16 @@
       "url": "https://music.apple.com/tw/album/skz-replay-2026-pt-2/6844828720",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music TW Most-Played Albums chart #7",
+      "excerpt": "Apple Music TW Most-Played Albums chart #8",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8b/28/3a/8b283a10-46ec-fb86-b8d1-1ffc4d67f386/8809928959849_Cover.jpg/100x100bb.jpg"
     },
     {
       "id": "art-applemusic-apya06",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · TW #8",
+      "sourceCategory": "Most-Played Albums · TW #9",
       "sourceCategories": [
-        "Most-Played Albums · TW #8",
+        "Most-Played Albums · TW #9",
         "流行樂",
         "音樂"
       ],
@@ -11507,16 +11797,16 @@
       "url": "https://music.apple.com/tw/album/the-eternal-sunshine-tour-live/6839351321",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music TW Most-Played Albums chart #8",
+      "excerpt": "Apple Music TW Most-Played Albums chart #9",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5d/4e/8f/5d4e8f4e-8567-d4ff-ca01-320480dad109/26UM1IM51134.rgb.jpg/100x100bb.jpg"
     },
     {
       "id": "art-applemusic-1xsxemm",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · TW #9",
+      "sourceCategory": "Most-Played Albums · TW #7",
       "sourceCategories": [
-        "Most-Played Albums · TW #9",
+        "Most-Played Albums · TW #7",
         "韓國流行樂",
         "音樂",
         "流行樂",
@@ -11526,16 +11816,16 @@
       "url": "https://music.apple.com/tw/album/prankstar/6841269747",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music TW Most-Played Albums chart #9",
+      "excerpt": "Apple Music TW Most-Played Albums chart #7",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5b/7d/f8/5b7df8d8-091e-748c-f992-5994f9650738/FrontCoverImage_1.jpg/100x100bb.jpg"
     },
     {
       "id": "art-applemusic-1bvg4zg",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · HK #3",
+      "sourceCategory": "Most-Played Albums · HK #1",
       "sourceCategories": [
-        "Most-Played Albums · HK #3",
+        "Most-Played Albums · HK #1",
         "廣東歌/香港流行樂",
         "音樂",
         "流行樂"
@@ -11544,7 +11834,7 @@
       "url": "https://music.apple.com/hk/album/live-session-on-a-bus-live-ep/6841591052",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music HK Most-Played Albums chart #3",
+      "excerpt": "Apple Music HK Most-Played Albums chart #1",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ef/ff/21/efff2111-e3f3-1a60-cb43-1182b31ad57d/1200220569687.jpg/100x100bb.jpg"
     },
     {
@@ -11587,9 +11877,9 @@
       "id": "art-applemusic-1nwtksu",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · HK #6",
+      "sourceCategory": "Most-Played Albums · HK #7",
       "sourceCategories": [
-        "Most-Played Albums · HK #6",
+        "Most-Played Albums · HK #7",
         "廣東歌/香港流行樂",
         "音樂",
         "流行樂"
@@ -11598,16 +11888,16 @@
       "url": "https://music.apple.com/hk/album/about-live-live/6847485924",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music HK Most-Played Albums chart #6",
+      "excerpt": "Apple Music HK Most-Played Albums chart #7",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a4/76/c8/a476c827-13d8-aee5-52e4-b3865aab0b31/646492897881.jpg/100x100bb.jpg"
     },
     {
       "id": "art-applemusic-dge068",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · JP #2",
+      "sourceCategory": "Most-Played Albums · JP #1",
       "sourceCategories": [
-        "Most-Played Albums · JP #2",
+        "Most-Played Albums · JP #1",
         "ロック",
         "ミュージック"
       ],
@@ -11615,7 +11905,7 @@
       "url": "https://music.apple.com/jp/album/pops/6808172946",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music JP Most-Played Albums chart #2",
+      "excerpt": "Apple Music JP Most-Played Albums chart #1",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d9/cc/da/d9ccdae5-6251-b671-dbf3-5b0508dc52ad/26UM1IM13923.rgb.jpg/100x100bb.jpg"
     },
     {
@@ -11639,9 +11929,9 @@
       "id": "art-applemusic-rb5spn",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · JP #4",
+      "sourceCategory": "Most-Played Albums · JP #5",
       "sourceCategories": [
-        "Most-Played Albums · JP #4",
+        "Most-Played Albums · JP #5",
         "J-Pop",
         "ミュージック"
       ],
@@ -11649,16 +11939,16 @@
       "url": "https://music.apple.com/jp/album/me-then-who-i-am/6841452435",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music JP Most-Played Albums chart #4",
+      "excerpt": "Apple Music JP Most-Played Albums chart #5",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/52/0b/35/520b35f9-f2bd-d878-170d-6f1e0b0e2879/4517331102441.jpg/100x100bb.jpg"
     },
     {
       "id": "art-applemusic-1w7j311",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · JP #5",
+      "sourceCategory": "Most-Played Albums · JP #6",
       "sourceCategories": [
-        "Most-Played Albums · JP #5",
+        "Most-Played Albums · JP #6",
         "ポップ",
         "ミュージック"
       ],
@@ -11666,16 +11956,16 @@
       "url": "https://music.apple.com/jp/album/prema/1819419299",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music JP Most-Played Albums chart #5",
+      "excerpt": "Apple Music JP Most-Played Albums chart #6",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/66/16/6a/66166a67-597d-5444-4983-9c7701ec6b54/25UMGIM80468.rgb.jpg/100x100bb.jpg"
     },
     {
       "id": "art-applemusic-1g2x6f9",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · JP #6",
+      "sourceCategory": "Most-Played Albums · JP #8",
       "sourceCategories": [
-        "Most-Played Albums · JP #6",
+        "Most-Played Albums · JP #8",
         "ロック",
         "ミュージック"
       ],
@@ -11683,16 +11973,16 @@
       "url": "https://music.apple.com/jp/album/kettle/6826973471",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music JP Most-Played Albums chart #6",
+      "excerpt": "Apple Music JP Most-Played Albums chart #8",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/82/02/33/820233c2-db70-976c-3244-1c7fc1ea0e48/26UM1IM35069.rgb.jpg/100x100bb.jpg"
     },
     {
       "id": "art-applemusic-p6dkee",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · JP #8",
+      "sourceCategory": "Most-Played Albums · JP #9",
       "sourceCategories": [
-        "Most-Played Albums · JP #8",
+        "Most-Played Albums · JP #9",
         "ヒップホップ／ラップ",
         "ミュージック"
       ],
@@ -11700,11 +11990,28 @@
       "url": "https://music.apple.com/jp/album/rebon-bugs-life-digital-girl-deluxe/6842926845",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music JP Most-Played Albums chart #8",
+      "excerpt": "Apple Music JP Most-Played Albums chart #9",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/26/b4/3c/26b43cfe-8ee3-8c9f-3949-d600ff4c1f78/1200220588107.jpg/100x100bb.jpg"
     },
     {
       "id": "art-applemusic-1jpsy7q",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · JP #4",
+      "sourceCategories": [
+        "Most-Played Albums · JP #4",
+        "J-Pop",
+        "ミュージック"
+      ],
+      "title": "AMENITY — Snow Man",
+      "url": "https://music.apple.com/jp/album/amenity/6802879262",
+      "publishedAt": "2026-12-23T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music JP Most-Played Albums chart #4",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ab/0a/6e/ab0a6ec4-38a9-d18a-109b-f67758daf7cb/ANTCD-A0000020952.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-830q3c",
       "source": "applemusic",
       "sourceName": "Apple Music",
       "sourceCategory": "Most-Played Albums · JP #7",
@@ -11713,29 +12020,64 @@
         "J-Pop",
         "ミュージック"
       ],
-      "title": "AMENITY — Snow Man",
-      "url": "https://music.apple.com/jp/album/amenity/6802879262",
-      "publishedAt": "2026-12-23T00:00:00.000Z",
-      "author": "",
-      "excerpt": "Apple Music JP Most-Played Albums chart #7",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ab/0a/6e/ab0a6ec4-38a9-d18a-109b-f67758daf7cb/ANTCD-A0000020952.jpg/100x100bb.jpg"
-    },
-    {
-      "id": "art-applemusic-830q3c",
-      "source": "applemusic",
-      "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · JP #9",
-      "sourceCategories": [
-        "Most-Played Albums · JP #9",
-        "J-Pop",
-        "ミュージック"
-      ],
       "title": "LEGEND — ちゃんみな",
       "url": "https://music.apple.com/jp/album/legend/6827473825",
       "publishedAt": "2026-12-23T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music JP Most-Played Albums chart #9",
+      "excerpt": "Apple Music JP Most-Played Albums chart #7",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5b/21/31/5b21317e-a5d3-800e-39b5-b4d4c69af2b1/4547366860191.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-1si75bx",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · CN #5",
+      "sourceCategories": [
+        "Most-Played Albums · CN #5",
+        "音乐",
+        "国际流行"
+      ],
+      "title": "纯妹妹2.0巡回演唱会LIVE专辑 — 单依纯",
+      "url": "https://music.apple.com/cn/album/%E7%BA%AF%E5%A6%B9%E5%A6%B92-0%E5%B7%A1%E5%9B%9E%E6%BC%94%E5%94%B1%E4%BC%9Alive%E4%B8%93%E8%BE%91/6847556894",
+      "publishedAt": "2026-12-23T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music CN Most-Played Albums chart #5",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c7/51/6c/c7516c10-4ae3-3cdf-c7cc-c139df4e73ba/196875105145.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-1rq3yy7",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · CN #7",
+      "sourceCategories": [
+        "Most-Played Albums · CN #7",
+        "音乐",
+        "国际流行"
+      ],
+      "title": "独白 — 单依纯",
+      "url": "https://music.apple.com/cn/album/%E7%8B%AC%E7%99%BD-ep/6850182010",
+      "publishedAt": "2026-12-23T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music CN Most-Played Albums chart #7",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/08/a4/53/08a453a8-ffd6-266e-2531-0414b22e853c/196875121268.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-19gbl25",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · TW #10",
+      "sourceCategories": [
+        "Most-Played Albums · TW #10",
+        "舞曲",
+        "音樂",
+        "流行樂"
+      ],
+      "title": "2026 Megamix: Powered by AutoMix (DJ Mix) — 群星",
+      "url": "https://music.apple.com/tw/album/2026-megamix-powered-by-automix-dj-mix/6847835970",
+      "publishedAt": "2026-12-23T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music TW Most-Played Albums chart #10",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/44/8e/e9/448ee92b-3a2b-7edc-b341-f0d01de3b040/a207de86-1b23-45aa-b017-6baf80d824e9.png/100x100bb.jpg"
     },
     {
       "id": "art-stereogum-1hhid6c",
@@ -11766,6 +12108,7 @@
         "Cass McCombs",
         "Charli XCX",
         "Dev Hynes",
+        "Finn Keane",
         "John Cale",
         "Jon Brion",
         "Justin Raisen",
@@ -11978,10 +12321,10 @@
       "id": "art-blow-kdt87l",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
-      "sourceCategory": "音樂節｜現場",
+      "sourceCategory": "新聞",
       "sourceCategories": [
-        "音樂節｜現場",
         "新聞",
+        "音樂節｜現場",
         "阿克沃"
       ],
       "title": "金旋獎創作大賞得主阿克沃《裂縫之間》台北發片專場落幕 1/2移師高雄LIVE WAREHOUSE開唱",
@@ -12477,10 +12820,10 @@
       "id": "art-blow-1iaqjyk",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
-      "sourceCategory": "音樂節｜現場",
+      "sourceCategory": "新聞",
       "sourceCategories": [
-        "音樂節｜現場",
         "新聞",
+        "音樂節｜現場",
         "Chilli Beans."
       ],
       "title": "日本樂團Chilli Beans.巡演最終站唱進台北！4/10 Zepp New Taipei開唱",
@@ -12542,10 +12885,10 @@
       "id": "art-blow-18d4i9n",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
-      "sourceCategory": "新聞",
+      "sourceCategory": "音樂節｜現場",
       "sourceCategories": [
-        "新聞",
         "音樂節｜現場",
+        "新聞",
         "田馥甄"
       ],
       "title": "田馥甄《要去什麼地方》小巨蛋演唱會最終場落幕 宣布籌辦簽唱會",

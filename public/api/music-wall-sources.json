@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T06:15:17.514Z",
+  "updated": "2026-12-23T14:23:36.830Z",
   "sources": {
     "bandcamp": {
       "id": "bandcamp",
@@ -9,7 +9,7 @@
         "https://daily.bandcamp.com/feed"
       ],
       "status": "stale",
-      "lastAttemptAt": "2026-12-23T06:15:17.527Z",
+      "lastAttemptAt": "2026-12-23T14:23:36.844Z",
       "lastSuccessAt": "2026-12-23T05:57:22.927Z",
       "itemCount": 0,
       "workCount": 0,
@@ -32,8 +32,8 @@
         "https://pitchfork.com/feed/feed-the-pitch/rss"
       ],
       "status": "ok",
-      "lastAttemptAt": "2026-12-23T06:15:19.962Z",
-      "lastSuccessAt": "2026-12-23T06:15:19.962Z",
+      "lastAttemptAt": "2026-12-23T14:23:39.098Z",
+      "lastSuccessAt": "2026-12-23T14:23:39.098Z",
       "itemCount": 147,
       "workCount": 60,
       "articleCount": 87,
@@ -49,11 +49,11 @@
         "https://thequietus.com/feed/"
       ],
       "status": "ok",
-      "lastAttemptAt": "2026-12-23T06:15:30.085Z",
-      "lastSuccessAt": "2026-12-23T06:15:30.085Z",
+      "lastAttemptAt": "2026-12-23T14:23:43.284Z",
+      "lastSuccessAt": "2026-12-23T14:23:43.284Z",
       "itemCount": 32,
       "workCount": 11,
-      "articleCount": 18,
+      "articleCount": 19,
       "errors": [],
       "usedSeed": false,
       "totalWorks": 12
@@ -66,8 +66,8 @@
         "https://stereogum.com/feed"
       ],
       "status": "ok",
-      "lastAttemptAt": "2026-12-23T06:15:30.680Z",
-      "lastSuccessAt": "2026-12-23T06:15:30.680Z",
+      "lastAttemptAt": "2026-12-23T14:23:43.905Z",
+      "lastSuccessAt": "2026-12-23T14:23:43.905Z",
       "itemCount": 40,
       "workCount": 5,
       "articleCount": 35,
@@ -83,8 +83,8 @@
         "https://blow.streetvoice.com/feed/"
       ],
       "status": "ok",
-      "lastAttemptAt": "2026-12-23T06:15:31.577Z",
-      "lastSuccessAt": "2026-12-23T06:15:31.577Z",
+      "lastAttemptAt": "2026-12-23T14:23:44.702Z",
+      "lastSuccessAt": "2026-12-23T14:23:44.702Z",
       "itemCount": 12,
       "workCount": 1,
       "articleCount": 11,
@@ -99,13 +99,15 @@
       "feedUrls": [
         "https://modernjazztoday.com/wp-json/wp/v2/album?per_page=10&_embed=1"
       ],
-      "status": "ok",
-      "lastAttemptAt": "2026-12-23T06:15:32.707Z",
+      "status": "stale",
+      "lastAttemptAt": "2026-12-23T14:23:45.734Z",
       "lastSuccessAt": "2026-12-23T06:15:32.707Z",
-      "itemCount": 10,
-      "workCount": 10,
+      "itemCount": 0,
+      "workCount": 0,
       "articleCount": 0,
-      "errors": [],
+      "errors": [
+        "https://modernjazztoday.com/wp-json/wp/v2/album?per_page=10&_embed=1 — curl response is not JSON"
+      ],
       "usedSeed": false,
       "totalWorks": 10
     },
@@ -121,14 +123,14 @@
         "https://rss.applemarketingtools.com/api/v2/jp/music/most-played/10/albums.json"
       ],
       "status": "ok",
-      "lastAttemptAt": "2026-12-23T06:15:33.980Z",
-      "lastSuccessAt": "2026-12-23T06:15:33.980Z",
-      "itemCount": 31,
-      "workCount": 31,
+      "lastAttemptAt": "2026-12-23T14:23:48.785Z",
+      "lastSuccessAt": "2026-12-23T14:23:48.785Z",
+      "itemCount": 34,
+      "workCount": 34,
       "articleCount": 0,
       "errors": [],
       "usedSeed": false,
-      "totalWorks": 31
+      "totalWorks": 34
     }
   },
   "failures": [
@@ -264,6 +266,20 @@
       "source": "bandcamp",
       "errors": [
         "https://daily.bandcamp.com/feed — bot challenge HTML (Cloudflare)"
+      ]
+    },
+    {
+      "at": "2026-12-23T14:23:36.830Z",
+      "source": "bandcamp",
+      "errors": [
+        "https://daily.bandcamp.com/feed — bot challenge HTML (Cloudflare)"
+      ]
+    },
+    {
+      "at": "2026-12-23T14:23:36.830Z",
+      "source": "modernjazztoday",
+      "errors": [
+        "https://modernjazztoday.com/wp-json/wp/v2/album?per_page=10&_embed=1 — curl response is not JSON"
       ]
     }
   ]
