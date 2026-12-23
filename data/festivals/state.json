@@ -1,8 +1,8 @@
 {
  "editions": {
   "biff-2026": {
-   "lastFetchedAt": "2026-12-23T13:38:12Z",
-   "lastVerifiedAt": "2026-12-23T13:38:12Z",
+   "lastFetchedAt": "2026-12-23T20:07:55Z",
+   "lastVerifiedAt": "2026-12-23T20:07:55Z",
    "lastChangedAt": "2026-11-10T11:40:04Z",
    "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
@@ -35,11 +35,11 @@
     "films": 260,
     "screenings": 261
    },
-   "failCount": 266,
+   "failCount": 267,
    "lastError": "schedule covers only 5/11 days",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-23T19:38:11Z"
+   "lastAttemptAt": "2026-12-23T20:07:55Z"
   },
   "bfi-2026": {
    "lastFetchedAt": "2026-12-23T15:08:00Z",
@@ -96,11 +96,11 @@
     "films": 347,
     "screenings": 350
    },
-   "failCount": 223,
-   "lastError": "all official sources failed | 11 official schedule page(s) failed: date=2026-09-01, date=2026-09-02, date=2026-09-03, date=2026-09-04, date=2026-09-05 | schedule covers only 0/11 days",
+   "failCount": 224,
+   "lastError": "schedule covers only 0/11 days | regression: entries 0 vs previous 350 (<50%)",
    "changesLastRun": 132,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-23T19:38:11Z"
+   "lastAttemptAt": "2026-12-23T20:07:55Z"
   },
   "iffr-2026": {
    "lastFetchedAt": "2026-12-23T19:15:16Z",
@@ -137,11 +137,11 @@
     "films": 150,
     "screenings": 0
    },
-   "failCount": 211,
+   "failCount": 212,
    "lastError": "cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-23T19:38:11Z"
+   "lastAttemptAt": "2026-12-23T20:07:55Z"
   },
   "siff-2026": {
    "lastFetchedAt": "2026-12-23T18:08:23Z",
@@ -204,8 +204,8 @@
    "collapsed": 0
   },
   "wfft-2026": {
-   "lastFetchedAt": "2026-12-23T19:15:16Z",
-   "lastVerifiedAt": "2026-12-23T19:15:16Z",
+   "lastFetchedAt": "2026-12-23T20:08:29Z",
+   "lastVerifiedAt": "2026-12-23T20:08:29Z",
    "lastChangedAt": "2026-12-19T09:40:39Z",
    "lastStatus": "SCREENING_LIVE",
    "statusDetail": {
@@ -224,5 +224,5 @@
    "collapsed": 0
   }
  },
- "updated": "2026-12-23T19:38:11Z"
+ "updated": "2026-12-23T20:07:55Z"
 }
