@@ -113,7 +113,7 @@ const NewSplash = ({ onEnterAI }) => {
   const renderCard = (card, index) => {
     const inner = (
       <div
-        className="group relative h-[280px] border-4 border-[#ff00ff] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 bg-[#111]"
+        className="group relative aspect-[3/2] sm:aspect-auto sm:h-[280px] border-4 border-[#ff00ff] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 bg-[#111]"
         style={{ boxShadow: `12px 12px 0 0 ${card.shadowColor}` }}
       >
         {/* Landscape (desktop) — 本地横屏图 */}
@@ -133,7 +133,7 @@ const NewSplash = ({ onEnterAI }) => {
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent"></div>
         <div className="absolute inset-0 border-2 border-transparent group-hover:border-[#ffff00] transition-colors pointer-events-none z-10"></div>
 
-        <div className="absolute inset-0 p-4 sm:p-6 md:p-8 flex flex-col justify-start z-20">
+        <div className="absolute inset-0 p-4 pb-5 sm:p-6 md:p-8 flex flex-col justify-between sm:justify-start z-20">
           <div className="flex justify-between items-start gap-2">
             {/* Rex 2026-08-25: "ARCHIVE ENTRY" badge removed; the SEC.NN frame
                 moved here (top-left) as its replacement */}
@@ -147,7 +147,7 @@ const NewSplash = ({ onEnterAI }) => {
             )}
           </div>
 
-          <div className="min-w-0 mt-[28px]">
+          <div className="min-w-0 mt-[28px] max-sm:mt-0">
             {/* 固定双语搭配；break-words 允许超长单词按字符边界换行。字号对齐 SEC.05 My Data：手机端 clamp(26px,7.2vw,28px)，sm:text-3xl md:text-4xl（2026-12-23 手机端再增大一号） */}<h3 className="text-[clamp(26px,7.2vw,28px)] sm:text-3xl md:text-4xl font-black uppercase tracking-tight max-sm:tracking-[-0.06em] leading-tight pixel-font text-white drop-shadow-[3px_3px_0_#ff00ff] whitespace-normal break-words">
               {card.title}
             </h3>
