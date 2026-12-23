@@ -52,30 +52,51 @@ export function workAddedDate(work) {
   return String(work?.addedAt || work?.firstSeen || work?.releaseDate || "").slice(0, 10);
 }
 
+const WORLD_CJK_RE = /[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]/;
+// Apple Music chart entries from these storefronts are regional (CJK) charts.
+const APPLE_REGION_CHART_RE = /Most-Played Albums\s*·\s*(CN|TW|HK|JP)(?:\s|#|$)/i;
+const WORLD_TAG_RE = /\b(world|global|latin|afro|reggae|dub|gamelan|celtic|bossa|cumbia|salsa|highlife|ethio|flamenco|fado|klezmer|traditional|k-pop|j-pop|c-pop|mandopop|cantopop|k-hip hop|k-indie|j-indie|j-rock|city pop|shibuya-kei|mandarin|cantonese|taiwanese|japanese|korean|chinese)\b/i;
+const WORLD_TEXT_RE = /\b(world music|latin|afro|cumbia|salsa|bossa nova|gamelan|reggae|celtic|french music|central and eastern europe|portuguese|nigerian|south african|indian classical|japanese|korean|brazilian|turkish|arabic|macedonian|mandopop|cantopop|mandarin|cantonese)\b|华语|華語|国语|國語|粤语|粵語|台语|台語|客家|原住民|日系|日语|日語|韩流|韓流|韩语|韓語/i;
+
+/**
+ * 🌍 环球音乐 signal — primarily 华语 (mainland / TW / HK) and 日韩 works,
+ * plus non-CJK world/regional genres:
+ *  · CJK characters (Han / Kana / Hangul) in artist or title
+ *  · Apple Music most-played chart entries from CN / TW / HK / JP storefronts
+ *  · Blow 吹音乐 (Taiwanese Chinese-language music magazine) releases
+ *  · world / regional genre tags (Latin, Afro, K-Pop, J-Pop, Mandopop, …)
+ */
 export function hasWorldSignal(work) {
-  const tags = [...(work.autoTags || []), ...(work.tagsEn || []), ...(work.sourceTags || [])].join(" ").toLowerCase();
-  if (/\b(world|global|latin|afro|reggae|dub|gamelan|celtic|bossa|cumbia|salsa|highlife|ethio|flamenco|fado|klezmer|traditional)\b/.test(tags)) return true;
-  const text = `${work.title || ""} ${work.summary || ""} ${(work.sources || []).map((s) => `${s.sourceCategory || ""} ${s.excerpt || ""}`).join(" ")}`.toLowerCase();
-  return /\b(world music|latin|afro|cumbia|salsa|bossa nova|gamelan|reggae|celtic|french music|central and eastern europe|portuguese|nigerian|south african|indian classical|japanese|korean|brazilian|turkish|arabic|macedonian)\b/.test(text);
+  if (!work || typeof work !== "object") return false;
+  if (WORLD_CJK_RE.test(`${work.artist || ""} ${work.title || ""}`)) return true;
+  const sources = work.sources || [];
+  if (sources.some((s) => s && (
+    s.source === "blow" ||
+    APPLE_REGION_CHART_RE.test(`${s.sourceCategory || ""} ${(s.sourceCategories || []).join(" ")}`)
+  ))) return true;
+  const tags = [...(work.autoTags || []), ...(work.tagsEn || []), ...(work.sourceTags || [])].join(" ");
+  if (WORLD_TAG_RE.test(tags)) return true;
+  const text = `${work.title || ""} ${work.summary || ""} ${sources.map((s) => `${s.sourceCategory || ""} ${s.excerpt || ""}`).join(" ")}`;
+  return WORLD_TEXT_RE.test(text);
 }
 
 /**
- * Mutually exclusive category assignment (方案 A, 2026-12-22):
- * priority order special → trending → world → editor → hidden.
+ * Mutually exclusive category assignment (方案 A, 2026-12-22; updated 2026-12-23):
+ * priority order special → world → trending → editor → hidden.
  * Multiple qualifying signals are resolved by priority so each work belongs to
  * exactly one bucket. Special works (soundtrack/live/collab/concept or special
  * themes) live only in 特别企划, never in the four discovery categories.
- *   trending: covered by 2+ independent sources or an Apple Music chart entry
- *   world:    world/global music signals
+ *   world:    CJK (华语/日韩) works, regional Apple charts, world/global signals
+ *   trending: covered by 2+ independent sources or a non-regional Apple chart entry
  *   editor:   editorial pick / review selection / manual work
  *   hidden:   everything else
  */
 export function assignWorkCategories(work) {
   if (!work || typeof work !== "object") return [];
   if (isSpecialWork(work)) return [];
+  if (hasWorldSignal(work)) return ["world"];
   const sourceIds = new Set((work.sources || []).map((s) => s?.source).filter(Boolean));
   if (sourceIds.size >= 2 || sourceIds.has("applemusic")) return ["trending"];
-  if (hasWorldSignal(work)) return ["world"];
   if (work.editorialPick || work.manual) return ["editor"];
   return ["hidden"];
 }
@@ -393,8 +414,10 @@ export function weekAnchor(today = todayStr()) {
 /**
  * Weekly-cycle + daily-accumulation selector (mimics Intelligence's weekly lock):
  *  · every Monday starts a new week from a rotated slice of the pool;
- *  · each day adds up to `perDay` new items from that week's ordered batch and
- *    keeps all earlier days of the week (Mon 3 → Tue 6 → … → Sat 18);
+ *  · `perDay` is a daily UPPER BOUND (not a quota): each day exposes at most
+ *    `perDay` new items from that week's ordered batch and keeps all earlier
+ *    days of the week (e.g. Mon +3 → Tue +6 → … → Sat ≤18). When a category
+ *    has fewer eligible works, fewer are shown — never padded from elsewhere;
  *  · Sunday adds nothing (stays at Saturday's total); the next Monday resets;
  *  · total per week is capped at `weeklyMax` (18 for discovery categories).
  */
@@ -433,8 +456,10 @@ export function buildCategoryPool(categoryId, works, prefs, today = todayStr()) 
 
 /**
  * 音乐发现 category list — weekly cycle + daily accumulation:
- * +3 works per day per category (Mon 3 → Tue 6 → … → Sat 18), skipped on
- * Sunday, capped at 18 per category per week, reset/rotated every Monday.
+ * up to 3 new works per day per category (Mon ≤3 → Tue ≤6 → … → Sat ≤18),
+ * skipped on Sunday, capped at 18 per category per week, reset/rotated every
+ * Monday. 3/day is a maximum, not a requirement: smaller category pools simply
+ * add fewer works (no padding from other categories).
  */
 export function buildCategoryDailyList(categoryId, works, prefs, today = todayStr()) {
   // Rank with the week's Monday as reference so the weekly order stays stable

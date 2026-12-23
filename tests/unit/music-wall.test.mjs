@@ -24,6 +24,7 @@ import {
   selectDailyPicks,
   selectWeeklyAccumulated,
   weekMeta,
+  buildCategoryDailyList,
   buildMusicWallView,
   preferenceMatch,
   assignWorkCategories,
@@ -264,20 +265,25 @@ test("category mapping is mutually exclusive (special → trending → world →
       { source: "quietus", url: "b" },
     ],
   }), ["trending"]);
-  // Union of multiple signals resolves by priority: trending > world > editor > hidden
+  // Union of multiple signals resolves by priority: world > trending > editor > hidden
   assert.deepEqual(assignWorkCategories({ ...base, editorialPick: true, autoTags: ["World"] }), ["world"]);
   assert.deepEqual(assignWorkCategories({
     ...base,
     editorialPick: true,
     autoTags: ["World"],
     sources: [{ source: "pitchfork", url: "a" }, { source: "quietus", url: "b" }],
-  }), ["trending"]);
+  }), ["world"]);
   // Special works belong only to 特别企划 (never to a discovery category)
   assert.deepEqual(assignWorkCategories({ ...base, editorialPick: true, workType: "soundtrack" }), []);
   assert.deepEqual(assignWorkCategories({ ...base, editorialPick: true, autoTags: ["World"], themes: ["film"] }), []);
 
-  // An Apple Music chart entry is a trending signal even with one source.
-  assert.deepEqual(assignWorkCategories({ ...base, editorialPick: true, autoTags: ["World"], sources: [{ source: "applemusic", url: "x" }] }), ["trending"]);
+  // A non-regional Apple Music chart entry is a trending signal even with one source.
+  assert.deepEqual(assignWorkCategories({ ...base, autoTags: ["Rock"], sources: [{ source: "applemusic", url: "x" }] }), ["trending"]);
+  // 环球音乐: CJK works + regional Apple charts (CN/TW/HK/JP) + Blow releases rank as world.
+  assert.deepEqual(assignWorkCategories({ ...base, autoTags: ["Rock"], artist: "周杰伦", title: "太阳之子", sources: [{ source: "applemusic", url: "x" }] }), ["world"]);
+  assert.deepEqual(assignWorkCategories({ ...base, autoTags: ["Pop"], artist: "Mrs. GREEN APPLE", title: "POPS", sources: [{ source: "applemusic", sourceCategory: "Most-Played Albums · JP #2", url: "x" }] }), ["world"]);
+  assert.deepEqual(assignWorkCategories({ ...base, autoTags: ["Rock"], artist: "粗大Band", title: "Road", sources: [{ source: "blow", url: "x" }] }), ["world"]);
+  assert.deepEqual(assignWorkCategories({ ...base, autoTags: ["Hip-Hop"], artist: "Don Toliver", title: "NITROUS", sources: [{ source: "applemusic", sourceCategory: "Most-Played Albums · US #1", url: "x" }] }), ["trending"]);
 });
 
 test("theme quick filters match works and articles by explicit themes or keywords", () => {
@@ -537,7 +543,7 @@ test("Blow 吹音乐: release coverage becomes a work; listicles/concert news do
   assert.equal(c.work.title, "別把 I 留到明天");
   assert.equal(c.work.workType, "ep");
   assert.equal(c.work.editorialPick, true);
-  assert.deepEqual(assignWorkCategories(c.work), ["editor"]);
+  assert.deepEqual(assignWorkCategories(c.work), ["world"], "Chinese-language Blow release belongs to 环球音乐");
   assert.ok(c.work.autoTags.includes("Rock"), "Chinese genre keyword 搖滾 inferred");
   assert.deepEqual(c.work.themes, [], "article body mention of 音樂節 must not make the release special");
 
@@ -624,7 +630,7 @@ test("Apple Music charts: filtering, genre mapping, EP titles and trending categ
     { name: "RAPSTAR 2026", artistName: "Various Artists", releaseDate: "2026-12-20", url: "https://music.apple.com/jp/album/v/4", artworkUrl100: "", genres: [{ name: "ヒップホップ／ラップ" }] },
     { name: "A Charlie Brown Christmas (Original 1965 TV Soundtrack)", artistName: "Vince Guaraldi Trio", releaseDate: "1965-12-09", url: "https://music.apple.com/us/album/c/5", artworkUrl100: "", genres: [{ name: "Soundtrack" }] },
   ] } };
-  const items = appleChartToItems(json, "CN", TODAY);
+  const items = appleChartToItems(json, "US", TODAY);
   assert.equal(items.length, 2, "Various Artists and >3-year-old catalog entries are filtered out");
   assert.equal(items[0].rank, 1);
   assert.deepEqual(appleGenreTags(["Hip-Hop/Rap", "Music"]), ["Hip-Hop"]);
@@ -642,7 +648,7 @@ test("Apple Music charts: filtering, genre mapping, EP titles and trending categ
   assert.equal(first.work.editorialPick, false);
   assert.equal(first.work.review, false);
   assert.equal(first.work.sources[0].sourceName, "Apple Music");
-  assert.equal(first.work.sources[0].sourceCategory, "Most-Played Albums · CN #1");
+  assert.equal(first.work.sources[0].sourceCategory, "Most-Played Albums · US #1");
   assert.deepEqual(assignWorkCategories(first.work), ["trending"], "chart entries are a trending signal");
 
   const ep = classifyItem("applemusic", items[1], "All", TODAY);
@@ -650,7 +656,7 @@ test("Apple Music charts: filtering, genre mapping, EP titles and trending categ
   assert.equal(ep.work.artist, "王菲");
   assert.equal(ep.work.workType, "ep");
   assert.equal(ep.work.autoTags[0], "Pop");
-  assert.deepEqual(assignWorkCategories(ep.work), ["trending"]);
+  assert.deepEqual(assignWorkCategories(ep.work), ["world"], "Chinese EP belongs to 环球音乐 (CJK signal)");
 
   // Region dedup key ignores the " - EP"/" - Single" suffix
   assert.equal(appleChartKey({ artist: "王菲", title: "是名王菲 - EP" }), appleChartKey({ artist: "王菲", title: "是名王菲" }));
@@ -767,17 +773,43 @@ test("cross-script and alias duplicates merge into one work with all sources", (
   assert.equal(xu.id, makeWorkId("徐佳莹", "声音的隐喻"));
   assert.equal(xu.sources.length, 2);
   assert.deepEqual(new Set(xu.sources.map((s) => s.source)), new Set(["applemusic"]));
-  assert.deepEqual(assignWorkCategories(xu), ["trending"]);
+  assert.deepEqual(assignWorkCategories(xu), ["world"], "Chinese release belongs to 环球音乐");
   const taeyeon = merged.works.find((w) => /unspecial/i.test(w.title));
   assert.equal(taeyeon.artist, "太妍");
   assert.equal(taeyeon.sources.length, 2);
-  assert.deepEqual(assignWorkCategories(taeyeon), ["trending"]);
+  assert.deepEqual(assignWorkCategories(taeyeon), ["world"]);
   const rerun = mergeWallData({ existing: { ...existing, works: merged.works }, collected: [], today: "2026-12-24" });
   assert.equal(rerun.works.length, 3);
   for (const re of [/声音的隐喻/, /unspecial/i]) {
     const hits = rerun.works.filter((w) => re.test(w.title));
     assert.equal(hits.length, 1, `${re} appears once only`);
-    assert.deepEqual(assignWorkCategories(hits[0]), ["trending"]);
+    assert.deepEqual(assignWorkCategories(hits[0]), ["world"]);
   }
 });
 
+
+
+test("discovery daily accumulation: 3/day is an upper bound, never padded from other categories", () => {
+  const mk = (artist, title, extra = {}) => sampleWork({
+    artist, title, autoTags: ["Rock"], themes: [], editorialPick: false, review: false,
+    sources: [{ source: "applemusic", sourceCategory: "Most-Played Albums · US #1", url: `https://x/${title}`, publishedAt: "2026-12-20" }],
+    ...extra,
+  });
+  // Only 2 eligible world works (deliberately fewer than 3/day): Wednesday still shows 2.
+  const tinyWorld = [
+    mk("周杰伦", "叶惠美"),
+    mk("宇多田ヒカル", "Fantôme"),
+  ];
+  assert.equal(buildCategoryDailyList("world", tinyWorld, {}, "2026-12-21").length, 2, "Monday shows only the 2 available works");
+  assert.equal(buildCategoryDailyList("world", tinyWorld, {}, "2026-12-23").length, 2, "no padding to 3/day or 9 by Wednesday");
+  // 4 eligible trending works (non-CJK, US chart): Mon +3, Tue +1 → 4 and stays 4 (≤3 new/day).
+  const trending = [
+    mk("Artist A", "One"), mk("Artist B", "Two"), mk("Artist C", "Three"), mk("Artist D", "Four"),
+  ];
+  assert.equal(buildCategoryDailyList("trending", trending, {}, "2026-12-21").length, 3);
+  assert.equal(buildCategoryDailyList("trending", trending, {}, "2026-12-22").length, 4);
+  assert.equal(buildCategoryDailyList("trending", trending, {}, "2026-12-23").length, 4, "pool exhausted → no forced refill");
+  // Categories stay mutually exclusive and never borrow works from another category.
+  const list = buildCategoryDailyList("trending", trending, {}, "2026-12-23");
+  assert.ok(list.every((w) => assignWorkCategories(w)[0] === "trending"));
+});

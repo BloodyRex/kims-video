@@ -118,9 +118,10 @@ export const MUSIC_THEME_FILTER_IDS = ["film", "animation", "game", "festival", 
 //  · Top tabs: 音乐发现 / 特别企划 / 历史档案
 //  · Daily Picks (6) live inside 音乐发现 only, unaffected by accumulation
 //  · 音乐发现 four categories: weekly cycle + daily accumulation, mimicking
-//    Intelligence weekly lock — each category adds 3 works per day
-//    (Mon 3 → Tue 6 → … → Sat 18), Sunday adds nothing (stays 18), then a
-//    new week starts over with a rotated weekly batch; max 18 works/week.
+//    Intelligence weekly lock — each category adds UP TO 3 works per day
+//    (Mon ≤3 → Tue ≤6 → … → Sat ≤18; upper bound, not a quota — smaller pools
+//    add fewer without padding), Sunday adds nothing, then a new week starts
+//    over with a rotated weekly batch; max 18 works/week.
 //  · 特别企划: same weekly cycle + daily accumulation, adds up to 6 items/day
 //    (2 special works + 4 topic articles; Mon–Sat, Sunday skipped), max 36/week.
 //  · Archive accumulates every unique work across all categories (dedup by id).
