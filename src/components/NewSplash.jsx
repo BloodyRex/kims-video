@@ -133,7 +133,7 @@ const NewSplash = ({ onEnterAI }) => {
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent"></div>
         <div className="absolute inset-0 border-2 border-transparent group-hover:border-[#ffff00] transition-colors pointer-events-none z-10"></div>
 
-        <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-start z-20">
+        <div className="absolute inset-0 p-4 sm:p-6 md:p-8 flex flex-col justify-start z-20">
           <div className="flex justify-between items-start gap-2">
             {/* Rex 2026-08-25: "ARCHIVE ENTRY" badge removed; the SEC.NN frame
                 moved here (top-left) as its replacement */}
@@ -148,7 +148,7 @@ const NewSplash = ({ onEnterAI }) => {
           </div>
 
           <div className="min-w-0 mt-[28px]">
-            {/* 固定双语搭配；break-words 强制英文单词按字符边界换行，匹配容器宽度。字号对齐 SEC.05 My Data（text-2xl sm:text-3xl md:text-4xl）(Rex 2026-12-17) */}<h3 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight leading-tight pixel-font text-white drop-shadow-[3px_3px_0_#ff00ff] whitespace-normal break-words">
+            {/* 固定双语搭配；break-words 允许超长单词按字符边界换行。字号对齐 SEC.05 My Data：手机端 clamp(26px,7.2vw,28px)，sm:text-3xl md:text-4xl（2026-12-23 手机端再增大一号） */}<h3 className="text-[clamp(26px,7.2vw,28px)] sm:text-3xl md:text-4xl font-black uppercase tracking-tight max-sm:tracking-[-0.06em] leading-tight pixel-font text-white drop-shadow-[3px_3px_0_#ff00ff] whitespace-normal break-words">
               {card.title}
             </h3>
             <h4 className={`text-sm md:text-base font-bold mb-3 text-[#00ffff]`}>
@@ -186,7 +186,7 @@ const NewSplash = ({ onEnterAI }) => {
   return (
     <div className="mx-auto py-8 min-h-[85vh] flex flex-col justify-center">
       {/* 顶栏精简标题 */}
-      <div className="text-center mb-4 sm:mb-6">
+      <div className="text-center mb-10">
         <h2
           className="text-2xl md:text-4xl font-black text-white tracking-wider uppercase pixel-font mb-6"
           style={{ textShadow: "3px 3px 0 #ff00ff" }}
@@ -206,17 +206,17 @@ const NewSplash = ({ onEnterAI }) => {
           像素字体，不改动既有四张卡片。徽章用 NEW 而非 SEC.05，避免打乱 SEC.01–04 编号） */}
       <Link
         to="/festivals"
-        className="group mb-4 sm:mb-6 relative flex flex-col items-stretch bg-black border-4 border-[#ff00ff] h-[120px] sm:h-[128px] md:h-[136px] transition-transform duration-300 hover:-translate-y-1"
+        className="group mb-10 relative flex flex-col items-stretch bg-black border-4 border-[#ff00ff] h-[120px] sm:h-[128px] md:h-[136px] transition-transform duration-300 hover:-translate-y-1"
         style={{ boxShadow: "12px 12px 0 0 #00ffff" }}
       >
-        <div className="absolute inset-0 px-4 sm:px-5 md:px-8 py-3 sm:py-4 flex flex-col justify-center translate-y-[1px]">
+        <div className="absolute inset-0 px-4 sm:px-5 md:px-8 py-2 sm:py-4 flex flex-col justify-center translate-y-[1px]">
           <div className="min-w-0">
             {/* Same type scale as the four SEC cards below; description moved
                 inline after the 电影节 subtitle to save one text row. */}
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight leading-tight pixel-font text-white drop-shadow-[3px_3px_0_#ff00ff] whitespace-normal break-words">
+            <h3 className="text-[clamp(26px,7.2vw,28px)] sm:text-3xl md:text-4xl font-black uppercase tracking-tight max-sm:tracking-[-0.06em] leading-tight pixel-font text-white drop-shadow-[3px_3px_0_#ff00ff] whitespace-normal break-words">
               {FESTIVAL_ENTRY.title}
             </h3>
-            <div className="flex items-baseline gap-2 sm:gap-3 mt-1 sm:mt-1.5 min-w-0">
+            <div className="flex items-baseline gap-2 sm:gap-3 mt-0.5 sm:mt-1.5 min-w-0">
               <h4 className="text-sm md:text-base font-bold text-[#00ffff] whitespace-nowrap flex-shrink-0">
                 {FESTIVAL_ENTRY.subtitleZh}
               </h4>
@@ -229,7 +229,7 @@ const NewSplash = ({ onEnterAI }) => {
       </Link>
 
       {/* 四张全景满铺卡片网格 */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-10">
         {CARDS.map((card, i) => renderCard(card, i))}
       </div>
 

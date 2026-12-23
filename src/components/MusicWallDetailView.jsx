@@ -5,6 +5,7 @@ import { WORK_TYPE_LABEL } from "../../config/music-wall.config.js";
 import { scoreWork, assignWorkCategories, categoryLabel, isSpecialWork } from "../utils/musicWall";
 import PlatformLink from "./PlatformLink";
 import SafeCover from "./SafeCover";
+import useBackClose from "../hooks/useBackClose";
 
 function Cover({ work, locale }) {
   const zh = locale === "zh";
@@ -173,6 +174,7 @@ export function MusicWorkDetailView({ work, preferences, locale, onClose }) {
 
 export function MusicSpecialDetailOverlay({ article, locale, onClose }) {
   const zh = locale === "zh";
+  useBackClose(true, onClose);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick={onClose}>
       <div className="relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-white border-4 border-black shadow-[8px_8px_0_0_#00ffff]" onClick={(e) => e.stopPropagation()}>

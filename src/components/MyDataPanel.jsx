@@ -21,6 +21,7 @@ import { IntelDetailModal } from "./Cards";
 import PixelAvatar from "./PixelAvatar";
 import { siteLevelFromUser, SITE_LEVEL_XP, gameStartForSiteLevel } from "../utils/stylePreference";
 import { classifyGenre, categoryToStyle } from "../utils/discoverGenre";
+import useBackClose from "../hooks/useBackClose";
 
 /**
  * MyDataPanel — 主页（开屏四宫格页）最下方的「我的数据」大框（2026-10-29）
@@ -168,7 +169,7 @@ export function FavoriteCard({ fav, removeLabel, onOpen, onRemove, onMove, moveL
 }
 
 const PixelSection = ({ icon, title, right, children, borderClass = "border-white/15" }) => (
-  <div className="mt-6">
+  <div className="mt-6 first:mt-0">
     <div className={`flex w-full items-end justify-between gap-3 mb-3 border-b-4 ${borderClass} pb-2`}>
       <h4 className="min-w-0 flex items-center gap-2 text-sm sm:text-lg font-black uppercase tracking-wider pixel-font text-white break-words">
         <span className="text-[#ffff00]">{icon}</span>
@@ -217,6 +218,8 @@ const MyDataPanel = () => {
   const [paste, setPaste] = useState("");
   const [msg, setMsg] = useState(null); // { ok:boolean, text:string }
   const [detailFav, setDetailFav] = useState(null);
+  // Mobile back gesture / browser Back closes the favorite detail modal.
+  useBackClose(!!detailFav, () => setDetailFav(null));
   const [searches, setSearches] = useState([]);
   const [pendingDeleteId, setPendingDeleteId] = useState(null);
   const load = useCallback(async () => {
@@ -402,14 +405,14 @@ const MyDataPanel = () => {
       aria-label={t("panel.title")}
     >
       {/* 标题条 —— 对齐电影节 banner 区块：品红外框 + 白色主标题(品红硬阴影) + 白色副标题 */}
-      <div className="relative p-6 md:p-8 flex flex-col justify-start h-[280px]">
+      <div className="relative px-6 md:px-8 pt-6 md:pt-8 pb-5 md:pb-6 flex flex-col justify-start">
         <div className="flex justify-start items-start">
           <span className="font-mono text-xs px-2 py-1 border border-white/40 bg-black/80 text-white self-start shrink-0">
             SEC.05
           </span>
         </div>
         <div className="min-w-0 mt-[28px]">
-          <h3 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight leading-tight pixel-font text-white drop-shadow-[3px_3px_0_#ff00ff] whitespace-normal break-all">
+          <h3 className="text-[clamp(26px,7.2vw,28px)] sm:text-3xl md:text-4xl font-black uppercase tracking-tight max-sm:tracking-[-0.06em] leading-tight pixel-font text-white drop-shadow-[3px_3px_0_#ff00ff] whitespace-normal break-all">
             {t("panel.title")}
           </h3>
           <h4 className="text-sm md:text-base font-bold text-[#00ffff] mb-3">{t("panel.subtitle")}</h4>
@@ -417,11 +420,11 @@ const MyDataPanel = () => {
           <p className="text-gray-300 text-xs md:text-sm font-medium p-2.5 border-l-4 border-[#ff00ff]">
             {t("panel.desc")}
           </p>
-          <div className="w-full border-b-4 border-[#ff00ff]/30 mb-4 mt-[40px]"></div>
+          <div className="w-full border-b-4 border-[#ff00ff]/30 mt-[40px]"></div>
         </div>
       </div>
 
-      <div className="max-sm:px-3 max-sm:py-4 sm:px-6 sm:py-6">
+      <div className="max-sm:px-3 max-sm:pt-1 max-sm:pb-4 sm:px-6 sm:pt-1 sm:pb-6">
         {!ready ? (
           <div className="py-10 flex justify-center text-[#ffff00]">
             <span className="inline-block animate-spin">

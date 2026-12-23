@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import useBackClose from "../hooks/useBackClose";
 
 /**
  * DetailOverlay — site-wide standard for detail views (2026-08-24).
@@ -9,9 +10,12 @@ import React, { useEffect } from "react";
  * "数据加载失败" dead-end when a refetch failed after returning from detail.
  *
  * Interactions: click backdrop / ESC key / onClose all close.
+ * Mobile back gesture / browser Back also closes the overlay (useBackClose).
  * Body scroll is locked while open.
  */
 export default function DetailOverlay({ children, onClose }) {
+  useBackClose(true, onClose);
+
   // Lock background scroll while the overlay is open
   useEffect(() => {
     const prev = document.body.style.overflow;
