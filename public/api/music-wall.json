@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-23",
-  "updatedAt": "2026-12-23T06:05:01.568Z",
+  "updatedAt": "2026-12-23T06:15:17.514Z",
   "schemaVersion": 1,
   "stats": {
     "works": 133,
@@ -10,9 +10,9 @@
     "updatedWorks": 117,
     "bySource": {
       "bandcamp": {
-        "status": "ok",
-        "itemCount": 39,
-        "workCount": 11
+        "status": "stale",
+        "itemCount": 0,
+        "workCount": 0
       },
       "pitchfork": {
         "status": "ok",
@@ -20,9 +20,9 @@
         "workCount": 60
       },
       "quietus": {
-        "status": "stale",
-        "itemCount": 0,
-        "workCount": 0
+        "status": "ok",
+        "itemCount": 32,
+        "workCount": 11
       },
       "stereogum": {
         "status": "ok",
@@ -46,12 +46,12 @@
       }
     },
     "links": {
-      "resolved": 42,
+      "resolved": 0,
       "apple": 116,
       "preview": 116,
       "netease": 114,
       "failed": 0,
-      "examined": 42,
+      "examined": 0,
       "total": 133,
       "checked": 133,
       "missingBoth": 9
@@ -1487,7 +1487,8 @@
           "url": "https://music.163.com/album?id=406823687"
         },
         "neteaseCheckedAt": "2026-12-23"
-      }
+      },
+      "tagsEn": []
     },
     {
       "id": "mw-c74paf",
@@ -8492,9 +8493,9 @@
       "sourceCategories": [
         "新聞",
         "新歌",
-        "格式塔少女",
         "ゲシュタルト乙女",
-        "陳以恆"
+        "陳以恆",
+        "格式塔少女"
       ],
       "title": "格式塔少女攜手陳以恆赴嘉義拍攝〈灯り雪〉MV 跨海邀日本團隊合作",
       "url": "https://blow.streetvoice.com/92472/",
@@ -11107,14 +11108,14 @@
       "id": "art-blow-1eup5a0",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
-      "sourceCategory": "新聞",
+      "sourceCategory": "音樂節｜現場",
       "sourceCategories": [
-        "新聞",
         "音樂節｜現場",
+        "新聞",
+        "海豚刑警",
         "Cicada",
         "百合花",
-        "淺堤",
-        "海豚刑警"
+        "淺堤"
       ],
       "title": "淺堤攜11人大編制登上北藝球劇場！《劇作》音樂廳巡迴12/26、12/27倒數開演",
       "url": "https://blow.streetvoice.com/92476/",
@@ -11146,9 +11147,9 @@
       "sourceCategories": [
         "新聞",
         "新歌",
-        "格式塔少女",
         "ゲシュタルト乙女",
-        "陳以恆"
+        "陳以恆",
+        "格式塔少女"
       ],
       "title": "格式塔少女攜手陳以恆赴嘉義拍攝〈灯り雪〉MV 跨海邀日本團隊合作",
       "url": "https://blow.streetvoice.com/92472/",
@@ -11977,10 +11978,10 @@
       "id": "art-blow-kdt87l",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
-      "sourceCategory": "新聞",
+      "sourceCategory": "音樂節｜現場",
       "sourceCategories": [
-        "新聞",
         "音樂節｜現場",
+        "新聞",
         "阿克沃"
       ],
       "title": "金旋獎創作大賞得主阿克沃《裂縫之間》台北發片專場落幕 1/2移師高雄LIVE WAREHOUSE開唱",
@@ -12476,10 +12477,10 @@
       "id": "art-blow-1iaqjyk",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
-      "sourceCategory": "新聞",
+      "sourceCategory": "音樂節｜現場",
       "sourceCategories": [
-        "新聞",
         "音樂節｜現場",
+        "新聞",
         "Chilli Beans."
       ],
       "title": "日本樂團Chilli Beans.巡演最終站唱進台北！4/10 Zepp New Taipei開唱",

@@ -1,85 +1,66 @@
 {
   "updated": "2026-12-23",
-  "count": 5,
+  "count": 4,
   "movies": [
     {
-      "tmdbId": 1887601,
+      "tmdbId": 1165369,
       "mediaType": "movie",
-      "title": "云边孤桥",
-      "titleEn": "The Sacrifice",
+      "title": "戴高乐之战：我写下你的名字",
+      "titleEn": "De Gaulle: Liberté",
       "year": "2026",
-      "releaseDate": "2026-12-20",
-      "poster": "https://image.tmdb.org/t/p/w500/skSylRzLp2MH8yMHxXEwdJo0n1Y.jpg",
-      "rating": 8,
+      "releaseDate": "2026-12-25",
+      "poster": "https://image.tmdb.org/t/p/w500/k1qRZx7kEACuhMT5hCQFdpeVsnB.jpg",
+      "rating": 7.9,
       "genre": [
-        "Action",
+        "History",
         "Drama",
-        "Mystery",
-        "Thriller"
+        "War"
       ],
       "firstSeen": "2026-12-23"
     },
     {
-      "tmdbId": 1417487,
+      "tmdbId": 1690780,
       "mediaType": "movie",
-      "title": "瞒天劫2",
-      "titleEn": "Chor Nikal Ke Bhaga 2",
+      "title": "明天，会更好",
+      "titleEn": "The Road Not Taken",
       "year": "2026",
-      "releaseDate": "2026-12-16",
-      "poster": "https://image.tmdb.org/t/p/w500/op465a8wFHl6Q3NAKq8MFW8PV2g.jpg",
-      "rating": 4.4,
+      "releaseDate": "2026-12-24",
+      "poster": "https://image.tmdb.org/t/p/w500/p3SfKD2KCQFSevpxLlQk5uY0AEP.jpg",
+      "rating": 0,
       "genre": [
+        "Drama"
+      ],
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "tmdbId": 1372443,
+      "mediaType": "movie",
+      "title": "最后一名：约翰·塔格尔的故事",
+      "titleEn": "Mr. Irrelevant",
+      "year": "2026",
+      "releaseDate": "2026-12-25",
+      "poster": "https://image.tmdb.org/t/p/w500/v9xESDLVKXw9CqzbzA7MNWs1ROT.jpg",
+      "rating": 0,
+      "genre": [
+        "Drama"
+      ],
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "tmdbId": 1424330,
+      "mediaType": "movie",
+      "title": "林冲：风雪山神庙",
+      "titleEn": "Lin Chong: Wind and Snow Mountain Shrine",
+      "year": "2026",
+      "releaseDate": "2026-12-26",
+      "poster": "https://image.tmdb.org/t/p/w500/lCq7uJGdWauEReP4CTHJg3gscnH.jpg",
+      "rating": 0,
+      "genre": [
+        "Animation",
         "Action",
         "Drama"
       ],
       "firstSeen": "2026-12-23"
-    },
-    {
-      "tmdbId": 1822888,
-      "mediaType": "movie",
-      "title": "天选者们：三王来朝",
-      "titleEn": "The Chosen: The Three Kings",
-      "year": "2026",
-      "releaseDate": "2026-12-14",
-      "poster": "https://image.tmdb.org/t/p/w500/pNqSTOACufAVr8GPLz0qXmxAYNs.jpg",
-      "rating": 7.417,
-      "genre": [
-        "Drama"
-      ],
-      "firstSeen": "2026-12-23"
-    },
-    {
-      "tmdbId": 4553,
-      "mediaType": "movie",
-      "title": "机械师",
-      "titleEn": "The Machinist",
-      "year": "2004",
-      "releaseDate": "2004-09-24",
-      "poster": "https://image.tmdb.org/t/p/w342/diAYqR4xdF9Hnj7qun6DEQhRrT2.jpg",
-      "rating": 7.518,
-      "genre": [
-        "惊悚",
-        "剧情"
-      ],
-      "source": "rec",
-      "firstSeen": "2026-12-22"
-    },
-    {
-      "tmdbId": 86449,
-      "mediaType": "movie",
-      "title": "Le Voyageur imprudent",
-      "titleEn": "Le Voyageur imprudent",
-      "year": "1982",
-      "releaseDate": "1982-01-02",
-      "poster": "https://image.tmdb.org/t/p/w342/y6WKhtw474GmfBbBXW9tNyC23Zn.jpg",
-      "rating": 6.4,
-      "genre": [
-        "剧情",
-        "科幻",
-        "电视电影"
-      ],
-      "source": "rec",
-      "firstSeen": "2026-12-22"
     }
   ]
 }
