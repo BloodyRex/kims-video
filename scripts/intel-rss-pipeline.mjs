@@ -202,6 +202,7 @@ export async function collectIntelRss({
   apiDir,
   workerBase = process.env.WORKER_BASE_URL || "https://api.bloodyrex.xyz",
   env = process.env,
+  sources = INTEL_RSS_SOURCES,
   log = console.log,
 } = {}) {
   if (!today) today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
@@ -216,11 +217,11 @@ export async function collectIntelRss({
     if (w && w.key) worksByKey.set(w.key, { ...w });
   }
   const resolvedCache = { ...(prevState.resolved || {}) };
-  const activeIds = activeRssSourceIds(env);
+  const activeIds = activeRssSourceIds(env, sources);
   const activeSet = new Set(activeIds);
 
   // 1) Fetch all configured sources independently (concurrently, isolated).
-  const fetched = await Promise.all(INTEL_RSS_SOURCES.map(async (source) => {
+  const fetched = await Promise.all(sources.map(async (source) => {
     const enabled = activeSet.has(source.id);
     if (!enabled) {
       return {

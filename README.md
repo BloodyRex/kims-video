@@ -79,7 +79,7 @@ API 层：api.bloodyrex.xyz → Router Worker「kims-video」(workers/router.js)
   └── POST /*（AI 推荐 / AI 搜索）        → kims-video-intel（通用 AI 代理）
 
 存储：Cloudflare KV（DISCOVER_KV / SUBSCRIBE_KV）+ 边缘缓存 + 仓库内静态 JSON（public/api/、data/festivals/）
-外部：DeepSeek（AI）、TMDB v4（影视）、Bandcamp Daily / Pitchfork / The Quietus / Stereogum / Blow 吹音乐（音乐墙 RSS）、Modern Jazz Today（WP REST 专辑）、Apple Music 热门专辑榜（Apple Marketing Tools RSS JSON）、Apple iTunes Search/Lookup API 与网易云音乐公开搜索（仅离线解析直达链接与 30 秒试听，不抓取音频流）、Resend（邮件）、电影节官方站点
+外部：DeepSeek（AI）、TMDB v4（影视）、影评/剧评 RSS（IndieWire Movies / IndieWire Shows / The Film Stage / MUBI Notebook / The Playlist；Letterboxd Journal 因 Cloudflare 403 预置停用）、Bandcamp Daily / Pitchfork / The Quietus / Stereogum / Blow 吹音乐（音乐墙 RSS）、Modern Jazz Today（WP REST 专辑）、Apple Music 热门专辑榜（Apple Marketing Tools RSS JSON）、Apple iTunes Search/Lookup API 与网易云音乐公开搜索（仅离线解析直达链接与 30 秒试听，不抓取音频流）、Resend（邮件）、电影节官方站点
 ```
 
 6 个 Worker 均为**自包含机械切片**（不互相 import，避免 KV 前缀漂移）。部署顺序固定：5 个子 worker（`workers_dev=false`，无公网路由）→ router（保住 `api.bloodyrex.xyz` 自定义域名）。
@@ -90,7 +90,7 @@ API 层：api.bloodyrex.xyz → Router Worker「kims-video」(workers/router.js)
 
 | 任务 | 时间（北京） | 触发 |
 |---|---|---|
-| 情报数据抓取（movies / tv / coming / wall / digest） | 01:28 | `intelligence-daily.yml` cron `28 17 * * *`，失败重试 3 次 |
+| 情报数据抓取（movies / tv / coming / wall / digest） | 01:28 | `intelligence-daily.yml` cron `28 17 * * *`，失败重试 3 次；内含影评/剧评 RSS 采集 → TMDB 对齐 → 合入 movies/tv |
 | 音乐墙采集与链接解析（Bandcamp / Pitchfork / Quietus / Stereogum / Blow / Modern Jazz Today / Apple Music 热门榜 + iTunes/网易云直达链接与试听） | 01:28 | `intelligence-daily.yml` 内独立 step（`scripts/music-wall-pipeline.mjs` + `music-wall-resolver.mjs`，七来源隔离） |
 | 电影节日历抓取 | 每 30 分钟（:07 / :37） | Cloudflare Worker Cron（`kims-video-discover`）→ `workflow_dispatch` 触发 `festival-daily.yml`；脚本按站点状态节流，无变化不 commit |
 | 每日邮件摘要（主） | 06:28 | `digest-backup.yml` 调 Worker `/intelligence/send-digest`（音乐板块取音乐墙今日精选） |
@@ -129,10 +129,10 @@ src/
 workers/                          # 6 个 Worker 源码：router + discover / intel / digest / admin / wall
 wrangler.toml                     # router（[[services]] 绑定 5 个子 worker）
 wrangler.{discover,intel,digest,admin,wall}.toml
-config/                           # music-wall.config.js、intelligence.config.js、壁纸主题/尺寸
-scripts/                          # fetch-intelligence-data.js、music-wall-pipeline.mjs、music-wall-resolver.mjs、festivals/*（11 站 adapter）
+config/                           # music-wall.config.js、intel-rss.config.js、intelligence.config.js、壁纸主题/尺寸
+scripts/                          # fetch-intelligence-data.js、intel-rss-pipeline.mjs / intel-rss-lib.mjs、music-wall-pipeline.mjs、music-wall-resolver.mjs、festivals/*（11 站 adapter）
 data/festivals/                   # registry / snapshots / changes / raw 快照
-public/api/                       # 线上消费的静态 JSON 快照
+public/api/                       # 线上消费的静态 JSON 快照（含 rss-intel.json 累积状态、rss-intel-sources.json 采集状态）
 public/entry/                     # 开屏四图（横/竖屏）
 docs/SYSTEM-MANUAL.md             # 系统手册（算法与运维）
 tests/e2e/                        # CDP 端到端用例

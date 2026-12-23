@@ -14,9 +14,13 @@ export const INTELLIGENCE_CONFIG = {
     enabled: true,
     cap: 25, // 全局安全阀：每栏目累计显示上限
     caps: {
-      "movies.json.releasedThisWeek": 30,
-      "movies.json.nowPlaying": 30,
-      "coming.json.next30Days": 40,
+      // Raised 2026-12-23 to leave room for editorial RSS discoveries alongside
+      // the TMDB selections (movie nowPlaying 20 + ~16 RSS, TV ongoing 13 + ~11 RSS).
+      "movies.json.releasedThisWeek": 40,
+      "movies.json.nowPlaying": 50,
+      "tv.json.premieresThisWeek": 35,
+      "tv.json.ongoing": 40,
+      "coming.json.next30Days": 50,
     },
   },
 };

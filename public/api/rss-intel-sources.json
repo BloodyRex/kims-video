@@ -1,0 +1,145 @@
+{
+  "updated": "2026-12-23T14:14:29.727Z",
+  "sources": {
+    "indiewire_movies": {
+      "id": "indiewire_movies",
+      "name": "IndieWire Movies",
+      "home": "https://www.indiewire.com/c/criticism/movies/",
+      "feed": "https://www.indiewire.com/c/criticism/movies/feed",
+      "media": "movie",
+      "quality": 10,
+      "enabled": true,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-23T14:14:29.727Z",
+      "lastSuccessAt": "2026-12-23T14:14:29.727Z",
+      "itemCount": 12,
+      "extractedCount": 12,
+      "matchedCount": 12,
+      "newWorks": 1,
+      "errors": [],
+      "usedFallback": false
+    },
+    "filmstage": {
+      "id": "filmstage",
+      "name": "The Film Stage",
+      "home": "https://thefilmstage.com/",
+      "feed": "https://thefilmstage.com/feed/",
+      "media": "movie",
+      "quality": 9,
+      "enabled": true,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-23T14:14:29.727Z",
+      "lastSuccessAt": "2026-12-23T14:14:29.727Z",
+      "itemCount": 12,
+      "extractedCount": 5,
+      "matchedCount": 5,
+      "newWorks": 1,
+      "errors": [],
+      "usedFallback": false
+    },
+    "mubi": {
+      "id": "mubi",
+      "name": "MUBI Notebook",
+      "home": "https://mubi.com/en/notebook",
+      "feed": "https://mubi.com/notebook/posts.rss",
+      "media": "movie",
+      "quality": 9,
+      "enabled": true,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-23T14:14:29.727Z",
+      "lastSuccessAt": "2026-12-23T14:14:29.727Z",
+      "itemCount": 24,
+      "extractedCount": 5,
+      "matchedCount": 5,
+      "newWorks": 0,
+      "errors": [],
+      "usedFallback": false
+    },
+    "indiewire_shows": {
+      "id": "indiewire_shows",
+      "name": "IndieWire Shows",
+      "home": "https://www.indiewire.com/c/criticism/shows/",
+      "feed": "https://www.indiewire.com/c/criticism/shows/feed",
+      "media": "tv",
+      "quality": 10,
+      "enabled": true,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-23T14:14:29.727Z",
+      "lastSuccessAt": "2026-12-23T14:14:29.727Z",
+      "itemCount": 12,
+      "extractedCount": 11,
+      "matchedCount": 10,
+      "newWorks": 0,
+      "errors": [],
+      "usedFallback": false
+    },
+    "theplaylist": {
+      "id": "theplaylist",
+      "name": "The Playlist",
+      "home": "https://theplaylist.net/",
+      "feed": "https://theplaylist.net/feed/",
+      "media": "any",
+      "quality": 7.5,
+      "enabled": true,
+      "status": "ok",
+      "lastAttemptAt": "2026-12-23T14:14:29.727Z",
+      "lastSuccessAt": "2026-12-23T14:14:29.727Z",
+      "itemCount": 25,
+      "extractedCount": 5,
+      "matchedCount": 4,
+      "newWorks": 0,
+      "errors": [],
+      "usedFallback": false
+    },
+    "letterboxd": {
+      "id": "letterboxd",
+      "name": "Letterboxd Journal",
+      "home": "https://letterboxd.com/journal/",
+      "feed": "https://letterboxd.com/journal/feed/",
+      "media": "movie",
+      "quality": 8,
+      "enabled": false,
+      "status": "disabled",
+      "lastAttemptAt": "2026-12-23T14:14:29.727Z",
+      "lastSuccessAt": null,
+      "itemCount": 0,
+      "extractedCount": 0,
+      "matchedCount": 0,
+      "newWorks": 0,
+      "errors": [
+        "Cloudflare 403 (Just a moment...) from CI network; feed not reachable"
+      ],
+      "usedFallback": false
+    }
+  },
+  "failures": [
+    {
+      "at": "2026-12-23T14:04:54.333Z",
+      "source": "rss-resolve",
+      "errors": [
+        "Rose: rss-resolve invalid response"
+      ]
+    },
+    {
+      "at": "2026-12-23T14:04:54.333Z",
+      "source": "rss-resolve",
+      "errors": [
+        "Dune: Part Three: rss-resolve invalid response"
+      ]
+    },
+    {
+      "at": "2026-12-23T14:04:54.333Z",
+      "source": "rss-resolve",
+      "errors": [
+        "Beneath the Blue Suburban Skies: rss-resolve invalid response"
+      ]
+    },
+    {
+      "at": "2026-12-23T14:04:54.333Z",
+      "source": "rss-resolve",
+      "errors": [
+        "Unaccustomed Earth: rss-resolve invalid response"
+      ]
+    }
+  ]
+}

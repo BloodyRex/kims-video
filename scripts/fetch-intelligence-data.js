@@ -21,7 +21,7 @@ import {
 } from "../config/old-work-policy.js";
 import { applyOldWorkPolicy } from "./old-work-filter.js";
 import { collectIntelRss } from "./intel-rss-pipeline.mjs";
-import { applyRssWorksToFeed } from "./intel-rss-lib.mjs";
+import { applyRssWorksToFeed, normalizeIntelSections } from "./intel-rss-lib.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -525,6 +525,36 @@ async function main() {
       failCount++;
       // Don't set exit code — non-critical endpoint failure shouldn't block commit
     }
+  }
+
+  // ── Final feed uniqueness / category guard (RSS integration 2026-12-23) ──
+  // One TMDB work per file across all three categories; RSS-covered cards move
+  // to their TMDB-date bucket and rank first by editorial score. Runs before
+  // coming.json is derived and before wall builders read movies/tv.
+  try {
+    for (const file of ["movies.json", "tv.json"]) {
+      const fpath = join(API_DIR, file);
+      if (!existsSync(fpath)) continue;
+      const d = JSON.parse(readFileSync(fpath, "utf8"));
+      const before = JSON.stringify(["releasedThisWeek", "upcoming", "nowPlaying", "premieresThisWeek", "ongoing"].reduce((o, k) => { if (Array.isArray(d[k])) o[k] = d[k].map((x) => x.tmdbId); return o; }, {}));
+      const norm = normalizeIntelSections(d, file, d.updated || beijingDate());
+      if (norm.dropped || norm.moved) {
+        writeFileSync(fpath, JSON.stringify(d, null, 2), "utf8");
+        anyChange = true;
+        console.log(`· unique guard ${file}: dropped ${norm.dropped} duplicate(s), moved ${norm.moved} to TMDB-date bucket`);
+        // Keep weekly-lock ids in sync with the final buckets.
+        for (const sec of (WEEKLY_SCOPE[file] || [])) {
+          const lockKey = `${file}.${sec}`;
+          const locked = weeklyState?.sections?.[lockKey];
+          if (!Array.isArray(locked)) continue;
+          const alive = new Set((d[sec] || []).map(itemKey).filter(Boolean));
+          const kept = locked.filter((k) => alive.has(k));
+          if (kept.length !== locked.length) weeklyState.sections[lockKey] = kept;
+        }
+      }
+    }
+  } catch (e) {
+    console.warn(`⚠ unique guard failed: ${e.message}`);
   }
 
   // ── Coming Soon: built locally from TODAY's movies.json + tv.json (2026-08-23) ──

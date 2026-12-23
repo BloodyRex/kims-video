@@ -2165,7 +2165,12 @@ async function handleRssResolve(request, env) {
     86400
   )) || [];
 
-  const picked = pickRssTmdbCandidate(query, hint, year, searchRows, today);
+  let picked = pickRssTmdbCandidate(query, hint, year, searchRows, today);
+  if (!picked && hint !== "any") {
+    // A movie can be reviewed in a TV feed (or vice versa): fall back to both
+    // media types and let TMDB's actual media_type decide.
+    picked = pickRssTmdbCandidate(query, "any", year, searchRows, today);
+  }
   if (!picked) {
     return { found: false, query, hint, reason: "no-exact-tmdb-match", today };
   }

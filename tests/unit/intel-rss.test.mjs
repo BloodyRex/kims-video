@@ -10,6 +10,7 @@ import {
   mergeRssSource,
   rssIndependentMentions,
   applyRssWorksToFeed,
+  normalizeIntelSections,
   rssWorkKey,
 } from "../../scripts/intel-rss-lib.mjs";
 import { INTEL_RSS_SOURCE_BY_ID, activeRssSourceIds } from "../../config/intel-rss.config.js";
@@ -216,4 +217,48 @@ test("source enable/disable: config + env override", () => {
   assert.equal(active.includes("letterboxd"), false);
   const only = activeRssSourceIds({ INTEL_RSS_ONLY: "filmstage,theplaylist" });
   assert.deepEqual(only, ["filmstage", "theplaylist"]);
+});
+
+
+test("final sections guard: one card per TMDB work, RSS wins its date bucket, TV duplicates collapse", () => {
+  const rssRec = { sourceId: "indiewire_movies", sourceName: "IndieWire Movies", quality: 10, kind: "review", articleTitle: "R", url: "https://r", publishedAt: "2026-12-22T00:00:00.000Z", firstSeen: TODAY };
+  const movies = {
+    releasedThisWeek: [
+      { tmdbId: 1, title: "Jumanji", releaseDate: "2026-12-25", rssSources: [rssRec], rssScore: 66 },
+      { tmdbId: 2, title: "Batman", releaseDate: "2026-12-15" },
+      { tmdbId: 3, title: "A", releaseDate: "2026-12-18" },
+    ],
+    upcoming: [
+      { tmdbId: 1, title: "Jumanji", releaseDate: "2027-01-09", rssSources: [rssRec], rssScore: 66 },
+      { tmdbId: 3, title: "A", releaseDate: "2026-12-31" },
+    ],
+    nowPlaying: [
+      { tmdbId: 2, title: "Batman", releaseDate: "2026-12-15" },
+      { tmdbId: 4, title: "C", releaseDate: "2026-11-01" },
+    ],
+  };
+  const st = normalizeIntelSections(movies, "movies.json", TODAY);
+  assert.equal(st.dropped, 3);
+  assert.deepEqual(movies.releasedThisWeek.map((m) => m.tmdbId), [1]);
+  assert.deepEqual(movies.upcoming.map((m) => m.tmdbId), [3]);
+  assert.deepEqual(movies.nowPlaying.map((m) => m.tmdbId), [2, 4]);
+  const ids = [...movies.releasedThisWeek, ...movies.upcoming, ...movies.nowPlaying].map((m) => m.tmdbId);
+  assert.equal(new Set(ids).size, ids.length);
+
+  // RSS card in a stale bucket moves to its TMDB-date bucket.
+  const moved = { releasedThisWeek: [], upcoming: [{ tmdbId: 9, title: "X", releaseDate: "2026-12-22", rssSources: [rssRec], rssScore: 70 }], nowPlaying: [] };
+  const st2 = normalizeIntelSections(moved, "movies.json", TODAY);
+  assert.equal(st2.moved, 1);
+  assert.equal(moved.releasedThisWeek.length, 1);
+  assert.equal(moved.upcoming.length, 0);
+
+  const tv = {
+    premieresThisWeek: [{ tmdbId: 5, title: "Show", releaseDate: "2026-12-15" }],
+    upcoming: [],
+    ongoing: [{ tmdbId: 5, title: "Show", releaseDate: "2026-12-15", latestAirDate: "2026-12-22", season: 1, episode: 2 }],
+  };
+  const st3 = normalizeIntelSections(tv, "tv.json", TODAY);
+  assert.equal(st3.dropped, 1);
+  assert.equal(tv.premieresThisWeek.length, 0);
+  assert.equal(tv.ongoing.length, 1);
 });

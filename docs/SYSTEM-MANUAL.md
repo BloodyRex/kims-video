@@ -134,7 +134,8 @@ JSON-LD（WebSite + SearchAction + 详情页）、OG 标签、hreflang（zh/en/x
 | 端点 | 方法 | 功能 |
 |---|---|---|
 | `/poster-proxy` | GET | 代理 TMDB/CoverArtArchive 图片（国内网络可达），Cache API + 响应头 `Cache-Control: public, max-age=2592000`（**30 天**，2026-12-17 起由 1 天提升）；**邮件海报必须走它** |
-| `/intelligence/{overview,movies,tv,music,coming,weekly,digest,debug}` | GET | 情报数据生成（流水线调用，输出静态 JSON） |
+| `/intelligence/{overview,movies,tv,coming,weekly,digest,debug}` | GET | 情报数据生成（流水线调用，输出静态 JSON） |
+| `/intelligence/rss-resolve?title=&hint=&year=` | GET | 影评/剧评 RSS 作品 → TMDB 精确匹配（movie/tv，卡片元数据） |
 | `/intelligence/hidden-gems` | GET/POST | GET=legacy（自抓 now_playing）；POST=**v2：流水线把当天 movies.json/tv.json 作为 body 传入**，AI 双池精选（见 6.5） |
 | `/intelligence/music/v2` | POST | 音乐 AI 精选（流水线传候选） |
 | `/intelligence/trailer` | GET | TMDB 预告片 key 查询 |
@@ -218,7 +219,16 @@ JSON-LD（WebSite + SearchAction + 详情页）、OG 标签、hreflang（zh/en/x
   - 结果缓存 14 天；网络失败不写 checkedAt 以便下次重试；解析不到的艺人/作品明确标记不可用（不显示必然失效的跳转）。旧 Last.fm / MusicBrainz / ListenBrainz 音乐精选管线（`music-pipeline.js`、`music.json`、`candidate*.json`、`music-picks` 源）已彻底移除。
 - **展示**：音乐墙 `public/api/music-wall.json`（今日音乐精选 6 项 + 四分类周循环/每日累加 + 特别企划 + 全量档案）；详情页提供 Apple 30 秒试听、直达平台跳转、未匹配置灰提示与内置浏览器提示。
 
-### 6.7 每日邮件 digest（fetchDigestData + renderDigestHtml，零 TMDB 调用）
+### 6.7 影评 / 剧评 RSS 推荐（2026-12-23）
+
+- 来源（`config/intel-rss.config.js`，逐源 enabled / env `INTEL_RSS_DISABLED` / `INTEL_RSS_ONLY`）：IndieWire Movies、IndieWire Shows、The Film Stage、MUBI Notebook、The Playlist；Letterboxd Journal 预置停用（Cloudflare 403）。每源独立超时 15s / 重试 3 次 / curl 回退，失败不影响其他源与现有情报流水线，状态写入 `public/api/rss-intel-sources.json`。
+- 抽取（`scripts/intel-rss-lib.mjs`）：从标题+摘要提取影评/预告中的唯一作品名（引号/`Review:`/`Trailer:`/`Trailer for`/MUBI 摘要 `Title (Director, Year)`），过滤片单/访谈/播客/榜单/行业新闻/多片合集；保留原文链接、文章标题、来源、发布时间、首次发现时间。
+- TMDB 对齐：Worker `GET /intelligence/rss-resolve?title=&hint=movie|tv|any&year=`（首次调用 `search/multi` 精确规范化标题匹配 + 来源媒体类型优先，无匹配时可跨类型回落；严格拒绝无日期结果），返回中文标题/摘要/类型/海报/评分 + 原始英文名（`titleEn`）；电影按 TMDB `release_date` 并检测近 120 天重映；剧集补 `first_air_date`/`last_episode_to_air`/`next_episode_to_air`/S/E，老剧须有近 90 天已播集。
+- 累积状态 `public/api/rss-intel.json`：按 `movie:tmdbId`/`tv:tmdbId` 去重合并多来源（按文章 URL 去重 source 记录），缓存解析结果（命中 30 天 / 未命中 7 天重试），每日按北京时间周一–周日重算分类（本周 / 即将 / 正在·热播），`classifyRssWork` 与老作品策略一致地剔除无效日期、>1 年旧片（除重映）与停更老剧；过期作品清理。
+- 排序 `scoreRssWork`：最佳来源质量×3 + 次佳来源×0.75 + 独立来源数对数加成（封顶 14，重复同一来源不增加独立提及）+ 文章新鲜度指数衰减（24·e^(-天数/10)）+ 评论/专题/预告加成；不按提及次数线性排序。
+- 合入现有 feed（`applyRssWorksToFeed` + `normalizeIntelSections`）：在每日流水线 fetch 后、中文过滤/老作品策略/`weekly-continuity` 周锁之前，注入 `movies.json` / `tv.json` 三个互斥分类（`releasedThisWeek/upcoming/nowPlaying` ↔ `premieresThisWeek/upcoming/ongoing`），RSS 作品保留英文原名（跳过中文标题/简介硬过滤）；已存在同 `tmdbId` 的 Worker 卡片合并 RSS 元数据并前置到 RSS 排序块；最终统一清理重复 `tmdbId`（RSS 覆盖卡片按其 TMDB 日期归类，同名周内跨分类重复舍弃）并同步清理 weekly-lock。周锁上限上调以容纳 RSS（电影 released 40 / nowPlaying 50；剧集 premieres 35 / ongoing 40；coming 50）。
+
+### 6.8 每日邮件 digest（fetchDigestData + renderDigestHtml，零 TMDB 调用）
 
 `fetchDigestData` 读静态 JSON（digest/overview/tv/movies/hidden-gems/wall-delta/tvwall-delta/coming/weekly-lock/festivals/music-wall），一次取数；`renderDigestHtml(data, now, locale)` 按语言渲染（zh/en 各一份，字段缺失时 zh↔en 回退）。2026-08-25 起为双语版：
 

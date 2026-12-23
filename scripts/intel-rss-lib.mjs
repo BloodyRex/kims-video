@@ -461,6 +461,7 @@ export function applyRssWorksToFeed(data, file, works, today, activeSourceIds = 
 
   const incoming = {};
   for (const key of buckets) incoming[key] = [];
+  const promoted = new Set(); // existing RSS-covered cards moved into the ranked editorial block
 
   for (const rawWork of works) {
     if (!rawWork || rawWork.mediaType !== mediaType || rawWork.tmdbId == null) continue;
@@ -474,6 +475,12 @@ export function applyRssWorksToFeed(data, file, works, today, activeSourceIds = 
     const ex = existingById.get(id);
     if (ex) {
       mergeRssMetaIntoExisting(ex.item, work, today);
+      // Promote the RSS-covered existing card into the editorial ranking block
+      // (within its existing bucket) so RSS quality/freshness ordering applies.
+      if (!promoted.has(id)) {
+        promoted.add(id);
+        incoming[ex.bucket].push(ex.item);
+      }
       stats.merged++;
       continue;
     }
@@ -497,7 +504,7 @@ export function applyRssWorksToFeed(data, file, works, today, activeSourceIds = 
     const base = (data[key] || []).filter((it) => {
       if (!it || it.tmdbId == null) return false;
       const k = String(it.tmdbId);
-      if (seen.has(k) || incoming[key].some((x) => String(x.tmdbId) === k)) return false;
+      if (seen.has(k) || promoted.has(k) || incoming[key].some((x) => String(x.tmdbId) === k)) return false;
       seen.add(k);
       return true;
     });
@@ -515,6 +522,85 @@ export function applyRssWorksToFeed(data, file, works, today, activeSourceIds = 
       seen.add(k);
       return true;
     });
+  }
+  return stats;
+}
+
+/**
+ * Final feed-wide uniqueness + category guard for movies.json / tv.json.
+ * Mutates sections in place: one card per tmdbId across the three buckets;
+ * RSS-covered cards win and move to their TMDB-date bucket; non-RSS
+ * duplicates keep the valid date-classified copy (or earliest date); RSS
+ * cards are sorted to the front by editorial score, other cards keep order.
+ */
+export function normalizeIntelSections(data, file, today) {
+  const mediaType = file === "movies.json" ? "movie" : file === "tv.json" ? "tv" : null;
+  const buckets = mediaType === "movie" ? RSS_BUCKETS.movies : mediaType === "tv" ? RSS_BUCKETS.tv : null;
+  const stats = { dropped: 0, moved: 0 };
+  if (!data || !buckets) return stats;
+  let seq = 0;
+  const groups = new Map();
+  for (const key of buckets) {
+    if (!Array.isArray(data[key])) data[key] = [];
+    for (const item of data[key]) {
+      if (!item || item.tmdbId == null) continue;
+      const id = String(item.tmdbId);
+      if (!groups.has(id)) groups.set(id, []);
+      groups.get(id).push({ item, key, seq: seq++ });
+    }
+  }
+  const picked = [];
+  for (const cards of groups.values()) {
+    const hasRss = (it) => Array.isArray(it.rssSources) && it.rssSources.length > 0;
+    const rssCards = cards.filter((c) => hasRss(c.item));
+    let pick;
+    let bucket;
+    if (cards.length === 1) {
+      pick = cards[0].item;
+      bucket = cards[0].key;
+      const cls = hasRss(pick) ? classifyRssWork({ ...pick, mediaType }, today) : null;
+      if (cls && cls !== bucket) { bucket = cls; stats.moved++; }
+    } else if (rssCards.length) {
+      rssCards.sort((a, b) =>
+        (b.item.rssSources.length - a.item.rssSources.length) ||
+        ((b.item.rssScore || 0) - (a.item.rssScore || 0)) ||
+        (a.seq - b.seq)
+      );
+      pick = rssCards[0].item;
+      const cls = classifyRssWork({ ...pick, mediaType }, today);
+      bucket = cls || rssCards[0].key;
+      if (bucket !== rssCards[0].key) stats.moved++;
+      for (const other of rssCards.slice(1)) {
+        mergeRssMetaIntoExisting(pick, { rssSources: other.item.rssSources, firstSeen: other.item.rssFirstSeen || other.item.firstSeen || today }, today);
+      }
+      stats.dropped += cards.length - 1;
+    } else {
+      const annotated = cards.map((c) => ({ ...c, cls: classifyRssWork({ ...c.item, mediaType }, today) }));
+      const matching = annotated.filter((c) => c.cls && c.cls === c.key);
+      const pool = matching.length ? matching : annotated;
+      pool.sort((a, b) =>
+        String(a.item.releaseDate || "").localeCompare(String(b.item.releaseDate || "")) ||
+        (a.seq - b.seq)
+      );
+      pick = pool[0].item;
+      bucket = pool[0].cls || pool[0].key;
+      if (bucket !== pool[0].key) stats.moved++;
+      stats.dropped += cards.length - 1;
+    }
+    if (Array.isArray(pick.rssSources) && pick.rssSources.length) {
+      pick.rssMentions = rssIndependentMentions(pick);
+      pick.rssScore = scoreRssWork(pick, today).score;
+      pick.rssFirstSeen = pick.rssFirstSeen || pick.firstSeen || today;
+    }
+    picked.push({ item: pick, bucket, seq: cards[0].seq });
+  }
+  for (const key of buckets) {
+    const items = picked.filter((p) => p.bucket === key);
+    const rss = items.filter((p) => Array.isArray(p.item.rssSources) && p.item.rssSources.length)
+      .sort((a, b) => (b.item.rssScore || 0) - (a.item.rssScore || 0) || a.seq - b.seq);
+    const std = items.filter((p) => !(Array.isArray(p.item.rssSources) && p.item.rssSources.length))
+      .sort((a, b) => a.seq - b.seq);
+    data[key] = [...rss, ...std].map((p) => p.item);
   }
   return stats;
 }

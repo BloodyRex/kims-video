@@ -1,0 +1,2358 @@
+{
+  "updated": "2026-12-23",
+  "weekStart": "2026-12-21",
+  "activeSourceIds": [
+    "indiewire_movies",
+    "filmstage",
+    "mubi",
+    "indiewire_shows",
+    "theplaylist"
+  ],
+  "stats": {
+    "works": 31,
+    "movie": 20,
+    "tv": 11,
+    "buckets": {
+      "releasedThisWeek": 2,
+      "upcoming": 5,
+      "nowPlaying": 14,
+      "ongoing": 10
+    },
+    "droppedThisRun": 2,
+    "newWorksThisRun": 2,
+    "resolvedCallsThisRun": 0
+  },
+  "resolved": {
+    "movie|lagradiva|": {
+      "checkedAt": "2026-12-23",
+      "query": "La Gradiva",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1154730,
+        "title": "行走之人",
+        "titleEn": "La Gradiva",
+        "originalLanguage": "fr",
+        "originCountry": [
+          "FR"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/pO9N85MQbYS1vZVoUIXC26e7duL.jpg",
+        "rating": 7.2,
+        "genre": [
+          "Drama"
+        ],
+        "summary": "一群法国高中生前往那不勒斯进行游学，探访庞贝古城遗迹和维苏威火山下石化的遗体。在那里，他们身不由己地堕入眩晕的深渊。一个接一个，他们被欲望与愤怒所裹挟，直至彻底臣服。",
+        "summaryEn": "Amid the ancient ruins of Pompeii, a group of French teenagers on a class trip to Naples grapple with anxiety and exhilaration ahead of their high school graduation.",
+        "releaseDate": "2026-10-21",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "movie|jumanjiopenworld|": {
+      "checkedAt": "2026-12-23",
+      "query": "Jumanji: Open World",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1260649,
+        "title": "勇敢者游戏3：失控世界",
+        "titleEn": "Jumanji: Open World",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/50vd3yjoLEr9bI7ATAgdNzLD8sa.jpg",
+        "rating": 8.038,
+        "genre": [
+          "Adventure",
+          "Comedy",
+          "Fantasy",
+          "Action"
+        ],
+        "summary": "游戏程序崩盘破次元入侵，经典角色闯入现实，结果因卡在“试玩模式”疯狂出bug。大型野兽加各路NPC组团进城 “撒野团建”，都市秒变真人冒险副本！为拯救虚实两个世界的命运，斯宾塞率领小队重返游戏，这一次，他们将直面前所未有的致命危机。",
+        "summaryEn": "Our heroes have escaped the ever-changing jungles of Jumanji before, but this time, the game comes home—as Jumanji breaks free of its console, unleashing its chaos into our world.",
+        "releaseDate": "2026-12-23",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "movie|avengersdoomsday|": {
+      "checkedAt": "2026-12-23",
+      "query": "Avengers: Doomsday",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1003596,
+        "title": "复仇者联盟5",
+        "titleEn": "Avengers: Doomsday",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/8vLatLOSrVS5nyljHw6lBWA5aBu.jpg",
+        "rating": 6.608,
+        "genre": [
+          "Sci-Fi",
+          "Action",
+          "Adventure"
+        ],
+        "summary": "来自三个截然不同宇宙、深受喜爱的英雄们，被命运推向一场生死对决，并共同面对前所未见、足以威胁万物存亡的终极危机。漫威电影宇宙的多重宇宙传奇将由此翻开全新篇章。",
+        "summaryEn": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+        "releaseDate": "2026-12-16",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "movie|mrirrelevant|": {
+      "checkedAt": "2026-12-23",
+      "query": "Mr. Irrelevant",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1372443,
+        "title": "最后一名：约翰·塔格尔的故事",
+        "titleEn": "Mr. Irrelevant",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/v9xESDLVKXw9CqzbzA7MNWs1ROT.jpg",
+        "rating": 0,
+        "genre": [
+          "Drama"
+        ],
+        "summary": "影片讲述了约翰·塔格尔的真实故事。作为1983年NFL选秀最后一轮、最后一位被选中的球员，他从一开始就被认为是个彻头彻尾的“局外人”。但这位真正的弱者并没有被命运定义——无论是在球场上还是场下，他都一次次打破预期，为当时刚刚执教球队的主教练比尔·帕塞尔斯、意外邂逅的恋人以及纽约巨人队带来了希望，也证明了非凡的希望与坚持，即使面对最艰难的挑战，也依然能够创造奇迹。",
+        "summaryEn": "The last player selected in the 1983 NFL draft by the New York Giants, underdog John Tuggle defies expectations on and off the field for head coach Bill Parcells, his newfound love, and his team, proving that remarkable hope and perseverance can transcend even",
+        "releaseDate": "2026-12-25",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "movie|ink|": {
+      "checkedAt": "2026-12-23",
+      "query": "Ink",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1532610,
+        "title": "墨",
+        "titleEn": "INK",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/aZECpoGsveEXtxogaz0GMiyVB6n.jpg",
+        "rating": 6.1,
+        "genre": [
+          "History",
+          "Drama"
+        ],
+        "summary": "改编自詹姆斯·格雷厄姆创作的同名舞台剧。一群充满远见的异想者萌生了创办新型报纸的想法，希望迎合大众需求，改变世界新闻格局。",
+        "summaryEn": "In 1969, after buying a struggling British tabloid, mogul Rupert Murdoch and editor Larry Lamb band together a group of misfits and visionaries to reshape the image of the news industry as we know it.",
+        "releaseDate": "2026-12-10",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "movie|bunker|": {
+      "checkedAt": "2026-12-23",
+      "query": "Bunker",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1473784,
+        "title": "地堡",
+        "titleEn": "Bunker",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/gPo96q7vKzoCiZlLH4T78FYStk0.jpg",
+        "rating": 7.5,
+        "genre": [
+          "Drama",
+          "Thriller"
+        ],
+        "summary": "一位建筑师在为一位科技界亿万富翁建造求生地堡时，他的妻子开始质疑他们17年的婚姻。",
+        "summaryEn": "When an architect accepts a morally ambiguous project — building a survivalist bunker for a tech billionaire — his wife of 17 years begins to question their relationship.",
+        "releaseDate": "2026-12-11",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "movie|inthemouth|": {
+      "checkedAt": "2026-12-23",
+      "query": "In the Mouth",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1405541,
+        "title": "在口中",
+        "titleEn": "In the Mouth",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/98LjoGvTcqE65Yl3vp4lCe6P7ed.jpg",
+        "rating": 5,
+        "genre": [
+          "Drama",
+          "Comedy",
+          "Thriller"
+        ],
+        "summary": "长期足不出户的梅尔发现自家草坪上出现了一个巨大的自己，从此无法离开房子。面临房租危机的他被迫寻找室友，却迎来一位身份神秘的流浪汉拉里。",
+        "summaryEn": "A perpetual worrywart finds himself unable to leave his house after discovering a giant version of himself protruding from his front lawn.",
+        "releaseDate": "2025-02-20",
+        "year": "2025",
+        "originalReleaseDate": "2025-02-20"
+      },
+      "reason": ""
+    },
+    "movie|godsdontgivegifts|": {
+      "checkedAt": "2026-12-23",
+      "query": "Gods Don't Give Gifts",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1736335,
+        "title": "Gods Don't Give Gifts",
+        "titleEn": "Gods Don't Give Gifts",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/okncenYPZPIYjXEuuC4FSMtgR0o.jpg",
+        "rating": 0,
+        "genre": [
+          "Animation",
+          "Sci-Fi",
+          "Thriller"
+        ],
+        "summary": "\"Gods Don't Give Gifts\" traces the fallout of humanity besting earthly limitations like death and memory through technology and how it grapples with humanity as a result.",
+        "summaryEn": "\"Gods Don't Give Gifts\" traces the fallout of humanity besting earthly limitations like death and memory through technology and how it grapples with humanity as a result.",
+        "releaseDate": "2027-01-22",
+        "year": "2027"
+      },
+      "reason": ""
+    },
+    "movie|bedfordpark|": {
+      "checkedAt": "2026-12-23",
+      "query": "Bedford Park",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1470198,
+        "title": "贝德福德公园",
+        "titleEn": "Bedford Park",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/esWMJcc1rUCHKyqtfaFUgUg9AAV.jpg",
+        "rating": 0,
+        "genre": [
+          "Drama",
+          "Romance"
+        ],
+        "summary": "影片围绕一场意外展开，这场意外将一位韩裔美国女性与一名被世人遗忘的前摔跤手的命运交织在一起：她挣扎于对家庭的忠诚与对个人理想的追求之间，而他则试图弥补自己破碎过往中的种种过错。",
+        "summaryEn": "Haunted by an abusive childhood, Audrey, a Korean American woman in her 30s, faces her emotional past. When her mother’s car accident brings her back to her parents’ home, she meets the man responsible for the accident. Their relationship builds, passions igni",
+        "releaseDate": "2027-03-05",
+        "year": "2027"
+      },
+      "reason": ""
+    },
+    "movie|campeongabacho|": {
+      "checkedAt": "2026-12-23",
+      "query": "Campeón Gabacho",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1629064,
+        "title": "Campeón Gabacho",
+        "titleEn": "Campeón Gabacho",
+        "originalLanguage": "en",
+        "originCountry": [
+          "MX"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/tbkid3KdR77X3PADMHn7WHb2zAb.jpg",
+        "rating": 8.5,
+        "genre": [
+          "Drama",
+          "Romance"
+        ],
+        "summary": "Liborio, an endearing and mischievous young migrant whose only talent is taking punches. He crosses the Rio Grande to escape a harsh reality in Mexico, looking for a better life in the United States, and settles in a Latino barrio in New York City. Through his",
+        "summaryEn": "Liborio, an endearing and mischievous young migrant whose only talent is taking punches. He crosses the Rio Grande to escape a harsh reality in Mexico, looking for a better life in the United States, and settles in a Latino barrio in New York City. Through his",
+        "releaseDate": "2026-10-29",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "movie|thespiral|": {
+      "checkedAt": "2026-12-23",
+      "query": "The Spiral",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1412795,
+        "title": "不速之母",
+        "titleEn": "L'estranea",
+        "originalLanguage": "it",
+        "originCountry": [
+          "IT"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/6GisyPsQBvnpgMKXqtPuwJqpZzl.jpg",
+        "rating": 7.5,
+        "genre": [
+          "Drama",
+          "Thriller"
+        ],
+        "summary": "一场暴雨中，安娜突然来到女儿爱丽丝的住处，坦白家族往事源于一个隐瞒多年的谎言：20年前，为挽救女儿，她曾与神秘陌生人达成契约。",
+        "summaryEn": "A mother arrives at her daughter's apartment during a storm to confess a lie that undermines their family's foundation, leading to an unraveling relationship between them.",
+        "releaseDate": "2026-10-08",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "movie|cabaretboys|": {
+      "checkedAt": "2026-12-23",
+      "query": "Cabaret Boys",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1769248,
+        "title": "Cabaret Boys",
+        "titleEn": "Cabaret Boys",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/wdfc4uvXnmKZTcFeB57FKP9iCfC.jpg",
+        "rating": 0,
+        "genre": [
+          "Drama"
+        ],
+        "summary": "A fringe therapist takes the world by storm with a galaxy-brained new approach to self-help called the Jackman Method. Through immersive sessions, he transforms wayward young men into semi-employable outsider artists—all from the comfort of his posh home offic",
+        "summaryEn": "A fringe therapist takes the world by storm with a galaxy-brained new approach to self-help called the Jackman Method. Through immersive sessions, he transforms wayward young men into semi-employable outsider artists—all from the comfort of his posh home offic",
+        "releaseDate": "2026-10-16",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "movie|thelemieurs|": {
+      "checkedAt": "2026-12-23",
+      "query": "The LeMieurs",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1601118,
+        "title": "The LeMieurs",
+        "titleEn": "The LeMieurs",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/sLnen6bm8wiv6BLEbp0qz3KQdMj.jpg",
+        "rating": 10,
+        "genre": [
+          "Documentary"
+        ],
+        "summary": "Fearing regret and desperate to keep hold of their history, the five sons of a small-town Minnesota matriarch must reconcile her getting on in years. Meanwhile, for her three grandsons who own and operate a funeral home, death cannot be run from.",
+        "summaryEn": "Fearing regret and desperate to keep hold of their history, the five sons of a small-town Minnesota matriarch must reconcile her getting on in years. Meanwhile, for her three grandsons who own and operate a funeral home, death cannot be run from.",
+        "releaseDate": "2026-02-20",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "movie|lagradiva|2026": {
+      "checkedAt": "2026-12-23",
+      "query": "La Gradiva",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1154730,
+        "title": "行走之人",
+        "titleEn": "La Gradiva",
+        "originalLanguage": "fr",
+        "originCountry": [
+          "FR"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/pO9N85MQbYS1vZVoUIXC26e7duL.jpg",
+        "rating": 7.2,
+        "genre": [
+          "Drama"
+        ],
+        "summary": "一群法国高中生前往那不勒斯进行游学，探访庞贝古城遗迹和维苏威火山下石化的遗体。在那里，他们身不由己地堕入眩晕的深渊。一个接一个，他们被欲望与愤怒所裹挟，直至彻底臣服。",
+        "summaryEn": "Amid the ancient ruins of Pompeii, a group of French teenagers on a class trip to Naples grapple with anxiety and exhilaration ahead of their high school graduation.",
+        "releaseDate": "2026-10-21",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "movie|anythingbutghosts|": {
+      "checkedAt": "2026-12-23",
+      "query": "Anything But Ghosts",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1540936,
+        "title": "Anything but Ghosts",
+        "titleEn": "Anything but Ghosts",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/xGsoRq56KQ1PmMmq0VGDDHL0peE.jpg",
+        "rating": 0,
+        "genre": [
+          "Horror",
+          "Comedy"
+        ],
+        "summary": "When a group of fame-seeking wannabe \"ghosthunters\" find themselves in over their heads, things spiral wildly and terrifyingly out of control.",
+        "summaryEn": "When a group of fame-seeking wannabe \"ghosthunters\" find themselves in over their heads, things spiral wildly and terrifyingly out of control.",
+        "releaseDate": "2027-05-05",
+        "year": "2027"
+      },
+      "reason": ""
+    },
+    "movie|letusthroughdearancestors|2026": {
+      "checkedAt": "2026-12-23",
+      "query": "Let Us Through, Dear Ancestors",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1736478,
+        "title": "先祖，借过一下",
+        "titleEn": "Makikiraan po",
+        "originalLanguage": "tl",
+        "originCountry": [
+          "PH"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/hwNCYExtvwC3SAWVSAoCq9yGvXt.jpg",
+        "rating": 5,
+        "genre": [
+          "History",
+          "Drama"
+        ],
+        "summary": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
+        "summaryEn": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
+        "releaseDate": "2026-09-11",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "movie|papertiger|2026": {
+      "checkedAt": "2026-12-23",
+      "query": "Paper Tiger",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1381273,
+        "title": "纸老虎",
+        "titleEn": "Paper Tiger",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/t13FqN83IPYGfMAxaRuDt0YiGfn.jpg",
+        "rating": 7.084,
+        "genre": [
+          "Crime",
+          "Drama",
+          "Thriller"
+        ],
+        "summary": "1986年的纽约皇后区，两兄弟联手参与一桩与俄罗斯黑手党有关的灰色交易。原本看似美好的致富契机逐渐演变成噩梦，家庭、尊严与兄弟情谊均面临严峻考验。",
+        "summaryEn": "Two brothers become entangled in a scheme that turns out to be too good to be true. As they try to navigate their way through the dangerous world of the Russian mafia, family bonds begin to fray with life-altering consequences.",
+        "releaseDate": "2026-11-13",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "movie|godzillaminuszero|2026": {
+      "checkedAt": "2026-12-23",
+      "query": "Godzilla Minus Zero",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1381071,
+        "title": "哥斯拉-0.0",
+        "titleEn": "ゴジラ-0.0",
+        "originalLanguage": "ja",
+        "originCountry": [
+          "JP"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/51RBWzkFd4zEsOGg4ZIqYlNszHc.jpg",
+        "rating": 7.7,
+        "genre": [
+          "Sci-Fi",
+          "Horror",
+          "Action"
+        ],
+        "summary": "战争将日本摧毁至一无所有，哥斯拉更将这个国家推入绝望深渊。两年过去，日本历经艰难重建，终于逐渐恢复日常生活。然而，就在人类以为和平终于到来之际，新的绝望再次降临，彻底粉碎了来之不易的希望。",
+        "summaryEn": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new ",
+        "releaseDate": "2026-11-03",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "tv|quiztopia|": {
+      "checkedAt": "2026-12-23",
+      "query": "Quiztopia",
+      "hint": "tv",
+      "found": true,
+      "mediaType": "tv",
+      "item": {
+        "tmdbId": 283220,
+        "title": "国民Quiz",
+        "titleEn": "国民クイズ",
+        "originalLanguage": "ja",
+        "originCountry": [
+          "JP"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/mThG1g4sGys1Os3kciE6VDwiErq.jpg",
+        "rating": 5.3,
+        "genre": [
+          "Drama"
+        ],
+        "summary": "在平行世界的日本，政府特许的问答节目《国民Quiz》已成为至高无上的权威。凡是在节目中获胜的参赛者，政府都必须实现他们的任何愿望，不论要求多么荒诞。落败者则面临罚款、强制劳动或征兵等严厉后果。",
+        "summaryEn": "In an alternate Japan, a charismatic host runs a deadly quiz where winners get any wish and losers pay dearly. His world unravels when rebels target him.",
+        "releaseDate": "2026-12-17",
+        "year": "2026",
+        "latestAirDate": "2026-12-17",
+        "nextAirDate": "",
+        "season": 1,
+        "episode": 8
+      },
+      "reason": ""
+    },
+    "tv|friscoking|": {
+      "checkedAt": "2026-12-23",
+      "query": "Frisco King",
+      "hint": "tv",
+      "found": true,
+      "mediaType": "tv",
+      "item": {
+        "tmdbId": 296244,
+        "title": "弗里斯科之王",
+        "titleEn": "Frisco King",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/scTaQfpDxon6junpUPL1WVj7TcN.jpg",
+        "rating": 8.3,
+        "genre": [
+          "Crime",
+          "Drama",
+          "Comedy"
+        ],
+        "summary": "新奥尔良黑帮分子小拉塞尔·李·华盛顿来到德克萨斯州弗里斯科，在那里，他凭借一个雄心勃勃的门徒、一个忠诚的司机和一个不断壮大的古怪合作伙伴网络，将小生意发展成了大生意。《塔尔萨之王》衍生剧集。",
+        "summaryEn": "New Orleans gangster Russell Lee Washington Jr. lands in Frisco, Texas, where he transforms small hustles into big business, with the help of an ambitious protégé, a loyal driver, and a growing network of eccentric partners.",
+        "releaseDate": "2026-12-18",
+        "year": "2026",
+        "latestAirDate": "2026-12-18",
+        "nextAirDate": "2026-12-25",
+        "season": 1,
+        "episode": 2
+      },
+      "reason": ""
+    },
+    "tv|themurderofjonbenetramsey|": {
+      "checkedAt": "2026-12-23",
+      "query": "The Murder of JonBenét Ramsey",
+      "hint": "tv",
+      "found": true,
+      "mediaType": "tv",
+      "item": {
+        "tmdbId": 270596,
+        "title": "头条背后：琼贝尼特·拉姆齐谋杀案",
+        "titleEn": "The Murder of JonBenét Ramsey",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/eWA3mbTQx1kTvo70cwYSiJmq3BY.jpg",
+        "rating": 7.067,
+        "genre": [
+          "Drama",
+          "Crime"
+        ],
+        "summary": "女儿遇害后，佩茜和约翰·拉姆齐在悲痛中承受着外界的审视与质疑，而一场漏洞百出的调查也在各方冲突和媒体狂热的裹挟下逐渐失控。",
+        "summaryEn": "Patsy and John Ramsey navigate grief and scrutiny after their daughter's murder — while a flawed investigation unravels amid conflict and media frenzy.",
+        "releaseDate": "2026-12-10",
+        "year": "2026",
+        "latestAirDate": "2026-12-10",
+        "nextAirDate": "",
+        "season": 1,
+        "episode": 6
+      },
+      "reason": ""
+    },
+    "tv|thehuntingwives|": {
+      "checkedAt": "2026-12-23",
+      "query": "The Hunting Wives",
+      "hint": "tv",
+      "found": true,
+      "mediaType": "tv",
+      "item": {
+        "tmdbId": 244447,
+        "title": "狩猎之妻",
+        "titleEn": "The Hunting Wives",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/8gRqvSL011aAODoKv3WHpKl5KR0.jpg",
+        "rating": 6.886,
+        "genre": [
+          "Drama",
+          "Mystery"
+        ],
+        "summary": "改编自美国作家梅·科布的同名小说。苏菲和家人从波士顿搬到德克萨斯州，在那里结识了一位魅力十足的富有名媛。两人关系日渐亲密，苏菲逐渐沉迷于欲望、诱惑与谋杀交织的危险世界。",
+        "summaryEn": "Sophie trades New England for East Texas and falls into a wealthy socialite's magnetic orbit — where a clique of housewives hide deadly secrets.",
+        "releaseDate": "2025-07-21",
+        "year": "2025",
+        "latestAirDate": "2026-11-26",
+        "nextAirDate": "",
+        "season": 2,
+        "episode": 8,
+        "oldSeries": true
+      },
+      "reason": ""
+    },
+    "movie|tenderlovingcare|2026": {
+      "checkedAt": "2026-12-23",
+      "query": "Tender Loving Care",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1370191,
+        "title": "温柔以待",
+        "titleEn": "Tender Loving Care",
+        "originalLanguage": "en",
+        "originCountry": [
+          "GB"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/j2STc68yM2s2vFq51tTWPeotJz1.jpg",
+        "rating": 6.5,
+        "genre": [
+          "Drama",
+          "Comedy"
+        ],
+        "summary": "艾米是一名敬业的社会工作者，全心帮助有需要的人。但回到家中，她还要面对父亲日渐衰退的状况，以及家庭生活的变化。幸好，多年好友罗茜始终陪伴在旁，两人通过小酌闲聊、分享烦恼，在彼此的陪伴中寻找面对生活的力量。",
+        "summaryEn": "A government child protection worker moves back in with her upbeat best friend, a social services officer struggling with daily hostility, while her aging parents worry about her happiness amid their own family crisis.",
+        "releaseDate": "2026-12-11",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "tv|bladerunner2099|": {
+      "checkedAt": "2026-12-23",
+      "query": "Blade Runner 2099",
+      "hint": "tv",
+      "found": true,
+      "mediaType": "tv",
+      "item": {
+        "tmdbId": 171802,
+        "title": "Blade Runner 2099",
+        "titleEn": "Blade Runner 2099",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/q3n6nEjq433I1OE64ZYkAvCqlKO.jpg",
+        "rating": 6.535,
+        "genre": [
+          "Drama"
+        ],
+        "summary": "科拉曾是一名逃亡者，后成为\"银翼杀手\"；她与命不久矣的复制人奥尔文联手，在重获新生的洛杉矶城中追捕一名逃亡者。在此过程中，她们揭开了一个足以摧毁这座脆弱城市的真相。",
+        "summaryEn": "Fifty years after the events of Blade Runner 2049, Los Angeles has been reborn, just not by humanity. Cora, a fugitive in a final bid to stop running, takes on one last identity: a Blade Runner. Forced to partner with Olwen, a Replicant days from dying, she hu",
+        "releaseDate": "2026-11-24",
+        "year": "2026",
+        "latestAirDate": "2026-11-24",
+        "nextAirDate": "",
+        "season": 1,
+        "episode": 8
+      },
+      "reason": ""
+    },
+    "tv|dig|": {
+      "checkedAt": "2026-12-23",
+      "query": "Dig",
+      "hint": "tv",
+      "found": true,
+      "mediaType": "tv",
+      "item": {
+        "tmdbId": 290826,
+        "title": "挖",
+        "titleEn": "DIG",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/8vyZYnOAvMqVPKJWSVn3z5nAkOH.jpg",
+        "rating": 6.015,
+        "genre": [
+          "Comedy"
+        ],
+        "summary": "一群考古学家和考古系学生，在希腊挖掘出一件珍贵文物，由此开启了一段毕生难忘的冒险之旅。",
+        "summaryEn": "Follow four women who work at an archeological dig in Greece. When the team uncovers a long-buried secret with the potential to rewrite history, they find themselves at the center of a high-stakes international conspiracy.",
+        "releaseDate": "2026-11-23",
+        "year": "2026",
+        "latestAirDate": "2026-11-23",
+        "nextAirDate": "",
+        "season": 1,
+        "episode": 10
+      },
+      "reason": ""
+    },
+    "tv|thealtruists|": {
+      "checkedAt": "2026-12-23",
+      "query": "The Altruists",
+      "hint": "tv",
+      "found": true,
+      "mediaType": "tv",
+      "item": {
+        "tmdbId": 308007,
+        "title": "镶金理想",
+        "titleEn": "The Altruists",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/5onnCXwhOxQhoTLmuYHQjiE3u9L.jpg",
+        "rating": 6.21,
+        "genre": [
+          "Crime",
+          "Drama"
+        ],
+        "summary": "在这个取材于真实诈骗案的有毒爱情故事中，理想主义的年轻人突然间坐拥亿万身家，而本欲行善的他们却释放出彼此最丑恶的一面。",
+        "summaryEn": "The story of Sam Bankman-Fried and Caroline Ellison, two hyper-smart, ambitious young idealists who tried to remake the global financial system in the blink of an eye - before they were accused of stealing $8 billion and became Gen Z's own Bonnie & Clyde.",
+        "releaseDate": "2026-11-19",
+        "year": "2026",
+        "latestAirDate": "2026-11-19",
+        "nextAirDate": "",
+        "season": 1,
+        "episode": 8
+      },
+      "reason": ""
+    },
+    "tv|thehungergamessunriseonthereaping|": {
+      "checkedAt": "2026-12-23",
+      "query": "The Hunger Games: Sunrise on the Reaping",
+      "hint": "tv",
+      "found": false,
+      "mediaType": null,
+      "item": null,
+      "reason": "no-exact-tmdb-match"
+    },
+    "tv|prideandprejudice|": {
+      "checkedAt": "2026-12-23",
+      "query": "Pride and Prejudice",
+      "hint": "tv",
+      "found": true,
+      "mediaType": "tv",
+      "item": {
+        "tmdbId": 288672,
+        "title": "Pride and Prejudice",
+        "titleEn": "Pride and Prejudice",
+        "originalLanguage": "en",
+        "originCountry": [
+          "GB"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/aiUV408gBo2yuKhLg5YoVs3Z6TU.jpg",
+        "rating": 6.204,
+        "genre": [
+          "Drama"
+        ],
+        "summary": "富有的宾利先生来到庄园，贝内特家的五姐妹必须在爱情与世俗期待中抉择。简与宾利渐生好感，伊丽莎白则和傲慢的达西先生冲突不断。接连的变故，让伊丽莎白重新认清心意，读懂爱情。改编自简·奥斯汀的同名小说。",
+        "summaryEn": "When wealthy bachelors arrive in their neighbourhood, the five Bennet sisters must navigate love, family, and society's expectations to secure their futures. Jane falls for the charming Mr Bingley, while Elizabeth clashes with Bingley's proud friend, Mr Darcy.",
+        "releaseDate": "2026-12-03",
+        "year": "2026",
+        "latestAirDate": "2026-12-03",
+        "nextAirDate": "",
+        "season": 1,
+        "episode": 6
+      },
+      "reason": ""
+    },
+    "any|anythingbutghosts|": {
+      "checkedAt": "2026-12-23",
+      "query": "Anything But Ghosts",
+      "hint": "any",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1540936,
+        "title": "Anything but Ghosts",
+        "titleEn": "Anything but Ghosts",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/xGsoRq56KQ1PmMmq0VGDDHL0peE.jpg",
+        "rating": 0,
+        "genre": [
+          "Horror",
+          "Comedy"
+        ],
+        "summary": "When a group of fame-seeking wannabe \"ghosthunters\" find themselves in over their heads, things spiral wildly and terrifyingly out of control.",
+        "summaryEn": "When a group of fame-seeking wannabe \"ghosthunters\" find themselves in over their heads, things spiral wildly and terrifyingly out of control.",
+        "releaseDate": "2027-05-05",
+        "year": "2027"
+      },
+      "reason": ""
+    },
+    "any|thescreener|": {
+      "checkedAt": "2026-12-23",
+      "query": "The Screener",
+      "hint": "any",
+      "found": true,
+      "mediaType": "tv",
+      "item": {
+        "tmdbId": 307819,
+        "title": "The Screener",
+        "titleEn": "The Screener",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/ujed0FUQiAf2ai5ItZiJiyAGbAe.jpg",
+        "rating": 0,
+        "genre": [
+          "Comedy",
+          "Crime",
+          "Drama"
+        ],
+        "summary": "Wary of sending out digital links, an independent filmmaker presents her latest film to a talent agency in their private screening room. When it inevitably leaks, a frantic cover-up begins, until the district attorney decides to prosecute the agency as a white",
+        "summaryEn": "Wary of sending out digital links, an independent filmmaker presents her latest film to a talent agency in their private screening room. When it inevitably leaks, a frantic cover-up begins, until the district attorney decides to prosecute the agency as a white",
+        "releaseDate": "2027-01-04",
+        "year": "2027",
+        "latestAirDate": "",
+        "nextAirDate": "2027-01-04",
+        "season": 1,
+        "episode": 1
+      },
+      "reason": ""
+    },
+    "any|oneplusone|": {
+      "checkedAt": "2026-12-23",
+      "query": "One Plus One",
+      "hint": "any",
+      "found": false,
+      "mediaType": null,
+      "item": null,
+      "reason": "no-exact-tmdb-match"
+    },
+    "tv|121212|": {
+      "checkedAt": "2026-12-23",
+      "query": "12 12 12",
+      "hint": "tv",
+      "found": true,
+      "mediaType": "tv",
+      "item": {
+        "tmdbId": 254630,
+        "title": "12 12 12",
+        "titleEn": "12 12 12",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/8q6BvFQuKM1Rud4E9NQDaMGy9EL.jpg",
+        "rating": 6.105,
+        "genre": [
+          "Crime",
+          "Drama"
+        ],
+        "summary": "一宗劫案，经历12个月密谋、12小时行动。盗贼若在12天内逃过法网，就会从此逍遥法外。故事横跨三条惊心动魄的时间线，一名联邦探员与一名职业罪犯在欧洲展开生死追逐。",
+        "summaryEn": "A heist takes 12 months to plan, 12 hours to execute—and a thief not caught within 12 days won't be caught at all. Across three pulse-pounding timelines, an FBI agent and a career criminal face off in a deadly game of cat and mouse through Europe.",
+        "releaseDate": "2026-11-12",
+        "year": "2026",
+        "latestAirDate": "2026-12-17",
+        "nextAirDate": "2026-12-24",
+        "season": 1,
+        "episode": 7
+      },
+      "reason": ""
+    },
+    "any|mrirrelevant|": {
+      "checkedAt": "2026-12-23",
+      "query": "Mr. Irrelevant",
+      "hint": "any",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1372443,
+        "title": "最后一名：约翰·塔格尔的故事",
+        "titleEn": "Mr. Irrelevant",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/v9xESDLVKXw9CqzbzA7MNWs1ROT.jpg",
+        "rating": 0,
+        "genre": [
+          "Drama"
+        ],
+        "summary": "影片讲述了约翰·塔格尔的真实故事。作为1983年NFL选秀最后一轮、最后一位被选中的球员，他从一开始就被认为是个彻头彻尾的“局外人”。但这位真正的弱者并没有被命运定义——无论是在球场上还是场下，他都一次次打破预期，为当时刚刚执教球队的主教练比尔·帕塞尔斯、意外邂逅的恋人以及纽约巨人队带来了希望，也证明了非凡的希望与坚持，即使面对最艰难的挑战，也依然能够创造奇迹。",
+        "summaryEn": "The last player selected in the 1983 NFL draft by the New York Giants, underdog John Tuggle defies expectations on and off the field for head coach Bill Parcells, his newfound love, and his team, proving that remarkable hope and perseverance can transcend even",
+        "releaseDate": "2026-12-25",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "any|thelegendofzelda|": {
+      "checkedAt": "2026-12-23",
+      "query": "The Legend Of Zelda",
+      "hint": "any",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1177369,
+        "title": "塞尔达传说",
+        "titleEn": "The Legend of Zelda",
+        "originalLanguage": "en",
+        "originCountry": [
+          "JP"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/zRHgzzAZrMGq8kSoeSSRtkwHyNM.jpg",
+        "rating": 0,
+        "genre": [
+          "Action",
+          "Adventure",
+          "Fantasy"
+        ],
+        "summary": "海拉鲁王国面临黑暗势力的威胁，年轻勇者林克肩负守护王国的使命，踏上充满危险的冒险旅程，在命运的指引下探寻勇气与未知。改编自任天堂同名电子游戏系列。",
+        "summaryEn": "A live-action adaptation of Nintendo's Legend of Zelda video game series.",
+        "releaseDate": "2027-04-28",
+        "year": "2027"
+      },
+      "reason": ""
+    },
+    "movie|rose|": {
+      "checkedAt": "2026-12-23",
+      "query": "Rose",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1176962,
+        "title": "罗斯",
+        "titleEn": "Rose",
+        "originalLanguage": "de",
+        "originCountry": [
+          "DE"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/c4p2lQ5JdubYmPiY1gyizOhSJ71.jpg",
+        "rating": 7.7,
+        "genre": [
+          "Drama"
+        ],
+        "summary": "三十年战争结束后，一名神秘士兵来到偏僻的新教村庄，自称是废弃庄园的继承人。为了获得村民的接纳与追求新的生活，他竭力隐瞒自己的真实身份。故事取材于欧洲历史上女性女扮男装的真实事件。",
+        "summaryEn": "In the early 17th century, a soldier arrives at an isolated Protestant village in Germany claiming to be the heir to an abandoned farmstead. Even though he proves to be a good man, the villagers' suspicions about his identity grow and they force a reckoning.",
+        "releaseDate": "2026-04-17",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "movie|beneaththebluesuburbanskies|": {
+      "checkedAt": "2026-12-23",
+      "query": "Beneath the Blue Suburban Skies",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 622954,
+        "title": "Beneath the Blue Suburban Skies",
+        "titleEn": "Beneath the Blue Suburban Skies",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/wOu6wELgL6HofoHrKJsQZnafTVV.jpg",
+        "rating": 6,
+        "genre": [
+          "Drama"
+        ],
+        "summary": "A suburban wife and mother longs to escape the monotony of her daily routine and the stress caused by her underwhelming adult children.",
+        "summaryEn": "A suburban wife and mother longs to escape the monotony of her daily routine and the stress caused by her underwhelming adult children.",
+        "releaseDate": "2019-09-07",
+        "year": "2019",
+        "originalReleaseDate": "2019-09-07"
+      },
+      "reason": ""
+    },
+    "tv|unaccustomedearth|": {
+      "checkedAt": "2026-12-23",
+      "query": "Unaccustomed Earth",
+      "hint": "tv",
+      "found": true,
+      "mediaType": "tv",
+      "item": {
+        "tmdbId": 289729,
+        "title": "反常的世界",
+        "titleEn": "Unaccustomed Earth",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/hpqaOIXKtJt0ZrXj0AZ0SapS5dg.jpg",
+        "rating": 5.8,
+        "genre": [
+          "Drama"
+        ],
+        "summary": "一场健康危机迫使这位尽职尽责的母亲及其家人回到美国，面对颠覆其印度裔美国社区的隐藏欲望。",
+        "summaryEn": "When a health crisis forces a devoted mother and her family to return to the US, she confronts buried desires that upend her Indian American community.",
+        "releaseDate": "2026-12-17",
+        "year": "2026",
+        "latestAirDate": "2026-12-17",
+        "nextAirDate": "",
+        "season": 1,
+        "episode": 8
+      },
+      "reason": ""
+    },
+    "movie|dunepartthree|": {
+      "checkedAt": "2026-12-23",
+      "query": "Dune: Part Three",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1170608,
+        "title": "沙丘3",
+        "titleEn": "Dune: Part Three",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/KDlLzHTTE7vjplaXT5SfRZahwZ.jpg",
+        "rating": 7.5,
+        "genre": [
+          "Sci-Fi",
+          "Drama",
+          "Action"
+        ],
+        "summary": "保罗·厄崔迪夺取帝国统治权近二十年后，成为冷酷的皇帝。面对旧盟友回归、新威胁浮现与暗中背叛，保罗深陷一场阴谋，并必须直面权力的代价与所爱之人的命运。改编自弗兰克·赫伯特的科幻小说《沙丘2：沙丘救世主》。",
+        "summaryEn": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Impe",
+        "releaseDate": "2026-12-15",
+        "year": "2026"
+      },
+      "reason": ""
+    }
+  },
+  "works": [
+    {
+      "tmdbId": 1372443,
+      "title": "最后一名：约翰·塔格尔的故事",
+      "titleEn": "Mr. Irrelevant",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/v9xESDLVKXw9CqzbzA7MNWs1ROT.jpg",
+      "rating": 0,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "影片讲述了约翰·塔格尔的真实故事。作为1983年NFL选秀最后一轮、最后一位被选中的球员，他从一开始就被认为是个彻头彻尾的“局外人”。但这位真正的弱者并没有被命运定义——无论是在球场上还是场下，他都一次次打破预期，为当时刚刚执教球队的主教练比尔·帕塞尔斯、意外邂逅的恋人以及纽约巨人队带来了希望，也证明了非凡的希望与坚持，即使面对最艰难的挑战，也依然能够创造奇迹。",
+      "summaryEn": "The last player selected in the 1983 NFL draft by the New York Giants, underdog John Tuggle defies expectations on and off the field for head coach Bill Parcells, his newfound love, and his team, proving that remarkable hope and perseverance can transcend even",
+      "releaseDate": "2026-12-25",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1372443",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Mr. Irrelevant' Review: David Corenswet Proves His Movie Star Potential in a Very Likable Football Weepie",
+          "url": "https://www.indiewire.com/criticism/movies/mr-irrelevant-review-david-corenswet-movie-star-potential-1235238585/",
+          "publishedAt": "2026-12-22T16:15:00.000Z",
+          "firstSeen": "2026-12-23"
+        },
+        {
+          "sourceId": "theplaylist",
+          "sourceName": "The Playlist",
+          "quality": 7.5,
+          "kind": "review",
+          "articleTitle": "'Mr. Irrelevant' Review: David Corenswet's Winning Charm Carries An Affecting But Predictable NFL Drama",
+          "url": "https://theplaylist.net/mr-irrelevant-review-david-corenswet-20261221/",
+          "publishedAt": "2026-12-21T21:49:31.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 2,
+      "rssScore": 76.5,
+      "rssIndependent": 2,
+      "bucket": "releasedThisWeek"
+    },
+    {
+      "tmdbId": 1540936,
+      "title": "Anything but Ghosts",
+      "titleEn": "Anything but Ghosts",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/xGsoRq56KQ1PmMmq0VGDDHL0peE.jpg",
+      "rating": 0,
+      "genre": [
+        "Horror",
+        "Comedy"
+      ],
+      "summary": "When a group of fame-seeking wannabe \"ghosthunters\" find themselves in over their heads, things spiral wildly and terrifyingly out of control.",
+      "summaryEn": "When a group of fame-seeking wannabe \"ghosthunters\" find themselves in over their heads, things spiral wildly and terrifyingly out of control.",
+      "releaseDate": "2027-05-05",
+      "year": "2027",
+      "mediaType": "movie",
+      "key": "movie:1540936",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "filmstage",
+          "sourceName": "The Film Stage",
+          "quality": 9,
+          "kind": "trailer",
+          "articleTitle": "Anything But Ghosts Trailer: Obsession Director Curry Barker Returns With Paranormal Tale",
+          "url": "https://thefilmstage.com/anything-but-ghosts-trailer-obsession-director-curry-barker-returns-with-paranormal-tale/",
+          "publishedAt": "2026-12-23T13:34:05.000Z",
+          "firstSeen": "2026-12-23"
+        },
+        {
+          "sourceId": "theplaylist",
+          "sourceName": "The Playlist",
+          "quality": 7.5,
+          "kind": "trailer",
+          "articleTitle": "'Anything But Ghosts' Trailer: 'Obsession' Director Curry Barker Returns With A Paranormal Horror Comedy",
+          "url": "https://theplaylist.net/anything-but-ghosts-trailer-curry-barker-20261223/",
+          "publishedAt": "2026-12-23T13:29:05.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 2,
+      "rssScore": 71.3,
+      "rssIndependent": 2,
+      "bucket": "upcoming"
+    },
+    {
+      "tmdbId": 1154730,
+      "title": "行走之人",
+      "titleEn": "La Gradiva",
+      "originalLanguage": "fr",
+      "originCountry": [
+        "FR"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/pO9N85MQbYS1vZVoUIXC26e7duL.jpg",
+      "rating": 7.2,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "一群法国高中生前往那不勒斯进行游学，探访庞贝古城遗迹和维苏威火山下石化的遗体。在那里，他们身不由己地堕入眩晕的深渊。一个接一个，他们被欲望与愤怒所裹挟，直至彻底臣服。",
+      "summaryEn": "Amid the ancient ruins of Pompeii, a group of French teenagers on a class trip to Naples grapple with anxiety and exhilaration ahead of their high school graduation.",
+      "releaseDate": "2026-10-21",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1154730",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'La Gradiva' Review: Cannes Critics' Week Winner Is a Wholly Transporting Story of Youth",
+          "url": "https://www.indiewire.com/criticism/movies/la-gradiva-review-marine-atlan-1235195477/",
+          "publishedAt": "2026-12-17T20:45:00.000Z",
+          "firstSeen": "2026-12-23"
+        },
+        {
+          "sourceId": "mubi",
+          "sourceName": "MUBI Notebook",
+          "quality": 9,
+          "kind": "criticism",
+          "articleTitle": "Under the Volcano: Marine Atlan on \"La Gradiva\"",
+          "url": "https://mubi.com/en/notebook/posts/under-the-volcano-marine-atlan-on-la-gradiva",
+          "publishedAt": "2026-12-17T08:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 2,
+      "rssScore": 68.8,
+      "rssIndependent": 2,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1260649,
+      "title": "勇敢者游戏3：失控世界",
+      "titleEn": "Jumanji: Open World",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/50vd3yjoLEr9bI7ATAgdNzLD8sa.jpg",
+      "rating": 8.038,
+      "genre": [
+        "Adventure",
+        "Comedy",
+        "Fantasy",
+        "Action"
+      ],
+      "summary": "游戏程序崩盘破次元入侵，经典角色闯入现实，结果因卡在“试玩模式”疯狂出bug。大型野兽加各路NPC组团进城 “撒野团建”，都市秒变真人冒险副本！为拯救虚实两个世界的命运，斯宾塞率领小队重返游戏，这一次，他们将直面前所未有的致命危机。",
+      "summaryEn": "Our heroes have escaped the ever-changing jungles of Jumanji before, but this time, the game comes home—as Jumanji breaks free of its console, unleashing its chaos into our world.",
+      "releaseDate": "2026-12-23",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1260649",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Jumanji: Open World' Review: It's Game Over for This Creatively Uninspired Action-Comedy Series",
+          "url": "https://www.indiewire.com/criticism/movies/jumanji-open-world-movie-review-1235238570/",
+          "publishedAt": "2026-12-22T14:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 66,
+      "rssIndependent": 1,
+      "bucket": "releasedThisWeek"
+    },
+    {
+      "tmdbId": 1629064,
+      "title": "Campeón Gabacho",
+      "titleEn": "Campeón Gabacho",
+      "originalLanguage": "en",
+      "originCountry": [
+        "MX"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/tbkid3KdR77X3PADMHn7WHb2zAb.jpg",
+      "rating": 8.5,
+      "genre": [
+        "Drama",
+        "Romance"
+      ],
+      "summary": "Liborio, an endearing and mischievous young migrant whose only talent is taking punches. He crosses the Rio Grande to escape a harsh reality in Mexico, looking for a better life in the United States, and settles in a Latino barrio in New York City. Through his",
+      "summaryEn": "Liborio, an endearing and mischievous young migrant whose only talent is taking punches. He crosses the Rio Grande to escape a harsh reality in Mexico, looking for a better life in the United States, and settles in a Latino barrio in New York City. Through his",
+      "releaseDate": "2026-10-29",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1629064",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "filmstage",
+          "sourceName": "The Film Stage",
+          "quality": 9,
+          "kind": "trailer",
+          "articleTitle": "Campeón Gabacho Trailer: Jonás Cuarón's SXSW Winner Arrives This February",
+          "url": "https://thefilmstage.com/campeon-gabacho-trailer-jonas-cuarons-sxsw-winner-arrives-this-february/",
+          "publishedAt": "2026-12-21T21:09:34.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 58.5,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 296244,
+      "title": "弗里斯科之王",
+      "titleEn": "Frisco King",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/scTaQfpDxon6junpUPL1WVj7TcN.jpg",
+      "rating": 8.3,
+      "genre": [
+        "Crime",
+        "Drama",
+        "Comedy"
+      ],
+      "summary": "新奥尔良黑帮分子小拉塞尔·李·华盛顿来到德克萨斯州弗里斯科，在那里，他凭借一个雄心勃勃的门徒、一个忠诚的司机和一个不断壮大的古怪合作伙伴网络，将小生意发展成了大生意。《塔尔萨之王》衍生剧集。",
+      "summaryEn": "New Orleans gangster Russell Lee Washington Jr. lands in Frisco, Texas, where he transforms small hustles into big business, with the help of an ambitious protégé, a loyal driver, and a growing network of eccentric partners.",
+      "releaseDate": "2026-12-18",
+      "year": "2026",
+      "latestAirDate": "2026-12-18",
+      "nextAirDate": "2026-12-25",
+      "season": 1,
+      "episode": 2,
+      "mediaType": "tv",
+      "key": "tv:296244",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Frisco King' Review: Taylor Sheridan Unleashes (Samuel L. Jackson) on the Suburbs",
+          "url": "https://www.indiewire.com/criticism/shows/frisco-king-review-samuel-l-jackson-taylor-sheridan-series-1235237380/",
+          "publishedAt": "2026-12-18T13:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 58.4,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
+    },
+    {
+      "tmdbId": 1769248,
+      "title": "Cabaret Boys",
+      "titleEn": "Cabaret Boys",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/wdfc4uvXnmKZTcFeB57FKP9iCfC.jpg",
+      "rating": 0,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "A fringe therapist takes the world by storm with a galaxy-brained new approach to self-help called the Jackman Method. Through immersive sessions, he transforms wayward young men into semi-employable outsider artists—all from the comfort of his posh home offic",
+      "summaryEn": "A fringe therapist takes the world by storm with a galaxy-brained new approach to self-help called the Jackman Method. Through immersive sessions, he transforms wayward young men into semi-employable outsider artists—all from the comfort of his posh home offic",
+      "releaseDate": "2026-10-16",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1769248",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "filmstage",
+          "sourceName": "The Film Stage",
+          "quality": 9,
+          "kind": "trailer",
+          "articleTitle": "Trailer for Michael M. Bilandic's Cabaret Boys Embraces a Novel Therapy",
+          "url": "https://thefilmstage.com/trailer-for-michael-m-bilandics-cabaret-boys-embraces-a-novel-therapy/",
+          "publishedAt": "2026-12-21T19:30:07.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 58.3,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1601118,
+      "title": "The LeMieurs",
+      "titleEn": "The LeMieurs",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/sLnen6bm8wiv6BLEbp0qz3KQdMj.jpg",
+      "rating": 10,
+      "genre": [
+        "Documentary"
+      ],
+      "summary": "Fearing regret and desperate to keep hold of their history, the five sons of a small-town Minnesota matriarch must reconcile her getting on in years. Meanwhile, for her three grandsons who own and operate a funeral home, death cannot be run from.",
+      "summaryEn": "Fearing regret and desperate to keep hold of their history, the five sons of a small-town Minnesota matriarch must reconcile her getting on in years. Meanwhile, for her three grandsons who own and operate a funeral home, death cannot be run from.",
+      "releaseDate": "2026-02-20",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1601118",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "filmstage",
+          "sourceName": "The Film Stage",
+          "quality": 9,
+          "kind": "trailer",
+          "articleTitle": "Exclusive Trailer for Slamdance Selection The LeMieurs, Arriving This February",
+          "url": "https://thefilmstage.com/exclusive-trailer-for-slamdance-selection-the-lemieurs-arriving-this-february/",
+          "publishedAt": "2026-12-21T16:31:52.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 58.1,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 283220,
+      "title": "国民Quiz",
+      "titleEn": "国民クイズ",
+      "originalLanguage": "ja",
+      "originCountry": [
+        "JP"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/mThG1g4sGys1Os3kciE6VDwiErq.jpg",
+      "rating": 5.3,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "在平行世界的日本，政府特许的问答节目《国民Quiz》已成为至高无上的权威。凡是在节目中获胜的参赛者，政府都必须实现他们的任何愿望，不论要求多么荒诞。落败者则面临罚款、强制劳动或征兵等严厉后果。",
+      "summaryEn": "In an alternate Japan, a charismatic host runs a deadly quiz where winners get any wish and losers pay dearly. His world unravels when rebels target him.",
+      "releaseDate": "2026-12-17",
+      "year": "2026",
+      "latestAirDate": "2026-12-17",
+      "nextAirDate": "",
+      "season": 1,
+      "episode": 8,
+      "mediaType": "tv",
+      "key": "tv:283220",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Quiztopia' Review: Netflix's Dystopian Thriller Mimics 'Squid Game' Without Matching It",
+          "url": "https://www.indiewire.com/criticism/shows/quiztopia-review-netflix-new-squid-game-japanese-series-1235236748/",
+          "publishedAt": "2026-12-17T17:30:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 57.2,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
+    },
+    {
+      "tmdbId": 289729,
+      "title": "反常的世界",
+      "titleEn": "Unaccustomed Earth",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/hpqaOIXKtJt0ZrXj0AZ0SapS5dg.jpg",
+      "rating": 5.8,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "一场健康危机迫使这位尽职尽责的母亲及其家人回到美国，面对颠覆其印度裔美国社区的隐藏欲望。",
+      "summaryEn": "When a health crisis forces a devoted mother and her family to return to the US, she confronts buried desires that upend her Indian American community.",
+      "releaseDate": "2026-12-17",
+      "year": "2026",
+      "latestAirDate": "2026-12-17",
+      "nextAirDate": "",
+      "season": 1,
+      "episode": 8,
+      "mediaType": "tv",
+      "key": "tv:289729",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Unaccustomed Earth' Review: Netflix's Cozy Cancer Romance Courts Everyone and No One at Once",
+          "url": "https://www.indiewire.com/criticism/shows/unaccustomed-earth-review-netflix-series-cancer-romance-1235236221/",
+          "publishedAt": "2026-12-17T13:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 56.9,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
+    },
+    {
+      "tmdbId": 307819,
+      "title": "The Screener",
+      "titleEn": "The Screener",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/ujed0FUQiAf2ai5ItZiJiyAGbAe.jpg",
+      "rating": 0,
+      "genre": [
+        "Comedy",
+        "Crime",
+        "Drama"
+      ],
+      "summary": "Wary of sending out digital links, an independent filmmaker presents her latest film to a talent agency in their private screening room. When it inevitably leaks, a frantic cover-up begins, until the district attorney decides to prosecute the agency as a white",
+      "summaryEn": "Wary of sending out digital links, an independent filmmaker presents her latest film to a talent agency in their private screening room. When it inevitably leaks, a frantic cover-up begins, until the district attorney decides to prosecute the agency as a white",
+      "releaseDate": "2027-01-04",
+      "year": "2027",
+      "latestAirDate": "",
+      "nextAirDate": "2027-01-04",
+      "season": 1,
+      "episode": 1,
+      "mediaType": "tv",
+      "key": "tv:307819",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "theplaylist",
+          "sourceName": "The Playlist",
+          "quality": 7.5,
+          "kind": "trailer",
+          "articleTitle": "'The Screener' Trailer: Hollywood Film Industry Satire Series From Jim Cummings & PJ McCabe Arrives January 4",
+          "url": "https://theplaylist.net/the-screener-trailer-hollywood-film-industry-satire-20261222/",
+          "publishedAt": "2026-12-22T20:07:43.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 56.1,
+      "rssIndependent": 1,
+      "bucket": "upcoming",
+      "oldSeries": false
+    },
+    {
+      "tmdbId": 1177369,
+      "title": "塞尔达传说",
+      "titleEn": "The Legend of Zelda",
+      "originalLanguage": "en",
+      "originCountry": [
+        "JP"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/zRHgzzAZrMGq8kSoeSSRtkwHyNM.jpg",
+      "rating": 0,
+      "genre": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "summary": "海拉鲁王国面临黑暗势力的威胁，年轻勇者林克肩负守护王国的使命，踏上充满危险的冒险旅程，在命运的指引下探寻勇气与未知。改编自任天堂同名电子游戏系列。",
+      "summaryEn": "A live-action adaptation of Nintendo's Legend of Zelda video game series.",
+      "releaseDate": "2027-04-28",
+      "year": "2027",
+      "mediaType": "movie",
+      "key": "movie:1177369",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "theplaylist",
+          "sourceName": "The Playlist",
+          "quality": 7.5,
+          "kind": "trailer",
+          "articleTitle": "'The Legend Of Zelda' Trailer: Wes Ball Brings Nintendo's Beloved Fantasy Adventure To The Big Screen In April",
+          "url": "https://theplaylist.net/the-legend-of-zelda-trailer-wes-ball-nintendo-20261222/",
+          "publishedAt": "2026-12-22T14:11:22.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 55.5,
+      "rssIndependent": 1,
+      "bucket": "upcoming"
+    },
+    {
+      "tmdbId": 1003596,
+      "title": "复仇者联盟5",
+      "titleEn": "Avengers: Doomsday",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/8vLatLOSrVS5nyljHw6lBWA5aBu.jpg",
+      "rating": 6.608,
+      "genre": [
+        "Sci-Fi",
+        "Action",
+        "Adventure"
+      ],
+      "summary": "来自三个截然不同宇宙、深受喜爱的英雄们，被命运推向一场生死对决，并共同面对前所未见、足以威胁万物存亡的终极危机。漫威电影宇宙的多重宇宙传奇将由此翻开全新篇章。",
+      "summaryEn": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+      "releaseDate": "2026-12-16",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1003596",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Avengers: Doomsday' Review: Robert Downey Jr. Tries to Destroy the Marvel Cinematic Universe in a Movie So Bad You'll Wish the Superheroes Let Him",
+          "url": "https://www.indiewire.com/criticism/movies/avengers-doomsday-movie-review-1235236613/",
+          "publishedAt": "2026-12-15T23:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 54.9,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1473784,
+      "title": "地堡",
+      "titleEn": "Bunker",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/gPo96q7vKzoCiZlLH4T78FYStk0.jpg",
+      "rating": 7.5,
+      "genre": [
+        "Drama",
+        "Thriller"
+      ],
+      "summary": "一位建筑师在为一位科技界亿万富翁建造求生地堡时，他的妻子开始质疑他们17年的婚姻。",
+      "summaryEn": "When an architect accepts a morally ambiguous project — building a survivalist bunker for a tech billionaire — his wife of 17 years begins to question their relationship.",
+      "releaseDate": "2026-12-11",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1473784",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Bunker' Review: A Tech Billionaire Asks Javier Bardem to Build a Doomsday Ark in Florian Zeller's Heavy-Handed Social Thriller",
+          "url": "https://www.indiewire.com/criticism/movies/bunker-review-javier-bardem-penelope-cruz-1235215377/",
+          "publishedAt": "2026-12-11T16:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 50.7,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1532610,
+      "title": "墨",
+      "titleEn": "INK",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/aZECpoGsveEXtxogaz0GMiyVB6n.jpg",
+      "rating": 6.1,
+      "genre": [
+        "History",
+        "Drama"
+      ],
+      "summary": "改编自詹姆斯·格雷厄姆创作的同名舞台剧。一群充满远见的异想者萌生了创办新型报纸的想法，希望迎合大众需求，改变世界新闻格局。",
+      "summaryEn": "In 1969, after buying a struggling British tabloid, mogul Rupert Murdoch and editor Larry Lamb band together a group of misfits and visionaries to reshape the image of the news industry as we know it.",
+      "releaseDate": "2026-12-10",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1532610",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Ink' Review: Danny Boyle's Rupert Murdoch Pressure Cooker Is a Journalism Thriller Tabloid-Ready for Our Political Apocalypse",
+          "url": "https://www.indiewire.com/criticism/movies/ink-movie-review-danny-boyle-rupert-murdoch-1235213549/",
+          "publishedAt": "2026-12-11T15:25:08.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 50.7,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1176962,
+      "title": "罗斯",
+      "titleEn": "Rose",
+      "originalLanguage": "de",
+      "originCountry": [
+        "DE"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/c4p2lQ5JdubYmPiY1gyizOhSJ71.jpg",
+      "rating": 7.7,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "三十年战争结束后，一名神秘士兵来到偏僻的新教村庄，自称是废弃庄园的继承人。为了获得村民的接纳与追求新的生活，他竭力隐瞒自己的真实身份。故事取材于欧洲历史上女性女扮男装的真实事件。",
+      "summaryEn": "In the early 17th century, a soldier arrives at an isolated Protestant village in Germany claiming to be the heir to an abandoned farmstead. Even though he proves to be a good man, the villagers' suspicions about his identity grow and they force a reckoning.",
+      "releaseDate": "2026-04-17",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1176962",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Rose' Review: A Gender-Bending Sandra Hüller Astounds in a 17th-Century Historical Fiction Knockout of Devastating Power",
+          "url": "https://www.indiewire.com/criticism/movies/rose-review-sandra-huller-markus-schleinzer-1235179192/",
+          "publishedAt": "2026-12-10T16:15:57.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 50,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1736335,
+      "title": "Gods Don't Give Gifts",
+      "titleEn": "Gods Don't Give Gifts",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/okncenYPZPIYjXEuuC4FSMtgR0o.jpg",
+      "rating": 0,
+      "genre": [
+        "Animation",
+        "Sci-Fi",
+        "Thriller"
+      ],
+      "summary": "\"Gods Don't Give Gifts\" traces the fallout of humanity besting earthly limitations like death and memory through technology and how it grapples with humanity as a result.",
+      "summaryEn": "\"Gods Don't Give Gifts\" traces the fallout of humanity besting earthly limitations like death and memory through technology and how it grapples with humanity as a result.",
+      "releaseDate": "2027-01-22",
+      "year": "2027",
+      "mediaType": "movie",
+      "key": "movie:1736335",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Gods Don't Give Gifts' Review: The First Fully AI-Generated Movie Released in U.S. Theaters Is as Hideous and Miserable as You Might Expect",
+          "url": "https://www.indiewire.com/criticism/movies/gods-dont-give-gifts-ai-movie-review-1235234403/",
+          "publishedAt": "2026-12-10T15:30:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 50,
+      "rssIndependent": 1,
+      "bucket": "upcoming"
+    },
+    {
+      "tmdbId": 270596,
+      "title": "头条背后：琼贝尼特·拉姆齐谋杀案",
+      "titleEn": "The Murder of JonBenét Ramsey",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/eWA3mbTQx1kTvo70cwYSiJmq3BY.jpg",
+      "rating": 7.067,
+      "genre": [
+        "Drama",
+        "Crime"
+      ],
+      "summary": "女儿遇害后，佩茜和约翰·拉姆齐在悲痛中承受着外界的审视与质疑，而一场漏洞百出的调查也在各方冲突和媒体狂热的裹挟下逐渐失控。",
+      "summaryEn": "Patsy and John Ramsey navigate grief and scrutiny after their daughter's murder — while a flawed investigation unravels amid conflict and media frenzy.",
+      "releaseDate": "2026-12-10",
+      "year": "2026",
+      "latestAirDate": "2026-12-10",
+      "nextAirDate": "",
+      "season": 1,
+      "episode": 6,
+      "mediaType": "tv",
+      "key": "tv:270596",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'The Murder of JonBenét Ramsey' Review: Netflix's Bleak True-Crime Retelling Is as Senseless as Reality",
+          "url": "https://www.indiewire.com/criticism/shows/murder-of-jonbenet-ramsey-review-netflix-series-1235234351/",
+          "publishedAt": "2026-12-10T08:02:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 49.8,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
+    },
+    {
+      "tmdbId": 1170608,
+      "title": "沙丘3",
+      "titleEn": "Dune: Part Three",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/KDlLzHTTE7vjplaXT5SfRZahwZ.jpg",
+      "rating": 7.5,
+      "genre": [
+        "Sci-Fi",
+        "Drama",
+        "Action"
+      ],
+      "summary": "保罗·厄崔迪夺取帝国统治权近二十年后，成为冷酷的皇帝。面对旧盟友回归、新威胁浮现与暗中背叛，保罗深陷一场阴谋，并必须直面权力的代价与所爱之人的命运。改编自弗兰克·赫伯特的科幻小说《沙丘2：沙丘救世主》。",
+      "summaryEn": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Impe",
+      "releaseDate": "2026-12-15",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1170608",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Dune: Part Three' Review: Denis Villeneuve's Epic Spice Opera Ends with a Fun but Frustrating Whimper",
+          "url": "https://www.indiewire.com/criticism/movies/dune-part-3-movie-review-1235234249/",
+          "publishedAt": "2026-12-09T22:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 49.5,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1470198,
+      "title": "贝德福德公园",
+      "titleEn": "Bedford Park",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/esWMJcc1rUCHKyqtfaFUgUg9AAV.jpg",
+      "rating": 0,
+      "genre": [
+        "Drama",
+        "Romance"
+      ],
+      "summary": "影片围绕一场意外展开，这场意外将一位韩裔美国女性与一名被世人遗忘的前摔跤手的命运交织在一起：她挣扎于对家庭的忠诚与对个人理想的追求之间，而他则试图弥补自己破碎过往中的种种过错。",
+      "summaryEn": "Haunted by an abusive childhood, Audrey, a Korean American woman in her 30s, faces her emotional past. When her mother’s car accident brings her back to her parents’ home, she meets the man responsible for the accident. Their relationship builds, passions igni",
+      "releaseDate": "2027-03-05",
+      "year": "2027",
+      "mediaType": "movie",
+      "key": "movie:1470198",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Bedford Park' Review: Stephanie Ahn's Cloudy New Jersey Romance Eulogizes an American Dream",
+          "url": "https://www.indiewire.com/criticism/movies/bedford-park-review-1235173941/",
+          "publishedAt": "2026-12-09T21:47:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 49.5,
+      "rssIndependent": 1,
+      "bucket": "upcoming"
+    },
+    {
+      "tmdbId": 1412795,
+      "title": "不速之母",
+      "titleEn": "L'estranea",
+      "originalLanguage": "it",
+      "originCountry": [
+        "IT"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/6GisyPsQBvnpgMKXqtPuwJqpZzl.jpg",
+      "rating": 7.5,
+      "genre": [
+        "Drama",
+        "Thriller"
+      ],
+      "summary": "一场暴雨中，安娜突然来到女儿爱丽丝的住处，坦白家族往事源于一个隐瞒多年的谎言：20年前，为挽救女儿，她曾与神秘陌生人达成契约。",
+      "summaryEn": "A mother arrives at her daughter's apartment during a storm to confess a lie that undermines their family's foundation, leading to an unraveling relationship between them.",
+      "releaseDate": "2026-10-08",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1412795",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'The Spiral' Review: Italy's Most Stylish New Horror Director Circles the Drain in a Faustian Morality Play",
+          "url": "https://www.indiewire.com/criticism/movies/the-spiral-italian-horror-movie-review-1235234776/",
+          "publishedAt": "2026-12-09T20:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 49.4,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 288672,
+      "title": "Pride and Prejudice",
+      "titleEn": "Pride and Prejudice",
+      "originalLanguage": "en",
+      "originCountry": [
+        "GB"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/aiUV408gBo2yuKhLg5YoVs3Z6TU.jpg",
+      "rating": 6.204,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "富有的宾利先生来到庄园，贝内特家的五姐妹必须在爱情与世俗期待中抉择。简与宾利渐生好感，伊丽莎白则和傲慢的达西先生冲突不断。接连的变故，让伊丽莎白重新认清心意，读懂爱情。改编自简·奥斯汀的同名小说。",
+      "summaryEn": "When wealthy bachelors arrive in their neighbourhood, the five Bennet sisters must navigate love, family, and society's expectations to secure their futures. Jane falls for the charming Mr Bingley, while Elizabeth clashes with Bingley's proud friend, Mr Darcy.",
+      "releaseDate": "2026-12-03",
+      "year": "2026",
+      "latestAirDate": "2026-12-03",
+      "nextAirDate": "",
+      "season": 1,
+      "episode": 6,
+      "mediaType": "tv",
+      "key": "tv:288672",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Pride and Prejudice' Review: Netflix's Smooth but Superficial Adaptation Struggles to Make a Great Match",
+          "url": "https://www.indiewire.com/criticism/shows/pride-and-prejudice-2026-review-netflix-series-fine-1235231969/",
+          "publishedAt": "2026-12-03T13:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 46.4,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
+    },
+    {
+      "tmdbId": 1736478,
+      "title": "先祖，借过一下",
+      "titleEn": "Makikiraan po",
+      "originalLanguage": "tl",
+      "originCountry": [
+        "PH"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/hwNCYExtvwC3SAWVSAoCq9yGvXt.jpg",
+      "rating": 5,
+      "genre": [
+        "History",
+        "Drama"
+      ],
+      "summary": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
+      "summaryEn": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
+      "releaseDate": "2026-09-11",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1736478",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "mubi",
+          "sourceName": "MUBI Notebook",
+          "quality": 9,
+          "kind": "criticism",
+          "articleTitle": "In Praise of Imperfection: Lav Diaz on \"Let Us Through, Dear Ancestors\"",
+          "url": "https://mubi.com/en/notebook/posts/in-praise-of-imperfection-lav-diaz-on-let-us-through-dear-ancestors",
+          "publishedAt": "2026-12-10T08:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 45.8,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 244447,
+      "title": "狩猎之妻",
+      "titleEn": "The Hunting Wives",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/8gRqvSL011aAODoKv3WHpKl5KR0.jpg",
+      "rating": 6.886,
+      "genre": [
+        "Drama",
+        "Mystery"
+      ],
+      "summary": "改编自美国作家梅·科布的同名小说。苏菲和家人从波士顿搬到德克萨斯州，在那里结识了一位魅力十足的富有名媛。两人关系日渐亲密，苏菲逐渐沉迷于欲望、诱惑与谋杀交织的危险世界。",
+      "summaryEn": "Sophie trades New England for East Texas and falls into a wealthy socialite's magnetic orbit — where a clique of housewives hide deadly secrets.",
+      "releaseDate": "2025-07-21",
+      "year": "2025",
+      "latestAirDate": "2026-11-26",
+      "nextAirDate": "",
+      "season": 2,
+      "episode": 8,
+      "oldSeries": true,
+      "mediaType": "tv",
+      "key": "tv:244447",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'The Hunting Wives' Review: Season 2 Reloads Without Slowing Down in Netflix's Delirious Soap",
+          "url": "https://www.indiewire.com/criticism/shows/hunting-wives-season-2-review-netflix-reloads-1235230961/",
+          "publishedAt": "2026-11-26T18:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 44.7,
+      "rssIndependent": 1,
+      "bucket": "ongoing"
+    },
+    {
+      "tmdbId": 1381071,
+      "title": "哥斯拉-0.0",
+      "titleEn": "ゴジラ-0.0",
+      "originalLanguage": "ja",
+      "originCountry": [
+        "JP"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/51RBWzkFd4zEsOGg4ZIqYlNszHc.jpg",
+      "rating": 7.7,
+      "genre": [
+        "Sci-Fi",
+        "Horror",
+        "Action"
+      ],
+      "summary": "战争将日本摧毁至一无所有，哥斯拉更将这个国家推入绝望深渊。两年过去，日本历经艰难重建，终于逐渐恢复日常生活。然而，就在人类以为和平终于到来之际，新的绝望再次降临，彻底粉碎了来之不易的希望。",
+      "summaryEn": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new ",
+      "releaseDate": "2026-11-03",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1381071",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "mubi",
+          "sourceName": "MUBI Notebook",
+          "quality": 9,
+          "kind": "criticism",
+          "articleTitle": "Letter from Tokyo",
+          "url": "https://mubi.com/en/notebook/posts/letter-from-tokyo",
+          "publishedAt": "2026-12-08T08:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 44.5,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 171802,
+      "title": "Blade Runner 2099",
+      "titleEn": "Blade Runner 2099",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/q3n6nEjq433I1OE64ZYkAvCqlKO.jpg",
+      "rating": 6.535,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "科拉曾是一名逃亡者，后成为\"银翼杀手\"；她与命不久矣的复制人奥尔文联手，在重获新生的洛杉矶城中追捕一名逃亡者。在此过程中，她们揭开了一个足以摧毁这座脆弱城市的真相。",
+      "summaryEn": "Fifty years after the events of Blade Runner 2049, Los Angeles has been reborn, just not by humanity. Cora, a fugitive in a final bid to stop running, takes on one last identity: a Blade Runner. Forced to partner with Olwen, a Replicant days from dying, she hu",
+      "releaseDate": "2026-11-24",
+      "year": "2026",
+      "latestAirDate": "2026-11-24",
+      "nextAirDate": "",
+      "season": 1,
+      "episode": 8,
+      "mediaType": "tv",
+      "key": "tv:171802",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Blade Runner 2099' Review: Michelle Yeoh and Hunter Schafer Are a Fine Pair in an Awesome World",
+          "url": "https://www.indiewire.com/criticism/shows/blade-runner-2099-review-amazon-series-michelle-yeoh-1235229717/",
+          "publishedAt": "2026-11-23T14:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 44.3,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
+    },
+    {
+      "tmdbId": 1381273,
+      "title": "纸老虎",
+      "titleEn": "Paper Tiger",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/t13FqN83IPYGfMAxaRuDt0YiGfn.jpg",
+      "rating": 7.084,
+      "genre": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "summary": "1986年的纽约皇后区，两兄弟联手参与一桩与俄罗斯黑手党有关的灰色交易。原本看似美好的致富契机逐渐演变成噩梦，家庭、尊严与兄弟情谊均面临严峻考验。",
+      "summaryEn": "Two brothers become entangled in a scheme that turns out to be too good to be true. As they try to navigate their way through the dangerous world of the Russian mafia, family bonds begin to fray with life-altering consequences.",
+      "releaseDate": "2026-11-13",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1381273",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "mubi",
+          "sourceName": "MUBI Notebook",
+          "quality": 9,
+          "kind": "criticism",
+          "articleTitle": "Shades of Gray",
+          "url": "https://mubi.com/en/notebook/posts/shades-of-gray",
+          "publishedAt": "2026-12-07T08:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 44,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 290826,
+      "title": "挖",
+      "titleEn": "DIG",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/8vyZYnOAvMqVPKJWSVn3z5nAkOH.jpg",
+      "rating": 6.015,
+      "genre": [
+        "Comedy"
+      ],
+      "summary": "一群考古学家和考古系学生，在希腊挖掘出一件珍贵文物，由此开启了一段毕生难忘的冒险之旅。",
+      "summaryEn": "Follow four women who work at an archeological dig in Greece. When the team uncovers a long-buried secret with the potential to rewrite history, they find themselves at the center of a high-stakes international conspiracy.",
+      "releaseDate": "2026-11-23",
+      "year": "2026",
+      "latestAirDate": "2026-11-23",
+      "nextAirDate": "",
+      "season": 1,
+      "episode": 10,
+      "mediaType": "tv",
+      "key": "tv:290826",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Dig' Review: Amy Poehler's Talent-Rich Peacock Comedy Barely Scratches the Surface",
+          "url": "https://www.indiewire.com/criticism/shows/dig-review-amy-poehler-new-comedy-series-bad-1235229136/",
+          "publishedAt": "2026-11-19T17:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 43.9,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
+    },
+    {
+      "tmdbId": 308007,
+      "title": "镶金理想",
+      "titleEn": "The Altruists",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/5onnCXwhOxQhoTLmuYHQjiE3u9L.jpg",
+      "rating": 6.21,
+      "genre": [
+        "Crime",
+        "Drama"
+      ],
+      "summary": "在这个取材于真实诈骗案的有毒爱情故事中，理想主义的年轻人突然间坐拥亿万身家，而本欲行善的他们却释放出彼此最丑恶的一面。",
+      "summaryEn": "The story of Sam Bankman-Fried and Caroline Ellison, two hyper-smart, ambitious young idealists who tried to remake the global financial system in the blink of an eye - before they were accused of stealing $8 billion and became Gen Z's own Bonnie & Clyde.",
+      "releaseDate": "2026-11-19",
+      "year": "2026",
+      "latestAirDate": "2026-11-19",
+      "nextAirDate": "",
+      "season": 1,
+      "episode": 8,
+      "mediaType": "tv",
+      "key": "tv:308007",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'The Altruists' Review: Netflix's Slight Sam Bankman-Fried Series Tells a Strange, Crooked Love Story",
+          "url": "https://www.indiewire.com/criticism/shows/the-altruists-review-sam-bankman-fried-netflix-series-1235228273/",
+          "publishedAt": "2026-11-19T14:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 43.8,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
+    },
+    {
+      "tmdbId": 254630,
+      "title": "12 12 12",
+      "titleEn": "12 12 12",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/8q6BvFQuKM1Rud4E9NQDaMGy9EL.jpg",
+      "rating": 6.105,
+      "genre": [
+        "Crime",
+        "Drama"
+      ],
+      "summary": "一宗劫案，经历12个月密谋、12小时行动。盗贼若在12天内逃过法网，就会从此逍遥法外。故事横跨三条惊心动魄的时间线，一名联邦探员与一名职业罪犯在欧洲展开生死追逐。",
+      "summaryEn": "A heist takes 12 months to plan, 12 hours to execute—and a thief not caught within 12 days won't be caught at all. Across three pulse-pounding timelines, an FBI agent and a career criminal face off in a deadly game of cat and mouse through Europe.",
+      "releaseDate": "2026-11-12",
+      "year": "2026",
+      "latestAirDate": "2026-12-17",
+      "nextAirDate": "2026-12-24",
+      "season": 1,
+      "episode": 7,
+      "mediaType": "tv",
+      "key": "tv:254630",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'12 12 12′ Review: Anthony Mackie and Jamie Dornan's Ticking-Clock Heist Thriller Runs on Broken Time",
+          "url": "https://www.indiewire.com/criticism/shows/12-12-12-review-apple-tv-series-heist-anthony-mackie-1235227284/",
+          "publishedAt": "2026-11-13T14:30:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 43.5,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
+    },
+    {
+      "tmdbId": 1370191,
+      "title": "温柔以待",
+      "titleEn": "Tender Loving Care",
+      "originalLanguage": "en",
+      "originCountry": [
+        "GB"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/j2STc68yM2s2vFq51tTWPeotJz1.jpg",
+      "rating": 6.5,
+      "genre": [
+        "Drama",
+        "Comedy"
+      ],
+      "summary": "艾米是一名敬业的社会工作者，全心帮助有需要的人。但回到家中，她还要面对父亲日渐衰退的状况，以及家庭生活的变化。幸好，多年好友罗茜始终陪伴在旁，两人通过小酌闲聊、分享烦恼，在彼此的陪伴中寻找面对生活的力量。",
+      "summaryEn": "A government child protection worker moves back in with her upbeat best friend, a social services officer struggling with daily hostility, while her aging parents worry about her happiness amid their own family crisis.",
+      "releaseDate": "2026-12-11",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1370191",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "mubi",
+          "sourceName": "MUBI Notebook",
+          "quality": 9,
+          "kind": "criticism",
+          "articleTitle": "Life Is Comedy and Tragedy Rolled Into One: Mike Leigh on \"Tender Loving Care\"",
+          "url": "https://mubi.com/en/notebook/posts/life-is-comedy-and-tragedy-rolled-into-one-mike-leigh-on-tender-loving-care",
+          "publishedAt": "2026-12-03T08:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 42.4,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    }
+  ]
+}

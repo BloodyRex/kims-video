@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: 24
 
-      - name: Fetch intelligence data (with retry)
+      - name: Fetch intelligence data (editorial RSS + TMDB, with retry)
         run: |
           for i in 1 2 3; do
             echo "=== Attempt $i ==="
