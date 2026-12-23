@@ -15,6 +15,7 @@ import {
 } from "../../scripts/intel-rss-lib.mjs";
 import { INTEL_RSS_SOURCE_BY_ID, activeRssSourceIds } from "../../config/intel-rss.config.js";
 import { weekBounds } from "../../config/week-policy.js";
+import { backfillTvFromComing } from "../../scripts/intel-tv-backfill.mjs";
 
 const TODAY = "2026-12-23"; // Wednesday
 
@@ -239,6 +240,31 @@ test("TV news RSS extraction: premiere/trailer feeds (TVLine/Collider), rejects 
   ]) {
     assert.equal(extractRssWorkCandidates(mkItem(title, ["TV News"]), tvline), null, `should reject: ${title}`);
   }
+});
+
+test("coming → tv backfill respects natural week and does not duplicate known TMDB ids", () => {
+  const tv = {
+    premieresThisWeek: [{ tmdbId: 1, title: "HP", releaseDate: "2026-12-25" }],
+    upcoming: [{ tmdbId: 2, title: "Known Up", releaseDate: "2027-01-04" }],
+    ongoing: [{ tmdbId: 3, title: "Old", releaseDate: "2020-01-01" }],
+  };
+  const coming = [
+    { mediaType: "tv", tmdbId: 1, title: "HP", releaseDate: "2026-12-25" },
+    { mediaType: "tv", tmdbId: 2, title: "Known Up", releaseDate: "2027-01-04" },
+    { mediaType: "tv", tmdbId: 4, title: "New Up", releaseDate: "2027-01-07" },
+    { mediaType: "tv", tmdbId: 5, title: "New Week", releaseDate: "2026-12-26" },
+    { mediaType: "movie", tmdbId: 6, title: "Film", releaseDate: "2027-01-07" },
+  ];
+  const res = backfillTvFromComing(tv, coming, "2026-12-24");
+  assert.equal(res.addedUpcoming, 1);
+  assert.equal(res.addedPremieres, 1);
+  assert.deepEqual(res.premiereIds, ["5"]);
+  assert.deepEqual(tv.upcoming.map((x) => x.tmdbId).sort(), [2, 4]);
+  assert.deepEqual(tv.premieresThisWeek.map((x) => x.tmdbId).sort(), [1, 5]);
+  assert.equal(tv.premieresThisWeek.find((x) => x.tmdbId === 5).title, "New Week");
+  // second call is idempotent
+  const res2 = backfillTvFromComing(tv, coming, "2026-12-24");
+  assert.equal(res2.addedUpcoming + res2.addedPremieres, 0);
 });
 
 test("source enable/disable: config + env override", () => {

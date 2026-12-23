@@ -367,7 +367,20 @@ export async function collectIntelRss({
     w.rssScore = scoreRssWork(w, today).score;
     w.rssIndependent = w.rssMentions;
     const bucket = classifyRssWork(w, today);
-    if (!bucket) { dropped++; continue; }
+    if (!bucket) {
+      dropped++;
+      // A newly-resolved work that fails classification (e.g. stale old series)
+      // must not inflate its source's newWorks stat.
+      if (w.firstSeen === today) {
+        for (const sid of new Set(w.rssSources.map((s) => s.sourceId).filter(Boolean))) {
+          if (statuses[sid]?.newWorks > 0) {
+            statuses[sid].newWorks--;
+            statuses[sid].droppedNewWorks = (statuses[sid].droppedNewWorks || 0) + 1;
+          }
+        }
+      }
+      continue;
+    }
     w.bucket = bucket;
     if (w.mediaType === "tv") {
       // Keep oldSeries explicit for cards; old-work policy tags too.

@@ -1,28 +1,123 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "weekStart": "2026-12-21",
   "activeSourceIds": [
     "indiewire_movies",
     "filmstage",
     "mubi",
     "indiewire_shows",
-    "theplaylist"
+    "theplaylist",
+    "tvline",
+    "collider_tv"
   ],
   "stats": {
-    "works": 31,
-    "movie": 20,
+    "works": 32,
+    "movie": 21,
     "tv": 11,
     "buckets": {
-      "releasedThisWeek": 2,
+      "releasedThisWeek": 3,
       "upcoming": 5,
       "nowPlaying": 14,
       "ongoing": 10
     },
-    "droppedThisRun": 2,
-    "newWorksThisRun": 2,
+    "droppedThisRun": 3,
+    "newWorksThisRun": 3,
     "resolvedCallsThisRun": 0
   },
   "resolved": {
+    "any|3bodyproblemseason2|": {
+      "checkedAt": "2026-12-24",
+      "query": "3 Body Problem' Season 2",
+      "hint": "any",
+      "found": false,
+      "mediaType": null,
+      "item": null,
+      "reason": "no-exact-tmdb-match"
+    },
+    "movie|werwulf|": {
+      "checkedAt": "2026-12-24",
+      "query": "Werwulf",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1421903,
+        "title": "狼人魔咒",
+        "titleEn": "Werwulf",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/csf6dfJPsO0GT6qJk6if85Q6EG6.jpg",
+        "rating": 7.8,
+        "genre": [
+          "Horror"
+        ],
+        "summary": "1305年的英格兰，一名哑巴农民每逢月圆便会诅咒般地变成嗜血狼人。当国王派遣猎狼队清剿狼群，他被迫加入队伍，在竭力隐藏秘密的同时，挣扎于拯救家人与自身灵魂的命运之间。",
+        "summaryEn": "In medieval England, a mute peasant leads a quiet life raising a family on their farm, but he's cursed to transform into a murderous werewolf with each full moon. When a hunting party, charged by the king to cull the land of wolves, arrives and forces the man ",
+        "releaseDate": "2026-12-24",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "any|werwulf|": {
+      "checkedAt": "2026-12-24",
+      "query": "Werwulf",
+      "hint": "any",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1421903,
+        "title": "狼人魔咒",
+        "titleEn": "Werwulf",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/csf6dfJPsO0GT6qJk6if85Q6EG6.jpg",
+        "rating": 7.8,
+        "genre": [
+          "Horror"
+        ],
+        "summary": "1305年的英格兰，一名哑巴农民每逢月圆便会诅咒般地变成嗜血狼人。当国王派遣猎狼队清剿狼群，他被迫加入队伍，在竭力隐藏秘密的同时，挣扎于拯救家人与自身灵魂的命运之间。",
+        "summaryEn": "In medieval England, a mute peasant leads a quiet life raising a family on their farm, but he's cursed to transform into a murderous werewolf with each full moon. When a hunting party, charged by the king to cull the land of wolves, arrives and forces the man ",
+        "releaseDate": "2026-12-24",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "tv|3bodyproblem|": {
+      "checkedAt": "2026-12-24",
+      "query": "3 Body Problem",
+      "hint": "tv",
+      "found": true,
+      "mediaType": "tv",
+      "item": {
+        "tmdbId": 108545,
+        "title": "3 Body Problem",
+        "titleEn": "3 Body Problem",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/v96LmQ0mJ5l8IW7EhOZ1AKKSm6D.jpg",
+        "rating": 7.504,
+        "genre": [
+          "Mystery",
+          "Drama"
+        ],
+        "summary": "在1960年代的中国，一位年轻女性做出了一个重大决定。这个决定穿越时空掀起波澜，影响着一群身处当下的优秀科学家。随着自然规律在他们眼前瓦解，这五位前同事重聚，共同面对人类历史上最大的威胁。",
+        "summaryEn": "Across continents and decades, five brilliant friends make earth-shattering discoveries as the laws of science unravel and an existential threat emerges.",
+        "releaseDate": "2024-03-21",
+        "year": "2024",
+        "latestAirDate": "2024-03-21",
+        "nextAirDate": "2027-01-14",
+        "season": 1,
+        "episode": 8,
+        "oldSeries": true
+      },
+      "reason": ""
+    },
     "movie|lagradiva|": {
       "checkedAt": "2026-12-23",
       "query": "La Gradiva",
@@ -1061,6 +1156,64 @@
   },
   "works": [
     {
+      "tmdbId": 1421903,
+      "title": "狼人魔咒",
+      "titleEn": "Werwulf",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/csf6dfJPsO0GT6qJk6if85Q6EG6.jpg",
+      "rating": 7.8,
+      "genre": [
+        "Horror"
+      ],
+      "summary": "1305年的英格兰，一名哑巴农民每逢月圆便会诅咒般地变成嗜血狼人。当国王派遣猎狼队清剿狼群，他被迫加入队伍，在竭力隐藏秘密的同时，挣扎于拯救家人与自身灵魂的命运之间。",
+      "summaryEn": "In medieval England, a mute peasant leads a quiet life raising a family on their farm, but he's cursed to transform into a murderous werewolf with each full moon. When a hunting party, charged by the king to cull the land of wolves, arrives and forces the man ",
+      "releaseDate": "2026-12-24",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1421903",
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "rssSources": [
+        {
+          "sourceId": "theplaylist",
+          "sourceName": "The Playlist",
+          "quality": 7.5,
+          "kind": "review",
+          "articleTitle": "'Werwulf' Review: Robert Eggers' Cursed AF Medieval Horror Is A Nasty Piece Of Work & Almost Unbearably Effective",
+          "url": "https://theplaylist.net/werwulf-review-robert-eggers-aaron-taylor-johnson-20261223/",
+          "publishedAt": "2026-12-23T15:00:23.000Z",
+          "firstSeen": "2026-12-24"
+        },
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Werwulf' Review: Robert Eggers' Outrageously Powerful, Repulsive, Merciless, and Brilliant Horror Folk Tale Is the Darkest Studio Movie in Years",
+          "url": "https://www.indiewire.com/criticism/movies/werwulf-review-robert-eggers-1235238320/",
+          "publishedAt": "2026-12-23T15:00:00.000Z",
+          "firstSeen": "2026-12-24"
+        },
+        {
+          "sourceId": "filmstage",
+          "sourceName": "The Film Stage",
+          "quality": 9,
+          "kind": "review",
+          "articleTitle": "Werwulf Review: The Feel-Bad Triumph of the Decade",
+          "url": "https://thefilmstage.com/werwulf-review-the-feel-bad-triumph-of-the-decade/",
+          "publishedAt": "2026-12-23T15:00:00.000Z",
+          "firstSeen": "2026-12-24"
+        }
+      ],
+      "rssMentions": 3,
+      "rssScore": 82.6,
+      "rssIndependent": 3,
+      "bucket": "releasedThisWeek"
+    },
+    {
       "tmdbId": 1372443,
       "title": "最后一名：约翰·塔格尔的故事",
       "titleEn": "Mr. Irrelevant",
@@ -1080,7 +1233,7 @@
       "mediaType": "movie",
       "key": "movie:1372443",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1104,7 +1257,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 76.5,
+      "rssScore": 74.3,
       "rssIndependent": 2,
       "bucket": "releasedThisWeek"
     },
@@ -1129,7 +1282,7 @@
       "mediaType": "movie",
       "key": "movie:1540936",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "filmstage",
@@ -1153,7 +1306,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 71.3,
+      "rssScore": 70.3,
       "rssIndependent": 2,
       "bucket": "upcoming"
     },
@@ -1177,7 +1330,7 @@
       "mediaType": "movie",
       "key": "movie:1154730",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1201,7 +1354,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 68.8,
+      "rssScore": 67.4,
       "rssIndependent": 2,
       "bucket": "nowPlaying"
     },
@@ -1228,7 +1381,7 @@
       "mediaType": "movie",
       "key": "movie:1260649",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1242,48 +1395,9 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 66,
+      "rssScore": 63.8,
       "rssIndependent": 1,
       "bucket": "releasedThisWeek"
-    },
-    {
-      "tmdbId": 1629064,
-      "title": "Campeón Gabacho",
-      "titleEn": "Campeón Gabacho",
-      "originalLanguage": "en",
-      "originCountry": [
-        "MX"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/tbkid3KdR77X3PADMHn7WHb2zAb.jpg",
-      "rating": 8.5,
-      "genre": [
-        "Drama",
-        "Romance"
-      ],
-      "summary": "Liborio, an endearing and mischievous young migrant whose only talent is taking punches. He crosses the Rio Grande to escape a harsh reality in Mexico, looking for a better life in the United States, and settles in a Latino barrio in New York City. Through his",
-      "summaryEn": "Liborio, an endearing and mischievous young migrant whose only talent is taking punches. He crosses the Rio Grande to escape a harsh reality in Mexico, looking for a better life in the United States, and settles in a Latino barrio in New York City. Through his",
-      "releaseDate": "2026-10-29",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1629064",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
-      "rssSources": [
-        {
-          "sourceId": "filmstage",
-          "sourceName": "The Film Stage",
-          "quality": 9,
-          "kind": "trailer",
-          "articleTitle": "Campeón Gabacho Trailer: Jonás Cuarón's SXSW Winner Arrives This February",
-          "url": "https://thefilmstage.com/campeon-gabacho-trailer-jonas-cuarons-sxsw-winner-arrives-this-february/",
-          "publishedAt": "2026-12-21T21:09:34.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 58.5,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 296244,
@@ -1311,7 +1425,7 @@
       "mediaType": "tv",
       "key": "tv:296244",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -1325,10 +1439,49 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 58.4,
+      "rssScore": 56.9,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
+    },
+    {
+      "tmdbId": 1629064,
+      "title": "Campeón Gabacho",
+      "titleEn": "Campeón Gabacho",
+      "originalLanguage": "en",
+      "originCountry": [
+        "MX"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/tbkid3KdR77X3PADMHn7WHb2zAb.jpg",
+      "rating": 8.5,
+      "genre": [
+        "Drama",
+        "Romance"
+      ],
+      "summary": "Liborio, an endearing and mischievous young migrant whose only talent is taking punches. He crosses the Rio Grande to escape a harsh reality in Mexico, looking for a better life in the United States, and settles in a Latino barrio in New York City. Through his",
+      "summaryEn": "Liborio, an endearing and mischievous young migrant whose only talent is taking punches. He crosses the Rio Grande to escape a harsh reality in Mexico, looking for a better life in the United States, and settles in a Latino barrio in New York City. Through his",
+      "releaseDate": "2026-10-29",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1629064",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
+      "rssSources": [
+        {
+          "sourceId": "filmstage",
+          "sourceName": "The Film Stage",
+          "quality": 9,
+          "kind": "trailer",
+          "articleTitle": "Campeón Gabacho Trailer: Jonás Cuarón's SXSW Winner Arrives This February",
+          "url": "https://thefilmstage.com/campeon-gabacho-trailer-jonas-cuarons-sxsw-winner-arrives-this-february/",
+          "publishedAt": "2026-12-21T21:09:34.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 56.4,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 1769248,
@@ -1350,7 +1503,7 @@
       "mediaType": "movie",
       "key": "movie:1769248",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "filmstage",
@@ -1364,7 +1517,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 58.3,
+      "rssScore": 56.3,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1388,7 +1541,7 @@
       "mediaType": "movie",
       "key": "movie:1601118",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "filmstage",
@@ -1402,7 +1555,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 58.1,
+      "rssScore": 56,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1430,7 +1583,7 @@
       "mediaType": "tv",
       "key": "tv:283220",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -1444,7 +1597,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 57.2,
+      "rssScore": 55.8,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -1473,7 +1626,7 @@
       "mediaType": "tv",
       "key": "tv:289729",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -1487,7 +1640,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 56.9,
+      "rssScore": 55.6,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -1518,7 +1671,7 @@
       "mediaType": "tv",
       "key": "tv:307819",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "theplaylist",
@@ -1532,50 +1685,10 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 56.1,
+      "rssScore": 53.9,
       "rssIndependent": 1,
       "bucket": "upcoming",
       "oldSeries": false
-    },
-    {
-      "tmdbId": 1177369,
-      "title": "塞尔达传说",
-      "titleEn": "The Legend of Zelda",
-      "originalLanguage": "en",
-      "originCountry": [
-        "JP"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/zRHgzzAZrMGq8kSoeSSRtkwHyNM.jpg",
-      "rating": 0,
-      "genre": [
-        "Action",
-        "Adventure",
-        "Fantasy"
-      ],
-      "summary": "海拉鲁王国面临黑暗势力的威胁，年轻勇者林克肩负守护王国的使命，踏上充满危险的冒险旅程，在命运的指引下探寻勇气与未知。改编自任天堂同名电子游戏系列。",
-      "summaryEn": "A live-action adaptation of Nintendo's Legend of Zelda video game series.",
-      "releaseDate": "2027-04-28",
-      "year": "2027",
-      "mediaType": "movie",
-      "key": "movie:1177369",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
-      "rssSources": [
-        {
-          "sourceId": "theplaylist",
-          "sourceName": "The Playlist",
-          "quality": 7.5,
-          "kind": "trailer",
-          "articleTitle": "'The Legend Of Zelda' Trailer: Wes Ball Brings Nintendo's Beloved Fantasy Adventure To The Big Screen In April",
-          "url": "https://theplaylist.net/the-legend-of-zelda-trailer-wes-ball-nintendo-20261222/",
-          "publishedAt": "2026-12-22T14:11:22.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 55.5,
-      "rssIndependent": 1,
-      "bucket": "upcoming"
     },
     {
       "tmdbId": 1003596,
@@ -1599,7 +1712,7 @@
       "mediaType": "movie",
       "key": "movie:1003596",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1613,9 +1726,49 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 54.9,
+      "rssScore": 53.7,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1177369,
+      "title": "塞尔达传说",
+      "titleEn": "The Legend of Zelda",
+      "originalLanguage": "en",
+      "originCountry": [
+        "JP"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/zRHgzzAZrMGq8kSoeSSRtkwHyNM.jpg",
+      "rating": 0,
+      "genre": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "summary": "海拉鲁王国面临黑暗势力的威胁，年轻勇者林克肩负守护王国的使命，踏上充满危险的冒险旅程，在命运的指引下探寻勇气与未知。改编自任天堂同名电子游戏系列。",
+      "summaryEn": "A live-action adaptation of Nintendo's Legend of Zelda video game series.",
+      "releaseDate": "2027-04-28",
+      "year": "2027",
+      "mediaType": "movie",
+      "key": "movie:1177369",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
+      "rssSources": [
+        {
+          "sourceId": "theplaylist",
+          "sourceName": "The Playlist",
+          "quality": 7.5,
+          "kind": "trailer",
+          "articleTitle": "'The Legend Of Zelda' Trailer: Wes Ball Brings Nintendo's Beloved Fantasy Adventure To The Big Screen In April",
+          "url": "https://theplaylist.net/the-legend-of-zelda-trailer-wes-ball-nintendo-20261222/",
+          "publishedAt": "2026-12-22T14:11:22.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 53.3,
+      "rssIndependent": 1,
+      "bucket": "upcoming"
     },
     {
       "tmdbId": 1473784,
@@ -1638,7 +1791,7 @@
       "mediaType": "movie",
       "key": "movie:1473784",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1652,7 +1805,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 50.7,
+      "rssScore": 50,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1677,7 +1830,7 @@
       "mediaType": "movie",
       "key": "movie:1532610",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1691,7 +1844,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 50.7,
+      "rssScore": 50,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1715,7 +1868,7 @@
       "mediaType": "movie",
       "key": "movie:1176962",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1729,7 +1882,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 50,
+      "rssScore": 49.3,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1755,7 +1908,7 @@
       "mediaType": "movie",
       "key": "movie:1736335",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1769,7 +1922,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 50,
+      "rssScore": 49.3,
       "rssIndependent": 1,
       "bucket": "upcoming"
     },
@@ -1798,7 +1951,7 @@
       "mediaType": "tv",
       "key": "tv:270596",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -1812,7 +1965,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 49.8,
+      "rssScore": 49.1,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -1839,7 +1992,7 @@
       "mediaType": "movie",
       "key": "movie:1170608",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1853,7 +2006,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 49.5,
+      "rssScore": 48.9,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1878,7 +2031,7 @@
       "mediaType": "movie",
       "key": "movie:1470198",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1892,7 +2045,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 49.5,
+      "rssScore": 48.9,
       "rssIndependent": 1,
       "bucket": "upcoming"
     },
@@ -1931,7 +2084,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 49.4,
+      "rssScore": 48.8,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1959,7 +2112,7 @@
       "mediaType": "tv",
       "key": "tv:288672",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -1973,7 +2126,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46.4,
+      "rssScore": 46.1,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -1999,7 +2152,7 @@
       "mediaType": "movie",
       "key": "movie:1736478",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -2013,7 +2166,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 45.8,
+      "rssScore": 45.1,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2043,7 +2196,7 @@
       "mediaType": "tv",
       "key": "tv:244447",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2057,49 +2210,9 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 44.7,
+      "rssScore": 44.6,
       "rssIndependent": 1,
       "bucket": "ongoing"
-    },
-    {
-      "tmdbId": 1381071,
-      "title": "哥斯拉-0.0",
-      "titleEn": "ゴジラ-0.0",
-      "originalLanguage": "ja",
-      "originCountry": [
-        "JP"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/51RBWzkFd4zEsOGg4ZIqYlNszHc.jpg",
-      "rating": 7.7,
-      "genre": [
-        "Sci-Fi",
-        "Horror",
-        "Action"
-      ],
-      "summary": "战争将日本摧毁至一无所有，哥斯拉更将这个国家推入绝望深渊。两年过去，日本历经艰难重建，终于逐渐恢复日常生活。然而，就在人类以为和平终于到来之际，新的绝望再次降临，彻底粉碎了来之不易的希望。",
-      "summaryEn": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new ",
-      "releaseDate": "2026-11-03",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1381071",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
-      "rssSources": [
-        {
-          "sourceId": "mubi",
-          "sourceName": "MUBI Notebook",
-          "quality": 9,
-          "kind": "criticism",
-          "articleTitle": "Letter from Tokyo",
-          "url": "https://mubi.com/en/notebook/posts/letter-from-tokyo",
-          "publishedAt": "2026-12-08T08:00:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 44.5,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 171802,
@@ -2125,7 +2238,7 @@
       "mediaType": "tv",
       "key": "tv:171802",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2139,43 +2252,43 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 44.3,
+      "rssScore": 44.1,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
     },
     {
-      "tmdbId": 1381273,
-      "title": "纸老虎",
-      "titleEn": "Paper Tiger",
-      "originalLanguage": "en",
+      "tmdbId": 1381071,
+      "title": "哥斯拉-0.0",
+      "titleEn": "ゴジラ-0.0",
+      "originalLanguage": "ja",
       "originCountry": [
-        "US"
+        "JP"
       ],
-      "poster": "https://image.tmdb.org/t/p/w500/t13FqN83IPYGfMAxaRuDt0YiGfn.jpg",
-      "rating": 7.084,
+      "poster": "https://image.tmdb.org/t/p/w500/51RBWzkFd4zEsOGg4ZIqYlNszHc.jpg",
+      "rating": 7.7,
       "genre": [
-        "Crime",
-        "Drama",
-        "Thriller"
+        "Sci-Fi",
+        "Horror",
+        "Action"
       ],
-      "summary": "1986年的纽约皇后区，两兄弟联手参与一桩与俄罗斯黑手党有关的灰色交易。原本看似美好的致富契机逐渐演变成噩梦，家庭、尊严与兄弟情谊均面临严峻考验。",
-      "summaryEn": "Two brothers become entangled in a scheme that turns out to be too good to be true. As they try to navigate their way through the dangerous world of the Russian mafia, family bonds begin to fray with life-altering consequences.",
-      "releaseDate": "2026-11-13",
+      "summary": "战争将日本摧毁至一无所有，哥斯拉更将这个国家推入绝望深渊。两年过去，日本历经艰难重建，终于逐渐恢复日常生活。然而，就在人类以为和平终于到来之际，新的绝望再次降临，彻底粉碎了来之不易的希望。",
+      "summaryEn": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new ",
+      "releaseDate": "2026-11-03",
       "year": "2026",
       "mediaType": "movie",
-      "key": "movie:1381273",
+      "key": "movie:1381071",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "mubi",
           "sourceName": "MUBI Notebook",
           "quality": 9,
           "kind": "criticism",
-          "articleTitle": "Shades of Gray",
-          "url": "https://mubi.com/en/notebook/posts/shades-of-gray",
-          "publishedAt": "2026-12-07T08:00:00.000Z",
+          "articleTitle": "Letter from Tokyo",
+          "url": "https://mubi.com/en/notebook/posts/letter-from-tokyo",
+          "publishedAt": "2026-12-08T08:00:00.000Z",
           "firstSeen": "2026-12-23"
         }
       ],
@@ -2208,7 +2321,7 @@
       "mediaType": "tv",
       "key": "tv:290826",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2222,7 +2335,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.9,
+      "rssScore": 43.8,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2252,7 +2365,7 @@
       "mediaType": "tv",
       "key": "tv:308007",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2270,6 +2383,46 @@
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
+    },
+    {
+      "tmdbId": 1381273,
+      "title": "纸老虎",
+      "titleEn": "Paper Tiger",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/t13FqN83IPYGfMAxaRuDt0YiGfn.jpg",
+      "rating": 7.084,
+      "genre": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "summary": "1986年的纽约皇后区，两兄弟联手参与一桩与俄罗斯黑手党有关的灰色交易。原本看似美好的致富契机逐渐演变成噩梦，家庭、尊严与兄弟情谊均面临严峻考验。",
+      "summaryEn": "Two brothers become entangled in a scheme that turns out to be too good to be true. As they try to navigate their way through the dangerous world of the Russian mafia, family bonds begin to fray with life-altering consequences.",
+      "releaseDate": "2026-11-13",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1381273",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
+      "rssSources": [
+        {
+          "sourceId": "mubi",
+          "sourceName": "MUBI Notebook",
+          "quality": 9,
+          "kind": "criticism",
+          "articleTitle": "Shades of Gray",
+          "url": "https://mubi.com/en/notebook/posts/shades-of-gray",
+          "publishedAt": "2026-12-07T08:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 43.5,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 254630,
@@ -2296,7 +2449,7 @@
       "mediaType": "tv",
       "key": "tv:254630",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2310,7 +2463,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.5,
+      "rssScore": 43.4,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2336,7 +2489,7 @@
       "mediaType": "movie",
       "key": "movie:1370191",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -2350,7 +2503,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 42.4,
+      "rssScore": 42,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     }

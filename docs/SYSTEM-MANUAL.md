@@ -138,7 +138,7 @@ JSON-LD（WebSite + SearchAction + 详情页）、OG 标签、hreflang（zh/en/x
 | `/intelligence/rss-resolve?title=&hint=&year=` | GET | 影评/剧评 RSS 作品 → TMDB 精确匹配（movie/tv，卡片元数据） |
 | `/intelligence/hidden-gems` | GET/POST | GET=legacy（自抓 now_playing）；POST=**v2：流水线把当天 movies.json/tv.json 作为 body 传入**，AI 双池精选（见 6.5） |
 | `/intelligence/music/v2` | POST | 音乐 AI 精选（流水线传候选） |
-| `/intelligence/trailer` | GET | TMDB 预告片 key 查询 |
+| `/intelligence/trailer?tmdbId=&type=` | GET | TMDB 官方预告片（YouTube/Vimeo）查询：中文+英文视频合并、按官方/正片预告/语言排序，返回主视频与候选列表（Cache API 7 天；`type` 取 movie/tv） |
 | `/intelligence/translate-overview` | POST | wall 英文简介批量中译（DeepSeek） |
 | `/migrate/create`、`/migrate/{code}` | POST / GET | 跨设备数据迁移码（R2 `migrate/` 前缀，scheduled purge 过期码） |
 | `/api/wall/config`、`/api/wall/gen` | GET / POST | 主题壁纸配置 / 生图（Seedream，未配置 Key 返回 501） |
@@ -221,7 +221,9 @@ JSON-LD（WebSite + SearchAction + 详情页）、OG 标签、hreflang（zh/en/x
 
 ### 6.7 影评 / 剧评 RSS 推荐（2026-12-23）
 
-- 来源（`config/intel-rss.config.js`，逐源 enabled / env `INTEL_RSS_DISABLED` / `INTEL_RSS_ONLY`）：IndieWire Movies、IndieWire Shows、The Film Stage、MUBI Notebook、The Playlist；Letterboxd Journal 预置停用（Cloudflare 403）。每源独立超时 15s / 重试 3 次 / curl 回退，失败不影响其他源与现有情报流水线，状态写入 `public/api/rss-intel-sources.json`。
+- 来源（`config/intel-rss.config.js`，逐源 enabled / env `INTEL_RSS_DISABLED` / `INTEL_RSS_ONLY`）：IndieWire Movies、IndieWire Shows、The Film Stage、MUBI Notebook、The Playlist、TVLine、Collider TV（2026-12-24 新增，`premiereNews` 规则识别定档/预告稿）；Letterboxd Journal、The A.V. Club TV 预置停用（Cloudflare 403）；Rotten Tomatoes 无可用官方 RSS 未接入。每源独立超时 15s / 重试 3 次 / curl 回退，失败不影响其他源与现有情报流水线，状态写入 `public/api/rss-intel-sources.json`。
+- 自然周边界（2026-12-24）：电影/剧集三个栏目统一按北京时间自然周周一–周日划分——周内日期归「本周上映/首播」（含尚未到当天的周内档期），下周一及以后归「即将上映/播出」，周一之前归「正在上映/热播中」；TMDB Worker（`config/week-policy.js`）、RSS 与 `normalizeIntelSections` 共用同一边界。`tv.json.upcoming` / `premieresThisWeek` 增加同周冷缓存截断守卫，并从周锁定的 `coming.json` 回填缺失剧集（`scripts/intel-tv-backfill.mjs`）；coming 日历同时纳入 `releasedThisWeek` / `premieresThisWeek` 中今天之后的周内档期。RSS 电影「正在上映」保持 365 天老片规则不收紧。
+- 详情页呈现（2026-12-24）：电影/剧集详情增加「推荐来源记录」（复用音乐墙来源记录样式，RSS 卡片显示来源/类型/日期/原文链接，纯 TMDB 卡片显示无外部来源说明）；操作按钮顺序统一为 **预告片试看 → IMDb → YouTube → Bilibili → TMDB**（YouTube/Vimeo 页内弹层播放，B 站搜索兜底，无预告片按钮置灰；各平台按钮统一 40×40 方形，TMDB 使用官方 logo）。详情按 `type` 精确查询 TMDB，剧集从 `/tv/{id}/external_ids` 取 IMDb ID，修复 TMDB 电影/剧集 ID 撞号导致的错误 IMDb 跳转。
 - 抽取（`scripts/intel-rss-lib.mjs`）：从标题+摘要提取影评/预告中的唯一作品名（引号/`Review:`/`Trailer:`/`Trailer for`/MUBI 摘要 `Title (Director, Year)`），过滤片单/访谈/播客/榜单/行业新闻/多片合集；保留原文链接、文章标题、来源、发布时间、首次发现时间。
 - TMDB 对齐：Worker `GET /intelligence/rss-resolve?title=&hint=movie|tv|any&year=`（首次调用 `search/multi` 精确规范化标题匹配 + 来源媒体类型优先，无匹配时可跨类型回落；严格拒绝无日期结果），返回中文标题/摘要/类型/海报/评分 + 原始英文名（`titleEn`）；电影按 TMDB `release_date` 并检测近 120 天重映；剧集补 `first_air_date`/`last_episode_to_air`/`next_episode_to_air`/S/E，老剧须有近 90 天已播集。
 - 累积状态 `public/api/rss-intel.json`：按 `movie:tmdbId`/`tv:tmdbId` 去重合并多来源（按文章 URL 去重 source 记录），缓存解析结果（命中 30 天 / 未命中 7 天重试），每日按北京时间周一–周日重算分类（本周 / 即将 / 正在·热播），`classifyRssWork` 与老作品策略一致地剔除无效日期、>1 年旧片（除重映）与停更老剧；过期作品清理。

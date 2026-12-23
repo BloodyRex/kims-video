@@ -23,6 +23,7 @@ import { applyOldWorkPolicy } from "./old-work-filter.js";
 import { collectIntelRss } from "./intel-rss-pipeline.mjs";
 import { applyRssWorksToFeed, normalizeIntelSections } from "./intel-rss-lib.mjs";
 import { weekBounds } from "../config/week-policy.js";
+import { backfillTvFromComing } from "./intel-tv-backfill.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -259,20 +260,23 @@ function injectFestivalIntoMovies(films) {
   const ninetyAgo = new Date(Date.now() - 90 * 86400000).toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
   const have = new Set();
   for (const k of ["releasedThisWeek", "upcoming", "nowPlaying"]) for (const it of (data[k] || [])) have.add(String(it.tmdbId));
-  const addPlaying = [], addUpcoming = [], festivalCards = [];
+  const addWeek = [], addPlaying = [], addUpcoming = [], festivalCards = [];
+  const wk = weekBounds(today);
   for (const m of films) {
     const card = festivalToMovieCard(m);
     if (!card.summary) continue;            // needs zh summary to be a usable card
     festivalCards.push(card);               // full slate → searchable bucket
     if (have.has(String(m.tmdbId))) continue;
-    if (card.releaseDate && card.releaseDate > today) addUpcoming.push(card);
+    if (card.releaseDate && wk && card.releaseDate > wk.weekEnd) addUpcoming.push(card);
+    else if (card.releaseDate && wk && card.releaseDate >= wk.weekStart) addWeek.push(card);
     else if (!card.releaseDate || card.releaseDate >= ninetyAgo) addPlaying.push(card);
   }
+  data.releasedThisWeek = [...(data.releasedThisWeek || []), ...addWeek];
   data.nowPlaying = [...(data.nowPlaying || []), ...addPlaying];
   data.upcoming = [...(data.upcoming || []), ...addUpcoming];
   data.festival = festivalCards;            // ignored by MoviesView, read by SearchView
   writeFileSync(moviesPath, JSON.stringify(data, null, 2), "utf8");
-  console.log(`OK movies.json — +${addPlaying.length} festival nowPlaying, +${addUpcoming.length} upcoming, ${festivalCards.length} festival searchable`);
+  console.log(`OK movies.json — +${addWeek.length} festival releasedThisWeek, +${addPlaying.length} festival nowPlaying, +${addUpcoming.length} upcoming, ${festivalCards.length} festival searchable`);
 }
 
 async function main() {
@@ -578,14 +582,20 @@ async function main() {
         writeFileSync(fpath, JSON.stringify(d, null, 2), "utf8");
         anyChange = true;
         console.log(`· unique guard ${file}: dropped ${norm.dropped} duplicate(s), moved ${norm.moved} to TMDB-date bucket`);
-        // Keep weekly-lock ids in sync with the final buckets.
+        // Keep weekly-lock ids in sync with the final buckets (remove stale /
+        // moved-out ids, and lock newly moved-in items of in-scope sections).
         for (const sec of (WEEKLY_SCOPE[file] || [])) {
           const lockKey = `${file}.${sec}`;
           const locked = weeklyState?.sections?.[lockKey];
           if (!Array.isArray(locked)) continue;
-          const alive = new Set((d[sec] || []).map(itemKey).filter(Boolean));
+          const aliveList = (d[sec] || []).map(itemKey).filter(Boolean);
+          const alive = new Set(aliveList);
           const kept = locked.filter((k) => alive.has(k));
-          if (kept.length !== locked.length) weeklyState.sections[lockKey] = kept;
+          const keptSet = new Set(kept);
+          const missing = aliveList.filter((k) => !keptSet.has(k));
+          if (kept.length !== locked.length || missing.length) {
+            weeklyState.sections[lockKey] = [...kept, ...missing];
+          }
         }
       }
     }
@@ -724,41 +734,21 @@ async function main() {
     // premieresThisWeek (this natural week), and keep the premiere lock ids in
     // sync so tomorrow's run carries them too.
     try {
-      const wkNow = weekBounds(todayStr);
       const tvPath = join(API_DIR, "tv.json");
-      if (wkNow && existsSync(tvPath)) {
+      if (existsSync(tvPath)) {
         const tvNow = JSON.parse(readFileSync(tvPath, "utf8"));
-        const known = new Set();
-        for (const k of ["premieresThisWeek", "upcoming", "ongoing"]) {
-          for (const it of (tvNow[k] || [])) if (it?.tmdbId != null) known.add(String(it.tmdbId));
-        }
-        let addedPrem = 0, addedUp = 0;
-        for (const it of (comingData.next30Days || [])) {
-          if (it?.mediaType !== "tv" || it.tmdbId == null || !it.releaseDate) continue;
-          const id = String(it.tmdbId);
-          if (known.has(id)) continue;
-          const inWeek = it.releaseDate >= wkNow.weekStart && it.releaseDate <= wkNow.weekEnd;
-          const afterWeek = it.releaseDate > wkNow.weekEnd;
-          if (afterWeek) {
-            if (!Array.isArray(tvNow.upcoming)) tvNow.upcoming = [];
-            tvNow.upcoming.push({ ...it });
-            known.add(id);
-            addedUp++;
-          } else if (inWeek) {
-            if (!Array.isArray(tvNow.premieresThisWeek)) tvNow.premieresThisWeek = [];
-            tvNow.premieresThisWeek.push({ ...it });
-            known.add(id);
-            addedPrem++;
-            const lk = "tv.json.premieresThisWeek";
-            if (weeklyEnabled && weeklyState?.sections && Array.isArray(weeklyState.sections[lk]) && !weeklyState.sections[lk].includes(id)) {
-              weeklyState.sections[lk].push(id);
-            }
-          }
-        }
-        if (addedPrem || addedUp) {
+        const added = backfillTvFromComing(tvNow, comingData.next30Days || [], todayStr);
+        if (added.addedPremieres || added.addedUpcoming) {
           writeFileSync(tvPath, JSON.stringify(tvNow, null, 2), "utf8");
           anyChange = true;
-          console.log(`· coming → tv.json backfill: +${addedUp} upcoming, +${addedPrem} premieresThisWeek (from weekly-locked coming.json)`);
+          if (weeklyEnabled && weeklyState?.sections && added.premiereIds.length) {
+            const lk = "tv.json.premieresThisWeek";
+            if (!Array.isArray(weeklyState.sections[lk])) weeklyState.sections[lk] = [];
+            for (const id of added.premiereIds) {
+              if (!weeklyState.sections[lk].includes(id)) weeklyState.sections[lk].push(id);
+            }
+          }
+          console.log(`· coming → tv.json backfill: +${added.addedUpcoming} upcoming, +${added.addedPremieres} premieresThisWeek (from weekly-locked coming.json)`);
         }
       }
     } catch (e) {

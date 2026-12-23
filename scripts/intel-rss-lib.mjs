@@ -606,7 +606,9 @@ export function normalizeIntelSections(data, file, today) {
     if (cards.length === 1) {
       pick = cards[0].item;
       bucket = cards[0].key;
-      const cls = hasRss(pick) ? classifyRssWork({ ...pick, mediaType }, today) : null;
+      // Natural-week guard for every single card too (TMDB + RSS + festival):
+      // legacy weekly-lock / festival entries must not sit in the wrong bucket.
+      const cls = classifyRssWork({ ...pick, mediaType }, today);
       if (cls && cls !== bucket) { bucket = cls; stats.moved++; }
     } else if (rssCards.length) {
       rssCards.sort((a, b) =>

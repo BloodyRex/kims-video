@@ -63,7 +63,7 @@ function TrailerPlayerModal({ trailer, title, searchTitle, locale, onClose }) {
           </a>
           <a href={biliUrl} target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#00ffff] text-black border-2 border-black text-[11px] font-black hover:bg-[#66ffff] shadow-[3px_3px_0_0_#000] active:translate-y-0.5 active:shadow-none">
-            <Icons.Bilibili />
+            <span className="inline-flex w-3.5 h-3.5 flex-shrink-0"><Icons.Bilibili /></span>
             {zh ? "在 B 站搜索预告片 ↗" : "Search trailer on Bilibili ↗"}
           </a>
           <span className="text-[10px] text-gray-400 font-bold ml-auto">
