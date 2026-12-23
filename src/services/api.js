@@ -43,7 +43,7 @@ export const generateAIContent = async (
   }
 };
 
-export const fetchMovieByTmdbId = async (tmdbId, locale = "zh") => {
+export const fetchMovieByTmdbId = async (tmdbId, locale = "zh", type = null) => {
   try {
     const response = await fetch(API_BASE_URL, {
       method: "POST",
@@ -51,6 +51,7 @@ export const fetchMovieByTmdbId = async (tmdbId, locale = "zh") => {
       body: JSON.stringify({
         tmdbId: Number(tmdbId),
         language: locale === "en" ? "en-US" : "zh-CN",
+        ...(type === "tv" || type === "movie" ? { type } : {}),
       }),
     });
     if (!response.ok) return null;

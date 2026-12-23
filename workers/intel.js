@@ -14,6 +14,7 @@ import {
   todayCN,
 } from "../config/old-work-policy.js";
 import { pickRssTmdbCandidate, cleanRssText } from "../scripts/intel-rss-lib.mjs";
+import { weekBounds } from "../config/week-policy.js";
 
 // Tag classic / re-release titles that TMDB still lists in now_playing: their
 // raw release_date is the original (old) date, so downstream old-movie policy
@@ -63,6 +64,12 @@ async function withCache(key, fetcher, ttl = 86400) { const c = caches.default; 
 async function fetchTMDBDetails(tmdbId, token, language, opts = {}) {
   language = language || "zh-CN";
   const movieOnly = !!opts.movieOnly; // wall collection: movies only — TV must NOT enter the wall
+  // Type-aware lookup (2026-12-24): movie and TV ids are separate namespaces and
+  // can collide. Detail views pass type so a TV show never resolves to a movie.
+  if (opts.type === "movie" || opts.type === "tv") {
+    const exact = await fetchTMDBByType(tmdbId, opts.type, token, language);
+    return exact || {};
+  }
   let d = await fetchTMDBByType(tmdbId, "movie", token, language);
   if (d) return d;
   if (movieOnly) return null; // movie lookup failed → it's a TV show (or invalid); never fall through to tv
@@ -70,7 +77,7 @@ async function fetchTMDBDetails(tmdbId, token, language, opts = {}) {
   return d || {};
 }
 
-async function fetchTMDBByType(tmdbId, type, token, language) { language = language || "zh-CN"; try { const h = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }; const det = await withCache(`${tmdbId}-${type}-${language}-details`, async () => { const r = await fetch(`https://api.themoviedb.org/3/${type}/${tmdbId}?language=${language}`, { headers: h }); return r.ok ? r.json() : null; }); if (!det) return null; const cr = await withCache(`${tmdbId}-${type}-${language}-credits`, async () => { const r = await fetch(`https://api.themoviedb.org/3/${type}/${tmdbId}/credits?language=${language}`, { headers: h }); return r.ok ? r.json() : { crew: [] }; }) || { crew: [] }; const director = cr.crew?.find(c => c.job === "Director")?.name || ""; const yr = det.release_date ? det.release_date.slice(0,4) : det.first_air_date ? det.first_air_date.slice(0,4) : ""; const tLabel = type === "movie" ? (language.startsWith("zh") ? "电影" : "Movie") : (language.startsWith("zh") ? "剧集" : "TV Series"); const cast = cr.cast?.slice(0,5).map(c => c.name) || []; let poster = det.poster_path ? `https://image.tmdb.org/t/p/w342${det.poster_path}` : null; if (poster) { const ep = await fetchEnglishPoster(tmdbId, type, token); if (ep) poster = ep; } return { director, year: yr, originalTitle: det.original_title || det.original_name || "", type: tLabel, title: det.title || det.name || "", imdb_id: det.imdb_id || "", poster, overview: det.overview || "", genres: (det.genres || []).map(g => g.name), vote_average: det.vote_average || null, runtime: det.runtime || null, cast, release_date: det.release_date || det.first_air_date || "" }; } catch (e) { return null; } }
+async function fetchTMDBByType(tmdbId, type, token, language) { language = language || "zh-CN"; try { const h = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }; const det = await withCache(`${tmdbId}-${type}-${language}-details`, async () => { const r = await fetch(`https://api.themoviedb.org/3/${type}/${tmdbId}?language=${language}`, { headers: h }); return r.ok ? r.json() : null; }); if (!det) return null; const cr = await withCache(`${tmdbId}-${type}-${language}-credits`, async () => { const r = await fetch(`https://api.themoviedb.org/3/${type}/${tmdbId}/credits?language=${language}`, { headers: h }); return r.ok ? r.json() : { crew: [] }; }) || { crew: [] }; const director = cr.crew?.find(c => c.job === "Director")?.name || ""; const yr = det.release_date ? det.release_date.slice(0,4) : det.first_air_date ? det.first_air_date.slice(0,4) : ""; const tLabel = type === "movie" ? (language.startsWith("zh") ? "电影" : "Movie") : (language.startsWith("zh") ? "剧集" : "TV Series"); const cast = cr.cast?.slice(0,5).map(c => c.name) || []; let poster = det.poster_path ? `https://image.tmdb.org/t/p/w342${det.poster_path}` : null; if (poster) { const ep = await fetchEnglishPoster(tmdbId, type, token); if (ep) poster = ep; } let imdbId = det.imdb_id || det.external_ids?.imdb_id || ""; if (!imdbId && type === "tv") { const ext = await withCache(`${tmdbId}-tv-external-ids`, async () => { const r = await fetch(`https://api.themoviedb.org/3/tv/${tmdbId}/external_ids`, { headers: h }); return r.ok ? r.json() : null; }); imdbId = ext?.imdb_id || ""; } return { director, year: yr, originalTitle: det.original_title || det.original_name || "", type: tLabel, title: det.title || det.name || "", imdb_id: imdbId, poster, overview: det.overview || "", genres: (det.genres || []).map(g => g.name), vote_average: det.vote_average || null, runtime: det.runtime || null, cast, release_date: det.release_date || det.first_air_date || "" }; } catch (e) { return null; } }
 
 const INTEL_GENRE_IDS = {
   28: "Action", 12: "Adventure", 16: "Animation", 35: "Comedy",
@@ -762,6 +769,11 @@ async function handleIntelMovies(env) {
   const sm = cfg.movie.sources;
   const reserve = cfg.movie.reserve;
   const scoreOpts = { ...SCORE_OPTS.movie, ...cfg.movie.score, cred: cfg.credibility };
+  // Natural week Monday–Sunday (Beijing): shared boundary across movies, TV
+  // and editorial RSS categories (Rex 2026-12-24).
+  const wk = weekBounds(today);
+  const weekStart = wk.weekStart;
+  const weekEnd = wk.weekEnd;
 
   const [nowPlayingRaw, cnPlayingRaw, releasedRaw, upcomingRaw] = await Promise.all([
     // US theatrical: 2 pages (CN-first bucketing means US dates only pre-filter)
@@ -816,13 +828,11 @@ async function handleIntelMovies(env) {
     if (!recentIds.has(m.id)) { recentIds.add(m.id); recentMerged.push(m); }
   }
 
-  // ── 本周窗口 (规则固定 2026-12-17, Rex) ──
-  // 「本周上映」= 上映日落在本自然周（周一~周日）的所有片子，含今天之后的周内档期：
-  // 例：周四(12-17)看《沙丘3》min(美区 12-18, CN 12-19)=12-18，虽在明天但仍属本周 →
-  // 归「本周上映」而不是「即将上映」。下周及以后才算「即将上映」：选进本周候选、
-  // 但 CN 修正日 > 本周日的，会挪去 upcoming（weekLater），不再掉进空隙。
-  const _dow = new Date(today + "T12:00:00Z").getUTCDay();           // 0=周日 … 6=周六
-  const weekEnd = new Date(Date.parse(today + "T12:00:00Z") + ((7 - _dow) % 7) * 86400000).toISOString().slice(0, 10);
+  // ── 本周窗口 (规则固定 2026-12-24, Rex)：自然周周一~周日（北京时间）──
+  // 「本周上映」= 上映日落在本自然周（周一~周日）的所有片子，含今天之后的周内档期；
+  // 下周一及以后才算「即将上映」：选进本周候选、但 CN 修正日 > 本周日的，会挪去
+  // upcoming（weekLater），不再掉进空隙。
+  // 预筛仍保留较宽的 weekBack 窗口（CN 档期可能早于/晚于美区日），最终分桶用 CN 日。
 
   // ── This week 预筛: release_date in [weekBack 日前, 本周日] ──
   // US release_date 只是预筛（CN 档期常比 US 早/晚几天）；最终分桶用 CN 上映日
@@ -842,15 +852,15 @@ async function handleIntelMovies(env) {
       ? intelFetchZhDetails(intelNormalizeMovie(m), token)
       : intelPickCnReleaseDate(intelNormalizeMovie(m), token))
   )).filter(Boolean);
-  // Bucket by CN date: [weekAgo, 本周日] → 本周上映; < weekAgo → now playing;
+  // Bucket by CN date: [weekStart, 本周日] → 本周上映; < weekStart → now playing;
   // > 本周日 → upcoming（weekLater），避免「两栏都不收」的空隙。
-  const weekM = weekNormalized.filter(m => m.releaseDate && m.releaseDate >= weekAgo && m.releaseDate <= weekEnd && isMovieAllowed(m, today));
-  // Overflow: CN date in [ninetyDaysAgo, weekAgo) — still in theatrical rotation.
+  const weekM = weekNormalized.filter(m => m.releaseDate && m.releaseDate >= weekStart && m.releaseDate <= weekEnd && isMovieAllowed(m, today));
+  // Overflow: CN date in [ninetyDaysAgo, weekStart) — still in theatrical rotation.
   // Re-releases may display a recent session date older than 90d (still within
   // reReleaseRecentDays) so they bucket here too when before this week.
   const weekOverflow = weekNormalized.filter(m =>
     m.releaseDate &&
-    (m.reRelease ? m.releaseDate < weekAgo : (m.releaseDate >= ninetyDaysAgo && m.releaseDate < weekAgo))
+    (m.reRelease ? m.releaseDate < weekStart : (m.releaseDate >= ninetyDaysAgo && m.releaseDate < weekStart))
   );
   // CN 上映日已排到下周或更晚（本周已在美区/CN 区在映列表出现）→ 归即将上映
   // weekNormalized 里的条目已经是 intelNormalizeMovie 的输出，直接补 daysUntil 即可
@@ -859,9 +869,9 @@ async function handleIntelMovies(env) {
     .map(m => ({ ...m, daysUntil: Math.max(0, intelDaysUntil(m.releaseDate, today)) }));
   const weekIds = new Set(weekSelected.map(m => m.id));
 
-  // Upcoming: release_date >= today, popularity floor 15, scored (pop + zh bonus), cap 15
+  // Upcoming: release_date after this week's Sunday, popularity floor 15, scored (pop + zh bonus), cap 15
   const upcomingCandidates = upcomingRaw
-    .filter(m => m.release_date && m.release_date >= today)
+    .filter(m => m.release_date && m.release_date > weekEnd)
     .filter(m => !weekIds.has(m.id))
     .filter(intelRatingOk);
   const upcomingSelected = intelSelectScored(upcomingCandidates, 15);
@@ -916,13 +926,13 @@ async function handleIntelMovies(env) {
       ? intelFetchZhDetails(intelNormalizeMovie(m), token)
       : intelPickCnReleaseDate(intelNormalizeMovie(m), token))
   )).filter(Boolean);
-  // CN-date bucket: [ninetyDaysAgo, weekAgo) → now playing; plus week overflow.
-  // Re-releases stay eligible with their recent session date (<= today) and a
-  // reRelease flag; old films without that flag are dropped (no stale catalogue).
+  // CN-date bucket: [ninetyDaysAgo, weekStart) → now playing; plus week overflow.
+  // Re-releases stay eligible with their recent session date and a reRelease
+  // flag; old films without that flag are dropped (no stale catalogue).
   const nowPlayingFromPool = nowPlayingNormalized.filter(m => {
     if (!m.releaseDate || !isMovieAllowed(m, today)) return false;
-    if (m.reRelease) return m.releaseDate <= today;
-    return m.releaseDate >= ninetyDaysAgo && m.releaseDate < weekAgo;
+    if (m.reRelease) return m.releaseDate < weekStart;
+    return m.releaseDate >= ninetyDaysAgo && m.releaseDate < weekStart;
   });
   const nowPlaying = [...weekOverflow, ...nowPlayingFromPool]
     .filter(m => isMovieAllowed(m, today))
@@ -1191,7 +1201,10 @@ async function intelEnrichTVMazeBatch(candidates, token, max = 3) {
 async function handleIntelTV(env) {
   const token = env.TMDB_API_READ_ACCESS_TOKEN;
   const today = intelToday();
-  const weekAgo = intelDaysAgo(7);
+  // Natural week Monday–Sunday (Beijing) — same boundary as movies and RSS.
+  const wk = weekBounds(today);
+  const weekStart = wk.weekStart;
+  const weekEnd = wk.weekEnd;
   const ninetyDaysAgo = intelDaysAgo(90);
   const ninetyDaysLater = new Date(Date.now() + 90 * 86400000).toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
   const thirtyDaysAgo = intelDaysAgo(30);
@@ -1259,26 +1272,32 @@ async function handleIntelTV(env) {
       .filter(s => {
         if (!s._tvmazeId || seen.has(s._tvmazeId)) return false;
         seen.add(s._tvmazeId);
-        return Boolean(s.first_air_date) && s.first_air_date >= weekAgo && s.first_air_date <= ninetyDaysLater;
+        return Boolean(s.first_air_date) && s.first_air_date >= weekStart && s.first_air_date <= ninetyDaysLater;
       });
   };
-  const tvmazePremiere = toTvmazeShows(tvmazePremEps).filter(s => s.first_air_date <= today);
-  const tvmazeUpcoming = toTvmazeShows(tvmazeUpEps).filter(s => s.first_air_date > today);
+  const tvmazeAll = toTvmazeShows([...(tvmazePremEps || []), ...(tvmazeUpEps || [])]);
+  const tvmazeWeek = tvmazeAll.filter(s => s.first_air_date >= weekStart && s.first_air_date <= weekEnd);
+  const tvmazeUpcoming = tvmazeAll.filter(s => s.first_air_date > weekEnd);
 
-  // ── This week premieres: TVMAZE primary + on_the_air supplement ──
-  // P1-3① (2026-08-24): TMDB supplements must be zh-VISIBLE — title OR overview
-  // in Chinese (zh-CN fetch already localizes most). The old `lang==="en" ||`
-  // pass-through admitted EN-only shows that all died at the pipeline's strict
-  // zh gate downstream → wasted episode-date enrichment subrequests on doomed
-  // items (live: premieres section was 1/15).
+  // ── This week premieres: natural week [Monday, Sunday] ──
+  // Includes future-within-week premieres (they still belong to 本周首播 until
+  // Sunday ends); only first_air_date after Sunday enters upcoming.
   const premiereFromOnAir = onTheAir
-    .filter(s => s.first_air_date && s.first_air_date >= weekAgo && s.first_air_date <= today)
+    .filter(s => s.first_air_date && s.first_air_date >= weekStart && s.first_air_date <= weekEnd)
     .filter(intelRatingOk)
     .filter(s => hasChinese(s.title || s.name) || hasChinese(s.overview));
-  const premiereMerged = [...premiereFromOnAir];
-  const premOnAirIds = new Set(premiereFromOnAir.map(s => s.id));
-  for (const s of tvmazePremiere) {
-    if (!premOnAirIds.has(s.id)) premiereMerged.push(s);
+  // TMDB discover already covers [today, +90d]; its current-week slice belongs here.
+  const premiereFromDiscover = discoverRaw
+    .filter(s => s.first_air_date && s.first_air_date >= weekStart && s.first_air_date <= weekEnd)
+    .filter(intelRatingOk)
+    .filter(s => hasChinese(s.title || s.name) || hasChinese(s.overview));
+  const premiereMerged = [];
+  const premSeen = new Set();
+  for (const s of [...premiereFromOnAir, ...premiereFromDiscover, ...tvmazeWeek]) {
+    const pk = s.source === "tvmaze" ? `tvmaze:${s._tvmazeId}` : `tmdb:${s.id}`;
+    if (premSeen.has(pk)) continue;
+    premSeen.add(pk);
+    premiereMerged.push(s);
   }
   const premiereSelected = intelSelectDiverse(premiereMerged, 15, reserve, scoreOpts, today);
   // Premiere shows do NOT query episode detail (saves subrequests for ongoing).
@@ -1309,7 +1328,7 @@ async function handleIntelTV(env) {
   const UPCOMING_MIN = 12;
   const UPCOMING_RELAX_DAYS = 45;
   const upcomingBase = discoverRaw
-    .filter(s => s.first_air_date && s.first_air_date > today)
+    .filter(s => s.first_air_date && s.first_air_date > weekEnd)
     .filter(s => !premiereIds.has(s.id));
   const upcomingStrict = upcomingBase.filter(intelRatingOk);
   const upcomingPool = upcomingStrict.length >= UPCOMING_MIN ? upcomingStrict : [
@@ -1362,15 +1381,9 @@ async function handleIntelTV(env) {
     ...tvmazeUpcomingEnriched.map(s => defaultSE({ ...intelTVMazeToOutput(s), daysUntil: tvDays(s) })),
   ];
 
-  // ── P1-3③ (2026-08-24): imminent premieres fold into the premieres section ──
-  // TVMAZE's schedule is a continuum — a show airing in 0-3 days is, to a viewer,
-  // the same thing as one that premiered today. upcoming entries with
-  // daysUntil <= 3 are appended to premieresThisWeek (date-sorted) so the
-  // section stops being structurally near-empty (live: 1/15 on 08-23).
-  const imminent = upcomingTV
-    .filter(s => typeof s.daysUntil === "number" && s.daysUntil <= 3)
-    .sort((a, b) => (a.releaseDate || "").localeCompare(b.releaseDate || ""));
-  const weekPremieresFinal = [...weekPremieres, ...imminent];
+  // Natural-week boundary: current-week premieres are already in premieresThisWeek;
+  // no "imminent <=3 days" fold (it crossed into next week on Fri–Sun).
+  const weekPremieresFinal = weekPremieres;
   const upcomingIds = new Set(upcomingSelected.filter(s => s.source !== "tvmaze").map(s => s.id));
 
   // ── Ongoing: TMDB on_the_air + trending-pagination recovery, 2010 cutoff ──
@@ -1382,6 +1395,7 @@ async function handleIntelTV(env) {
   // 前 60 自然掉落（与 ongoing 衰减语义一致）。
   const onTheAirCandidates = onTheAir
       .filter(s => !premiereIds.has(s.id) && !upcomingIds.has(s.id))
+      .filter(s => (s.first_air_date || "") < weekStart)
       .filter(cnFilter)
       .filter(intelRatingOk)
       // yearCutoff cutoff — compare NUMERIC year, not string: "1989-12-17" >= "2010-01-01"
@@ -1395,6 +1409,7 @@ async function handleIntelTV(env) {
     // 复用本次 Promise.all 已抓取的 tvTrendingWeek（line 1436,3 页/60 部）。
     const trendingCandidates = (tvTrendingWeek || [])
       .filter(s => !premiereIds.has(s.id) && !upcomingIds.has(s.id))
+      .filter(s => (s.first_air_date || "") < weekStart)
       .filter(intelRatingOk)
       .filter(s => Number((s.first_air_date || "").slice(0, 4)) >= yearCutoff)
       .filter(s => (s.popularity || 0) >= popFloor)
@@ -2339,22 +2354,56 @@ export default {
           return Response.json({ error: e.message }, { status: 500, headers: corsHeaders });
         }
       }
-      // Trailer lookup
+      // Trailer preview lookup (2026-12-24): official YouTube/Vimeo videos,
+      // zh + en lists merged, cached 7 days. `key` stays for old callers.
       if (path === "/intelligence/trailer") {
         const tmdbId = url.searchParams.get("tmdbId");
-        const mtype = url.searchParams.get("type") || "movie";
+        const mtype = url.searchParams.get("type") === "tv" ? "tv" : "movie";
         if (!tmdbId) return Response.json({ error: "Missing tmdbId" }, { status: 400, headers: corsHeaders });
         try {
           const tk = env.TMDB_API_READ_ACCESS_TOKEN;
-          const vurl = `https://api.themoviedb.org/3/${mtype}/${tmdbId}/videos?language=en-US`;
-          const vr = await fetch(vurl, { headers: { Authorization: "Bearer " + tk, "Content-Type": "application/json" } });
-          if (!vr.ok) return Response.json({ key: null }, { headers: corsHeaders });
-          const vd = await vr.json();
-          const videos = vd?.results || [];
-          const trailer = videos.find(v => v.site === "YouTube" && v.type === "Trailer") || videos.find(v => v.site === "YouTube");
-          return Response.json({ key: trailer?.key || null }, { headers: corsHeaders });
+          const fetchVideos = async (lang) => {
+            const vd = await withCache(`trailer-videos-v2-${mtype}-${tmdbId}-${lang}`, async () => {
+              const vr = await fetch(`https://api.themoviedb.org/3/${mtype}/${tmdbId}/videos?language=${lang}`, {
+                headers: { Authorization: "Bearer " + tk, "Content-Type": "application/json" },
+              });
+              return vr.ok ? vr.json() : null;
+            }, 604800);
+            return Array.isArray(vd?.results) ? vd.results : [];
+          };
+          const [zhVids, enVids] = await Promise.all([fetchVideos("zh-CN"), fetchVideos("en-US")]);
+          const seen = new Set();
+          const all = [...zhVids, ...enVids].filter((v) => {
+            if (!v || !v.key || !["YouTube", "Vimeo"].includes(v.site)) return false;
+            if (seen.has(v.key)) return false;
+            seen.add(v.key);
+            return true;
+          });
+          const rank = (v) => {
+            let s = v.official ? 100 : 0;
+            const t = String(v.type || "").toLowerCase();
+            if (t === "trailer") s += 40; else if (t === "teaser") s += 25; else if (t === "clip") s += 8;
+            if (v.site === "YouTube") s += 5;
+            if (v.iso_639_1 === "zh") s += 12; else if (v.iso_639_1 === "en") s += 8;
+            return s;
+          };
+          all.sort((a, b) => rank(b) - rank(a) || String(b.published_at || "").localeCompare(String(a.published_at || "")));
+          const best = all[0] || null;
+          return Response.json({
+            key: best?.key || null,
+            site: best?.site || null,
+            name: best?.name || null,
+            type: best?.type || null,
+            official: !!best?.official,
+            language: best?.iso_639_1 || null,
+            publishedAt: best?.published_at || null,
+            videos: all.slice(0, 4).map((v) => ({
+              key: v.key, site: v.site, name: v.name || "", type: v.type || "",
+              official: !!v.official, language: v.iso_639_1 || "", publishedAt: v.published_at || "",
+            })),
+          }, { headers: corsHeaders });
         } catch (e) {
-          return Response.json({ key: null }, { headers: corsHeaders });
+          return Response.json({ key: null, site: null, videos: [] }, { headers: corsHeaders });
         }
       }
       // People search — director / actor / creator name → TMDB work ids+title
@@ -2411,7 +2460,7 @@ export default {
 
       // TMDB / DeepSeek
       try {
-        if (body.tmdbId && !body.prompt) { const d = await fetchTMDBDetails(body.tmdbId, env.TMDB_API_READ_ACCESS_TOKEN, body.language); return Response.json({ content: d || {} }, { headers: corsHeaders }); }
+        if (body.tmdbId && !body.prompt) { const d = await fetchTMDBDetails(body.tmdbId, env.TMDB_API_READ_ACCESS_TOKEN, body.language, { type: body.type }); return Response.json({ content: d || {} }, { headers: corsHeaders }); }
         if (body.searchTitle) { const r = await fetchTMDBEnrichment(body.searchTitle, body.searchYear || "", env.TMDB_API_READ_ACCESS_TOKEN, body.language); return Response.json({ content: r || { tmdbId: null } }, { headers: corsHeaders }); }
         if (body.searchQuery) { const sq = await searchTMDBList(body.searchQuery, env.TMDB_API_READ_ACCESS_TOKEN, body.language); return Response.json({ content: sq }, { headers: corsHeaders }); }
         const msgs = []; if (body.systemInstruction) msgs.push({ role: "system", content: body.systemInstruction }); let up = body.prompt; if (body.responseSchema) up += "\n\nIMPORTANT:\nReturn ONLY valid JSON.\nNo markdown.\nNo code block.\nNo explanation.\n"; msgs.push({ role: "user", content: up });

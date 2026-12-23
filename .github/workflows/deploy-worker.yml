@@ -11,6 +11,8 @@ on:
       - "config/wallpaper-sizes.json"
       # Intel Worker imports the shared old-work policy (old movies/TV gate)
       - "config/old-work-policy.js"
+      # Intel Worker imports natural-week boundary helper
+      - "config/week-policy.js"
       # Intel Worker imports editorial RSS matching helpers/config
       - "config/intel-rss.config.js"
       - "scripts/intel-rss-lib.mjs"

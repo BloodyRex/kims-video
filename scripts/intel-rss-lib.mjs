@@ -62,9 +62,17 @@ const REJECT_TITLE_RE = new RegExp([
   "\\bline[- ]?up\\b",
   "\\bawards?\\s+(?:race|season|campaign|show|ceremony|talk)\\b",
   "\\brenewed\\b",
+  "\\brenews?\\b",
   "\\bcancel(?:l)?ed\\b",
+  "\\bcancels?\\b",
   "\\brecap\\b",
   "\\bround[- ]?up\\b",
+  "\\bsave the dates?\\b",
+  "\\bwhat to watch\\b",
+  "\\beverything we know\\b",
+  "\\bdead at\\b",
+  "\\branked\\b",
+  "\\bexplained\\b",
   "\\bfirst look\\b",
   "\\bset photos?\\b",
   "\\bdeleted scenes?\\b",
@@ -135,6 +143,11 @@ export function extractRssWorkCandidates(item, source) {
   if (hasReviewWord || hasReviewCat) kind = "review";
   else if (hasTrailerWord || hasTrailerCat) kind = "trailer";
   else if (source?.allowSummaryExtraction) kind = "criticism";
+  else if (source?.premiereNews) {
+    const descPreview = cleanRssText(item.description || item.content || "");
+    if (/\b(?:trailer|teaser) for\b/i.test(descPreview)) kind = "trailer";
+    else if (/\b(?:premiere|premieres|premiered|debuts?|sets? (?:a )?(?:premiere|return|release)|return date|first look|arrives?)\b/i.test(titleQ)) kind = "premiere";
+  }
   if (!kind) return null;
 
   const found = [];
@@ -171,16 +184,29 @@ export function extractRssWorkCandidates(item, source) {
 
   // 3) Trailer markers
   if (kind === "trailer" && !found.length) {
-    const patterns = [
-      /^(.{2,110}?)\s+Trailer\b\s*(?:[:|-]|$)/i,
-      /^(?:Exclusive\s+|First\s+|New\s+|Official\s+|Final\s+)*Trailer\s+for\s+(.+)$/i,
-      /^(?:Watch|See)\s+(?:the\s+)?(?:first\s+)?Trailer\s+for\s+(.+)$/i,
-    ];
-    for (const re of patterns) {
-      m = titleQ.match(re);
-      if (m) {
-        push(re.source.includes("for") ? cleanTrailerPhrase(m[1]) : m[1]);
-        if (found.length) break;
+    // Premiere/trailer news often uses a descriptive headline ("... Debuts
+    // Stunning Season 2 Trailer") while the summary names the show:
+    // "releases the trailer for 3 Body Problem Season 2". Prefer that name.
+    if (source?.premiereNews) {
+      const descEarly = cleanRssText(item.description || item.content || "");
+      m = descEarly.match(/\b(?:trailer|teaser) for\s+(?:the\s+)?(.{2,80}?)(?=\s+Season\s+\d+|\s*[,.;:!?]|\s+(?:premieres?|debuts?|arrives?|is\b|comes?\b|returns?\b))/i);
+      if (m) push(m[1].replace(/\s+Season\s+\d+.*$/i, ""));
+    }
+    if (!found.length) {
+      const patterns = [
+        /^(.{2,110}?)\s+Trailer\b\s*(?:[:|-]|$)/i,
+        /^(?:Exclusive\s+|First\s+|New\s+|Official\s+|Final\s+)*Trailer\s+for\s+(.+)$/i,
+        /^(?:Watch|See)\s+(?:the\s+)?(?:first\s+)?Trailer\s+for\s+(.+)$/i,
+      ];
+      for (const re of patterns) {
+        m = titleQ.match(re);
+        if (m) {
+          const cand = re.source.includes("for") ? cleanTrailerPhrase(m[1]) : m[1];
+          if (!(source?.premiereNews && /\b(?:season\s+\d+|debuts?|releases?|stuns?|teases?|watch)\b/i.test(cand))) {
+            push(cand);
+            if (found.length) break;
+          }
+        }
       }
     }
   }
@@ -189,6 +215,28 @@ export function extractRssWorkCandidates(item, source) {
   if (!found.length && (source?.allowSummaryExtraction || kind === "criticism")) {
     m = titleQ.match(/"([^"]{2,110})"/);
     if (m) push(m[1]);
+  }
+
+  // 4b) Premiere/trailer news feeds (TVLine, Collider TV): quoted show title
+  //     in headline, or "<site> releases the trailer for Show Season 2" in summary.
+  if (!found.length && source?.premiereNews) {
+    const desc = cleanRssText(item.description || item.content || "");
+    const quoteRe = /(?:^|[\s:([\-])(['"])([^'"\n]{2,70})\1(?=$|[\s,.:;!?)\]-])/g;
+    let qm;
+    while ((qm = quoteRe.exec(titleQ))) {
+      const q = qm[2].replace(/\s+Season\s+\d+.*$/i, "").replace(/\s+\([^)]*\)\s*$/, "").trim();
+      if (!q || /^(?:season|episode|part|the|a|an|new)$/i.test(q)) continue;
+      push(q);
+      if (found.length) break;
+    }
+    if (!found.length && (kind === "trailer" || kind === "premiere")) {
+      const tm = desc.match(/\b(?:trailer|teaser) for\s+(?:the\s+)?(.{2,80}?)(?=\s+Season\s+\d+|\s*[,.;:!?]|\s+(?:premieres?|debuts?|arrives?|is\b|comes?\b|returns?\b))/i);
+      if (tm) push(tm[1].replace(/\s+Season\s+\d+.*$/i, ""));
+    }
+    if (!found.length && kind === "premiere") {
+      const pm = desc.match(/\b(?:premiere|debut|return) of\s+(?:the\s+)?(.{2,80}?)(?=\s+Season\s+\d+|\s*[,.;:!?]|\s+(?:premieres?|debuts?|arrives?|is\b|comes?\b|returns?\b))/i);
+      if (pm) push(pm[1]);
+    }
   }
 
   // 5) Summary / description fallback (title + summary both allowed)

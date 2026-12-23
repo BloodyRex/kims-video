@@ -10,6 +10,7 @@ const KIND_LABEL = {
   review: { zh: "影评", en: "REVIEW" },
   criticism: { zh: "评论", en: "CRITICISM" },
   trailer: { zh: "预告片", en: "TRAILER" },
+  premiere: { zh: "定档", en: "PREMIERE" },
   feature: { zh: "专题", en: "FEATURE" },
 };
 

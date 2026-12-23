@@ -4,6 +4,7 @@ import { StarRating, TrailerButtons } from "../Cards";
 import { posterUrl } from "../../utils/poster";
 import { useOverlayLock } from "../../hooks/useOverlayLock";
 import SourceRecords from "../SourceRecords";
+import TrailerPreviewButton from "../TrailerPreview";
 
 export function PairDetailOverlay({ pair, posterMap, metaMap, locale, onClose }) {
   const recPoster = posterMap[pair.recommend.tmdbId];
@@ -40,8 +41,9 @@ export function PairDetailOverlay({ pair, posterMap, metaMap, locale, onClose })
               </div>
             )}
             <p className="text-xs text-gray-600 leading-relaxed mt-2 flex-1">{zh ? pair.reason : pair.reasonEn}</p>
-            {/* Wall-style 4-button row: IMDb + YouTube + Bilibili + TMDB (TMDB last) */}
+            {/* Wall-style row: trailer preview + IMDb + YouTube + Bilibili + TMDB (TMDB last) */}
             <div className="flex flex-wrap items-center gap-2 mt-3">
+              <TrailerPreviewButton item={pair.recommend} locale={locale} mediaType="movie" />
               <a href={`https://www.imdb.com/find?q=${encodeURIComponent(((pair.recommend.titleEn || pair.recommend.title) + " " + (pair.recommend.year || "")).trim())}`}
                 target="_blank" rel="noopener noreferrer"
                 className="flex items-center justify-center w-10 h-10 bg-[#F5C518] border-4 border-black hover:bg-[#dbaa00] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none" title="Open in IMDb">
@@ -49,8 +51,8 @@ export function PairDetailOverlay({ pair, posterMap, metaMap, locale, onClose })
               </a>
               <TrailerButtons item={pair.recommend} locale={locale} size="lg" forceType="movie" />
               <a href={`https://www.themoviedb.org/movie/${pair.recommend.tmdbId}`} target="_blank" rel="noopener noreferrer"
-                className="inline-block px-4 py-2 bg-[#00dd00] hover:bg-[#00ff00] text-black border-4 border-black text-xs font-black uppercase transition-colors shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none pixel-font">
-                {zh ? "在 TMDB 查看 ↗" : "View on TMDB ↗"}
+                className="flex items-center justify-center w-10 h-10 bg-[#0d253f] border-4 border-black hover:bg-[#163a5f] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none" title={zh ? "在 TMDB 查看" : "View on TMDB"}>
+                <Icons.Tmdb className="w-full h-full p-1" />
               </a>
             </div>
             {Array.isArray(pair.recommend.rssSources) && pair.recommend.rssSources.length > 0 && (

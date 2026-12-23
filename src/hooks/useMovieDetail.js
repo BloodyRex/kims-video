@@ -27,7 +27,8 @@ export function useMovieDetail(tmdbId, locale, type = "movie") {
       return;
     }
 
-    const cacheKey = `${tmdbId}:${locale}`;
+    const kind = type === "tv" ? "tv" : "movie";
+    const cacheKey = `${kind}:${tmdbId}:${locale}`;
     
     // Return cached data immediately if available
     if (cacheRef.current[cacheKey]) {
@@ -59,7 +60,7 @@ export function useMovieDetail(tmdbId, locale, type = "movie") {
     setError(false);
 
     // Create promise for deduplication
-    const promise = fetchMovieByTmdbId(tmdbId, locale)
+    const promise = fetchMovieByTmdbId(tmdbId, locale, kind)
       .then((result) => {
         const finalResult = result || null;
         if (!cancelled) {
@@ -83,7 +84,7 @@ export function useMovieDetail(tmdbId, locale, type = "movie") {
     pendingRef.current[cacheKey] = promise;
 
     return () => { cancelled = true; };
-  }, [tmdbId, locale]);
+  }, [tmdbId, locale, type]);
 
   return { data, loading, error };
 }

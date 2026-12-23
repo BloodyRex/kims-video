@@ -22,6 +22,7 @@ import {
 import { applyOldWorkPolicy } from "./old-work-filter.js";
 import { collectIntelRss } from "./intel-rss-pipeline.mjs";
 import { applyRssWorksToFeed, normalizeIntelSections } from "./intel-rss-lib.mjs";
+import { weekBounds } from "../config/week-policy.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -384,10 +385,24 @@ async function main() {
             return deg.length ? `degraded sections: ${deg.join(", ")}` : null;
           }
           if (task.file === "tv.json") {
+            // Cold-cache budget truncation can hit any TV section, not just
+            // ongoing. On the same natural week, treat empty/>50% shrinkage as
+            // suspect for upcoming / premieresThisWeek too (2026-12-24).
+            const prevWk = weekBounds(oldData?.updated || beijingDate())?.weekStart;
+            const freshWk = weekBounds(d?.updated || beijingDate())?.weekStart;
+            const sameWk = prevWk && prevWk === freshWk;
             const prev = Array.isArray(oldData?.ongoing) ? oldData.ongoing.length : 0;
             const fresh = Array.isArray(d?.ongoing) ? d.ongoing.length : 0;
             if (prev > 0 && fresh === 0) return `ongoing came back EMPTY (yesterday ${prev})`;
             if (prev >= 4 && fresh < prev * 0.5) return `ongoing shrank ${prev} → ${fresh} (>50%)`;
+            if (sameWk) {
+              for (const key of ["upcoming", "premieresThisWeek"]) {
+                const pv = Array.isArray(oldData?.[key]) ? oldData[key].length : 0;
+                const fv = Array.isArray(d?.[key]) ? d[key].length : 0;
+                if (pv > 0 && fv === 0) return `${key} came back EMPTY (yesterday ${pv})`;
+                if (pv >= 4 && fv < pv * 0.5) return `${key} shrank ${pv} → ${fv} (>50%)`;
+              }
+            }
           }
           return null;
         };
@@ -462,6 +477,27 @@ async function main() {
         if (fresh < oldData.ongoing.length * 0.5) {
           console.warn(`⚠ GUARD ${task.file}: ongoing shrank ${oldData.ongoing.length} → ${fresh} (>50%, suspect cold-cache budget truncation) — keeping yesterday's ${oldData.ongoing.length} items`);
           data.ongoing = oldData.ongoing;
+        }
+      }
+      // ── Guard for TV upcoming / premieresThisWeek (2026-12-24) ──
+      // Same-week cold-cache truncation can empty or halve these sections too.
+      // Keep yesterday's fuller set for the rest of the same natural week;
+      // Monday (new week) re-selection is allowed to reset legitimately.
+      if (task.file === "tv.json" && oldData) {
+        const prevWk = weekBounds(oldData.updated || data.updated || beijingDate())?.weekStart;
+        const freshWk = weekBounds(data.updated || beijingDate())?.weekStart;
+        if (prevWk && prevWk === freshWk) {
+          for (const key of ["upcoming", "premieresThisWeek"]) {
+            const prev = Array.isArray(oldData[key]) ? oldData[key] : [];
+            const fresh = Array.isArray(data[key]) ? data[key] : [];
+            if (prev.length && fresh.length === 0) {
+              console.warn(`⚠ GUARD ${task.file}: ${key} came back EMPTY (yesterday ${prev.length}, same week) — keeping yesterday's items`);
+              data[key] = prev;
+            } else if (prev.length >= 4 && fresh.length < prev.length * 0.5) {
+              console.warn(`⚠ GUARD ${task.file}: ${key} shrank ${prev.length} → ${fresh.length} (>50%, same week) — keeping yesterday's items`);
+              data[key] = prev;
+            }
+          }
         }
       }
 
@@ -586,12 +622,25 @@ async function main() {
       if (!d) return typeof item.daysUntil === "number" ? item.daysUntil : 999;
       return Math.ceil((new Date(`${d}T00:00:00+08:00`) - new Date(`${todayStr}T00:00:00+08:00`)) / 86400000);
     };
+    // Natural week boundary: future-dated items in releasedThisWeek /
+    // premieresThisWeek (later this week) also belong on the coming calendar,
+    // not only `upcoming` (which starts after Sunday).
+    const seenComing = new Set();
     const allItems = [
+      ...(moviesData.releasedThisWeek || []).map(i => ({ ...i, mediaType: "movie", daysUntil: daysOf(i) })),
       ...(moviesData.upcoming || []).map(i => ({ ...i, mediaType: "movie", daysUntil: daysOf(i) })),
+      ...(tvData.premieresThisWeek || []).map(i => ({ ...i, mediaType: "tv", daysUntil: daysOf(i) })),
       // explicit mediaType: tv.json.upcoming only carries it on source=tvmaze
       // entries — TMDB-sourced shows would fall through the wall/search filters
       ...(tvData.upcoming || []).map(i => ({ ...i, mediaType: "tv", daysUntil: daysOf(i) })),
-    ].filter(i => i.daysUntil !== null && i.daysUntil >= 0 && i.daysUntil <= 999);
+    ].filter(i => {
+      if (!i || i.tmdbId == null) return false;
+      if (i.daysUntil === null || i.daysUntil < 0 || i.daysUntil > 999) return false;
+      const k = `${i.mediaType}:${i.tmdbId}`;
+      if (seenComing.has(k)) return false;
+      seenComing.add(k);
+      return true;
+    });
     let comingData = {
       updated: todayStr,
       next7Days: allItems.filter(i => i.daysUntil <= 7),
@@ -667,6 +716,54 @@ async function main() {
     if (comingChanged) anyChange = true;
     const tvIn30 = comingData.next30Days.filter(i => i.mediaType === "tv").length;
     console.log(`OK coming.json — local merge: ${comingData.next7Days.length} in 7d / ${comingData.next30Days.length} in 30d（剧集 ${tvIn30}）(${comingChanged ? "NEW DATA" : "unchanged"})`);
+
+    // ── coming.json (weekly-locked) → tv.json backfill (2026-12-24) ──
+    // If today's TV Worker call was cold-cache truncated, the weekly-locked
+    // coming calendar still holds the week's upcoming/premiere shows. Backfill
+    // missing TV cards into tv.json.upcoming (date after Sunday) or
+    // premieresThisWeek (this natural week), and keep the premiere lock ids in
+    // sync so tomorrow's run carries them too.
+    try {
+      const wkNow = weekBounds(todayStr);
+      const tvPath = join(API_DIR, "tv.json");
+      if (wkNow && existsSync(tvPath)) {
+        const tvNow = JSON.parse(readFileSync(tvPath, "utf8"));
+        const known = new Set();
+        for (const k of ["premieresThisWeek", "upcoming", "ongoing"]) {
+          for (const it of (tvNow[k] || [])) if (it?.tmdbId != null) known.add(String(it.tmdbId));
+        }
+        let addedPrem = 0, addedUp = 0;
+        for (const it of (comingData.next30Days || [])) {
+          if (it?.mediaType !== "tv" || it.tmdbId == null || !it.releaseDate) continue;
+          const id = String(it.tmdbId);
+          if (known.has(id)) continue;
+          const inWeek = it.releaseDate >= wkNow.weekStart && it.releaseDate <= wkNow.weekEnd;
+          const afterWeek = it.releaseDate > wkNow.weekEnd;
+          if (afterWeek) {
+            if (!Array.isArray(tvNow.upcoming)) tvNow.upcoming = [];
+            tvNow.upcoming.push({ ...it });
+            known.add(id);
+            addedUp++;
+          } else if (inWeek) {
+            if (!Array.isArray(tvNow.premieresThisWeek)) tvNow.premieresThisWeek = [];
+            tvNow.premieresThisWeek.push({ ...it });
+            known.add(id);
+            addedPrem++;
+            const lk = "tv.json.premieresThisWeek";
+            if (weeklyEnabled && weeklyState?.sections && Array.isArray(weeklyState.sections[lk]) && !weeklyState.sections[lk].includes(id)) {
+              weeklyState.sections[lk].push(id);
+            }
+          }
+        }
+        if (addedPrem || addedUp) {
+          writeFileSync(tvPath, JSON.stringify(tvNow, null, 2), "utf8");
+          anyChange = true;
+          console.log(`· coming → tv.json backfill: +${addedUp} upcoming, +${addedPrem} premieresThisWeek (from weekly-locked coming.json)`);
+        }
+      }
+    } catch (e) {
+      console.warn(`⚠ coming → tv.json backfill failed: ${e.message}`);
+    }
 
     // ── discover-daily.json: daily editor's picks (fixed 6) for the Community Wall ──
     // The 社区墙 tab on WallPage shows the same fixed-6 daily picks as Intelligence 总览.

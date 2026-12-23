@@ -7,6 +7,7 @@ import { setFavoriteStatus, removeFavorite, listFavorites } from "../utils/perso
 import { posterUrl } from "../utils/poster";
 import { useMovieDetail } from "../hooks/useMovieDetail";
 import PlatformLink from "./PlatformLink";
+import { useTrailerInfo } from "../hooks/useTrailer";
 
 // ── Shared helpers ──
 
@@ -109,15 +110,12 @@ export function Tags({ tags, tagsEn, color = "#ff00ff", locale = "zh" }) {
 export function TrailerButtons({ item, locale, size = "sm", forceType }) {
   const title = (item.titleEn || item.title || "");
   const tmdbId = item.tmdbId;
-  const [ytKey, setYtKey] = React.useState(null);
-  React.useEffect(() => {
-    if (!tmdbId) return;
-    const mtype = forceType || (item.type === "剧集" || item.type === "TV Series" || item.type === "tv" ? "tv" : "movie");
-    fetch(`https://api.bloodyrex.xyz/intelligence/trailer?tmdbId=${tmdbId}&type=${mtype}`)
-      .then(r => r.json())
-      .then(d => { if (d.key) setYtKey(d.key); })
-      .catch(() => {});
-  }, [tmdbId]);
+  const mtype = forceType || (item.type === "剧集" || item.type === "TV Series" || item.type === "tv" ? "tv" : "movie");
+  // Shared cached lookup (also used by TrailerPreviewButton on detail views).
+  const { trailer } = useTrailerInfo(tmdbId, mtype);
+  const ytKey = trailer
+    ? (trailer.videos || []).find((v) => v.site === "YouTube")?.key || (trailer.site === "YouTube" ? trailer.key : null)
+    : null;
   // lg = large square with hard shadow, matching the TMDB text button (w-10 h-10 ≈ 40px)
   const lg = size === "lg";
   const baseCls = lg

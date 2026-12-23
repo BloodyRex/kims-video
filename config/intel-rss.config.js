@@ -75,6 +75,40 @@ export const INTEL_RSS_SOURCES = [
     allowSummaryExtraction: false,
     disabledReason: "Cloudflare 403 (Just a moment...) from CI network; feed not reachable",
   },
+  // ── TV editorial feeds (tested 2026-12-24) ──
+  {
+    id: "tvline",
+    name: "TVLine",
+    home: "https://tvline.com/",
+    feed: "https://tvline.com/feed/",
+    media: "tv",
+    quality: 8.5,
+    enabled: true,
+    allowSummaryExtraction: false,
+    premiereNews: true,
+  },
+  {
+    id: "collider_tv",
+    name: "Collider TV",
+    home: "https://collider.com/tv/",
+    feed: "https://collider.com/feed/category/tv/",
+    media: "tv",
+    quality: 7,
+    enabled: true,
+    allowSummaryExtraction: false,
+    premiereNews: true,
+  },
+  {
+    id: "avclub_tv",
+    name: "The A.V. Club TV",
+    home: "https://www.avclub.com/tv",
+    feed: "https://www.avclub.com/tv/rss",
+    media: "tv",
+    quality: 8.5,
+    enabled: false,
+    allowSummaryExtraction: false,
+    disabledReason: "Cloudflare 403 (Just a moment...) — TV RSS unreachable from test/CI network",
+  },
 ];
 
 export const INTEL_RSS_SOURCE_BY_ID = Object.fromEntries(INTEL_RSS_SOURCES.map((s) => [s.id, s]));

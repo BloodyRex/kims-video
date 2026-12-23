@@ -14,6 +14,7 @@ import {
   rssWorkKey,
 } from "../../scripts/intel-rss-lib.mjs";
 import { INTEL_RSS_SOURCE_BY_ID, activeRssSourceIds } from "../../config/intel-rss.config.js";
+import { weekBounds } from "../../config/week-policy.js";
 
 const TODAY = "2026-12-23"; // Wednesday
 
@@ -208,6 +209,38 @@ test("source merge + feed injection: dedup, all source records kept, existing ca
   assert.equal(tv.ongoing[0].rssMentions, 1);
 });
 
+test("natural week bounds: Monday–Sunday, Beijing date strings, cross-year", () => {
+  assert.deepEqual(weekBounds("2026-12-24"), { weekStart: "2026-12-21", weekEnd: "2026-12-27" });
+  assert.deepEqual(weekBounds("2026-12-21"), { weekStart: "2026-12-21", weekEnd: "2026-12-27" });
+  assert.deepEqual(weekBounds("2026-12-27"), { weekStart: "2026-12-21", weekEnd: "2026-12-27" });
+  assert.deepEqual(weekBounds("2027-01-01"), { weekStart: "2026-12-28", weekEnd: "2027-01-03" });
+  assert.equal(weekBounds(""), null);
+});
+
+test("TV news RSS extraction: premiere/trailer feeds (TVLine/Collider), rejects news noise", () => {
+  const tvline = INTEL_RSS_SOURCE_BY_ID.tvline;
+  const collider = INTEL_RSS_SOURCE_BY_ID.collider_tv;
+  assert.equal(tvline.premiereNews, true);
+  assert.deepEqual(
+    extractRssWorkCandidates(mkItem("‘The Interrogator’ Sets Premiere Date at Fox", ["Drama"]), tvline),
+    { kind: "premiere", candidates: [{ query: "The Interrogator", year: null }] }
+  );
+  assert.deepEqual(
+    extractRssWorkCandidates(mkItem("Netflix’s 6-Part Sci-Fi Masterpiece Debuts Stunning Season 2 Trailer", ["TV News", "3 Body Problem"], "Netflix releases the trailer for 3 Body Problem Season 2, with six new episodes of the acclaimed sci-fi series premiering January 14, 2027."), collider),
+    { kind: "trailer", candidates: [{ query: "3 Body Problem", year: null }] }
+  );
+  for (const title of [
+    "Save The Dates: Animation Domination Returns, Call The Midwife Holiday Special, And More",
+    "What To Watch Wednesday: Nocturne And 12 12 12 Finales, Cliff Booth On Netflix, And More",
+    "Hulu Officially Renews Chad Powers For Third And Final Season",
+    "Clint Eastwood, Legendary Actor And Director, Dead At 96",
+    "All 4 Glee Christmas Episodes, Ranked",
+    "Netflix Officially Cancels Leanne After 2 Seasons — But Could CBS Save The Chuck Lorre Sitcom?",
+  ]) {
+    assert.equal(extractRssWorkCandidates(mkItem(title, ["TV News"]), tvline), null, `should reject: ${title}`);
+  }
+});
+
 test("source enable/disable: config + env override", () => {
   const all = INTEL_RSS_SOURCE_BY_ID.letterboxd;
   assert.equal(all.enabled, false);
@@ -215,6 +248,9 @@ test("source enable/disable: config + env override", () => {
   assert.ok(active.includes("indiewire_movies")); // config enabled except letterboxd
   assert.equal(active.includes("mubi"), false);
   assert.equal(active.includes("letterboxd"), false);
+  assert.equal(active.includes("avclub_tv"), false);
+  assert.ok(active.includes("tvline"));
+  assert.ok(active.includes("collider_tv"));
   const only = activeRssSourceIds({ INTEL_RSS_ONLY: "filmstage,theplaylist" });
   assert.deepEqual(only, ["filmstage", "theplaylist"]);
 });
