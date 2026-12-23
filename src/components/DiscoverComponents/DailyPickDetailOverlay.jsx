@@ -33,15 +33,15 @@ export function DailyPickDetailOverlay({ pick, locale, onClose }) {
               </div>
             )}
             <p className="text-xs text-gray-600 leading-relaxed mt-2 line-clamp-4 flex-1">{zh ? pick.summary : (pick.summaryEn || pick.summary)}</p>
-            {/* Wall-style row: trailer preview + IMDb + YouTube + Bilibili + TMDB (TMDB last) */}
+            {/* Wall-style row: trailer preview + YouTube + Bilibili + IMDb + TMDB */}
             <div className="flex flex-wrap items-center gap-2 mt-3">
               <TrailerPreviewButton item={pick} locale={locale} mediaType="movie" />
+              <TrailerButtons item={{ ...pick, type: "movie" }} locale={locale} size="lg" forceType="movie" />
               <a href={`https://www.imdb.com/find?q=${encodeURIComponent(((pick.titleEn || pick.title) + " " + (pick.year || "")).trim())}`}
                 target="_blank" rel="noopener noreferrer"
                 className="flex items-center justify-center w-10 h-10 bg-[#F5C518] border-4 border-black hover:bg-[#dbaa00] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none" title="Open in IMDb">
                 <Icons.Imdb className="w-full h-full" />
               </a>
-              <TrailerButtons item={{ ...pick, type: "movie" }} locale={locale} size="lg" forceType="movie" />
               {pick.tmdbId && (
                 <a href={`https://www.themoviedb.org/movie/${pick.tmdbId}`} target="_blank" rel="noopener noreferrer"
                   className="flex items-center justify-center w-10 h-10 bg-[#0d253f] border-4 border-black hover:bg-[#163a5f] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none" title={zh ? "在 TMDB 查看" : "View on TMDB"}>

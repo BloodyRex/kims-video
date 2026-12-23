@@ -143,17 +143,17 @@ export default function WallDetailView({ item, locale, onClose }) {
                   </div>
                 )}
 
-        {/* Action buttons: Trailer preview + IMDb + YouTube + Bilibili + TMDB (TMDB last) */}
+        {/* Action buttons: Trailer preview + YouTube + Bilibili + IMDb + TMDB */}
         <div className="flex flex-wrap items-center gap-2">
           <TrailerPreviewButton item={item} locale={locale} mediaType={isTV ? "tv" : "movie"} />
+          <TrailerButtons
+            item={{ titleEn: item.titleEn || item.title, tmdbId: item.tmdbId }}
+            locale={locale} size="lg" forceType={isTV ? "tv" : "movie"} />
           <a href={imdbUrl} target="_blank" rel="noopener noreferrer"
             className="flex items-center justify-center w-10 h-10 bg-[#F5C518] border-4 border-black hover:bg-[#dbaa00] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none"
             title="Open in IMDb">
             <Icons.Imdb className="w-full h-full" />
           </a>
-          <TrailerButtons
-            item={{ titleEn: item.titleEn || item.title, tmdbId: item.tmdbId }}
-            locale={locale} size="lg" forceType={isTV ? "tv" : "movie"} />
           <a href={tmdbUrl} target="_blank" rel="noopener noreferrer"
             className="flex items-center justify-center w-10 h-10 bg-[#0d253f] border-4 border-black hover:bg-[#163a5f] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none"
             title={zh ? "在 TMDB 查看完整资料" : "View on TMDB"}>

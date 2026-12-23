@@ -191,19 +191,19 @@ export function IntelDetailModal({ item, type, locale, onClose }) {
         </div>
 
         {/* Action buttons — music: Spotify/Apple Music/NetEase/Bandcamp;
-            film/TV: Trailer preview + IMDb + YouTube + Bilibili + TMDB (TMDB last). */}
+            film/TV: Trailer preview + YouTube + Bilibili + IMDb + TMDB. */}
         <div className="flex flex-wrap items-center gap-2">
           {isMusic ? (
             <MusicPlatformActions work={item} query={musicSearchQuery} locale={locale} />
           ) : (
             <>
               <TrailerPreviewButton item={item} locale={locale} mediaType={isTV ? "tv" : "movie"} />
+              <TrailerButtons item={{ ...item, type: typeLabel }} locale={locale} size="lg" forceType={isTV ? "tv" : "movie"} />
               <a href={imdbUrl} target="_blank" rel="noopener noreferrer"
                 className="flex items-center justify-center w-10 h-10 bg-[#F5C518] border-4 border-black hover:bg-[#dbaa00] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none"
                 title="Open in IMDb">
                 <Icons.Imdb className="w-full h-full" />
               </a>
-              <TrailerButtons item={{ ...item, type: typeLabel }} locale={locale} size="lg" forceType={isTV ? "tv" : "movie"} />
               {item.tmdbId && (
                 <a href={tmdbUrl} target="_blank" rel="noopener noreferrer"
                   className="flex items-center justify-center w-10 h-10 bg-[#0d253f] border-4 border-black hover:bg-[#163a5f] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none"

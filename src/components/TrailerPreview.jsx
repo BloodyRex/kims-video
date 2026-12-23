@@ -6,7 +6,7 @@ import useBackClose from "../hooks/useBackClose";
 
 const BTN = "flex items-center justify-center border-4 border-black transition-colors flex-shrink-0 shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none";
 
-function TrailerPlayerModal({ trailer, title, searchTitle, locale, onClose }) {
+function TrailerPlayerModal({ trailer, title, locale, onClose }) {
   const zh = locale === "zh";
   useBackClose(true, onClose);
   useEffect(() => {
@@ -17,14 +17,20 @@ function TrailerPlayerModal({ trailer, title, searchTitle, locale, onClose }) {
 
   const site = String(trailer?.site || "YouTube").toLowerCase();
   const key = trailer?.key || "";
+  // Mobile embedded players are far more sensitive to YouTube's anti-bot
+  // gate. Use the privacy-enhanced nocookie host, declare the embedding origin
+  // and playsinline, and let the user start playback manually (no autoplay).
+  const isMobile = typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+  const origin = typeof window !== "undefined" ? window.location.origin : "https://bloodyrex.xyz";
+  const ytParams = new URLSearchParams({
+    autoplay: isMobile ? "0" : "1",
+    playsinline: "1",
+    rel: "0",
+    origin,
+  });
   const embedSrc = site === "vimeo"
-    ? `https://player.vimeo.com/video/${encodeURIComponent(key)}?autoplay=1`
-    : `https://www.youtube.com/embed/${encodeURIComponent(key)}?autoplay=1&rel=0`;
-  const externalUrl = site === "vimeo"
-    ? `https://vimeo.com/${encodeURIComponent(key)}`
-    : `https://www.youtube.com/watch?v=${encodeURIComponent(key)}`;
-  const biliQuery = `${searchTitle || title || ""} ${zh ? "预告片" : "trailer"}`.trim();
-  const biliUrl = `https://search.bilibili.com/all?keyword=${encodeURIComponent(biliQuery)}`;
+    ? `https://player.vimeo.com/video/${encodeURIComponent(key)}?autoplay=${isMobile ? "0" : "1"}&playsinline=1`
+    : `${isMobile ? "https://www.youtube-nocookie.com" : "https://www.youtube.com"}/embed/${encodeURIComponent(key)}?${ytParams.toString()}`;
 
   return createPortal(
     <div
@@ -45,31 +51,24 @@ function TrailerPlayerModal({ trailer, title, searchTitle, locale, onClose }) {
         <div className="bg-black">
           <div className="relative w-full" style={{ aspectRatio: "16 / 9" }}>
             <iframe
-              key={`${site}:${key}`}
+              key={`${site}:${key}:${isMobile ? "m" : "d"}`}
               src={embedSrc}
               title={trailer?.name || title || "Trailer"}
               className="absolute inset-0 w-full h-full"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
+              loading="eager"
               referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
         </div>
-        <div className="p-4 flex flex-wrap items-center gap-2 bg-black">
-          <a href={externalUrl} target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-2 bg-white text-black border-2 border-black text-[11px] font-black hover:bg-gray-100 shadow-[3px_3px_0_0_#000] active:translate-y-0.5 active:shadow-none">
-            <Icons.Youtube className="w-3.5 h-3.5" />
-            {zh ? "在 YouTube 打开 ↗" : "Open on YouTube ↗"}
-          </a>
-          <a href={biliUrl} target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#00ffff] text-black border-2 border-black text-[11px] font-black hover:bg-[#66ffff] shadow-[3px_3px_0_0_#000] active:translate-y-0.5 active:shadow-none">
-            <span className="inline-flex w-3.5 h-3.5 flex-shrink-0"><Icons.Bilibili /></span>
-            {zh ? "在 B 站搜索预告片 ↗" : "Search trailer on Bilibili ↗"}
-          </a>
-          <span className="text-[10px] text-gray-400 font-bold ml-auto">
-            {zh ? "若内嵌视频无法播放，可改用右侧外链" : "If the embedded video is blocked, use the links above"}
-          </span>
-        </div>
+        {isMobile && (
+          <p className="px-4 py-2.5 text-[10px] sm:text-[11px] text-gray-400 font-bold leading-relaxed border-t-2 border-[#ff00ff]/60">
+            {zh
+              ? "若内嵌播放仍提示登录验证，请关闭本窗口，使用详情页的 YouTube 或哔哩哔哩按钮打开。"
+              : "If playback still asks you to sign in, close this window and use the YouTube or Bilibili button on the detail page."}
+          </p>
+        )}
       </div>
     </div>,
     document.body
@@ -78,8 +77,9 @@ function TrailerPlayerModal({ trailer, title, searchTitle, locale, onClose }) {
 
 /**
  * Music-preview-style yellow trailer button for movie / TV detail action rows.
- * Opens an in-page 16:9 player (TMDB official YouTube/Vimeo) and keeps a
- * Bilibili search fallback link. Disabled/grey when no official trailer exists.
+ * Opens an in-page 16:9 player (TMDB official YouTube/Vimeo); the YouTube and
+ * Bilibili buttons live once on the detail action row (no duplicates here).
+ * Disabled/grey when no official trailer exists.
  */
 export default function TrailerPreviewButton({ item, locale = "zh", mediaType = "movie" }) {
   const zh = locale === "zh";
@@ -88,7 +88,6 @@ export default function TrailerPreviewButton({ item, locale = "zh", mediaType = 
   const { trailer, loading } = useTrailerInfo(tmdbId, type);
   const [open, setOpen] = useState(false);
   const title = zh ? (item?.title || item?.titleEn || "") : (item?.titleEn || item?.title || "");
-  const searchTitle = item?.titleEn || item?.title || "";
   const available = Boolean(trailer?.key && (!trailer.site || ["YouTube", "Vimeo"].includes(trailer.site)));
   const disabledTitle = loading
     ? (zh ? "正在查找官方预告片…" : "Looking up the official trailer…")
@@ -115,7 +114,6 @@ export default function TrailerPreviewButton({ item, locale = "zh", mediaType = 
         <TrailerPlayerModal
           trailer={trailer}
           title={title}
-          searchTitle={searchTitle}
           locale={locale}
           onClose={() => setOpen(false)}
         />
