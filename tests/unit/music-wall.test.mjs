@@ -40,7 +40,7 @@ import {
   pickNeteaseMatch,
   appleStorefrontOrder,
 } from "../../scripts/music-wall-resolver.mjs";
-import { buildPlatformLink } from "../../src/utils/appLinks.js";
+import { buildPlatformLink, pickAppleMusicUrl } from "../../src/utils/appLinks.js";
 import { MUSIC_WALL_DISPLAY } from "../../config/music-wall.config.js";
 
 const TODAY = "2026-12-22";
@@ -698,6 +698,26 @@ test("music detail platform links: Bandcamp search + region-aware Apple Music + 
   const appleMobile = buildPlatformLink("appleMusic", aq, { platform: "android", directUrl: direct });
   assert.ok(appleMobile.href.startsWith("intent://music.apple.com/tw/album/x/6835774178#Intent;"));
   assert.ok(appleMobile.href.includes("package=com.apple.android.music"));
+
+  // Region-aware Apple link: same global album id served under visitor's storefront;
+  // unavailable in that storefront → null (caller falls back to local search, not homepage).
+  const appleMapped = {
+    storefront: "tw", albumUrl: "https://music.apple.com/tw/album/x/6835774178",
+    storefronts: {
+      cn: { albumUrl: "https://music.apple.com/cn/album/x/6835774178" },
+      tw: { albumUrl: "https://music.apple.com/tw/album/x/6835774178" },
+      hk: null, jp: null, us: null,
+    },
+  };
+  assert.equal(pickAppleMusicUrl(appleMapped, { storefront: "cn" }), "https://music.apple.com/cn/album/x/6835774178");
+  assert.equal(pickAppleMusicUrl(appleMapped, { storefront: "tw" }), "https://music.apple.com/tw/album/x/6835774178");
+  assert.equal(pickAppleMusicUrl(appleMapped, { storefront: "us" }), null);
+  const fallbackSearch = buildPlatformLink("appleMusic", aq, { platform: "desktop", storefront: "us", directUrl: pickAppleMusicUrl(appleMapped, { storefront: "us" }) || undefined });
+  assert.equal(fallbackSearch.web, `https://music.apple.com/us/search?term=${encodeURIComponent(aq)}`);
+  // Same storefront without a storefronts map still uses the direct URL; other regions do not.
+  const legacy = { storefront: "tw", albumUrl: "https://music.apple.com/tw/album/x/6835774178" };
+  assert.equal(pickAppleMusicUrl(legacy, { storefront: "tw" }), "https://music.apple.com/tw/album/x/6835774178");
+  assert.equal(pickAppleMusicUrl(legacy, { storefront: "cn" }), null);
 
   const neUrl = "https://music.163.com/album?id=413468783";
   const neDesktop = buildPlatformLink("netease", aq, { platform: "desktop", directUrl: neUrl, entityType: "album", entityId: "413468783" });

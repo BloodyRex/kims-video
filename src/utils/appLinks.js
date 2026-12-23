@@ -41,6 +41,23 @@ export function detectAppleStorefront(options = {}) {
   return "us";
 }
 
+/**
+ * Pick the Apple Music direct album URL for the visitor's storefront.
+ * `apple.storefronts` maps each storefront to `{albumUrl}` or null; when no
+ * direct link exists for that region (or legacy data has no map and the source
+ * region differs), returns null so callers fall back to a local search URL.
+ */
+export function pickAppleMusicUrl(apple, options = {}) {
+  if (!apple) return null;
+  const sf = detectAppleStorefront({ ...options, storefront: options.storefront || undefined });
+  const mapped = apple.storefronts && typeof apple.storefronts === "object"
+    ? apple.storefronts[sf]?.albumUrl || ""
+    : "";
+  if (mapped) return mapped;
+  if (apple.albumUrl && apple.storefront === sf) return apple.albumUrl;
+  return null;
+}
+
 const SERVICES = {
   spotify: {
     web: (q) => `https://open.spotify.com/search/${encodeURIComponent(q)}`,

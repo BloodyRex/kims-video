@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-23",
-  "updatedAt": "2026-12-23T14:23:36.830Z",
+  "updatedAt": "2026-12-23T18:11:15.335Z",
   "schemaVersion": 1,
   "stats": {
     "works": 136,
@@ -54,7 +54,8 @@
       "examined": 3,
       "total": 136,
       "checked": 136,
-      "missingBoth": 9
+      "missingBoth": 9,
+      "storefronts": 119
     },
     "categories": {
       "world": 28,
@@ -119,7 +120,26 @@
           "trackName": "要去什麼地方",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0b/33/f5/0b33f59c-031f-5f97-0b73-63ef853109ae/mzaf_14722458498873761060.plus.aac.p.m4a",
           "previewStorefront": "tw",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/64/49/4c/64494cca-8338-c4d2-7225-951b8d183cd3/cover.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/64/49/4c/64494cca-8338-c4d2-7225-951b8d183cd3/cover.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/%E8%A6%81%E5%8E%BB%E4%BB%80%E9%BA%BC%E5%9C%B0%E6%96%B9/6812635395"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/%E8%A6%81%E5%8E%BB%E4%BB%80%E9%BA%BC%E5%9C%B0%E6%96%B9/6812635395"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/%E8%A6%81%E5%8E%BB%E4%BB%80%E9%BA%BC%E5%9C%B0%E6%96%B9/6812635395"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/%E8%A6%81%E5%8E%BB%E4%BB%80%E9%BA%BC%E5%9C%B0%E6%96%B9/6812635395"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/%E8%A6%81%E5%8E%BB%E4%BB%80%E9%BA%BC%E5%9C%B0%E6%96%B9/6812635395"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -182,7 +202,24 @@
           "trackName": "Like Charles",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ac/ec/f7/acecf761-f8fb-e74f-bab6-f70fe261ddb5/mzaf_3635892778760791782.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bf/b7/57/bfb757b7-ed21-a78a-9f52-ef70880dc631/859745544658_cover.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bf/b7/57/bfb757b7-ed21-a78a-9f52-ef70880dc631/859745544658_cover.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/the-big-band-theory/6808573584"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/the-big-band-theory/6808573584"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/the-big-band-theory/6808573584"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/the-big-band-theory/6808573584"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -245,7 +282,26 @@
           "trackName": "Fifth Quadrant",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6a/15/a9/6a15a909-35e4-15b0-b830-08a6199693af/mzaf_4108292542181457991.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/63/3a/11/633a1171-d519-c9cf-bf27-1affcb28ba0c/885288262049.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/63/3a/11/633a1171-d519-c9cf-bf27-1affcb28ba0c/885288262049.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/fifth-quadrant/6811977649"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/fifth-quadrant/6811977649"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/fifth-quadrant/6811977649"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/fifth-quadrant/6811977649"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/fifth-quadrant/6811977649"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -305,7 +361,24 @@
           "trackName": "Shelf Life",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/26/79/b9/2679b988-fa6e-cc83-377e-e05673cd9d49/mzaf_5260867126276501831.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/33/27/5f/33275f6f-bcff-0ebe-4c4c-c0cd44f9e60d/5050580881495.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/33/27/5f/33275f6f-bcff-0ebe-4c4c-c0cd44f9e60d/5050580881495.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/shelf-life/6819725427"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/shelf-life/6819725427"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/shelf-life/6819725427"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/shelf-life/6819725427"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -375,7 +448,26 @@
           "trackName": "無名氏",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5c/c8/ea/5cc8eaca-9b9a-d44b-ab26-deb0d9fc4ec2/mzaf_5862858760502709503.plus.aac.p.m4a",
           "previewStorefront": "hk",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/95/1d/f2/951df2b4-f12d-6177-e9cb-098b605cf9c5/1200220425037.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/95/1d/f2/951df2b4-f12d-6177-e9cb-098b605cf9c5/1200220425037.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/e-mcz/6836319742"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/e-mcz/6836319742"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/e-mcz/6836319742"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/e-mcz/6836319742"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/e-mcz/6836319742"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -442,7 +534,22 @@
           "trackName": "平原",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b9/53/05/b9530595-ebff-f1e4-08ff-cdfd4535d02f/mzaf_2777099511502199926.plus.aac.p.m4a",
           "previewStorefront": "tw",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/41/4a/68/414a68e1-7e7e-28ba-6a43-b082061d6d3e/4711280337286.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/41/4a/68/414a68e1-7e7e-28ba-6a43-b082061d6d3e/4711280337286.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/%E5%B9%B3%E5%8E%9F/6845429731"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/%E5%B9%B3%E5%8E%9F/6845429731"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/%E5%B9%B3%E5%8E%9F/6845429731"
+            },
+            "jp": null,
+            "us": null
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": null,
@@ -503,7 +610,26 @@
           "trackName": "Ya Fue",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/06/67/14/06671444-2418-7edf-c3cc-783b03bed824/mzaf_4272957059899172826.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/03/31/c4/0331c42c-8c7b-6322-f652-38a125b66f83/196875106548.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/03/31/c4/0331c42c-8c7b-6322-f652-38a125b66f83/196875106548.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/pisteando-con-la-regida-vol-4/6847755966"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/pisteando-con-la-regida-vol-4/6847755966"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/pisteando-con-la-regida-vol-4/6847755966"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/pisteando-con-la-regida-vol-4/6847755966"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/pisteando-con-la-regida-vol-4/6847755966"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -570,7 +696,18 @@
           "trackName": "塵埃",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c8/e3/e8/c8e3e802-158b-7267-0ce5-fbfa61e7a643/mzaf_1247116309026973646.plus.aac.p.m4a",
           "previewStorefront": "tw",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/fc/89/a0fc891e-df66-64e1-31ec-cda7b746e295/602772345213.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/fc/89/a0fc891e-df66-64e1-31ec-cda7b746e295/602772345213.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/%E6%98%AF%E5%90%8D%E7%8E%8B%E8%8F%B2-ep/6843855160"
+            },
+            "tw": null,
+            "hk": null,
+            "jp": null,
+            "us": null
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -637,7 +774,26 @@
           "trackName": "kettle",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b1/ef/3e/b1ef3ed9-cef7-2e2c-2d54-9b06e595377b/mzaf_6486369368089842124.plus.aac.p.m4a",
           "previewStorefront": "jp",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/82/02/33/820233c2-db70-976c-3244-1c7fc1ea0e48/26UM1IM35069.rgb.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/82/02/33/820233c2-db70-976c-3244-1c7fc1ea0e48/26UM1IM35069.rgb.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/kettle/6826973471"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/kettle/6826973471"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/kettle/6826973471"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/kettle/6826973471"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/kettle/6826973471"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -702,7 +858,24 @@
           "trackName": "Of A Certain Age (feat. John Ellis, Gary Versace, Neal Caine & Rudy Royston)",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/c5/c1/bac5c165-c6df-5ea3-5d13-13f2dc7a3de3/mzaf_15250264802778303710.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/32/60/3a/32603a0e-cebe-9763-de3b-215ce1272627/763532118086_cover.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/32/60/3a/32603a0e-cebe-9763-de3b-215ce1272627/763532118086_cover.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/the-action-is-the-juice-feat-john-ellis-gary-versace/6804076468"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/the-action-is-the-juice-feat-john-ellis-gary-versace/6804076468"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/the-action-is-the-juice-feat-john-ellis-gary-versace/6804076468"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/the-action-is-the-juice-feat-john-ellis-gary-versace/6804076468"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -769,7 +942,26 @@
           "trackName": "Rusty Intro",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/69/c9/15/69c9150f-512a-51c1-78d2-8a5b2564eb15/mzaf_15876429174932878081.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bb/45/62/bb4562a3-45a2-539c-b557-a18ea060a476/26UMGIM63616.rgb.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bb/45/62/bb4562a3-45a2-539c-b557-a18ea060a476/26UMGIM63616.rgb.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/habibti-fomo/6818209777"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/habibti-fomo/6818209777"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/habibti-fomo/6818209777"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/habibti-fomo/6818209777"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/habibti-fomo/6818209777"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -835,7 +1027,26 @@
           "trackName": "七彩光",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cd/cd/1a/cdcd1ae8-8f6d-6a03-b6f9-6b9cc56c6967/mzaf_16779561234410880232.plus.aac.p.m4a",
           "previewStorefront": "tw",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c7/51/6c/c7516c10-4ae3-3cdf-c7cc-c139df4e73ba/196875105145.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c7/51/6c/c7516c10-4ae3-3cdf-c7cc-c139df4e73ba/196875105145.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/%E7%BA%AF%E5%A6%B9%E5%A6%B92-0%E5%B7%A1%E5%9B%9E%E6%BC%94%E5%94%B1%E4%BC%9Alive%E4%B8%93%E8%BE%91/6847556894"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/%E7%BA%AF%E5%A6%B9%E5%A6%B92-0%E5%B7%A1%E5%9B%9E%E6%BC%94%E5%94%B1%E4%BC%9Alive%E4%B8%93%E8%BE%91/6847556894"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/%E7%BA%AF%E5%A6%B9%E5%A6%B92-0%E5%B7%A1%E5%9B%9E%E6%BC%94%E5%94%B1%E4%BC%9Alive%E4%B8%93%E8%BE%91/6847556894"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/%E7%BA%AF%E5%A6%B9%E5%A6%B92-0%E5%B7%A1%E5%9B%9E%E6%BC%94%E5%94%B1%E4%BC%9Alive%E4%B8%93%E8%BE%91/6847556894"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/%E7%BA%AF%E5%A6%B9%E5%A6%B92-0%E5%B7%A1%E5%9B%9E%E6%BC%94%E5%94%B1%E4%BC%9Alive%E4%B8%93%E8%BE%91/6847556894"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -898,7 +1109,26 @@
           "trackName": "There Will Never Be Another You",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/74/62/84/74628470-fc95-026c-8401-9d279288e2ce/mzaf_6927648147346173074.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ff/91/3b/ff913bef-436c-2408-2ff7-79437b21796f/26UMGIM85240.rgb.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ff/91/3b/ff913bef-436c-2408-2ff7-79437b21796f/26UMGIM85240.rgb.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/if-ever-you-would-leave-us-we-play-for-rollins-feat/6808849195"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/if-ever-you-would-leave-us-we-play-for-rollins-feat/6808849195"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/if-ever-you-would-leave-us-we-play-for-rollins-feat/6808849195"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/if-ever-you-would-leave-us-we-play-for-rollins-feat/6808849195"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/if-ever-you-would-leave-us-we-play-for-rollins-feat/6808849195"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -963,7 +1193,24 @@
           "trackName": "Channel Small",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/69/44/4f/69444f2b-7143-bd29-1e48-a132672920a8/mzaf_12136719976515594955.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/da/ef/24/daef241b-3b80-211c-0af8-00e42367f5af/820233103336.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/da/ef/24/daef241b-3b80-211c-0af8-00e42367f5af/820233103336.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/perfect-traveler/1895146844"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/perfect-traveler/1895146844"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/perfect-traveler/1895146844"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/perfect-traveler/1895146844"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -1026,7 +1273,26 @@
           "trackName": "Eyes of Crystals (Live)",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a0/1d/9d/a01d9da4-ed94-f454-05af-6b56e29609a0/mzaf_3926994063075098826.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f7/94/5c/f7945c54-7ba9-301e-6d73-08f82394e138/cover.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f7/94/5c/f7945c54-7ba9-301e-6d73-08f82394e138/cover.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/supernova-live-at-alte-oper-frankfurt/6800693503"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/supernova-live-at-alte-oper-frankfurt/6800693503"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/supernova-live-at-alte-oper-frankfurt/6800693503"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/supernova-live-at-alte-oper-frankfurt/6800693503"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/supernova-live-at-alte-oper-frankfurt/6800693503"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -1094,7 +1360,26 @@
           "trackName": "part III.",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1e/17/4b/1e174b47-468b-8944-aa90-1eb6b3768bee/mzaf_6268188092303409831.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/34/e2/4f/34e24f49-2675-8572-e1a9-4f982f2b2ca1/075679546210.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/34/e2/4f/34e24f49-2675-8572-e1a9-4f982f2b2ca1/075679546210.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/everything-i-said-i-am-everything-she-said-she-is/6834596383"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/everything-i-said-i-am-everything-she-said-she-is/6834596383"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/everything-i-said-i-am-everything-she-said-she-is/6834596383"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/everything-i-said-i-am-everything-she-said-she-is/6834596383"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/everything-i-said-i-am-everything-she-said-she-is/6834596383"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -1161,7 +1446,26 @@
           "trackName": "&JULIET",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/da/b7/27/dab727dc-fa8c-5f60-b719-97fb4b946094/mzaf_11234450180979997948.plus.aac.p.m4a",
           "previewStorefront": "jp",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/63/26/3b/63263b3b-ea9a-fdde-d7c1-5b43fb67188a/4517331102175.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/63/26/3b/63263b3b-ea9a-fdde-d7c1-5b43fb67188a/4517331102175.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/juliet/6823080117"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/juliet/6823080117"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/juliet/6823080117"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/juliet/6823080117"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/juliet/6823080117"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -1225,7 +1529,26 @@
           "trackName": "Rrromeo",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8e/08/42/8e08424f-53b2-3d91-da2b-3c5beaa3456d/mzaf_12076587069091636344.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9a/c9/79/9ac979e8-09de-e45d-26a9-7ab214663756/5054429206838.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9a/c9/79/9ac979e8-09de-e45d-26a9-7ab214663756/5054429206838.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/rrromeo/6782852893"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/rrromeo/6782852893"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/rrromeo/6782852893"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/rrromeo/6782852893"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/rrromeo/6782852893"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -1295,7 +1618,26 @@
           "trackName": "三十日 (5:34pm on the bus) [Live]",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/66/3f/4a/663f4abb-261d-d91e-8746-77b154c76b42/mzaf_15221291478978591736.plus.aac.p.m4a",
           "previewStorefront": "hk",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ef/ff/21/efff2111-e3f3-1a60-cb43-1182b31ad57d/1200220569687.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ef/ff/21/efff2111-e3f3-1a60-cb43-1182b31ad57d/1200220569687.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/live-session-on-a-bus-live-ep/6841591052"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/live-session-on-a-bus-live-ep/6841591052"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/live-session-on-a-bus-live-ep/6841591052"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/live-session-on-a-bus-live-ep/6841591052"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/live-session-on-a-bus-live-ep/6841591052"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -1363,7 +1705,26 @@
           "trackName": "1992*4##111",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c4/e6/d6/c4e6d62a-81c7-ca84-8a8b-333c3cbdb17a/mzaf_4795534997676353923.plus.aac.p.m4a",
           "previewStorefront": "jp",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/52/0b/35/520b35f9-f2bd-d878-170d-6f1e0b0e2879/4517331102441.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/52/0b/35/520b35f9-f2bd-d878-170d-6f1e0b0e2879/4517331102441.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/me-then-who-i-am/6841452435"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/me-then-who-i-am/6841452435"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/me-then-who-i-am/6841452435"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/me-then-who-i-am/6841452435"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/me-then-who-i-am/6841452435"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -1429,7 +1790,18 @@
           "trackName": "",
           "previewUrl": "",
           "previewStorefront": "cn",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/08/a4/53/08a453a8-ffd6-266e-2531-0414b22e853c/196875121268.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/08/a4/53/08a453a8-ffd6-266e-2531-0414b22e853c/196875121268.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/%E7%8B%AC%E7%99%BD-ep/6850182010"
+            },
+            "tw": null,
+            "hk": null,
+            "jp": null,
+            "us": null
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -1497,7 +1869,18 @@
           "trackName": "太陽之子",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/38/20/45/38204560-b56f-8aa4-1d13-4c524f1faee6/mzaf_12937873808186938071.plus.aac.p.m4a",
           "previewStorefront": "tw",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ce/56/90/ce5690ac-67d8-49e7-b047-a01afacfd1d2/4000x4000_fa.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ce/56/90/ce5690ac-67d8-49e7-b047-a01afacfd1d2/4000x4000_fa.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/%E5%A4%AA%E9%98%B3%E4%B9%8B%E5%AD%90/6771326786"
+            },
+            "tw": null,
+            "hk": null,
+            "jp": null,
+            "us": null
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": null,
@@ -1557,7 +1940,26 @@
           "trackName": "你",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/19/c5/fd/19c5fdad-c564-0d27-7477-6dbafe32eeaf/mzaf_3014869096454871678.plus.aac.p.m4a",
           "previewStorefront": "tw",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/77/5d/a3/775da335-6e92-09be-be4a-fdd3321ee341/196875041818.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/77/5d/a3/775da335-6e92-09be-be4a-fdd3321ee341/196875041818.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/you/6842391930"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/you/6842391930"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/you/6842391930"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/you/6842391930"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/you/6842391930"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": null,
@@ -1613,7 +2015,24 @@
           "trackName": "Seven from Five",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4c/88/65/4c886564-ee21-df0a-9708-6f206ba895a6/mzaf_16054920090224465221.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/48/f8/6f/48f86fbf-7079-66e1-bb05-6a91d9b69cfb/885288184563.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/48/f8/6f/48f86fbf-7079-66e1-bb05-6a91d9b69cfb/885288184563.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/serpent-of-the-invisible-ep/6828528780"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/serpent-of-the-invisible-ep/6828528780"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/serpent-of-the-invisible-ep/6828528780"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/serpent-of-the-invisible-ep/6828528780"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -1680,7 +2099,26 @@
           "trackName": "Get Ready",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/92/2e/5f/922e5f82-67d5-a890-c284-9454e661f48c/mzaf_14183971476809437600.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b8/5d/15/b85d1512-036f-125d-242b-10dca2b8f9e8/196874802229.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b8/5d/15/b85d1512-036f-125d-242b-10dca2b8f9e8/196874802229.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/snoopy-presents-12-days-of-snoopy-original-apple-tv/6824383611"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/snoopy-presents-12-days-of-snoopy-original-apple-tv/6824383611"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/snoopy-presents-12-days-of-snoopy-original-apple-tv/6824383611"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/snoopy-presents-12-days-of-snoopy-original-apple-tv/6824383611"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/snoopy-presents-12-days-of-snoopy-original-apple-tv/6824383611"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -1749,7 +2187,26 @@
           "trackName": "A.T.W",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fa/c4/cc/fac4ccfb-2125-803a-48a1-e34bdb936e80/mzaf_14371651602144089975.plus.aac.p.m4a",
           "previewStorefront": "jp",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/26/b4/3c/26b43cfe-8ee3-8c9f-3949-d600ff4c1f78/1200220588107.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/26/b4/3c/26b43cfe-8ee3-8c9f-3949-d600ff4c1f78/1200220588107.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/rebon-bugs-life-digital-girl-deluxe/6842926845"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/rebon-bugs-life-digital-girl-deluxe/6842926845"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/rebon-bugs-life-digital-girl-deluxe/6842926845"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/rebon-bugs-life-digital-girl-deluxe/6842926845"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/rebon-bugs-life-digital-girl-deluxe/6842926845"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -1844,7 +2301,18 @@
           "trackName": "聲音的隱喻",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/27/25/f1/2725f1b2-e46d-db9f-dc95-b094e43b5c78/mzaf_10686930472933341625.plus.aac.p.m4a",
           "previewStorefront": "tw",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/48/ea/25/48ea25f6-bb34-3b22-4f71-bd4aeba880c0/4711720353234.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/48/ea/25/48ea25f6-bb34-3b22-4f71-bd4aeba880c0/4711720353234.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/%E8%81%B2%E9%9F%B3%E7%9A%84%E9%9A%B1%E5%96%BB/6835775124"
+            },
+            "tw": null,
+            "hk": null,
+            "jp": null,
+            "us": null
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -1909,7 +2377,26 @@
           "trackName": "It's Beginning to Look a Lot like Christmas",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/37/b9/cf/37b9cfe6-f9bb-1f29-3e9b-a6103268e8b9/mzaf_17359926382710933384.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/64/30/b56430c1-aafb-4af5-0f29-f278c02d2093/093624826903.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/64/30/b56430c1-aafb-4af5-0f29-f278c02d2093/093624826903.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/christmas-deluxe-10th-anniversary-edition/1831874210"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/christmas-deluxe-10th-anniversary-edition/1831874210"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/christmas-deluxe-10th-anniversary-edition/1831874210"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/christmas-deluxe-10th-anniversary-edition/1831874210"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/christmas-deluxe-10th-anniversary-edition/1831874210"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -2023,7 +2510,26 @@
           "trackName": "The Same River (feat. Sherman Irby & Jake Goldbas)",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3b/60/c3/3b60c34a-217f-afdf-368a-0380daa688cf/mzaf_15798044297026817337.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d2/65/cc/d265cc50-7190-fe4e-adf1-29b3273e7d40/820233589468.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d2/65/cc/d265cc50-7190-fe4e-adf1-29b3273e7d40/820233589468.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/the-same-river/6776777743"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/the-same-river/6776777743"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/the-same-river/6776777743"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/the-same-river/6776777743"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/the-same-river/6776777743"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -2091,7 +2597,26 @@
           "trackName": "グッタイム",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/77/45/44/774544c9-8702-b27d-5187-66d622814d96/mzaf_8635579465457355451.plus.aac.p.m4a",
           "previewStorefront": "jp",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ab/0a/6e/ab0a6ec4-38a9-d18a-109b-f67758daf7cb/ANTCD-A0000020952.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ab/0a/6e/ab0a6ec4-38a9-d18a-109b-f67758daf7cb/ANTCD-A0000020952.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/amenity/6802879262"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/amenity/6802879262"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/amenity/6802879262"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/amenity/6802879262"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/amenity/6802879262"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -2158,7 +2683,26 @@
           "trackName": "Top Uh It",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/68/dc/22/68dc225f-8dd6-3545-5cbd-574f34e2d75d/mzaf_880965664213182581.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/84/81/69/8481694b-8c73-9dbc-ef7c-1cdce3105259/26UM1IM52376.rgb.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/84/81/69/8481694b-8c73-9dbc-ef7c-1cdce3105259/26UM1IM52376.rgb.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/fresh-deluxe/6839383557"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/fresh-deluxe/6839383557"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/fresh-deluxe/6839383557"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/fresh-deluxe/6839383557"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/fresh-deluxe/6839383557"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -2225,7 +2769,26 @@
           "trackName": "Pledge Allegiance",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/c1/81/ecc18172-74fd-e8a7-a259-cd14e97d59ae/mzaf_673359325790789191.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e6/3c/b2/e63cb2e1-60d4-79fa-942f-6981810fdbd1/cover_4062851391825.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e6/3c/b2/e63cb2e1-60d4-79fa-942f-6981810fdbd1/cover_4062851391825.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/abominable/6848496869"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/abominable/6848496869"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/abominable/6848496869"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/abominable/6848496869"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/abominable/6848496869"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -2292,7 +2855,26 @@
           "trackName": "Make Them Cry",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/25/bf/fb/25bffb67-3e21-5072-f3d8-e42e85dc6d45/mzaf_9872388116614738549.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/35/b9/06/35b90629-a873-14f8-4789-ffc324960038/26UMGIM63614.rgb.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/35/b9/06/35b90629-a873-14f8-4789-ffc324960038/26UMGIM63614.rgb.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/iceman/6769568449"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/iceman/6769568449"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/iceman/6769568449"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/iceman/6769568449"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/iceman/6769568449"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -2388,7 +2970,24 @@
           "trackName": "Unspecial",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/98/52/40/9852404b-e345-c37a-5188-efeadbe4e430/mzaf_13010838898545526408.plus.aac.p.m4a",
           "previewStorefront": "hk",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/56/b1/9256b135-a929-bfc4-607a-b37dd3ea74cc/888735957604.png/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/56/b1/9256b135-a929-bfc4-607a-b37dd3ea74cc/888735957604.png/600x600bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/unspecial-the-4th-album/6835781570"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/unspecial-the-4th-album/6835781570"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/unspecial-the-4th-album/6835781570"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/unspecial-the-4th-album/6835781570"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -2452,7 +3051,24 @@
           "trackName": "That's Earl, Brother",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/eb/7a/40eb7a2d-a2d7-ffd7-1ef3-341ff32edd88/mzaf_12768095270855641932.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5c/46/a1/5c46a164-1bfd-0e68-0691-9dfda949a457/875531031416.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5c/46/a1/5c46a164-1bfd-0e68-0691-9dfda949a457/875531031416.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/first-chorus/6820235549"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/first-chorus/6820235549"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/first-chorus/6820235549"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/first-chorus/6820235549"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -2522,7 +3138,24 @@
           "trackName": "獅子山下 (Live)",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3f/a2/60/3fa2608f-944d-6ca0-a9f6-2369d5586117/mzaf_17009033275896764176.plus.aac.p.m4a",
           "previewStorefront": "hk",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a4/76/c8/a476c827-13d8-aee5-52e4-b3865aab0b31/646492897881.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a4/76/c8/a476c827-13d8-aee5-52e4-b3865aab0b31/646492897881.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/about-live-live/6847485924"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/about-live-live/6847485924"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/about-live-live/6847485924"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/about-live-live/6847485924"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": null,
@@ -2583,7 +3216,26 @@
           "trackName": "Prema",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/48/05/90/4805902d-a714-e6d8-91b5-660825f645f8/mzaf_13127232109446990478.plus.aac.p.m4a",
           "previewStorefront": "jp",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/66/16/6a/66166a67-597d-5444-4983-9c7701ec6b54/25UMGIM80468.rgb.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/66/16/6a/66166a67-597d-5444-4983-9c7701ec6b54/25UMGIM80468.rgb.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/prema/1819419299"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/prema/1819419299"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/prema/1819419299"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/prema/1819419299"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/prema/1819419299"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -2650,7 +3302,26 @@
           "trackName": "LEGEND",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/68/e1/14/68e11441-91b6-a52b-be3d-25b59a25afc2/mzaf_9278748118612947672.plus.aac.p.m4a",
           "previewStorefront": "jp",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5b/21/31/5b21317e-a5d3-800e-39b5-b4d4c69af2b1/4547366860191.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5b/21/31/5b21317e-a5d3-800e-39b5-b4d4c69af2b1/4547366860191.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/legend/6827473825"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/legend/6827473825"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/legend/6827473825"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/legend/6827473825"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/legend/6827473825"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -2720,7 +3391,24 @@
           "trackName": "",
           "previewUrl": "",
           "previewStorefront": "tw",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/44/8e/e9/448ee92b-3a2b-7edc-b341-f0d01de3b040/a207de86-1b23-45aa-b017-6baf80d824e9.png/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/44/8e/e9/448ee92b-3a2b-7edc-b341-f0d01de3b040/a207de86-1b23-45aa-b017-6baf80d824e9.png/600x600bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/2026-megamix-powered-by-automix-dj-mix/6847835970"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/2026-megamix-powered-by-automix-dj-mix/6847835970"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/2026-megamix-powered-by-automix-dj-mix/6847835970"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/2026-megamix-powered-by-automix-dj-mix/6847835970"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": null,
@@ -2778,7 +3466,18 @@
           "trackName": "Bright Folk",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0f/ca/ab/0fcaab97-fbc4-17fa-1ff1-6f46a70949f3/mzaf_12101283978096168710.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7a/c2/72/7ac272d6-388c-fef1-a4eb-3bd8a419b15e/181212004786.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7a/c2/72/7ac272d6-388c-fef1-a4eb-3bd8a419b15e/181212004786.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": null,
+            "hk": null,
+            "jp": null,
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/bright-folk/6806411997"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -2847,7 +3546,24 @@
           "trackName": "Body to Body",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fe/1a/61/fe1a6190-6448-c7d0-01ff-40d5fc3a4d3b/mzaf_14610795593034689682.plus.aac.p.m4a",
           "previewStorefront": "tw",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/83/cb/bc/83cbbc49-cfad-aeaf-3292-0dd428290d81/198704942365_Cover.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/83/cb/bc/83cbbc49-cfad-aeaf-3292-0dd428290d81/198704942365_Cover.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/arirang/1868862375"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/arirang/1868862375"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/arirang/1868862375"
+            },
+            "jp": null,
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/arirang/1868862375"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -2915,7 +3631,26 @@
           "trackName": "yes, and? (live from the eternal sunshine tour)",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/00/df/3100dfc7-77b2-c0b6-2fa2-1432383a89f4/mzaf_5405999024123520541.plus.aac.p.m4a",
           "previewStorefront": "tw",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5d/4e/8f/5d4e8f4e-8567-d4ff-ca01-320480dad109/26UM1IM51134.rgb.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5d/4e/8f/5d4e8f4e-8567-d4ff-ca01-320480dad109/26UM1IM51134.rgb.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/the-eternal-sunshine-tour-live/6839351321"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/the-eternal-sunshine-tour-live/6839351321"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/the-eternal-sunshine-tour-live/6839351321"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/the-eternal-sunshine-tour-live/6839351321"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/the-eternal-sunshine-tour-live/6839351321"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -2985,7 +3720,22 @@
           "trackName": "Irreplaceable",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/94/03/1c/94031cfd-3330-1461-7910-ba9435fb2ad8/mzaf_15122032738176315693.plus.aac.p.m4a",
           "previewStorefront": "tw",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8b/28/3a/8b283a10-46ec-fb86-b8d1-1ffc4d67f386/8809928959849_Cover.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8b/28/3a/8b283a10-46ec-fb86-b8d1-1ffc4d67f386/8809928959849_Cover.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/skz-replay-2026-pt-2/6844828720"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/skz-replay-2026-pt-2/6844828720"
+            },
+            "jp": null,
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/skz-replay-2026-pt-2/6844828720"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -3053,7 +3803,26 @@
           "trackName": "Brand New",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3b/df/bd/3bdfbd8f-139b-4d5a-1677-8f4356965f7e/mzaf_678771386738917301.plus.aac.p.m4a",
           "previewStorefront": "jp",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d9/cc/da/d9ccdae5-6251-b671-dbf3-5b0508dc52ad/26UM1IM13923.rgb.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d9/cc/da/d9ccdae5-6251-b671-dbf3-5b0508dc52ad/26UM1IM13923.rgb.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/pops/6808172946"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/pops/6808172946"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/pops/6808172946"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/pops/6808172946"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/pops/6808172946"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -3126,7 +3895,26 @@
           "trackName": "Prankstar",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/48/5a/54485a79-9b9b-38dd-cbde-cb69dc95efad/mzaf_2414362289513939958.plus.aac.p.m4a",
           "previewStorefront": "tw",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5b/7d/f8/5b7df8d8-091e-748c-f992-5994f9650738/FrontCoverImage_1.jpg/600x600bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5b/7d/f8/5b7df8d8-091e-748c-f992-5994f9650738/FrontCoverImage_1.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/prankstar/6841269747"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/prankstar/6841269747"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/prankstar/6841269747"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/prankstar/6841269747"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/prankstar/6841269747"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -3198,7 +3986,26 @@
           "trackName": "My Story (feat. 林靜翬)",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/27/46/1b/27461bb7-6828-9e7f-5c3b-9ad4cbf35957/mzaf_16697701610955603800.plus.aac.p.m4a",
           "previewStorefront": "tw",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e1/d0/79/e1d07975-e0fb-237d-df09-6dcc466641d5/193017217353.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e1/d0/79/e1d07975-e0fb-237d-df09-6dcc466641d5/193017217353.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/my-story-feat-%E6%9E%97%E9%9D%9C%E7%BF%AC-single/6829694453"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/my-story-feat-%E6%9E%97%E9%9D%9C%E7%BF%AC-single/6829694453"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/my-story-feat-%E6%9E%97%E9%9D%9C%E7%BF%AC-single/6829694453"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/my-story-feat-%E6%9E%97%E9%9D%9C%E7%BF%AC-single/6829694453"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/my-story-feat-%E6%9E%97%E9%9D%9C%E7%BF%AC-single/6829694453"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -3263,7 +4070,26 @@
           "trackName": "Deadbolts (feat. clipping.)",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ed/4e/a8/ed4ea8b5-7fd8-31af-2fdd-543358a3fe44/mzaf_16929849875133465008.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d1/0a/05/d10a0553-e6a3-3b4f-ac66-f5f62f630ea1/5064158251634_cover.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d1/0a/05/d10a0553-e6a3-3b4f-ac66-f5f62f630ea1/5064158251634_cover.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/snakes-ladders/6826321007"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/snakes-ladders/6826321007"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/snakes-ladders/6826321007"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/snakes-ladders/6826321007"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/snakes-ladders/6826321007"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -3381,7 +4207,26 @@
           "trackName": "today is my favorite",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4f/8b/4f/4f8b4f26-cb1b-9597-ccfe-3e4c0455531e/mzaf_10426435201267298703.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/58/f3/bb/58f3bb60-0150-83d3-c017-ad18a70dfea6/823375343233_Cover.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/58/f3/bb/58f3bb60-0150-83d3-c017-ad18a70dfea6/823375343233_Cover.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/cantu-of-the-sower/6796075558"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/cantu-of-the-sower/6796075558"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/cantu-of-the-sower/6796075558"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/cantu-of-the-sower/6796075558"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/cantu-of-the-sower/6796075558"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23",
         "netease": {
@@ -3494,7 +4339,18 @@
           "trackName": "I Dig Soul Part 1",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b6/e9/01/b6e90160-997b-5d98-90f1-dcc6a7aeca8f/mzaf_9102431944094418131.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e0/bf/ae/e0bfaeeb-f835-17db-6048-e7adf697359c/129980.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e0/bf/ae/e0bfaeeb-f835-17db-6048-e7adf697359c/129980.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": null,
+            "hk": null,
+            "jp": null,
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/soundcity-joburg-south-africas-township-soul-1969-1981/6814253610"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -3555,7 +4411,26 @@
           "trackName": "Octoberland",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/80/59/c7/8059c70c-e0fa-e710-fc7f-e9ff7f115604/mzaf_13356032642641884407.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4e/2a/b5/4e2ab59b-9d81-50a7-8f61-87d825ab0a2b/191400100077.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4e/2a/b5/4e2ab59b-9d81-50a7-8f61-87d825ab0a2b/191400100077.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/thanatos/6831731444"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/thanatos/6831731444"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/thanatos/6831731444"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/thanatos/6831731444"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/thanatos/6831731444"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -3618,7 +4493,26 @@
           "trackName": "Flor De Los Precipicios",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/78/36/dc/7836dcd6-549d-4604-be67-9c98fbf76cda/mzaf_3903386414308235918.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2c/c9/a7/2cc9a7fa-a71f-25a0-6875-1605f36a74a7/4062548148619.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2c/c9/a7/2cc9a7fa-a71f-25a0-6875-1605f36a74a7/4062548148619.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/dja-dja/6793133608"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/dja-dja/6793133608"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/dja-dja/6793133608"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/dja-dja/6793133608"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/dja-dja/6793133608"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -3681,7 +4575,26 @@
           "trackName": "This is How it Should Be Done",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/83/0c/66830c14-8364-1ea9-6013-29d781b2b31e/mzaf_2467655959672274126.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9a/15/0f/9a150fb2-0160-4508-76be-6ca2e71a8b60/8718723326339.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9a/15/0f/9a150fb2-0160-4508-76be-6ca2e71a8b60/8718723326339.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/alchemical-sisters/6813844215"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/alchemical-sisters/6813844215"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/alchemical-sisters/6813844215"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/alchemical-sisters/6813844215"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/alchemical-sisters/6813844215"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -3744,7 +4657,24 @@
           "trackName": "Impossible Moose",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/41/59/37/415937b9-4181-1441-0119-38bac80a9566/mzaf_4539064661025032264.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a7/8b/12/a78b1287-367e-963f-90d5-e3141f635e46/artwork.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a7/8b/12/a78b1287-367e-963f-90d5-e3141f635e46/artwork.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/impossible-moose/6807817551"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/impossible-moose/6807817551"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/impossible-moose/6807817551"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/impossible-moose/6807817551"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -3805,7 +4735,26 @@
           "trackName": "Fair Play",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/00/71/3f/00713fc9-ff1c-9adb-860e-e33dd77c7232/mzaf_12851260470409933596.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a8/e4/94/a8e4944e-6e3d-cbf5-4612-32dcdeaeb881/886445370928_Cover.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a8/e4/94/a8e4944e-6e3d-cbf5-4612-32dcdeaeb881/886445370928_Cover.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/veedon-fleece-bonus-track-version/1828624991"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/veedon-fleece-bonus-track-version/1828624991"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/veedon-fleece-bonus-track-version/1828624991"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/veedon-fleece-bonus-track-version/1828624991"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/veedon-fleece-bonus-track-version/1828624991"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -3868,7 +4817,26 @@
           "trackName": "rumors of light",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/79/13/ba79135a-0218-ba05-52fe-3d5bc6b1f062/mzaf_12392498253099505997.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/54/8c/f8/548cf866-dc88-335a-1fb1-234a516796fa/184923139266_cover.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/54/8c/f8/548cf866-dc88-335a-1fb1-234a516796fa/184923139266_cover.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/fata-morgana/6768756916"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/fata-morgana/6768756916"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/fata-morgana/6768756916"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/fata-morgana/6768756916"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/fata-morgana/6768756916"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -3931,7 +4899,26 @@
           "trackName": "Don't Sweat It (Live at the 40 Watt Club, Athens, GA, 2/10/1995)",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d9/55/71/d95571de-14d3-61ee-c7bb-d5175669e3fc/mzaf_9532835640433562054.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/83/ab/90/83ab907e-3c31-ec03-6872-50ce357b4b3c/603497799787.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/83/ab/90/83ab907e-3c31-ec03-6872-50ce357b4b3c/603497799787.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/boognish-provides-live/6812894823"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/boognish-provides-live/6812894823"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/boognish-provides-live/6812894823"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/boognish-provides-live/6812894823"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/boognish-provides-live/6812894823"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -3997,7 +4984,26 @@
           "trackName": "ENGLISH PARTY",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/0e/51/180e51b3-7702-0600-96cd-2e6bca41d90d/mzaf_16869868260591806839.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c8/b3/57/c8b35745-4fb9-e1a9-9c12-80c7b5431303/10138.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c8/b3/57/c8b35745-4fb9-e1a9-9c12-80c7b5431303/10138.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/my-skyscraper/6769192019"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/my-skyscraper/6769192019"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/my-skyscraper/6769192019"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/my-skyscraper/6769192019"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/my-skyscraper/6769192019"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -4061,7 +5067,26 @@
           "trackName": "Turned Out to Be a Cannon",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f9/15/08/f915087a-e9cb-041a-91e7-30d35998b1e9/mzaf_11274125161757340544.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6f/f6/4e/6ff64ee8-f694-a3aa-d97a-e1d37f7011e4/191404172377.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6f/f6/4e/6ff64ee8-f694-a3aa-d97a-e1d37f7011e4/191404172377.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/this-is-spa-town/6810312248"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/this-is-spa-town/6810312248"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/this-is-spa-town/6810312248"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/this-is-spa-town/6810312248"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/this-is-spa-town/6810312248"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -4122,7 +5147,26 @@
           "trackName": "Inferno",
           "previewUrl": "https://video-ssl.itunes.apple.com/itunes-assets/Video221/v4/4f/49/00/4f49009a-492a-aea9-7940-5981ce75ebf5/mzvf_10488746009709282432.1920w.h264lc.U.p.m4v",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/f7/ee/18f7ee40-b891-3d7f-e0b3-e4e2470cbdac/5056818808906.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/f7/ee/18f7ee40-b891-3d7f-e0b3-e4e2470cbdac/5056818808906.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/inferno/1890015523"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/inferno/1890015523"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/inferno/1890015523"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/inferno/1890015523"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/inferno/1890015523"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -4199,7 +5243,26 @@
           "trackName": "cigarette smoke",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d2/fc/dc/d2fcdc71-8ea3-9808-a5a2-b99cdfdf6f89/mzaf_17523756498011800347.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b9/92/51/b9925128-dac6-2cef-5674-d5ebbe1a4e83/26UMGIM75556.rgb.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b9/92/51/b9925128-dac6-2cef-5674-d5ebbe1a4e83/26UMGIM75556.rgb.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/you-seem-pretty-sad-for-a-girl-so-in-love/6779097512"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/you-seem-pretty-sad-for-a-girl-so-in-love/6779097512"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/you-seem-pretty-sad-for-a-girl-so-in-love/6779097512"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/you-seem-pretty-sad-for-a-girl-so-in-love/6779097512"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/you-seem-pretty-sad-for-a-girl-so-in-love/6779097512"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -4263,7 +5326,26 @@
           "trackName": "Archives",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/eb/3b/08/eb3b0801-c254-f0de-2ffa-b63d9bda7f7b/mzaf_12445021669898903764.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ae/30/8a/ae308ac7-2399-08e0-3e6a-094547a40e1c/809236006127_cover.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ae/30/8a/ae308ac7-2399-08e0-3e6a-094547a40e1c/809236006127_cover.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/archives/6774158732"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/archives/6774158732"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/archives/6774158732"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/archives/6774158732"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/archives/6774158732"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -4327,7 +5409,26 @@
           "trackName": "Rock Music",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/82/eb/83/82eb83af-3460-9d5d-c04c-d70d67c485e3/mzaf_7621092949346402910.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/34/bd/5c/34bd5c11-fc93-a067-f495-12293a4bb9c1/075679573865.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/34/bd/5c/34bd5c11-fc93-a067-f495-12293a4bb9c1/075679573865.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/music-fashion-film/6774745611"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/music-fashion-film/6774745611"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/music-fashion-film/6774745611"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/music-fashion-film/6774745611"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/music-fashion-film/6774745611"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -4392,7 +5493,24 @@
           "trackName": "Heavy Debt",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/80/c4/19/80c419d6-3d27-5356-522a-532fdc551ba4/mzaf_3639998257211656620.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/c3/4a/18c34a4b-b93c-5fca-199c-f6fcf9600be6/8721554626684.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/c3/4a/18c34a4b-b93c-5fca-199c-f6fcf9600be6/8721554626684.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/heavy-debt/6810370783"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/heavy-debt/6810370783"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/heavy-debt/6810370783"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/heavy-debt/6810370783"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -4460,7 +5578,26 @@
           "trackName": "Body",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/84/ae/58/84ae585e-3b86-9646-90ab-969ef7fb781c/mzaf_8221412454943452791.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0a/fd/79/0afd791f-93f3-f625-981a-2712f110291c/075679539946.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0a/fd/79/0afd791f-93f3-f625-981a-2712f110291c/075679539946.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/body-single/6849399927"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/body-single/6849399927"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/body-single/6849399927"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/body-single/6849399927"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/body-single/6849399927"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -4525,7 +5662,26 @@
           "trackName": "Starting From Zero",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/49/0d/85/490d85de-639c-1136-4219-e363a2b3791e/mzaf_2314401937556185424.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/26/d4/e7/26d4e790-b43a-8ad9-9e1f-4b392e7a2ae5/5056556193326_cover.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/26/d4/e7/26d4e790-b43a-8ad9-9e1f-4b392e7a2ae5/5056556193326_cover.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/grand-theft-auto-vi-original-score/6844984231"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/grand-theft-auto-vi-original-score/6844984231"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/grand-theft-auto-vi-original-score/6844984231"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/grand-theft-auto-vi-original-score/6844984231"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/grand-theft-auto-vi-original-score/6844984231"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -4586,7 +5742,26 @@
           "trackName": "If You Turn Back Now (Live at Carnegie Hall)",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/80/bc/d6/80bcd60a-c48b-c5ed-083e-5b0c2a7998ad/mzaf_16943210550447759753.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9b/53/32/9b5332d5-2153-6fc5-56f1-d8d982d84f50/5400863199760_Cover.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9b/53/32/9b5332d5-2153-6fc5-56f1-d8d982d84f50/5400863199760_Cover.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/live-at-carnegie-hall/6801645193"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/live-at-carnegie-hall/6801645193"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/live-at-carnegie-hall/6801645193"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/live-at-carnegie-hall/6801645193"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/live-at-carnegie-hall/6801645193"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -4653,7 +5828,26 @@
           "trackName": "My people will destroy you",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/35/3c/5c/353c5c2b-4887-f16e-a10f-f3f5804925f6/mzaf_18052869049247552635.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7a/89/22/7a892272-1bfd-cdb7-7416-9f505260c96b/4520.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7a/89/22/7a892272-1bfd-cdb7-7416-9f505260c96b/4520.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/exit-2b/6769526101"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/exit-2b/6769526101"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/exit-2b/6769526101"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/exit-2b/6769526101"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/exit-2b/6769526101"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -4714,7 +5908,26 @@
           "trackName": "River Of Fat",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/5a/77/af5a77f7-96d6-4236-df41-8c03d98b1d46/mzaf_8531108885414798482.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dd/05/93/dd0593c5-d5c4-a56a-93b0-15b51b50c412/193436486262_CatherineElicsonRiverOfFatAlbumDigital.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dd/05/93/dd0593c5-d5c4-a56a-93b0-15b51b50c412/193436486262_CatherineElicsonRiverOfFatAlbumDigital.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/river-of-fat/6809931976"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/river-of-fat/6809931976"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/river-of-fat/6809931976"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/river-of-fat/6809931976"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/river-of-fat/6809931976"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -4777,7 +5990,18 @@
           "trackName": "Punching the Clown",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/06/d6/b5/06d6b5e7-16b5-4674-2e08-2be2bfabb1d3/mzaf_8355101227141517764.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/77/b5/9d/77b59de7-aad1-ea11-bee2-b8ff72a388d4/65215.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/77/b5/9d/77b59de7-aad1-ea11-bee2-b8ff72a388d4/65215.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": null,
+            "hk": null,
+            "jp": null,
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/punching-the-clown/1892045992"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -4840,7 +6064,26 @@
           "trackName": "COURTSIDE",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cd/53/4a/cd534a47-edf8-5128-a26f-8077e370b29b/mzaf_13872336936609243004.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f1/32/07/f13207ba-bfdd-63e4-08f0-d960e22f7102/885288274493.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f1/32/07/f13207ba-bfdd-63e4-08f0-d960e22f7102/885288274493.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/citizens-arrest/6800473028"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/citizens-arrest/6800473028"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/citizens-arrest/6800473028"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/citizens-arrest/6800473028"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/citizens-arrest/6800473028"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -4901,7 +6144,26 @@
           "trackName": "Train on the Island",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/95/64/73/956473ce-48c4-b1e5-745e-e7aa68547877/mzaf_13985145360612789859.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/71/87/11/7187119a-dca7-bc82-6bd8-e369a982bad0/191400087378.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/71/87/11/7187119a-dca7-bc82-6bd8-e369a982bad0/191400087378.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/train-on-the-island/1876846303"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/train-on-the-island/1876846303"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/train-on-the-island/1876846303"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/train-on-the-island/1876846303"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/train-on-the-island/1876846303"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -5029,7 +6291,24 @@
           "trackName": "Who Knows Where the Time Goes",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cf/ea/3b/cfea3be5-eb7e-f44e-cc4e-bdef7d426b57/mzaf_5038927413673585716.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d8/73/e5/d873e54b-296f-d5b0-dbb6-25ad29844dee/823375501053_Cover.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d8/73/e5/d873e54b-296f-d5b0-dbb6-25ad29844dee/823375501053_Cover.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/who-knows-where-the-time-goes-single/6841511581"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/who-knows-where-the-time-goes-single/6841511581"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/who-knows-where-the-time-goes-single/6841511581"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/who-knows-where-the-time-goes-single/6841511581"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -5092,7 +6371,26 @@
           "trackName": "Uh Huh",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/db/0d/b3/db0db3ba-f8d1-dece-8f74-ff3a3c34c926/mzaf_18427407082137749964.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3a/64/e3/3a64e3bc-189e-206b-3a23-7ba978ab38a4/067003012591.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3a/64/e3/3a64e3bc-189e-206b-3a23-7ba978ab38a4/067003012591.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/win-win/1895771826"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/win-win/1895771826"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/win-win/1895771826"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/win-win/1895771826"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/win-win/1895771826"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -5156,7 +6454,24 @@
           "trackName": "Incantation (feat. Mariya Damasevich)",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2f/31/cc/2f31cc66-34e6-5985-6725-3e2caec797b0/mzaf_10614476199641417676.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/a6/44/05a64420-d9f3-2db8-628d-dd2f54634754/859748851418_cover.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/a6/44/05a64420-d9f3-2db8-628d-dd2f54634754/859748851418_cover.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/im%C5%A1ara/6823506231"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/im%C5%A1ara/6823506231"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/im%C5%A1ara/6823506231"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/im%C5%A1ara/6823506231"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -5268,7 +6583,26 @@
           "trackName": "Ultimate Love 4Ever",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/62/42/74/62427493-f378-8804-0891-184e894bee07/mzaf_13330753184835404655.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f9/af/6e/f9af6eb0-3059-32f1-25fc-ab212f54e997/098787175769.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f9/af/6e/f9af6eb0-3059-32f1-25fc-ab212f54e997/098787175769.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/ultimate-love-forever/6791754055"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/ultimate-love-forever/6791754055"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/ultimate-love-forever/6791754055"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/ultimate-love-forever/6791754055"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/ultimate-love-forever/6791754055"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -5331,7 +6665,26 @@
           "trackName": "MACHIKO",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6c/64/ec/6c64ec53-4847-0924-4f29-9c957650dd0e/mzaf_7825262943608901195.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7a/5d/fa/7a5dfa50-e168-35a3-ae9d-1faeedd55b87/4099964306286.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7a/5d/fa/7a5dfa50-e168-35a3-ae9d-1faeedd55b87/4099964306286.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/machiko/6831790559"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/machiko/6831790559"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/machiko/6831790559"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/machiko/6831790559"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/machiko/6831790559"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -5441,7 +6794,26 @@
           "trackName": "Salut!",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dc/3f/18/dc3f1822-483f-85db-bec9-b222762db315/mzaf_17598701102929391556.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fd/51/9a/fd519af8-bd0d-1e14-891b-10659393ab7b/67088.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fd/51/9a/fd519af8-bd0d-1e14-891b-10659393ab7b/67088.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/concern-and-simplicity-volume-1/6785921105"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/concern-and-simplicity-volume-1/6785921105"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/concern-and-simplicity-volume-1/6785921105"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/concern-and-simplicity-volume-1/6785921105"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/concern-and-simplicity-volume-1/6785921105"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -5502,7 +6874,24 @@
           "trackName": "Nothing But Love",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ab/86/41/ab864166-eb15-3bda-0f98-33f15d9b0db0/mzaf_11157855165102040139.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/68/f6/c9/68f6c947-a488-79e1-930d-8857a0b0e862/885288316537.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/68/f6/c9/68f6c947-a488-79e1-930d-8857a0b0e862/885288316537.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/nothing-but-love/6802387882"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/nothing-but-love/6802387882"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/nothing-but-love/6802387882"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/nothing-but-love/6802387882"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -5620,7 +7009,26 @@
           "trackName": "Innocence Lost",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3c/17/a2/3c17a2cc-f65b-9d00-8492-3b88d49bae7f/mzaf_2710169472117194839.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/07/06/77/0706775b-34cf-e7ca-240c-208ea5b48425/191400613270.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/07/06/77/0706775b-34cf-e7ca-240c-208ea5b48425/191400613270.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/given-to-the-night/6801585081"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/given-to-the-night/6801585081"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/given-to-the-night/6801585081"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/given-to-the-night/6801585081"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/given-to-the-night/6801585081"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -5678,7 +7086,26 @@
           "trackName": "Dream of Flight",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/61/2a/61/612a61f0-95fd-53c6-0e23-8ccf91330696/mzaf_12817632751483174969.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/33/ec/1033eca1-7cc7-5472-c6ef-3e882d61285e/4062548151855.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/33/ec/1033eca1-7cc7-5472-c6ef-3e882d61285e/4062548151855.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/the-great-ecstasy-of-woodcarver-steiner-original/6807446789"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/the-great-ecstasy-of-woodcarver-steiner-original/6807446789"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/the-great-ecstasy-of-woodcarver-steiner-original/6807446789"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/the-great-ecstasy-of-woodcarver-steiner-original/6807446789"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/the-great-ecstasy-of-woodcarver-steiner-original/6807446789"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -5741,7 +7168,26 @@
           "trackName": "The thing",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7e/06/87/7e068792-00f3-8d0f-81de-ae5a8f9be20a/mzaf_13523228827663142238.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/77/f2/99/77f2995c-1667-d439-227b-f31337fd3938/cover_4068992998596.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/77/f2/99/77f2995c-1667-d439-227b-f31337fd3938/cover_4068992998596.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/jazz-dreams/6804420071"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/jazz-dreams/6804420071"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/jazz-dreams/6804420071"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/jazz-dreams/6804420071"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/jazz-dreams/6804420071"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -5805,7 +7251,26 @@
           "trackName": "Nerves (2026 Remaster)",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9c/85/d2/9c85d2e8-198e-4a9f-9d75-ad314df6051e/mzaf_9230585102633515178.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3e/a8/dd/3ea8ddae-9131-a1ea-2255-a0c2a49cebc7/191401228374.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3e/a8/dd/3ea8ddae-9131-a1ea-2255-a0c2a49cebc7/191401228374.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/firewater-30th-anniversary-edition/6844194306"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/firewater-30th-anniversary-edition/6844194306"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/firewater-30th-anniversary-edition/6844194306"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/firewater-30th-anniversary-edition/6844194306"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/firewater-30th-anniversary-edition/6844194306"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -5867,7 +7332,24 @@
           "trackName": "Shy Occult",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bc/39/45/bc394576-96f9-bcf0-48e2-0c641a853e28/mzaf_14798320312929210143.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/56/7a/d7/567ad7cd-d884-5f83-c312-a5bec98fdb61/17567.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/56/7a/d7/567ad7cd-d884-5f83-c312-a5bec98fdb61/17567.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/shy-occult-laters-ep/6841083305"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/shy-occult-laters-ep/6841083305"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/shy-occult-laters-ep/6841083305"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/shy-occult-laters-ep/6841083305"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -5982,7 +7464,18 @@
           "trackName": "The Drums",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5c/4e/c0/5c4ec0ce-59ec-0410-f884-bbfd0a0128d3/mzaf_10681900227971625835.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/68/1c/09/681c0986-b2c7-e635-32e4-d3df7db65bd9/125793.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/68/1c/09/681c0986-b2c7-e635-32e4-d3df7db65bd9/125793.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": null,
+            "hk": null,
+            "jp": null,
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/spontaneous-music-live/1892919451"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -6038,7 +7531,26 @@
           "trackName": "Country Mile",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/db/35/63/db35638d-d672-db66-06d7-0848ba360732/mzaf_15507923003466405718.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/ba/62/eeba6255-f295-2431-42de-56c550e4e1a3/3605.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/ba/62/eeba6255-f295-2431-42de-56c550e4e1a3/3605.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/a-mile-south-of-heaven/6778575167"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/a-mile-south-of-heaven/6778575167"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/a-mile-south-of-heaven/6778575167"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/a-mile-south-of-heaven/6778575167"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/a-mile-south-of-heaven/6778575167"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -6160,7 +7672,26 @@
           "trackName": "Alogia",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/aa/86/8a/aa868a95-5adf-c9e1-656a-a68ad86a002c/mzaf_5703948634175234141.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0e/eb/6e/0eeb6e9a-7e00-d00d-d508-e75627e4a5cf/191402061673.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0e/eb/6e/0eeb6e9a-7e00-d00d-d508-e75627e4a5cf/191402061673.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/pugnello/6778540217"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/pugnello/6778540217"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/pugnello/6778540217"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/pugnello/6778540217"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/pugnello/6778540217"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -6221,7 +7752,26 @@
           "trackName": "Lost Weekend",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c4/a3/af/c4a3afaf-24d5-9915-3448-f795cfd4b2ca/mzaf_10543728318360187783.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/aa/9e/a6/aa9ea64a-bbf2-470e-b447-fa407b4645fa/66852.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/aa/9e/a6/aa9ea64a-bbf2-470e-b447-fa407b4645fa/66852.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/lost-weekend/6781051268"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/lost-weekend/6781051268"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/lost-weekend/6781051268"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/lost-weekend/6781051268"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/lost-weekend/6781051268"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -6275,7 +7825,26 @@
           "trackName": "Cocoon",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/9c/f3/6e9cf354-4733-3205-76e8-fe6137628ba9/mzaf_14736340598963712878.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/67/0d/e6/670de61e-d45c-4265-2479-8a4eadaa03ad/0720841306702_Cover.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/67/0d/e6/670de61e-d45c-4265-2479-8a4eadaa03ad/0720841306702_Cover.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/cocoon/6793997982"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/cocoon/6793997982"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/cocoon/6793997982"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/cocoon/6793997982"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/cocoon/6793997982"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -6338,7 +7907,26 @@
           "trackName": "Quuuuuuu",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ed/7a/b6/ed7ab664-3fc3-2643-2014-bdd8045df246/mzaf_10475634307040250342.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/32/20/5e/32205ec2-9c99-090f-2a7c-808e5ad77a23/8718723326063.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/32/20/5e/32205ec2-9c99-090f-2a7c-808e5ad77a23/8718723326063.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/uuuuuuuu/6821957116"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/uuuuuuuu/6821957116"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/uuuuuuuu/6821957116"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/uuuuuuuu/6821957116"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/uuuuuuuu/6821957116"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -6401,7 +7989,26 @@
           "trackName": "Popstar",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/04/9b/12/049b12f8-836f-8c34-9c5c-f2aa51819d5f/mzaf_7672359453511026379.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/33/26/5a/33265a39-a36e-9455-716c-0e63a9173b29/075679570758.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/33/26/5a/33265a39-a36e-9455-716c-0e63a9173b29/075679570758.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/popstar/6789739137"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/popstar/6789739137"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/popstar/6789739137"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/popstar/6789739137"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/popstar/6789739137"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -6464,7 +8071,26 @@
           "trackName": "Bigga Rankin (P.O.L.O. Radio)",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/56/e8/08/56e80826-6428-4c59-b0ee-a5f968fc78f7/mzaf_11657325712326015090.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d0/66/c0/d066c0a3-6d8e-b13c-55d6-8ca7bd7a5a54/199316846348_cover.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d0/66/c0/d066c0a3-6d8e-b13c-55d6-8ca7bd7a5a54/199316846348_cover.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/playaz-only-live-once/6829967567"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/playaz-only-live-once/6829967567"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/playaz-only-live-once/6829967567"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/playaz-only-live-once/6829967567"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/playaz-only-live-once/6829967567"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -6546,7 +8172,26 @@
           "trackName": "you seem pretty sad for a girl so in love",
           "previewUrl": "https://video-ssl.itunes.apple.com/itunes-assets/Video211/v4/fc/67/83/fc678372-9b23-ed16-f14e-eefe8112b541/mzvf_2701170858256607450.1920w.h264lc.U.p.m4v",
           "previewStorefront": "us",
-          "artworkUrl": "https://media.pitchfork.com/photos/6a1064f4cdd971dc49dbe97b/master/pass/Olivia%20Rodrigo%20-%20You%20Seem%20Pretty%20Sad%20for%20a%20Girl%20So%20in%20Love%20album%20art%20(no%20sticker).png"
+          "artworkUrl": "https://media.pitchfork.com/photos/6a1064f4cdd971dc49dbe97b/master/pass/Olivia%20Rodrigo%20-%20You%20Seem%20Pretty%20Sad%20for%20a%20Girl%20So%20in%20Love%20album%20art%20(no%20sticker).png",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/you-seem-pretty-sad-for-a-girl-so-in-love/1889992111"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/you-seem-pretty-sad-for-a-girl-so-in-love/1889992111"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/you-seem-pretty-sad-for-a-girl-so-in-love/1889992111"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/you-seem-pretty-sad-for-a-girl-so-in-love/1889992111"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/you-seem-pretty-sad-for-a-girl-so-in-love/1889992111"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -6609,7 +8254,26 @@
           "trackName": "Late at Night",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/dc/57/90/dc57904e-6bdf-3206-7bc3-cd00f4f808ba/mzaf_17309425792670449941.plus.aac.p.m4a",
           "previewStorefront": "tw",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music18/v4/c6/75/05/c67505fb-a441-2811-4a5b-443adb1b3062/cover.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music18/v4/c6/75/05/c67505fb-a441-2811-4a5b-443adb1b3062/cover.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/wildflower/1125909719"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/wildflower/1125909719"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/wildflower/1125909719"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/wildflower/1125909719"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/wildflower/1125909719"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -6673,7 +8337,18 @@
           "trackName": "Dawning (On Us)",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b4/b3/26/b4b326c6-6268-299e-d5cb-0cc6c0d1fa44/mzaf_778793502207142303.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/91/92/fa/9192fa71-e891-89e0-60a1-b171311213db/129574.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/91/92/fa/9192fa71-e891-89e0-60a1-b171311213db/129574.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": null,
+            "hk": null,
+            "jp": null,
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/dawning/6806387275"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -6738,7 +8413,24 @@
           "trackName": "cruise",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e1/e8/16/e1e8168a-3cff-04f1-c4ac-a3dde7da1f59/mzaf_14991352271668456046.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b1/b7/0d/b1b70da2-0e6e-dba6-4860-2559b4c8bf9d/885288626209.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b1/b7/0d/b1b70da2-0e6e-dba6-4860-2559b4c8bf9d/885288626209.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/nowhere-else-to-be/6818301752"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/nowhere-else-to-be/6818301752"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/nowhere-else-to-be/6818301752"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/nowhere-else-to-be/6818301752"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -6801,7 +8493,26 @@
           "trackName": "Heard A Bang",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4c/64/29/4c64296b-f25a-8c9d-273c-e774857537a2/mzaf_18437272223161362886.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/77/28/eb/7728ebba-6b40-da34-6656-7f77dd1a5412/128197.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/77/28/eb/7728ebba-6b40-da34-6656-7f77dd1a5412/128197.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/furthermore/6785027277"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/furthermore/6785027277"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/furthermore/6785027277"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/furthermore/6785027277"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/furthermore/6785027277"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -6918,7 +8629,24 @@
           "trackName": "All The Bars",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/38/62/29/38622973-4c79-e4a1-1f63-c7c137730246/mzaf_15183092634240081149.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e1/60/17/e1601700-2881-1d27-d33f-1fb6dbfeaf3f/205521.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e1/60/17/e1601700-2881-1d27-d33f-1fb6dbfeaf3f/205521.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/able-baker/6801188705"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/able-baker/6801188705"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/able-baker/6801188705"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/able-baker/6801188705"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -7000,7 +8728,26 @@
           "trackName": "CENTERSTAGE",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b2/65/f7/b265f737-4e92-894c-4fd7-3a6956769d55/mzaf_5297028774151029963.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://media.pitchfork.com/photos/6b217a1c1af296e5a17a7faf/master/pass/Don%20Toliver%20-%20NITROUS%20cover%20art.jpeg"
+          "artworkUrl": "https://media.pitchfork.com/photos/6b217a1c1af296e5a17a7faf/master/pass/Don%20Toliver%20-%20NITROUS%20cover%20art.jpeg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/nitrous/6842594048"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/nitrous/6842594048"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/nitrous/6842594048"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/nitrous/6842594048"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/nitrous/6842594048"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -7111,7 +8858,24 @@
           "trackName": "Returning Light",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/f3/53/52/f3535298-b28c-56d9-883c-6dc33070b205/mzaf_6306692466053738508.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/99/be/6e/99be6e0f-7e14-e327-65a0-34329280c4aa/634457085831.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/99/be/6e/99be6e0f-7e14-e327-65a0-34329280c4aa/634457085831.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/furniture-music-ii/1599097173"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/furniture-music-ii/1599097173"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/furniture-music-ii/1599097173"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/furniture-music-ii/1599097173"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -7174,7 +8938,26 @@
           "trackName": "In the Gold Room",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f5/86/1f/f5861f8a-fa55-97b6-ea1b-94469e681b13/mzaf_1375284712847208800.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8c/5d/58/8c5d588a-7dfe-5f65-b0ef-66169312c1d5/191400612273.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8c/5d/58/8c5d588a-7dfe-5f65-b0ef-66169312c1d5/191400612273.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/my-piledriver-heart/6780438645"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/my-piledriver-heart/6780438645"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/my-piledriver-heart/6780438645"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/my-piledriver-heart/6780438645"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/my-piledriver-heart/6780438645"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -7238,7 +9021,24 @@
           "trackName": "Psychic Video (DJ - Kicks)",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/41/f4/65/41f4653d-bbce-6412-9073-6a268ae9a57c/mzaf_18158157712038145356.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ce/11/96/ce119661-61bf-a8d5-f2bb-01a653f91ee8/4062548148152.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ce/11/96/ce119661-61bf-a8d5-f2bb-01a653f91ee8/4062548148152.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/psychic-video-dj-kicks-single/6785915576"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/psychic-video-dj-kicks-single/6785915576"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/psychic-video-dj-kicks-single/6785915576"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/psychic-video-dj-kicks-single/6785915576"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -7351,7 +9151,26 @@
           "trackName": "umbra",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fd/7e/bc/fd7ebcf2-f6df-4356-6040-c572b6448afa/mzaf_10854588165057960094.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/40/cf/18/40cf1899-d6c1-863c-68b7-0053907e8346/4580789784729.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/40/cf/18/40cf1899-d6c1-863c-68b7-0053907e8346/4580789784729.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/amid-kinos/6803308437"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/amid-kinos/6803308437"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/amid-kinos/6803308437"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/amid-kinos/6803308437"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/amid-kinos/6803308437"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -7414,7 +9233,26 @@
           "trackName": "Curl Up and Deny",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d9/c2/7b/d9c27ba8-7068-2909-8ce2-63bb6858d212/mzaf_8346392972052369734.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/09/71/6c097105-245a-ceb7-b7e0-cd054a5ec8a5/artwork.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/09/71/6c097105-245a-ceb7-b7e0-cd054a5ec8a5/artwork.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/temporal-lapse/6797384886"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/temporal-lapse/6797384886"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/temporal-lapse/6797384886"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/temporal-lapse/6797384886"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/temporal-lapse/6797384886"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -7478,7 +9316,26 @@
           "trackName": "Stick Around For Tea",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b3/bf/c8/b3bfc821-bb2b-4e89-e7f3-e88f2b2d53a2/mzaf_14217429804426781108.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fe/86/49/fe864971-8751-a93f-bc94-1e480f907192/823375446927_Cover.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fe/86/49/fe864971-8751-a93f-bc94-1e480f907192/823375446927_Cover.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/stick-around-for-tea/6812472458"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/stick-around-for-tea/6812472458"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/stick-around-for-tea/6812472458"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/stick-around-for-tea/6812472458"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/stick-around-for-tea/6812472458"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -7542,7 +9399,26 @@
           "trackName": "Swamp intro",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0e/f8/d6/0ef8d6d0-f041-f89e-ae7f-75f47f74e343/mzaf_602759243003998977.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fc/db/a2/fcdba2f4-8cb1-6248-8d4c-1f4c8a7499bb/075679556677.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fc/db/a2/fcdba2f4-8cb1-6248-8d4c-1f4c8a7499bb/075679556677.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/greatest-swamp-hits/6811191562"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/greatest-swamp-hits/6811191562"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/greatest-swamp-hits/6811191562"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/greatest-swamp-hits/6811191562"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/greatest-swamp-hits/6811191562"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -7603,7 +9479,26 @@
           "trackName": "影光楽 Eikouraku",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c1/6c/3e/c16c3e11-bbb6-149b-e31d-3dacb57e15d3/mzaf_14661594573479955435.plus.aac.p.m4a",
           "previewStorefront": "jp",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ca/bc/36/cabc365e-40ab-49c3-7ed3-aa8421cdc33c/17471.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ca/bc/36/cabc365e-40ab-49c3-7ed3-aa8421cdc33c/17471.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/%E5%B4%A9%E3%82%8C%E3%81%9F%E8%A8%98%E9%8C%B2-kuzureta-kiroku/6829827673"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/%E5%B4%A9%E3%82%8C%E3%81%9F%E8%A8%98%E9%8C%B2-kuzureta-kiroku/6829827673"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/%E5%B4%A9%E3%82%8C%E3%81%9F%E8%A8%98%E9%8C%B2-kuzureta-kiroku/6829827673"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/%E5%B4%A9%E3%82%8C%E3%81%9F%E8%A8%98%E9%8C%B2-kuzureta-kiroku/6829827673"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/%E5%B4%A9%E3%82%8C%E3%81%9F%E8%A8%98%E9%8C%B2-kuzureta-kiroku/6829827673"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -7666,7 +9561,24 @@
           "trackName": "Bell Smear",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ee/52/38/ee523845-5c36-cf85-2788-8ef8afc5d6b5/mzaf_7825382408399329733.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/02/3e/e5/023ee5a5-3173-ed7a-8d0d-89a80a17c5eb/3663729432841_cover.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/02/3e/e5/023ee5a5-3173-ed7a-8d0d-89a80a17c5eb/3663729432841_cover.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/splayed-werks/1895375040"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/splayed-werks/1895375040"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/splayed-werks/1895375040"
+            },
+            "jp": null,
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/splayed-werks/1895375040"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -7731,7 +9643,26 @@
           "trackName": "Mammoth",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/41/27/444127dd-77c0-e948-543a-0d6e8c4aadc5/mzaf_10356821274635141803.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2a/71/ac/2a71ac20-9dfb-1dc2-86a3-b0661640d6bd/126685.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2a/71/ac/2a71ac20-9dfb-1dc2-86a3-b0661640d6bd/126685.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/mammoth/1896362159"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/mammoth/1896362159"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/mammoth/1896362159"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/mammoth/1896362159"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/mammoth/1896362159"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -7799,7 +9730,26 @@
           "trackName": "Take Me Back (My Night of Glory)",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5f/d2/e8/5fd2e825-8ba5-5573-aac7-f4b32890e8a4/mzaf_760798468364044402.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/94/73/5b/94735b55-e92b-8dad-bbb4-d70dd001a681/075597890334.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/94/73/5b/94735b55-e92b-8dad-bbb4-d70dd001a681/075597890334.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/take-me-back-my-night-of-glory-single/6847800038"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/take-me-back-my-night-of-glory-single/6847800038"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/take-me-back-my-night-of-glory-single/6847800038"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/take-me-back-my-night-of-glory-single/6847800038"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/take-me-back-my-night-of-glory-single/6847800038"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -7860,7 +9810,26 @@
           "trackName": "Shepard Tone (Live at Power Station)",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8c/e2/53/8ce253f1-9281-1b18-b840-81276f9e703b/mzaf_6083661190198631784.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7c/33/96/7c33965c-f44e-c80e-b952-9c71f355abf8/191508000668.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7c/33/96/7c33965c-f44e-c80e-b952-9c71f355abf8/191508000668.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/pb-band-live-25-at-power-station/6819304599"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/pb-band-live-25-at-power-station/6819304599"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/pb-band-live-25-at-power-station/6819304599"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/pb-band-live-25-at-power-station/6819304599"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/pb-band-live-25-at-power-station/6819304599"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -7928,7 +9897,26 @@
           "trackName": "meeting the wave",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/76/ca/cb/76cacb06-33f5-c3ec-3ece-569cef6ae3c2/mzaf_13585602687785468223.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8f/a8/41/8fa8415b-7765-2f67-d4a7-c2fc21e289ea/075679551658.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8f/a8/41/8fa8415b-7765-2f67-d4a7-c2fc21e289ea/075679551658.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/in-waves-original-soundtrack/6831750292"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/in-waves-original-soundtrack/6831750292"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/in-waves-original-soundtrack/6831750292"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/in-waves-original-soundtrack/6831750292"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/in-waves-original-soundtrack/6831750292"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -8058,7 +10046,24 @@
           "trackName": "Portti & Info",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d9/36/13/d9361312-83b7-c03f-e3e4-fb9f9dabe850/mzaf_7931505754170663526.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/4c/b0/d54cb089-55ec-0b0d-9326-b4f45bc1453a/859749714156_cover.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/4c/b0/d54cb089-55ec-0b0d-9326-b4f45bc1453a/859749714156_cover.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/joskussaaret/6827888347"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/joskussaaret/6827888347"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/joskussaaret/6827888347"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/joskussaaret/6827888347"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -8119,7 +10124,26 @@
           "trackName": "Grieving Figure",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8e/4f/b7/8e4fb72d-bf4c-6f56-0d1f-228d8b14247f/mzaf_13404107357893582819.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/57/a1/bc/57a1bc85-11d9-7e5f-a89d-3db4223c9080/67462.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/57/a1/bc/57a1bc85-11d9-7e5f-a89d-3db4223c9080/67462.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/burning-song/6790817376"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/burning-song/6790817376"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/burning-song/6790817376"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/burning-song/6790817376"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/burning-song/6790817376"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -8226,7 +10250,24 @@
           "trackName": "Source (The Upper Course)",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/32/ce/af32cee1-d23c-1c93-a016-151872faf808/mzaf_16325785660383208898.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/22/cf/1b/22cf1b72-af57-4159-a690-eab21e66ec43/1278.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/22/cf/1b/22cf1b72-af57-4159-a690-eab21e66ec43/1278.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/inferno/6819718287"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/inferno/6819718287"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/inferno/6819718287"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/inferno/6819718287"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -8287,7 +10328,24 @@
           "trackName": "Azul",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/76/e0/59/76e059cd-9228-7c12-968d-e0d21c0ddb6b/mzaf_4106493700489088356.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/68/d9/d0/68d9d07a-ac5a-4e22-bc8c-3f6d77ee60e3/4062548151084.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/68/d9/d0/68d9d07a-ac5a-4e22-bc8c-3f6d77ee60e3/4062548151084.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/azul/6817385217"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/azul/6817385217"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/azul/6817385217"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/azul/6817385217"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -8348,7 +10406,26 @@
           "trackName": "Bagga 1, Lagga 1",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9f/03/d9/9f03d9e1-3df7-b84e-c5a5-c540871c8e48/mzaf_13499605486552410298.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fc/b1/c0/fcb1c040-adcd-a5e4-8783-a2242fd649f9/781484078722.png/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fc/b1/c0/fcb1c040-adcd-a5e4-8783-a2242fd649f9/781484078722.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/quiet-days-in-clich%C3%A9/6801711543"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/quiet-days-in-clich%C3%A9/6801711543"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/quiet-days-in-clich%C3%A9/6801711543"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/quiet-days-in-clich%C3%A9/6801711543"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/quiet-days-in-clich%C3%A9/6801711543"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -8467,7 +10544,26 @@
           "trackName": "Matriarch",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d2/da/3d/d2da3d0c-6f2e-908b-8be6-42f33aba863a/mzaf_12352459755083498914.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/38/41/e1/3841e1aa-815b-8ef4-8f0a-3ea8301216c0/17151.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/38/41/e1/3841e1aa-815b-8ef4-8f0a-3ea8301216c0/17151.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/7/6804660032"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/7/6804660032"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/7/6804660032"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/7/6804660032"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/7/6804660032"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -8530,7 +10626,26 @@
           "trackName": "Tense-Prominent",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e1/b7/d8/e1b7d835-7fe2-6559-f8d1-769b341c1405/mzaf_5693406400450679399.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d3/59/3f/d3593fb8-a046-f1ca-e48e-4085a3bbe988/67174.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d3/59/3f/d3593fb8-a046-f1ca-e48e-4085a3bbe988/67174.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/prophetic-perfect-tense/6786814437"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/prophetic-perfect-tense/6786814437"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/prophetic-perfect-tense/6786814437"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/prophetic-perfect-tense/6786814437"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/prophetic-perfect-tense/6786814437"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }
@@ -8688,7 +10803,24 @@
           "trackName": "Power Chords Part I",
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/81/05/0f/81050fb8-e869-e436-d012-5a43048c69b7/mzaf_5616544502788128087.plus.aac.p.m4a",
           "previewStorefront": "us",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1b/46/a3/1b46a397-7d2d-655e-2653-e106e1178748/4045.jpg/100x100bb.jpg"
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1b/46/a3/1b46a397-7d2d-655e-2653-e106e1178748/4045.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/power-chords/6797511659"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/power-chords/6797511659"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/power-chords/6797511659"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/power-chords/6797511659"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2026-12-24"
         },
         "appleCheckedAt": "2026-12-23"
       }

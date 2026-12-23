@@ -24,6 +24,9 @@ import { normKeyPart } from "../src/utils/musicWall.js";
 
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 export const RESOLVER_REFRESH_DAYS = 14;
+/** Apple Music storefronts resolved per work (album IDs are global). */
+export const APPLE_STOREFRONTS = ["cn", "tw", "hk", "jp", "us"];
+const APPLE_STOREFRONTS_VERSION = 1;
 
 /* ── Pure matching helpers (unit-tested) ───────────────────────────── */
 
@@ -236,6 +239,70 @@ function neteaseSearchJson(q, type) {
 async function lookupAppleTracks(storefront, albumId) {
   const j = await itunesJson(`/lookup?id=${encodeURIComponent(albumId)}&country=${encodeURIComponent(storefront)}&entity=song&limit=200`);
   return j?.results || [];
+}
+
+/**
+ * Batch-check which album IDs exist in one storefront and return their
+ * localized album URLs (`Map<albumId, url>`). iTunes lookup accepts up to
+ * ~200 comma-separated IDs; missing albums are simply omitted from results.
+ */
+async function lookupAppleCollectionUrls(albumIds, storefront) {
+  const out = new Map();
+  const ids = Array.isArray(albumIds) ? albumIds : [];
+  for (let i = 0; i < ids.length; i += 40) {
+    const chunk = ids.slice(i, i + 40);
+    if (!chunk.length) continue;
+    const params = new URLSearchParams({ id: chunk.join(","), country: storefront });
+    const j = await itunesJson(`/lookup?${params.toString()}`);
+    for (const r of j?.results || []) {
+      if (r?.wrapperType === "collection" && r.collectionId != null && r.collectionViewUrl) {
+        out.set(String(r.collectionId), r.collectionViewUrl);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Populate `links.apple.storefronts = { cn:{albumUrl}|null, tw, hk, jp, us }`
+ * for every Apple-linked work (2026-12-24). Apple redirects a non-local
+ * storefront album URL to the local homepage (`/cn/new`) in mainland China,
+ * while the same albumId under the user's own storefront opens correctly when
+ * the album exists there. The target app picks by detected storefront and
+ * falls back to its local search page when the album is unavailable.
+ */
+async function enrichAppleStorefronts(works, ctx, today, log) {
+  const targets = (works || []).filter((w) => w?.links?.apple?.albumId
+    && w.links.apple.storefrontsVersion !== APPLE_STOREFRONTS_VERSION);
+  if (!targets.length || ctx?.appleAbort) return 0;
+  const ids = [...new Set(targets.map((w) => String(w.links.apple.albumId)).filter(Boolean))];
+  const bySf = {};
+  for (const sf of APPLE_STOREFRONTS) {
+    try {
+      bySf[sf] = await lookupAppleCollectionUrls(ids, sf);
+    } catch (e) {
+      noteAppleError(ctx, e);
+      if (e.status === 403 || e.status === 429) ctx.appleAbort = true;
+      return 0;
+    }
+  }
+  let enriched = 0;
+  for (const w of targets) {
+    const apple = w.links.apple;
+    const id = String(apple.albumId);
+    const storefronts = {};
+    for (const sf of APPLE_STOREFRONTS) {
+      const url = bySf[sf]?.get(id) || (apple.storefront === sf ? apple.albumUrl : "");
+      storefronts[sf] = url ? { albumUrl: cleanAppleUrl(url) } : null;
+    }
+    w.links = {
+      ...w.links,
+      apple: { ...apple, storefronts, storefrontsVersion: APPLE_STOREFRONTS_VERSION, storefrontsCheckedAt: today || "" },
+    };
+    enriched++;
+  }
+  log?.(`links storefronts: enriched=${enriched}/${targets.length} (${ids.length} albums × ${APPLE_STOREFRONTS.length} storefronts)`);
+  return enriched;
 }
 
 async function searchApple(term, storefront, entity) {
@@ -500,6 +567,12 @@ export async function resolveWorkLinks(works, { today, limit = 80, refreshDays =
     }
   });
 
-  log(`links resolved=${resolved}/${batch.length} apple=${appleCount} preview=${previewCount} netease=${neteaseCount} failed=${failed}`);
-  return { resolved, apple: appleCount, preview: previewCount, netease: neteaseCount, failed, examined: candidates.length };
+  let storefronts = 0;
+  try {
+    storefronts = await enrichAppleStorefronts(list, ctx, today, log);
+  } catch (e) {
+    log?.(`links storefronts failed: ${e.message}`);
+  }
+  log(`links resolved=${resolved}/${batch.length} apple=${appleCount} preview=${previewCount} netease=${neteaseCount} failed=${failed} storefronts=${storefronts}`);
+  return { resolved, apple: appleCount, preview: previewCount, netease: neteaseCount, failed, examined: candidates.length, storefronts };
 }

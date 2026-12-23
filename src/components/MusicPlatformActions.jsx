@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Icons } from "./Icons";
 import PlatformLink from "./PlatformLink";
-import { isInAppBrowser } from "../utils/appLinks";
+import { isInAppBrowser, detectAppleStorefront, pickAppleMusicUrl } from "../utils/appLinks";
 
 const BTN = "flex items-center justify-center w-10 h-10 border-4 border-black transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none";
 const BTN_WHITE = `${BTN} bg-white hover:bg-gray-100`;
@@ -106,6 +106,15 @@ export default function MusicPlatformActions({ work, query, locale }) {
   useEffect(() => {
     try { setInApp(isInAppBrowser(typeof navigator !== "undefined" ? navigator.userAgent : "")); } catch { setInApp(false); }
   }, []);
+  // Apple Music is region-sensitive: non-local storefront album URLs redirect
+  // to the visitor's homepage. Pick the resolved link for the visitor's own
+  // storefront; if the album is not sold there, fall back to local search.
+  let appleStorefront = "us";
+  try { appleStorefront = detectAppleStorefront(); } catch { /* keep default */ }
+  const appleDirectUrl = pickAppleMusicUrl(apple, { storefront: appleStorefront });
+  const appleLinkTitle = !apple ? "" : appleDirectUrl
+    ? (zh ? "在 Apple Music 打开" : "Open in Apple Music")
+    : (zh ? "当前区域暂无直链，在 Apple Music 搜索" : "No direct link in this region — search Apple Music");
   const noDirectPlatform = appleMissing && neteaseMissing;
 
   return (
@@ -123,8 +132,10 @@ export default function MusicPlatformActions({ work, query, locale }) {
             <Icons.AppleMusic className="w-full h-full" />
           </DisabledPlatform>
         ) : (
-          <PlatformLink service="appleMusic" query={q} directUrl={apple?.albumUrl || undefined} storefront={apple?.storefront || undefined}
-            className={`${BTN_WHITE}`} title={zh ? "在 Apple Music 打开" : "Open in Apple Music"}>
+          <PlatformLink service="appleMusic" query={q}
+            directUrl={appleDirectUrl || undefined}
+            storefront={appleStorefront}
+            className={`${BTN_WHITE}`} title={appleLinkTitle}>
             <Icons.AppleMusic className="w-full h-full" />
           </PlatformLink>
         )}
