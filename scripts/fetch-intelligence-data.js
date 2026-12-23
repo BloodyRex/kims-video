@@ -20,6 +20,8 @@ import {
   isOldMovie,
 } from "../config/old-work-policy.js";
 import { applyOldWorkPolicy } from "./old-work-filter.js";
+import { collectIntelRss } from "./intel-rss-pipeline.mjs";
+import { applyRssWorksToFeed } from "./intel-rss-lib.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -106,6 +108,10 @@ function filterChineseContent(data, fileName = "") {
 
       // Festival-resolved cards are pre-curated + zh-translated → always keep.
       if (item.source === "festival") return true;
+
+      // Editorial RSS discoveries keep their original English title/overview
+      // when TMDB has no Chinese translation (Rex 2026-12-23) → never zh-filter.
+      if (Array.isArray(item.rssSources) && item.rssSources.length) return true;
 
       // ── MIXED DUAL SOURCE: TVTVAZE fallback to TMDB for international shows ──
       if (item.source === 'tvmaze') {
@@ -306,6 +312,21 @@ async function main() {
   const freshSnapshots = {};
   if (!weeklyEnabled) console.log("· weekly-lock — 已停用（config weeklyContinuity.enabled=false），按每日规则运行");
 
+  // ── Editorial RSS sources (movie + TV) — collect & resolve BEFORE movies/tv
+  // sections are filtered / old-work-gated / weekly-locked, so RSS discoveries
+  // flow through the exact same pipeline and weekly-continuity rules. ──
+  let rssIntel = null;
+  try {
+    rssIntel = await collectIntelRss({ today: beijingDate(), apiDir: API_DIR, workerBase: WORKER_BASE, log: console.log });
+    if (rssIntel?.changed) anyChange = true;
+  } catch (e) {
+    console.warn(`⚠ RSS pipeline failed (existing rss-intel.json kept): ${e.message}`);
+    console.log(`::warning title=RSS pipeline failed::${String(e.message || "").replace(/\s+/g, " ").slice(0, 180)}`);
+    try {
+      rssIntel = { state: JSON.parse(readFileSync(join(API_DIR, "rss-intel.json"), "utf8")), changed: false };
+    } catch { rssIntel = null; }
+  }
+
   for (const task of tasks) {
     const filePath = join(API_DIR, task.file);
     // Yesterday's published file, read BEFORE the fetch: the cold-cache validators
@@ -393,6 +414,15 @@ async function main() {
           // still publish), so only a HARD failure (no payload at all) bails out.
           if (task.endpoint === "/intelligence/overview" || !data) throw lastErr;
           console.warn(`⚠ ${task.file}: ${lastErr.message} — ${attempts} 次尝试后仍疑似冷缓存截断，交由下方守卫处理`);
+        }
+      }
+
+      // Merge active editorial RSS discoveries into today's fresh movies/tv
+      // payload (before filter / old-work policy / weekly continuity locks).
+      if (rssIntel?.state?.works?.length && (task.file === "movies.json" || task.file === "tv.json")) {
+        const rs = applyRssWorksToFeed(data, task.file, rssIntel.state.works, data.updated || beijingDate(), rssIntel.state.activeSourceIds);
+        if (rs.added || rs.merged) {
+          console.log(`· RSS → ${task.file}: +${rs.added} cards, ${rs.merged} merged with existing${Object.keys(rs.byBucket).length ? ` (${Object.entries(rs.byBucket).map(([k, n]) => `${k}:${n}`).join(", ")})` : ""}`);
         }
       }
 

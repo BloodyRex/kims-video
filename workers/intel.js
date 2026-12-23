@@ -13,6 +13,7 @@ import {
   shiftYmd,
   todayCN,
 } from "../config/old-work-policy.js";
+import { pickRssTmdbCandidate, cleanRssText } from "../scripts/intel-rss-lib.mjs";
 
 // Tag classic / re-release titles that TMDB still lists in now_playing: their
 // raw release_date is the original (old) date, so downstream old-movie policy
@@ -2124,6 +2125,158 @@ async function handleFestivalResolve(request, env) {
   };
 }
 
+
+// ── Editorial RSS resolve (2026-12-23) ────────────────────────────────
+// The RSS pipeline extracts candidate work titles from review/trailer items;
+// this endpoint resolves them to TMDB (strict exact-title match + source media
+// hint) and returns a card-ready bilingual item with valid TMDB dates. Search
+// and detail responses are cached via Cache API (TTL 1d).
+function rssHashKey(s) {
+  let h = 2166136261 >>> 0;
+  const str = String(s || "");
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h.toString(36);
+}
+
+async function handleRssResolve(request, env) {
+  const p = new URL(request.url).searchParams;
+  const query = cleanRssText(p.get("title") || "").replace(/^[\s'"]+|[\s'"]+$/g, "").trim();
+  const rawHint = (p.get("hint") || "any").toLowerCase();
+  const hint = rawHint === "movie" || rawHint === "tv" ? rawHint : "any";
+  const yearRaw = (p.get("year") || "").trim();
+  const year = /^\d{4}$/.test(yearRaw) ? Number(yearRaw) : null;
+  const token = env.TMDB_API_READ_ACCESS_TOKEN;
+  if (!token || !query) return { found: false, query, reason: "no-token-or-title" };
+  const today = intelToday();
+  const headers = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
+
+  const searchRows = (await withCache(
+    `rss-search-v1-${hint}-${rssHashKey(`${query}|${year || ""}`)}`,
+    async () => {
+      const params = new URLSearchParams({ query, language: "en-US", include_adult: "false", page: "1" });
+      const r = await fetch(`https://api.themoviedb.org/3/search/multi?${params.toString()}`, { headers });
+      if (!r.ok) throw new Error(`TMDB search: ${r.status}`);
+      const d = await r.json();
+      return d?.results || [];
+    },
+    86400
+  )) || [];
+
+  const picked = pickRssTmdbCandidate(query, hint, year, searchRows, today);
+  if (!picked) {
+    return { found: false, query, hint, reason: "no-exact-tmdb-match", today };
+  }
+  const mediaType = picked.mediaType;
+  const cand = picked.candidate;
+  const id = cand.id;
+
+  const detail = (await withCache(
+    `rss-detail-v1-${mediaType}-${id}-zh`,
+    async () => {
+      const suffix = mediaType === "movie" ? "&append_to_response=release_dates" : "";
+      const r = await fetch(`https://api.themoviedb.org/3/${mediaType}/${id}?language=zh-CN${suffix}`, { headers });
+      return r.ok ? r.json() : null;
+    },
+    86400
+  )) || {};
+
+  const enTitle = (cand.title || cand.name || "").trim();
+  const origTitle = (detail.original_title || detail.original_name || cand.original_title || cand.original_name || enTitle).trim();
+  const zhTitle = (detail.title || detail.name || "").trim();
+  const zhOverview = (detail.overview || "").trim();
+  const enOverview = (cand.overview || "").trim();
+  const posterPath = detail.poster_path || cand.poster_path || "";
+  const genreIds = Array.isArray(cand.genre_ids) && cand.genre_ids.length
+    ? cand.genre_ids
+    : (Array.isArray(detail.genres) ? detail.genres.map((g) => g.id) : []);
+  const base = {
+    tmdbId: id,
+    title: zhTitle || enTitle || origTitle,
+    titleEn: origTitle || enTitle,
+    originalLanguage: detail.original_language || cand.original_language || "",
+    originCountry: Array.isArray(detail.origin_country) ? detail.origin_country : (Array.isArray(cand.origin_country) ? cand.origin_country : []),
+    poster: posterPath ? `https://image.tmdb.org/t/p/w500${posterPath}` : "",
+    rating: Number(detail.vote_average ?? cand.vote_average ?? 0) || 0,
+    genre: intelMapGenres(genreIds),
+    summary: (zhOverview || enOverview).slice(0, 260),
+    summaryEn: (enOverview || zhOverview).slice(0, 260),
+  };
+
+  if (mediaType === "movie") {
+    let releaseDate = String(detail.release_date || cand.release_date || "").slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(releaseDate)) {
+      return { found: false, query, hint, reason: "no-release-date", today };
+    }
+    const item = { ...base, releaseDate, year: releaseDate.slice(0, 4) };
+    // Old film: allow only an explicit recent theatrical re-release (same rule
+    // as the intelligence pipeline's old-work policy).
+    const oldCutoff = shiftYmd(today, -OLD_WORK_POLICY.movieOldDays);
+    if (releaseDate < oldCutoff && detail.release_dates?.results) {
+      const recentCutoff = shiftYmd(today, -OLD_WORK_POLICY.reReleaseRecentDays);
+      const futureCap = shiftYmd(today, 60);
+      const theatrical = [];
+      for (const reg of detail.release_dates.results) {
+        if (reg.iso_3166_1 !== "CN" && reg.iso_3166_1 !== "US") continue;
+        for (const d of reg.release_dates || []) {
+          if (![2, 3].includes(d.type) || !d.release_date) continue;
+          theatrical.push({ region: reg.iso_3166_1, date: String(d.release_date).slice(0, 10) });
+        }
+      }
+      theatrical.sort((a, b) => a.date.localeCompare(b.date));
+      const originalDate = theatrical[0]?.date || releaseDate;
+      const recent = theatrical.filter((x) => x.date >= recentCutoff && x.date <= futureCap);
+      const pickRecent = recent.filter((x) => x.region === "CN").pop() || recent.filter((x) => x.region === "US").pop() || recent[recent.length - 1];
+      if (pickRecent) {
+        item.reRelease = true;
+        item.originalReleaseDate = originalDate;
+        item.releaseDate = pickRecent.date;
+        item.year = pickRecent.date.slice(0, 4);
+      } else {
+        item.originalReleaseDate = originalDate;
+      }
+    }
+    return {
+      found: true,
+      query,
+      mediaType,
+      matchedTitle: enTitle || origTitle,
+      score: picked.score,
+      item,
+    };
+  }
+
+  // TV
+  let releaseDate = String(detail.first_air_date || cand.first_air_date || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(releaseDate)) {
+    return { found: false, query, hint, reason: "no-first-air-date", today };
+  }
+  const lastEp = detail.last_episode_to_air || null;
+  const nextEp = detail.next_episode_to_air || null;
+  const item = {
+    ...base,
+    releaseDate,
+    year: releaseDate.slice(0, 4),
+    latestAirDate: lastEp?.air_date ? String(lastEp.air_date).slice(0, 10) : "",
+    nextAirDate: nextEp?.air_date ? String(nextEp.air_date).slice(0, 10) : "",
+  };
+  const season = lastEp?.season_number ?? nextEp?.season_number ?? detail.number_of_seasons;
+  const episode = lastEp?.episode_number ?? nextEp?.episode_number;
+  if (season != null) item.season = season;
+  if (episode != null) item.episode = episode;
+  if (isOldSeries(item, today)) item.oldSeries = true;
+  return {
+    found: true,
+    query,
+    mediaType,
+    matchedTitle: enTitle || origTitle,
+    score: picked.score,
+    item,
+  };
+}
+
 async function translateText(text, env) {
   if (!env.DEEPSEEK_API_KEY || !text) return "";
   try {
@@ -2210,6 +2363,12 @@ export default {
       // Festival resolve — pipeline-only bridge (festival JSON has no TMDB ids)
       if (path === "/intelligence/festival-resolve") {
         try { return Response.json(await handleFestivalResolve(request, env), { headers: corsHeaders }); }
+        catch (e) { return Response.json({ found: false, error: e.message }, { status: 500, headers: corsHeaders }); }
+      }
+
+      // Editorial RSS resolve — pipeline-only bridge (strict TMDB match + zh card)
+      if (path === "/intelligence/rss-resolve") {
+        try { return Response.json(await handleRssResolve(request, env), { headers: corsHeaders }); }
         catch (e) { return Response.json({ found: false, error: e.message }, { status: 500, headers: corsHeaders }); }
       }
 

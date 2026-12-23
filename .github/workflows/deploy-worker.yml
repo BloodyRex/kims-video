@@ -11,6 +11,9 @@ on:
       - "config/wallpaper-sizes.json"
       # Intel Worker imports the shared old-work policy (old movies/TV gate)
       - "config/old-work-policy.js"
+      # Intel Worker imports editorial RSS matching helpers/config
+      - "config/intel-rss.config.js"
+      - "scripts/intel-rss-lib.mjs"
       # Worker 直接 import 的壁纸辅助函数会被打包进 wall-worker bundle
       - "scripts/wall-worker-helpers.mjs"
     branches: [main]
