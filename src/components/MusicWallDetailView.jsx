@@ -3,7 +3,7 @@ import { Icons } from "./Icons";
 import { useLocale } from "../i18n";
 import { WORK_TYPE_LABEL } from "../../config/music-wall.config.js";
 import { scoreWork, assignWorkCategories, categoryLabel, isSpecialWork } from "../utils/musicWall";
-import PlatformLink from "./PlatformLink";
+import MusicPlatformActions from "./MusicPlatformActions";
 import SafeCover from "./SafeCover";
 import useBackClose from "../hooks/useBackClose";
 
@@ -103,25 +103,8 @@ export function MusicWorkDetailView({ work, preferences, locale, onClose }) {
               <span>{zh ? "推荐权重：" : "Weight: "}{score.score}{score.reasons.length ? ` · ${score.reasons.join(", ")}` : ""}</span>
             </div>
 
-            {/* Action buttons — platform links with mobile app hand-off + web fallback */}
-            <div className="flex flex-wrap items-center gap-2">
-              <PlatformLink service="spotify" query={searchQuery}
-                className="flex items-center justify-center w-10 h-10 bg-white border-4 border-black hover:bg-gray-100 transition-colors flex-shrink-0 shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none" title="Open in Spotify">
-                <Icons.Spotify className="w-full h-full" />
-              </PlatformLink>
-              <PlatformLink service="appleMusic" query={searchQuery}
-                className="flex items-center justify-center w-10 h-10 bg-white border-4 border-black hover:bg-gray-100 transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none" title="Open in Apple Music">
-                <Icons.AppleMusic className="w-full h-full" />
-              </PlatformLink>
-              <PlatformLink service="netease" query={searchQuery}
-                className="flex items-center justify-center w-10 h-10 bg-[#C20C0C] border-4 border-black hover:bg-[#a00a0a] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none" title="Open in NetEase Cloud Music">
-                <Icons.NeteaseCloudMusic className="w-full h-full" />
-              </PlatformLink>
-              <PlatformLink service="bandcamp" query={searchQuery}
-                className="flex items-center justify-center w-10 h-10 bg-[#1DA0C3] border-4 border-black hover:bg-[#1788a8] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none" title="Open in Bandcamp">
-                <Icons.Bandcamp className="w-full h-full" />
-              </PlatformLink>
-            </div>
+            {/* Action buttons — preview + resolved platform links (shared component) */}
+            <MusicPlatformActions work={work} query={searchQuery} locale={locale} />
           </div>
         </div>
 

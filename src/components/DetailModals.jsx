@@ -7,7 +7,7 @@ import { pickSummary, matchesDetailType } from "./IntelCards";
 import { fetchMovieByTmdbId } from "../services/api";
 import { toggleFavorite, listFavorites } from "../utils/personalStore";
 import { useMovieDetail } from "../hooks/useMovieDetail";
-import PlatformLink from "./PlatformLink";
+import MusicPlatformActions from "./MusicPlatformActions";
 
 export function IntelDetailModal({ item, type, locale, onClose }) {
   const zh = locale === "zh";
@@ -21,8 +21,8 @@ export function IntelDetailModal({ item, type, locale, onClose }) {
   // the earlier restore and crashed every detail view (ReferenceError → black screen)
   const typeLabel = isMusic ? (zh ? "专辑" : "ALBUM") : isTV ? (zh ? "剧集" : "TV") : (zh ? "电影" : "MOVIE");
   const enriched = detailData || {};
-  // ponytail: legacy music favourites have no verifiable description source (no mbid/lastfm endpoint),
-  // so they show the explicit "暂无介绍" text; new ones keep the summary saved at save time.
+  // Favourites saved without a summary show the explicit "暂无介绍" text; new ones
+  // keep the summary saved at save time.
   const summary = pickSummary(item, locale, enriched);
   const tmdbPath = isTV ? "tv" : "movie";
   const tmdbUrl = `https://www.themoviedb.org/${tmdbPath}/${item.tmdbId}`;
@@ -192,28 +192,7 @@ export function IntelDetailModal({ item, type, locale, onClose }) {
             film/TV: TMDB + IMDb + YouTube + Bilibili. Uniform lg sizing. */}
         <div className="flex flex-wrap items-center gap-2">
           {isMusic ? (
-            <>
-              <PlatformLink service="spotify" query={musicSearchQuery}
-                className="flex items-center justify-center w-10 h-10 bg-white border-4 border-black hover:bg-gray-100 transition-colors flex-shrink-0 shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none"
-                title="Open in Spotify">
-                <Icons.Spotify className="w-full h-full" />
-              </PlatformLink>
-              <PlatformLink service="appleMusic" query={musicSearchQuery}
-                className="flex items-center justify-center w-10 h-10 bg-white border-4 border-black hover:bg-gray-100 transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none"
-                title="Open in Apple Music">
-                <Icons.AppleMusic className="w-full h-full" />
-              </PlatformLink>
-              <PlatformLink service="netease" query={musicSearchQuery}
-                className="flex items-center justify-center w-10 h-10 bg-[#C20C0C] border-4 border-black hover:bg-[#a00a0a] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none"
-                title="Open in NetEase Cloud Music">
-                <Icons.NeteaseCloudMusic className="w-full h-full" />
-              </PlatformLink>
-              <PlatformLink service="bandcamp" query={musicSearchQuery}
-                className="flex items-center justify-center w-10 h-10 bg-[#1DA0C3] border-4 border-black hover:bg-[#1788a8] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none"
-                title="Open in Bandcamp">
-                <Icons.Bandcamp className="w-full h-full" />
-              </PlatformLink>
-            </>
+            <MusicPlatformActions work={item} query={musicSearchQuery} locale={locale} />
           ) : (
             <>
               {item.tmdbId && (
@@ -249,16 +228,14 @@ function getTitle(item, locale) {
   return locale === "en" ? (item.titleEn || item.title) : (item.title || item.titleEn || "");
 }
 
-// For music items: get best available genre tags (AI -> Last.fm -> MB)
+// For music items: get best available genre tags (AI tags -> genre -> auto tags)
 export function albumGenres(item) {
   if (item.tags?.length) return item.tags;
-  if (item.lfmTags?.length) return item.lfmTags.slice(0, 5);
   if (item.genre) return [item.genre];
   return [];
 }
 export function albumGenresEn(item) {
   if (item.tagsEn?.length) return item.tagsEn;
-  if (item.lfmTags?.length) return item.lfmTags.slice(0, 5);
   return [];
 }
 

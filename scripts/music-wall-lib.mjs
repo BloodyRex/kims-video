@@ -7,7 +7,6 @@ import {
   MUSIC_THEME_KEYWORDS,
   SOURCE_BY_ID,
   WORK_TYPE_IDS,
-  CATEGORY_IDS,
 } from "../config/music-wall.config.js";
 import { makeWorkId, normKeyPart, normText, fnv1a, assignWorkCategories } from "../src/utils/musicWall.js";
 import { toSimplified } from "../src/utils/zhVariants.js";
@@ -252,7 +251,7 @@ export function appleChartToItems(json, label = "US", today = new Date().toISOSt
 }
 
 /** Normalized title with common edition/format suffixes stripped (dedup only). */
-function baseDedupTitle(title) {
+export function baseDedupTitle(title) {
   return normKeyPart(String(title || "")
     .replace(/\s*[-–—]\s*(EP|Single)\s*$/i, "")
     .replace(/\s*[-–—]\s*The\s+\d+(?:st|nd|rd|th)\s+Album\s*$/i, "")
@@ -688,7 +687,7 @@ export function mergeWorkInto(existing, incoming, today) {
     releaseDate: existing.releaseDate || incoming.releaseDate || "",
     year: existing.year || incoming.year || "",
     cover: existing.cover || incoming.cover || "",
-    mbid: existing.mbid || incoming.mbid || "",
+    links: existing.links || incoming.links || null,
     autoTags: uniqueList(existing.autoTags, incoming.autoTags),
     tagsEn: uniqueList(existing.tagsEn, incoming.tagsEn),
     themes: uniqueList(existing.themes, incoming.themes),
@@ -696,79 +695,10 @@ export function mergeWorkInto(existing, incoming, today) {
     categories: uniqueList(existing.categories, incoming.categories),
     editorialPick: !!(existing.editorialPick || incoming.editorialPick),
     review: !!(existing.review || incoming.review),
-    highlight: existing.highlight || incoming.highlight || "",
-    highlightEn: existing.highlightEn || incoming.highlightEn || "",
-    summary: existing.summary || incoming.summary || "",
-    summaryEn: existing.summaryEn || incoming.summaryEn || "",
-    listeners: Math.max(existing.listeners || 0, incoming.listeners || 0),
-    playcount: Math.max(existing.playcount || 0, incoming.playcount || 0),
-    aiScore: existing.aiScore || incoming.aiScore || 0,
-    recommendationTag: existing.recommendationTag || incoming.recommendationTag || "",
-    recommendationTagEn: existing.recommendationTagEn || incoming.recommendationTagEn || "",
-    recommendationTagId: existing.recommendationTagId || incoming.recommendationTagId || "",
-    country: existing.country || incoming.country || "",
-    catalogCategory: existing.catalogCategory || incoming.catalogCategory || "",
     firstSeen: existing.firstSeen || incoming.firstSeen,
     addedAt: existing.addedAt || incoming.addedAt || today,
     lastSeen: today,
     sources: sources.sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""))),
-  };
-}
-
-/** Convert one legacy Intelligence music.json pick into a Music Wall work. */
-export function convertMusicPick(pick, today) {
-  if (!pick || !pick.title || !pick.artist) return null;
-  const cat = CATEGORY_IDS.includes(pick.recommendationTagId) ? pick.recommendationTagId : "editor";
-  const primary = String(pick.primaryType || "Album").toLowerCase();
-  const workType = primary.includes("ep") ? "ep" : primary.includes("single") ? "single" : "album";
-  const id = makeWorkId(pick.artist, pick.title);
-  const relRaw = String(pick.releaseDate || "");
-  const relYmd = /^\d{4}-\d{2}-\d{2}/.test(relRaw) ? relRaw.slice(0, 10) : `${pick.year || today.slice(0, 4)}-01-01`;
-  const sourceRecord = {
-    source: "music-picks",
-    sourceName: "音乐精选",
-    sourceCategory: pick.recommendationTag || cat,
-    sourceCategories: [pick.recommendationTag || cat],
-    articleTitle: pick.title,
-    url: "",
-    publishedAt: `${relYmd}T00:00:00.000Z`,
-    author: "",
-    excerpt: pick.highlight || pick.summary || "",
-    image: pick.cover || "",
-  };
-  const text = `${pick.title} ${pick.tagsEn?.join(" ") || ""} ${pick.summaryEn || ""}`;
-  return {
-    id,
-    mbid: pick.mbid || "",
-    title: pick.title,
-    artist: pick.artist,
-    workType,
-    releaseDate: pick.releaseDate || "",
-    year: pick.year || String(pick.releaseDate || "").slice(0, 4),
-    cover: pick.cover || "",
-    autoTags: Array.isArray(pick.tags) && pick.tags.length ? pick.tags : inferGenres(text),
-    tagsEn: Array.isArray(pick.tagsEn) ? pick.tagsEn : [],
-    themes: inferThemes(`${pick.title} ${pick.summary || ""}`),
-    sourceTags: [pick.recommendationTag || cat],
-    categories: [cat],
-    sources: [sourceRecord],
-    editorialPick: cat === "editor",
-    review: false,
-    highlight: pick.highlight || "",
-    highlightEn: pick.highlightEn || "",
-    summary: pick.summary || "",
-    summaryEn: pick.summaryEn || "",
-    listeners: pick.listeners || 0,
-    playcount: pick.playcount || 0,
-    aiScore: pick.aiScore || 0,
-    recommendationTag: pick.recommendationTag || "",
-    recommendationTagEn: pick.recommendationTagEn || "",
-    recommendationTagId: cat,
-    country: pick.country || "",
-    catalogCategory: cat,
-    firstSeen: today,
-    addedAt: today,
-    lastSeen: today,
   };
 }
 
@@ -844,7 +774,6 @@ export function dedupeWorks(works, today) {
       (hasCjkChars(b.artist) ? 1 : 0) - (hasCjkChars(a.artist) ? 1 : 0) ||
       (isSimplifiedScript(b.artist, b.title) ? 1 : 0) - (isSimplifiedScript(a.artist, a.title) ? 1 : 0) ||
       (b.sources?.length || 0) - (a.sources?.length || 0) ||
-      ((b.sources || []).some((s) => s && s.source !== "music-picks") ? 1 : 0) - ((a.sources || []).some((s) => s && s.source !== "music-picks") ? 1 : 0) ||
       String(a.addedAt || a.firstSeen || "").localeCompare(String(b.addedAt || b.firstSeen || "")) ||
       String(a.id).localeCompare(String(b.id))
     );

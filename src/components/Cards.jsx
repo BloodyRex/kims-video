@@ -19,7 +19,6 @@ export {
   // Card components
   MovieCard,
   TVCard,
-  AlbumCard,
 } from "./IntelCards";
 
 // ── Wall cards (CountdownCard, RankingCard, WeeklyCard, SpotlightCard, WallStyleCard) ──

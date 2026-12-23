@@ -420,9 +420,8 @@ async function fetchDigestData() {
   //   · coming.json 是排片日历的单一真源（pipeline 本地合并 movies+tv，周内只增不减）；
   //     邮件以前只读 tvData.upcoming，一次抓空就整块空白。
   //   · weekly-lock.json 提供本周累计（只读，不参与任何计算）。
-  // 2026-12-22: music section now mirrors the site's Music Wall (今日音乐精选),
-  // so the email reads `/music-wall.json` + the public admin KV overlay instead
-  // of the legacy locked `/music.json` picks.
+  // 2026-12-22: the music section mirrors the site's Music Wall (今日音乐精选):
+  // email reads `/music-wall.json` + the public admin KV overlay.
   const [digestR, overviewR, tvR, moviesR, gemsR, wallDeltaR, tvWallDeltaR, comingR, weeklyLockR, festivalsR, musicWallR, musicWallStateR] = await Promise.allSettled([
     fetch(`${BASE}/digest.json`), fetch(`${BASE}/overview.json`),
     fetch(`${BASE}/tv.json`),
@@ -498,7 +497,7 @@ function weeklyLockedWorks(lock, idx) {
   const sections = lock?.sections && typeof lock.sections === "object" ? lock.sections : null;
   if (!sections) return out;
   for (const [sectionKey, ids] of Object.entries(sections)) {
-    if (sectionKey === "music.json.picks" || !Array.isArray(ids)) continue;
+    if (!Array.isArray(ids)) continue;
     for (const id of ids) {
       const item = idx.get(`${sectionKey}:${id}`);
       if (!item) continue;

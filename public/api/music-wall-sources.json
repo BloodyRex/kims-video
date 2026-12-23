@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T22:16:07.573Z",
+  "updated": "2026-12-23T05:57:22.895Z",
   "sources": {
     "bandcamp": {
       "id": "bandcamp",
@@ -8,15 +8,13 @@
       "feedUrls": [
         "https://daily.bandcamp.com/feed"
       ],
-      "status": "stale",
-      "lastAttemptAt": "2026-12-22T22:16:07.590Z",
-      "lastSuccessAt": "2026-12-22T17:15:42.721Z",
-      "itemCount": 0,
-      "workCount": 0,
-      "articleCount": 0,
-      "errors": [
-        "https://daily.bandcamp.com/feed — bot challenge HTML (Cloudflare)"
-      ],
+      "status": "ok",
+      "lastAttemptAt": "2026-12-23T05:57:22.927Z",
+      "lastSuccessAt": "2026-12-23T05:57:22.927Z",
+      "itemCount": 39,
+      "workCount": 11,
+      "articleCount": 28,
+      "errors": [],
       "usedSeed": false,
       "totalWorks": 11
     },
@@ -32,14 +30,14 @@
         "https://pitchfork.com/feed/feed-the-pitch/rss"
       ],
       "status": "ok",
-      "lastAttemptAt": "2026-12-22T22:16:10.701Z",
-      "lastSuccessAt": "2026-12-22T22:16:10.701Z",
+      "lastAttemptAt": "2026-12-23T05:57:34.647Z",
+      "lastSuccessAt": "2026-12-23T05:57:34.647Z",
       "itemCount": 147,
       "workCount": 60,
       "articleCount": 87,
       "errors": [],
       "usedSeed": false,
-      "totalWorks": 59
+      "totalWorks": 60
     },
     "quietus": {
       "id": "quietus",
@@ -48,13 +46,15 @@
       "feedUrls": [
         "https://thequietus.com/feed/"
       ],
-      "status": "ok",
-      "lastAttemptAt": "2026-12-22T22:16:12.466Z",
+      "status": "stale",
+      "lastAttemptAt": "2026-12-23T05:57:40.487Z",
       "lastSuccessAt": "2026-12-22T22:16:12.466Z",
-      "itemCount": 32,
-      "workCount": 11,
-      "articleCount": 18,
-      "errors": [],
+      "itemCount": 0,
+      "workCount": 0,
+      "articleCount": 0,
+      "errors": [
+        "https://thequietus.com/feed/ — bot challenge HTML (Cloudflare)"
+      ],
       "usedSeed": false,
       "totalWorks": 12
     },
@@ -66,8 +66,8 @@
         "https://stereogum.com/feed"
       ],
       "status": "ok",
-      "lastAttemptAt": "2026-12-22T22:16:13.133Z",
-      "lastSuccessAt": "2026-12-22T22:16:13.133Z",
+      "lastAttemptAt": "2026-12-23T05:57:44.436Z",
+      "lastSuccessAt": "2026-12-23T05:57:44.436Z",
       "itemCount": 40,
       "workCount": 5,
       "articleCount": 35,
@@ -83,11 +83,11 @@
         "https://blow.streetvoice.com/feed/"
       ],
       "status": "ok",
-      "lastAttemptAt": "2026-12-22T22:16:14.248Z",
-      "lastSuccessAt": "2026-12-22T22:16:14.248Z",
+      "lastAttemptAt": "2026-12-23T05:57:48.085Z",
+      "lastSuccessAt": "2026-12-23T05:57:48.085Z",
       "itemCount": 12,
-      "workCount": 2,
-      "articleCount": 10,
+      "workCount": 1,
+      "articleCount": 11,
       "errors": [],
       "usedSeed": false,
       "totalWorks": 2
@@ -100,8 +100,8 @@
         "https://modernjazztoday.com/wp-json/wp/v2/album?per_page=10&_embed=1"
       ],
       "status": "ok",
-      "lastAttemptAt": "2026-12-22T22:16:15.218Z",
-      "lastSuccessAt": "2026-12-22T22:16:15.218Z",
+      "lastAttemptAt": "2026-12-23T05:57:50.686Z",
+      "lastSuccessAt": "2026-12-23T05:57:50.686Z",
       "itemCount": 10,
       "workCount": 10,
       "articleCount": 0,
@@ -121,10 +121,10 @@
         "https://rss.applemarketingtools.com/api/v2/jp/music/most-played/10/albums.json"
       ],
       "status": "ok",
-      "lastAttemptAt": "2026-12-22T22:16:16.814Z",
-      "lastSuccessAt": "2026-12-22T22:16:16.814Z",
-      "itemCount": 32,
-      "workCount": 32,
+      "lastAttemptAt": "2026-12-23T05:57:55.939Z",
+      "lastSuccessAt": "2026-12-23T05:57:55.939Z",
+      "itemCount": 31,
+      "workCount": 31,
       "articleCount": 0,
       "errors": [],
       "usedSeed": false,
@@ -243,6 +243,20 @@
       "source": "bandcamp",
       "errors": [
         "https://daily.bandcamp.com/feed — bot challenge HTML (Cloudflare)"
+      ]
+    },
+    {
+      "at": "2026-12-23T05:55:22.748Z",
+      "source": "quietus",
+      "errors": [
+        "https://thequietus.com/feed/ — bot challenge HTML (Cloudflare)"
+      ]
+    },
+    {
+      "at": "2026-12-23T05:57:22.895Z",
+      "source": "quietus",
+      "errors": [
+        "https://thequietus.com/feed/ — bot challenge HTML (Cloudflare)"
       ]
     }
   ]

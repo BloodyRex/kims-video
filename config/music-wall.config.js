@@ -84,13 +84,7 @@ export const MUSIC_WALL_SOURCES = [
   },
 ];
 
-export const MUSIC_WALL_EXTRA_SOURCES = [
-  { id: "music-picks", name: "音乐精选", nameEn: "Music Picks", home: "/intelligence", color: "#FFFF00", internal: true },
-];
-
-export const SOURCE_BY_ID = Object.fromEntries(
-  [...MUSIC_WALL_SOURCES, ...MUSIC_WALL_EXTRA_SOURCES].map((s) => [s.id, s])
-);
+export const SOURCE_BY_ID = Object.fromEntries(MUSIC_WALL_SOURCES.map((s) => [s.id, s]));
 
 // Four core recommendation categories migrated from Intelligence music picks.
 export const MUSIC_WALL_CATEGORIES = [

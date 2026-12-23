@@ -107,7 +107,6 @@ function intelParseJSON(raw) { return JSON.parse(raw.replace(/```json/g, "").rep
 const SCORE_OPTS = {
   movie:  { w_pop: 0.25, w_date: 0.55, w_qual: 0.20, hlFuture: 14, hlPast: 7 },
   tv:     { w_pop: 0.25, w_date: 0.45, w_qual: 0.30, hlFuture: 14, hlPast: 7 },
-  music:  { w_pop: 0.50, w_date: 0.20, w_qual: 0.30, hlFuture: 21, hlPast: 14 },
 };
 
 const DEFAULT_INTEL_CFG = {
@@ -455,33 +454,6 @@ function intelSelectScored(items, floor, cap = 15) {
     .map(x => x.m);
 }
 
-async function intelFetchMusicBrainz(dateStr) {
-  const cacheKey = `intel-mb-${dateStr}`;
-  return withCache(cacheKey, async () => {
-    const url = `https://musicbrainz.org/ws/2/release?query=date:${dateStr}&fmt=json&limit=25`;
-    const res = await fetch(url, {
-      headers: { "User-Agent": "BloodyRex-Intelligence/1.0 (rexhr@yahoo.com)" },
-    });
-    if (!res.ok) throw new Error(`MusicBrainz: ${res.status}`);
-    const data = await res.json();
-    const releases = (data?.releases || []).map(r => ({
-      mbid: r.id,
-      title: r.title || "",
-      artist: (r["artist-credit"] || []).map(ac => ac.name || ac.artist?.name || "").join(", "),
-      releaseDate: r.date || dateStr,
-      year: (r.date || "").slice(0, 4),
-      cover: "",
-      status: r.status || "",
-      country: r.country || "",
-      primaryType: r["release-group"]?.["primary-type"] || "",
-      secondaryTypes: r["release-group"]?.["secondary-types"] || [],
-      genre: (r["release-group"]?.["primary-type"] || ""),
-      tags: (r["release-group"]?.tags || []).map(t => t.name).slice(0, 5),
-    }));
-    return releases;
-  }, 7200);
-}
-
 const MAP_LIMIT_DEFAULT = 10;
 async function mapLimit(items, limit, fn) {
   const out = new Array(items.length);
@@ -505,10 +477,7 @@ async function handleIntelOverview(env) {
   const movieSc = { ...SCORE_OPTS.movie, ...cfg.movie.score, cred: cfg.credibility };
   const tvSc = { ...SCORE_OPTS.tv, ...cfg.tv.score, cred: cfg.credibility };
 
-  // Fetch data directly with same page counts as category handlers (21 subrequests)
-  // MusicBrainz is wrapped in its own catch: a MB infra blip (525, hit
-  // 2026-08-24) must not 500 the WHOLE overview — stats lose one number,
-  // everything else still ships.
+  // Fetch data directly with same page counts as category handlers.
   //
   // 2026-10-02 — same treatment for the four TMDB groups. This handler reads ~30
   // upstream resources; on a COLD cache (first hit after every deploy, every edge
@@ -542,13 +511,6 @@ async function handleIntelOverview(env) {
   const reReleaseIds = new Set(
     nowPlaying.filter(m => m?._reRelease && m?.release_date && m.release_date <= today).map(m => String(m.id))
   );
-  let todayMB = [];
-  try {
-    todayMB = await intelFetchMusicBrainz(today) || [];
-  } catch (e) {
-    console.warn("MB fetch failed (stats only):", e.message);
-  }
-
   const hasChinese = (text) => /[一-鿿]/.test(text || "");
   const cnFilter = (m) => hasChinese(m.title || m.name) && hasChinese(m.overview);
 
@@ -780,14 +742,13 @@ async function handleIntelOverview(env) {
     stats: {
       moviesReleased,
       tvAiringThisWeek: tvSelected.length,
-      albumsReleased: (todayMB || []).length,
       trending: (trending || []).length,
     },
     editorsPicks: editorsPicksFinal,
     weeklyHotTv,
     comingSoon: comingSoonFinal,
     comingSoonTv,
-    brief: `Today: ${moviesReleased} movie(s) released, ${tvSelected.length} TV show(s) airing, ${(todayMB || []).length} new album(s).`,
+    brief: `Today: ${moviesReleased} movie(s) released, ${tvSelected.length} TV show(s) airing.`,
   };
 }
 
@@ -1551,13 +1512,10 @@ async function handleIntelWeekly(env) {
     .slice(0, 10)
     .map((s, i) => normalizeItem(s, "tv", i + 1));
 
-  // Music: AI-curated tags are NOT a heat signal — WeeklyView ranks music.json
-  // picks by Last.fm listeners client-side (single source of truth, no dup data).
   return {
     updated: intelToday(),
     movies,
     tv,
-    music: [],
   };
 }
 
@@ -2010,49 +1968,6 @@ Movies:\n${JSON.stringify(candidates.map((m, i) => ({ index: i, title: m.title, 
 // ═══════════════════════════════════════════════════════════════════
 // Router（仅保留 intel GET 端点 + trailer + hidden-gems POST）
 // ═══════════════════════════════════════════════════════════════════
-const GENRE_ZH = {
-  "hip hop": "嘻哈", "hip-hop": "嘻哈", "rap": "说唱", "trap": "陷阱说唱", "gangsta rap": "匪帮说唱", "old school hip hop": "老派嘻哈", "east coast hip hop": "东岸嘻哈", "west coast hip hop": "西岸嘻哈", "southern hip hop": "南部嘻哈", "underground hip hop": "地下嘻哈", "alternative hip hop": "另类嘻哈", "jazz rap": "爵士说唱", "cloud rap": "云说唱", "drill": "钻头说唱", "grime": "格里姆", "uk hip hop": "英国嘻哈",
-  "pop": "流行", "art pop": "艺术流行", "dream pop": "梦幻流行", "synth pop": "合成器流行", "indie pop": "独立流行", "electropop": "电子流行", "dance pop": "舞曲流行", "k-pop": "韩流", "j-pop": "日语流行", "french pop": "法国流行", "latin pop": "拉丁流行",
-  "rock": "摇滚", "indie rock": "独立摇滚", "alternative rock": "另类摇滚", "classic rock": "经典摇滚", "hard rock": "硬摇滚", "progressive rock": "前卫摇滚", "psychedelic rock": "迷幻摇滚", "garage rock": "车库摇滚", "post-rock": "后摇滚", "math rock": "数学摇滚", "soft rock": "软摇滚", "southern rock": "南方摇滚", "stoner rock": "石人摇滚", "folk rock": "民谣摇滚", "blues rock": "蓝调摇滚",
-  "electronic": "电子", "electronic music": "电子音乐", "edm": "电子舞曲", "house": "浩室", "deep house": "深度浩室", "tech house": "科技浩室", "progressive house": "前卫浩室", "trance": "迷幻", "techno": "铁克诺", "dubstep": "回响贝斯", "drum and bass": "鼓打贝斯", "ambient": "氛围", "idm": "智能舞曲", "breakbeat": "碎拍", "downtempo": "缓拍", "chillout": "弛放", "trip hop": "神游舞曲", "industrial": "工业", "synthwave": "合成器浪潮", "vaporwave": "蒸汽波",
-  "r&b": "节奏蓝调", "rnb": "节奏蓝调", "soul": "灵魂", "neo soul": "新灵魂", "funk": "放克", "disco": "迪斯科", "motown": "摩城",
-  "jazz": "爵士", "fusion": "融合爵士", "smooth jazz": "流畅爵士", "acid jazz": "酸爵士", "bebop": "比波普", "cool jazz": "冷爵士", "free jazz": "自由爵士", "latin jazz": "拉丁爵士",
-  "metal": "金属", "heavy metal": "重金属", "black metal": "黑金属", "death metal": "死亡金属", "doom metal": "厄运金属", "thrash metal": "鞭挞金属", "power metal": "力量金属", "symphonic metal": "交响金属", "folk metal": "民谣金属", "pagan metal": "异教金属", "viking metal": "维京金属", "gothic metal": "哥特金属", "progressive metal": "前卫金属", "nu metal": "新金属", "metalcore": "金属核", "deathcore": "死核",
-  "country": "乡村", "folk": "民谣", "indie folk": "独立民谣", "singer-songwriter": "唱作人",
-  "blues": "蓝调", "reggae": "雷鬼", "dancehall": "舞厅", "ska": "斯卡",
-  "latin": "拉丁", "salsa": "萨尔萨", "bossa nova": "波萨诺瓦", "samba": "桑巴", "reggaeton": "雷击顿", "cumbia": "昆比亚", "bachata": "巴恰塔",
-  "classical": "古典", "orchestral": "管弦乐", "chamber music": "室内乐", "opera": "歌剧", "baroque": "巴洛克",
-  "jesus": "福音", "gospel": "福音", "christian": "基督教音乐", "christmas": "圣诞音乐",
-  "punk": "朋克", "pop punk": "流行朋克", "hardcore punk": "硬核朋克", "post-punk": "后朋克", "skate punk": "滑板朋克",
-  "indie": "独立", "alternative": "另类", "experimental": "实验", "avant-garde": "先锋",
-  "instrumental": "器乐", "lo-fi": "低保真", "noise": "噪音乐", "ambient pop": "氛围流行",
-  "world": "世界音乐", "african": "非洲音乐", "afrobeat": "非洲节拍", "caribbean": "加勒比音乐", "celtic": "凯尔特音乐", "japanese": "日本音乐", "korean": "韩国音乐", "chinese": "中国音乐",
-  "soundtrack": "原声", "score": "配乐", "video game music": "游戏音乐", "anime": "动漫",
-  "children": "儿童音乐", "comedy": "喜剧", "spoken word": "朗诵", "audiobook": "有声书",
-  "electronic pop": "电子流行", "dreamy": "梦幻", "melancholic": "忧郁", "energetic": "活力", "dark": "暗黑", "romantic": "浪漫", "sexy": "性感", "chill": "放松", "party": "派对", "summer": "夏日",
-  "2019": "2019", "2020": "2020", "2021": "2021", "2022": "2022", "2023": "2023", "2024": "2024", "2025": "2025", "2026": "2026",
-  "favorites": "精选", "best of": "精选", "seen live": "现场", "live": "现场", "cover": "翻唱", "remix": "混音", "remastered": "重制", "deluxe": "豪华版", "compilation": "合辑",
-  "rapcore": "说唱核", "g-funk": "G放克", "hardcore hip hop": "硬核说唱", "abstract hip hop": "抽象说唱", "experimental hip hop": "实验说唱", "concept rap": "概念说唱",
-  "happy hardcore": "快乐硬核", "jersey club": "泽西俱乐部", "dariacore": "Dariacore", "donk": "Donk", "deer": "Deer", "nightcore": "Nightcore", "breakcore": "Breakcore", "speedcore": "Speedcore",
-  "glitch hop": "故障嘻哈", "wonky": "Wonky", "footwork": "Footwork", "jungle": "Jungle",
-  "new age": "新世纪", "meditation": "冥想", "relaxation": "放松",
-  "viking rock": "维京摇滚", "tropical": "热带音乐", "pagoo": "Pagoo", "karolinerna": "Karolinerna",
-  "anthem": "圣歌", "epic": "史诗", "orchestral pop": "管弦流行",
-};
-function intelGenreZH(tags) {
-  if (!tags || !tags.length) return "";
-  for (const t of tags) {
-    const key = t.toLowerCase().trim();
-    if (/^\d+$/.test(key)) continue;
-    if (GENRE_ZH[key]) return GENRE_ZH[key];
-  }
-  for (const t of tags) {
-    const key = t.toLowerCase().trim();
-    if (!/^\d+$/.test(key)) return t;
-  }
-  return tags[0];
-}
-
 async function searchTMDBList(query, token, language) {
   language = language || "zh-CN";
   const clean = String(query || "").replace(/[《》「」『』【】]/g, "").trim();
@@ -2234,267 +2149,6 @@ async function translateText(text, env) {
   }
 }
 
-const INTEL_TAG_CATEGORY = { trending: "trending", editor: "editor", hidden: "hidden-gem", world: "world" };
-
-async function intelEnrichAlbums(items, env) {
-  if (!env.DEEPSEEK_API_KEY || !items.length) return [];
-  try {
-    const prompt = `You are an expert music editor curating "This Week's Picks" — a hand-picked selection of the best new album releases for a diverse global audience.
-
-Below are new releases with MusicBrainz metadata and artist popularity data (starRating: 5★ >100k, 4★ 10k-100k, 3★ 1k-10k listeners):
-
-${JSON.stringify(items.map((i, idx) => ({
-  index: idx,
-  title: i.title,
-  artist: i.artist,
-  country: i.country || "Unknown",
-  releaseDate: i.releaseDate,
-  type: i.primaryType,
-  listeners: i.listeners,
-  playcount: i.playcount,
-  starRating: i.artistStars || 0,
-  style: (i.lfmTags || []).slice(0, 5),
-  genre: (i.tags || []).slice(0, 3),
-})))}
-
-**Task:** Select exactly 20 albums as "This Week's Picks". These will be the ONLY 20 albums shown.
-
-**Critical constraints (follow strictly):**
-1. **Popularity first** — strongly prefer 4★ (10k-100k listeners) and 5★ (>100k) items. Only pick 3★ or no-data items if truly exceptional.
-2. **Same artist max 1** — never pick more than one album by the same artist.
-3. **CJK representation** — MUST include at least 2-3 Chinese/Korean/Japanese items IF available in the data.
-4. **Genre diversity** — avoid clustering. If a genre already has 2 picks, deprioritize more from that genre.
-5. **Regional diversity** — spread across different countries, not dominated by one region.
-
-**Tags (pick one per album):**
-1. "trending" = 🔥 热门趋势 — high popularity (starRating ≥ 4 or listeners > 50000), major artist.
-2. "editor" = ⭐ 编辑推荐 — strong artistic merit, outstanding quality, any popularity tier.
-3. "hidden" = 💎 隐藏宝石 — excellent quality, unique style, lower popularity (starRating 3 or no data).
-4. "world" = 🌍 环球音乐 — from outside US/UK/EU, represents regional music culture.
-
-**Target proportions (approximate, adjust based on data):**
-- Trending Now: ~30% (6)
-- Editor's Pick: ~30% (6)
-- Hidden Gem: ~25% (5)
-- Around the World: ~15% (3)
-
-If a category lacks quality candidates, reduce its count — never force a pick.
-
-**Output for each selected album:**
-- "tag": one of "trending" | "editor" | "hidden" | "world"
-- "tagDisplay": Chinese label, exactly one of "🔥 热门趋势" | "⭐ 编辑推荐" | "💎 隐藏宝石" | "🌍 环球音乐"
-- "tagDisplayEn": English label, exactly one of "Trending Now" | "Editor's Pick" | "Hidden Gem" | "Around the World"
-- "recommendation": 40-70 character Chinese recommendation line (punchy, informative)
-- "recommendationEn": same in English
-- "reason": objective reason in Chinese (max 100 chars). Describe style, mood, notable aspects.
-- "reasonEn": same in English
-- "aiScore": 0-10
-- "genres": array of 1-3 Chinese genre/style tags, e.g. ["独立摇滚", "梦幻流行", "电子"]
-- "genresEn": same in English
-
-Return JSON only: { "items": [ { index: 0, tag: "trending", tagDisplay: "🔥 热门趋势", tagDisplayEn: "Trending Now", recommendation: "...", recommendationEn: "...", reason: "...", reasonEn: "...", aiScore: 8.5, genres: ["独立摇滚", "梦幻流行"], genresEn: ["Indie Rock", "Dream Pop"] }, ... ] }`;
-
-    const res = await fetch("https://api.deepseek.com/chat/completions", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${env.DEEPSEEK_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "deepseek-v4-flash",
-        messages: [{ role: "user", content: prompt }],
-        temperature: 0.7,
-        max_tokens: 8000,
-        response_format: { type: "json_object" },
-      }),
-    });
-    if (!res.ok) throw new Error(`DeepSeek albums: ${res.status}`);
-    const data = await res.json();
-    const raw = data?.choices?.[0]?.message?.content || "";
-    const parsed = intelParseJSON(raw);
-    return (parsed?.items || []).slice(0, 20).map(ai => {
-      const item = items[ai.index] || {};
-      return {
-        ...item,
-        aiScore: ai.aiScore || 0,
-        tags: ai.genres || item.tags || [],
-        tagsEn: ai.genresEn || item.tagsEn || [],
-        genre: (ai.genres || [])[0] || item.genre || "",
-        highlight: ai.recommendation || item.highlight || (item.genre ? `${item.genre}精选` : ""),
-        highlightEn: ai.recommendationEn || item.highlightEn || "",
-        summary: ai.reason || item.summary || (item.genre ? `${item.genre}风格作品` : ""),
-        summaryEn: ai.reasonEn || item.summaryEn || "",
-        recommendationTag: ai.tagDisplay || "",
-        recommendationTagEn: ai.tagDisplayEn || "",
-        recommendationTagId: ai.tag || "",
-        category: INTEL_TAG_CATEGORY[ai.tag] || "world",
-      };
-    });
-  } catch (e) {
-    console.warn("DeepSeek album curation failed:", e.message);
-    return [];
-  }
-}
-
-async function handleIntelMusicV2(request, env) {
-  const today = intelToday();
-
-  if (request.method !== "POST") {
-    return new Response(JSON.stringify({ updated: today, picks: [] }), {
-      headers: { "Content-Type": "application/json" },
-    });
-  }
-
-  try {
-    const body = await request.json();
-    const candidates = body?.candidates || [];
-    if (!candidates.length) {
-      return new Response(JSON.stringify({ updated: today, picks: [] }), {
-        headers: { "Content-Type": "application/json" },
-      });
-    }
-
-    // Map candidates to format expected by AI enrichment
-    const aiInput = candidates.map((c, index) => ({
-      index,
-      mbid: c.mbid,
-      cover: c.cover || "",
-      title: c.title,
-      artist: c.artist,
-      country: c.country || "Unknown",
-      releaseDate: c.releaseDate,
-      year: c.year || (c.releaseDate || "").slice(0, 4),
-      primaryType: c.type,
-      listeners: c.artistListeners || 0,
-      playcount: c.artistPlaycount || 0,
-      artistStars: c.scoreBreakdown?.artist
-        ? Math.min(5, Math.max(1, Math.round(c.scoreBreakdown.artist / 10)))
-        : 0,
-      lfmTags: c.lfmTags || [],
-      tags: c.genres || [],
-    }));
-
-    // AI curation with one retry (same pattern as digest/hidden-gems — DeepSeek
-    // occasionally 5xx/times out; a single hiccup must not drop the whole board
-    // into fallback. 2 attempts, 1.2s gap.)
-    let aiPicks = null;
-    for (let attempt = 0; attempt < 2 && !aiPicks?.length; attempt++) {
-      if (attempt > 0) await new Promise(r => setTimeout(r, 1200));
-      aiPicks = await intelEnrichAlbums(aiInput, env);
-    }
-
-    // ── World-music quota (Rex 2026-08-24): enforced AFTER the AI path too ──
-    // Regional bias feeds JP/KR/CN releases into the pool, but two failures
-    // stacked: the AI labeled all of them trending/editor/hidden, AND the
-    // original hasCJK(artist) detector misses KR acts stored under Latin-script
-    // names (Red Velvet, SUMIN…). Signal = CJK chars in name OR MB release
-    // country ∈ {JP,KR,CN,TW,HK} OR regional genre tags (k-pop/j-pop/…).
-    const WORLD_REGION_COUNTRIES = new Set(["JP", "KR", "CN", "TW", "HK"]);
-    const WORLD_REGION_TAG_RE = /\b(k-pop|j-pop|c-pop|mandopop|cantopop|k-rock|j-rock|k-hip hop|k-indie|j-indie|city pop|korean|japanese|chinese|taiwanese|hong kong|shibuya-kei|anime|idol)\b/i;
-    const isWorldMaterial = (p) =>
-      /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(p.artist || "")
-      || WORLD_REGION_COUNTRIES.has(String(p.country || "").toUpperCase())
-      || WORLD_REGION_TAG_RE.test((p.lfmTags || []).join(" "))
-      || WORLD_REGION_TAG_RE.test((p.tags || []).join(" "))
-      || WORLD_REGION_TAG_RE.test((p.genres || []).join(" "))
-      || WORLD_REGION_TAG_RE.test((p.genresEn || []).join(" "));
-    const applyWorldQuota = (list, max = 4) => {
-      let used = 0;
-      for (const p of list || []) {
-        if (used >= max) break;
-        if (!isWorldMaterial(p)) continue;
-        if (p.recommendationTagId === "trending" || p.recommendationTagId === "world") continue;
-        p.recommendationTag = "🌍 环球音乐";
-        p.recommendationTagEn = "Around the World";
-        p.recommendationTagId = "world";
-        p.category = "world";
-        used++;
-      }
-      return list;
-    };
-    if (aiPicks?.length) applyWorldQuota(aiPicks);
-
-    // Fallback: programmatic percentile ranking when AI is unavailable.
-    // Fixed 2026-08-23: was ASCENDING listener sort → the LEAST-listened 30% got
-    // 🔥trending while the biggest artists were tagged 💎hidden AND cut by the
-    // final slice(0,15). Now DESCENDING (top listeners = trending), plus:
-    // - CJK quota: up to 4 mid/low-ranked CJK artists relabeled 🌍环球音乐
-    //   (programmatic version of the AI prompt's "CJK representation" rule)
-    // - aiScore from normalized listeners (6.0–10.0) so AIScoreBadge isn't empty
-    // - bilingual highlight/summary so the zh UI never shows EN-only filler
-    if ((!aiPicks || !aiPicks.length) && aiInput.length) {
-      const seenArtist = new Set();
-      const ranked = [...aiInput]
-        .sort((a, b) => (b.listeners || 0) - (a.listeners || 0))
-        .filter(a => {
-          const k = (a.artist || "").toLowerCase().trim();
-          if (!k || seenArtist.has(k)) return false;
-          seenArtist.add(k);
-          return true;
-        });
-      const n = ranked.length;
-      const maxL = Math.max(...ranked.map(x => x.listeners || 0), 1);
-      const minL = Math.min(...ranked.map(x => x.listeners || 0), 0);
-      const lRange = Math.max(maxL - minL, 1);
-      const hasCJK = (s) => /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(s || "");
-      const zhStyle = (a) => {
-        for (const t of (a.lfmTags || []).slice(0, 5)) {
-          const zh = GENRE_ZH[String(t).toLowerCase().trim()];
-          if (zh) return zh;
-        }
-        return "";
-      };
-      aiPicks = ranked.map((a, i) => {
-        const pct = n > 1 ? i / (n - 1) : 0; // 0 = most listened … 1 = least
-        let tag, tagEn, tagId, cat;
-        if (pct < 0.3) { tag = "🔥 热门趋势"; tagEn = "Trending Now"; tagId = "trending"; cat = "trending"; }
-        else if (pct < 0.6) { tag = "⭐ 编辑推荐"; tagEn = "Editor's Pick"; tagId = "editor"; cat = "editor"; }
-        else if (pct < 0.85) {
-          const editorLow = (a.artistStars || 0) < 3;
-          tag = editorLow ? "⭐ 编辑推荐" : "💎 隐藏宝石";
-          tagEn = editorLow ? "Editor's Pick" : "Hidden Gem";
-          tagId = editorLow ? "editor" : "hidden";
-          cat = editorLow ? "editor" : "hidden-gem";
-        } else {
-          tag = "🌍 环球音乐"; tagEn = "Around the World"; tagId = "world"; cat = "world";
-        }
-        const styleZh = zhStyle(a);
-        const styleEn = (a.lfmTags || [])[0] || "";
-        const kListeners = Math.round((a.listeners || 0) / 1000);
-        return {
-          ...a,
-          artist: a.artist || "", title: a.title || "",
-          aiScore: Math.round((6 + ((a.listeners || 0) - minL) / lRange * 4) * 10) / 10,
-          recommendationTag: tag, recommendationTagEn: tagEn, recommendationTagId: tagId, category: cat,
-          highlight: a.highlight || `${styleZh || "新专辑"}发行 · ${kListeners}k 听众`,
-          highlightEn: a.highlightEn || `New ${styleEn || "release"} from ${a.artist || "unknown"}`,
-          summary: a.summary || (styleZh ? `${styleZh}风格新作，来自${a.artist || "未知艺人"}` : `${a.artist || "Unknown artist"} 的最新专辑作品`),
-          summaryEn: a.summaryEn || `Latest album from ${a.artist || "unknown artist"}`,
-        };
-      });
-      // World quota override AFTER percentile tagging — same detector as the
-      // AI path above (CJK chars / MB country / regional genre tags).
-      applyWorldQuota(aiPicks);
-    }
-
-    // Cover art: top 3 from Cover Art Archive
-    for (const item of (aiPicks || []).slice(0, 3)) {
-      if (item.mbid && !item.cover) {
-        try {
-          const r = await fetch(`https://coverartarchive.org/release/${item.mbid}/front-250.jpg`);
-          if (r.ok) item.cover = `https://coverartarchive.org/release/${item.mbid}/front-250.jpg`;
-        } catch {}
-      }
-    }
-
-    const result = { updated: today, picks: (aiPicks || []).slice(0, 15) };
-    return new Response(JSON.stringify(result), {
-      headers: { "Content-Type": "application/json" },
-    });
-  } catch (e) {
-    return new Response(JSON.stringify({ updated: today, picks: [], error: e.message }), {
-      headers: { "Content-Type": "application/json" },
-    });
-  }
-}
-
 export default {
   async fetch(request, env, ctx) {
     const ALLOWED_ORIGINS = ["https://bloodyrex.xyz", "https://www.bloodyrex.xyz", "https://bloodyrex.github.io", "https://api.bloodyrex.xyz", "http://localhost:4173", "http://localhost:5173", "http://localhost:5174", "http://localhost:7850", "http://127.0.0.1:7850"];
@@ -2586,11 +2240,6 @@ export default {
         } catch (e) {
           return Response.json({ error: e.message }, { status: 500, headers: corsHeaders });
         }
-      }
-
-      // Intelligence Music V2 (Pipeline-fed: POST candidates, returns AI-curated picks)
-      if (url.pathname === "/intelligence/music/v2") {
-        return handleIntelMusicV2(request, env);
       }
 
       let body;

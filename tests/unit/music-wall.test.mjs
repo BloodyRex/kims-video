@@ -31,7 +31,14 @@ import {
   articleMatchesTheme,
   isSpecialWork,
 } from "../../src/utils/musicWall.js";
-import { convertMusicPick } from "../../scripts/music-wall-lib.mjs";
+import {
+  parseAppleMusicUrl,
+  pickAppleAlbum,
+  pickAppleTrackFromSearch,
+  pickApplePreviewTrack,
+  pickNeteaseMatch,
+  appleStorefrontOrder,
+} from "../../scripts/music-wall-resolver.mjs";
 import { buildPlatformLink } from "../../src/utils/appLinks.js";
 import { MUSIC_WALL_DISPLAY } from "../../config/music-wall.config.js";
 
@@ -269,24 +276,8 @@ test("category mapping is mutually exclusive (special → trending → world →
   assert.deepEqual(assignWorkCategories({ ...base, editorialPick: true, workType: "soundtrack" }), []);
   assert.deepEqual(assignWorkCategories({ ...base, editorialPick: true, autoTags: ["World"], themes: ["film"] }), []);
 
-  // Intelligence picks keep their original category (single bucket, not merged lists)
-  const basePick = {
-    artist: "Agalloch", title: "Marrow of the Spirit", mbid: "mb-1", recommendationTagId: "trending",
-    recommendationTag: "🔥 热门趋势", recommendationTagEn: "Trending Now", releaseDate: "2026-12-04", year: "2026",
-    cover: "https://img", tags: ["氛围黑金属"], tagsEn: ["Atmospheric Black Metal"], highlight: "hl", summary: "sum",
-    listeners: 100, aiScore: 8.5, country: "XW",
-  };
-  const pickWork = convertMusicPick(basePick, TODAY);
-  assert.equal(pickWork.categories[0], "trending");
-  assert.equal(pickWork.mbid, "mb-1");
-  assert.equal(pickWork.sources[0].source, "music-picks");
-  assert.equal(pickWork.editorialPick, false);
-  assert.deepEqual(assignWorkCategories(pickWork), ["trending"]);
-  for (const id of ["editor", "hidden", "world"]) {
-    const w = convertMusicPick({ ...basePick, title: `Pick ${id}`, recommendationTagId: id, tags: ["Ambient"], tagsEn: [] }, TODAY);
-    assert.deepEqual(assignWorkCategories(w), [id]);
-    assert.equal(w.editorialPick, id === "editor");
-  }
+  // An Apple Music chart entry is a trending signal even with one source.
+  assert.deepEqual(assignWorkCategories({ ...base, editorialPick: true, autoTags: ["World"], sources: [{ source: "applemusic", url: "x" }] }), ["trending"]);
 });
 
 test("theme quick filters match works and articles by explicit themes or keywords", () => {
@@ -677,7 +668,7 @@ test("Apple Music charts: filtering, genre mapping, EP titles and trending categ
   assert.ok(tags.includes("Rock") && tags.includes("Experimental") && tags.includes("Psychedelic") && tags.includes("Electronic"));
 });
 
-test("music detail platform links: Bandcamp web search with mobile app hand-off", () => {
+test("music detail platform links: Bandcamp search + region-aware Apple Music + direct NetEase entities", () => {
   const q = "粗大Band 別把 I 留到明天";
   const web = `https://bandcamp.com/search?q=${encodeURIComponent(q)}`;
   const desktop = buildPlatformLink("bandcamp", q, { platform: "desktop" });
@@ -691,6 +682,63 @@ test("music detail platform links: Bandcamp web search with mobile app hand-off"
   const ios = buildPlatformLink("bandcamp", q, { platform: "ios" });
   assert.equal(ios.mode, "ios-web");
   assert.equal(ios.href, web);
+
+  const aq = "徐佳莹 声音的隐喻";
+  const cn = buildPlatformLink("appleMusic", aq, { platform: "desktop", storefront: "cn" });
+  assert.equal(cn.web, `https://music.apple.com/cn/search?term=${encodeURIComponent(aq)}`);
+  const tw = buildPlatformLink("appleMusic", aq, { platform: "desktop", storefront: "tw" });
+  assert.equal(tw.web, `https://music.apple.com/tw/search?term=${encodeURIComponent(aq)}`);
+  const direct = "https://music.apple.com/tw/album/x/6835774178";
+  const appleMobile = buildPlatformLink("appleMusic", aq, { platform: "android", directUrl: direct });
+  assert.ok(appleMobile.href.startsWith("intent://music.apple.com/tw/album/x/6835774178#Intent;"));
+  assert.ok(appleMobile.href.includes("package=com.apple.android.music"));
+
+  const neUrl = "https://music.163.com/album?id=413468783";
+  const neDesktop = buildPlatformLink("netease", aq, { platform: "desktop", directUrl: neUrl, entityType: "album", entityId: "413468783" });
+  assert.equal(neDesktop.web, neUrl);
+  const neAndroid = buildPlatformLink("netease", aq, { platform: "android", directUrl: neUrl, entityType: "album", entityId: "413468783" });
+  assert.ok(neAndroid.href.startsWith("intent://album/413468783#Intent;scheme=orpheus;package=com.netease.cloudmusic;"));
+  assert.ok(neAndroid.href.includes(`S.browser_fallback_url=${encodeURIComponent(neUrl)}`));
+  const neIOS = buildPlatformLink("netease", aq, { platform: "ios", directUrl: neUrl, entityType: "album", entityId: "413468783" });
+  assert.equal(neIOS.mode, "ios-scheme");
+  assert.equal(neIOS.href, "orpheus://album/413468783");
+  assert.equal(neIOS.web, neUrl);
+});
+
+test("resolver matching: Apple Music album/track/preview and NetEase entity picks", () => {
+  assert.deepEqual(parseAppleMusicUrl("https://music.apple.com/tw/album/%E8%81%B2%E9%9F%B3%E7%9A%84%E9%9A%B1%E5%96%BB/6835774178?i=1"), { storefront: "tw", albumId: "6835774178" });
+  assert.equal(parseAppleMusicUrl("https://example.com/x"), null);
+  const work = { artist: "徐佳瑩", title: "聲音的隱喻", workType: "album", sources: [{ source: "applemusic", url: "https://music.apple.com/cn/album/x/6835775124" }] };
+  const albumHit = pickAppleAlbum(work, [
+    { wrapperType: "collection", collectionName: "Unrelated", artistName: "Someone Else", collectionId: 1 },
+    { wrapperType: "collection", collectionName: "聲音的隱喻", artistName: "徐佳瑩", collectionId: 6835774178, collectionViewUrl: "https://music.apple.com/tw/album/x/6835774178?uo=4" },
+  ]);
+  assert.equal(albumHit.collectionId, 6835774178);
+  const trackHit = pickAppleTrackFromSearch({ artist: "サニーデイ・サービス", title: "東京" }, [
+    { wrapperType: "track", trackName: "東京", collectionName: "東京", artistName: "サニーデイ・サービス", collectionId: 6797420142, collectionViewUrl: "https://music.apple.com/jp/album/x/6797420142?uo=4", previewUrl: "https://audio.example/p.m4a" },
+  ]);
+  assert.equal(trackHit.collectionId, 6797420142);
+  const preview = pickApplePreviewTrack(work, [
+    { wrapperType: "collection", collectionName: "聲音的隱喻" },
+    { wrapperType: "track", trackName: "燕子", previewUrl: "https://audio.example/a.m4a" },
+    { wrapperType: "track", trackName: "聲音的隱喻", previewUrl: "https://audio.example/b.m4a" },
+  ]);
+  assert.equal(preview.previewUrl, "https://audio.example/b.m4a");
+  assert.equal(appleStorefrontOrder({ artist: "王菲", title: "是名王菲", sources: [] })[0], "tw");
+  assert.equal(appleStorefrontOrder({ artist: "Don Toliver", title: "NITROUS", sources: [] })[0], "us");
+
+  const neAlbum = pickNeteaseMatch({ artist: "徐佳莹", title: "声音的隐喻" }, {
+    result: { albums: [{ id: 413468783, name: "声音的隐喻", artist: { name: "徐佳莹" } }] },
+  }, "album");
+  assert.equal(neAlbum.kind, "album");
+  assert.equal(neAlbum.id, "413468783");
+  assert.equal(neAlbum.url, "https://music.163.com/album?id=413468783");
+  const neSong = pickNeteaseMatch({ artist: "周杰伦", title: "晴天" }, {
+    result: { songs: [{ id: 186016, name: "晴天", artists: [{ name: "周杰伦" }], album: { id: 18905, name: "叶惠美" } }] },
+  }, "song");
+  assert.equal(neSong.kind, "song");
+  assert.equal(neSong.url, "https://music.163.com/song?id=186016");
+  assert.equal(pickNeteaseMatch({ artist: "A", title: "B" }, { result: { albums: [] } }, "album"), null);
 });
 
 test("cross-script and alias duplicates merge into one work with all sources", () => {
@@ -708,29 +756,22 @@ test("cross-script and alias duplicates merge into one work with all sources", (
   const existing = { works: [
     mk({ id: "mw-trad", artist: "徐佳瑩", title: "聲音的隱喻", date: "2026-12-04", source: "applemusic", cat: "Most-Played Albums · TW #3" }),
     mk({ id: makeWorkId("徐佳莹", "声音的隐喻"), artist: "徐佳莹", title: "声音的隐喻", date: "2026-12-04", source: "applemusic", cat: "Most-Played Albums · CN #3" }),
-    mk({ id: "mw-pick", artist: "LaLa Hsu", title: "聲音的隱喻", date: "2026-12-04", source: "music-picks", cat: "🌍 环球音乐", extra: { recommendationTagId: "world", categories: ["world"], summary: "摘要", highlight: "亮点" } }),
     mk({ id: "mw-hk", artist: "太妍", title: "Unspecial - The 4th Album", date: "2026-11-30", source: "applemusic", cat: "Most-Played Albums · HK #5" }),
     mk({ id: "mw-tw2", artist: "TAEYEON", title: "Unspecial - The 4th Album", date: "2026-11-30", source: "applemusic", cat: "Most-Played Albums · TW #5" }),
-    mk({ id: "mw-pick2", artist: "TAEYEON", title: "Unspecial", date: "2026-11-30", source: "music-picks", cat: "🔥 热门趋势", extra: { recommendationTagId: "trending", categories: ["trending"] } }),
     mk({ id: "keep", artist: "Other", title: "Different", date: "2026-12-04", source: "pitchfork", cat: "Album Reviews" }),
   ], specials: [], articles: [] };
   const merged = mergeWallData({ existing, collected: [], today: "2026-12-23" });
   assert.equal(merged.works.length, 3, "two duplicate groups collapsed + unrelated kept");
-  const xuList = merged.works.filter((w) => /声音的隐喻/.test(w.title));
-  assert.equal(xuList.length, 1);
-  const xu = xuList[0];
+  const xu = merged.works.find((w) => /声音的隐喻/.test(w.title));
   assert.equal(xu.artist, "徐佳莹", "simplified Chinese record is the canonical display");
   assert.equal(xu.id, makeWorkId("徐佳莹", "声音的隐喻"));
-  assert.deepEqual(new Set(xu.sources.map((s) => s.source)), new Set(["applemusic", "music-picks"]));
-  assert.equal(xu.sources.length, 3, "CN + TW chart records + legacy pick all kept as source records");
-  assert.equal(xu.summary, "摘要");
-  assert.deepEqual(assignWorkCategories(xu), ["trending"], "multi-source trending beats the legacy world pick");
-
+  assert.equal(xu.sources.length, 2);
+  assert.deepEqual(new Set(xu.sources.map((s) => s.source)), new Set(["applemusic"]));
+  assert.deepEqual(assignWorkCategories(xu), ["trending"]);
   const taeyeon = merged.works.find((w) => /unspecial/i.test(w.title));
   assert.equal(taeyeon.artist, "太妍");
-  assert.equal(taeyeon.sources.length, 3);
+  assert.equal(taeyeon.sources.length, 2);
   assert.deepEqual(assignWorkCategories(taeyeon), ["trending"]);
-  // Idempotent on the next pipeline run and never appears in two categories.
   const rerun = mergeWallData({ existing: { ...existing, works: merged.works }, collected: [], today: "2026-12-24" });
   assert.equal(rerun.works.length, 3);
   for (const re of [/声音的隐喻/, /unspecial/i]) {
@@ -739,3 +780,4 @@ test("cross-script and alias duplicates merge into one work with all sources", (
     assert.deepEqual(assignWorkCategories(hits[0]), ["trending"]);
   }
 });
+

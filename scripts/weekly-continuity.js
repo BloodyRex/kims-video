@@ -8,7 +8,6 @@
  * Scope (ONLY sections whose membership is driven by a release / first-air / street-date window):
  *   movies.json → releasedThisWeek, nowPlaying
  *   tv.json     → premieresThisWeek, ongoing
- *   music.json  → picks
  *   coming.json → next30Days   (2026-11-06: 排片日历纳入锁，治「周三有、周四空」的锯齿。
  *                next7Days 是 next30Days 的子集，同源派生，无需单独锁。)
  * Explicitly OUT of scope (Rex decisions 2026-09-30):
@@ -32,7 +31,6 @@ import { join } from "path";
 export const WEEKLY_SCOPE = {
   "movies.json": ["releasedThisWeek", "nowPlaying"],
   "tv.json": ["premieresThisWeek", "ongoing"],
-  "music.json": ["picks"],
   // 排片日历（2026-11-06）：只锁 next30Days —— next7Days 由它派生。到期条目由
   // fetch-intelligence-data.js 在合并后按 releaseDate 剔除（已上映的不该再倒计时）。
   "coming.json": ["next30Days"],
@@ -40,21 +38,15 @@ export const WEEKLY_SCOPE = {
 
 export const WEEKLY_LOCK_FILE = "weekly-lock.json";
 
-// Sections that carry last week's published items across the week boundary when
-// the new week starts with an empty fresh list (upstream data source down).
-// Scoped to music picks (2026-12-19): its upstream can be down for days and an
-// album from last week is still valid inside the 30-day release window.
-const CROSS_WEEK_CARRY = new Set(["music.json.picks"]);
-
 /** Stable identity for a content item (movies/tv use tmdbId, albums use mbid). */
 export function itemKey(item) {
   if (!item || typeof item !== "object") return null;
-  const v = item.tmdbId ?? item.id ?? item.mbid ?? item.title;
+  const v = item.tmdbId ?? item.id ?? item.title;
   if (v == null || v === "") return null;
   // coming.json mixes movies and TV in one list, and TMDB movie IDs and TV IDs
   // are SEPARATE namespaces (same number can be two different works). Prefix by
-  // mediaType only when the item carries one — locked movie/tv/music sections
-  // have never stored prefixed keys, so their history stays valid.
+  // mediaType only when the item carries one — locked movie/tv sections have
+  // never stored prefixed keys, so their history stays valid.
   const t = item.mediaType;
   return t ? `${t}:${v}` : String(v);
 }
@@ -184,7 +176,7 @@ export async function applyWeeklyContinuity({
   for (const section of sections) {
     const lockKey = `${file}.${section}`;
     // Per-section cap override (config: weeklyContinuity.caps) — sections that gain many
-    // items per day (music: ~15/day) need a higher valve than the global default.
+    // items per day need a higher valve than the global default.
     const sectionCap = Number(caps?.[lockKey]) > 0 ? Number(caps[lockKey]) : cap;
     const lockedIds = new Set(enabled && Array.isArray(st.sections[lockKey]) ? st.sections[lockKey] : []);
     const freshList = dedupeByKey(fresh[section]);
@@ -195,21 +187,6 @@ export async function applyWeeklyContinuity({
       // section, so re-enabling starts a clean week from that day.
       if (st.sections[lockKey]) { delete st.sections[lockKey]; changed = true; }
       report.push({ section, disabled: true, total: freshList.length });
-      continue;
-    }
-
-    // Empty-fresh fallback across the week boundary (2026-12-19): on Monday the
-    // lock resets to empty; if today's fresh selection is empty too (upstream
-    // down), carry last week's published items as this week's locked set instead
-    // of blanking the section (previously: Monday reset → 0 picks until source
-    // recovers, e.g. Last.fm outage 2026-12-02 → music empty from 12-07).
-    if (isNewWeek && CROSS_WEEK_CARRY.has(lockKey) && !freshList.length && prevList.length) {
-      const carriedIds = prevList.map(itemKey).filter(Boolean);
-      st.sections[lockKey] = carriedIds;
-      fresh[section] = prevList;
-      changed = true;
-      console.log(`⚠ weekly-lock — ${lockKey}: 新一周首日数据为空 → 沿用上周 ${prevList.length} 条（新候选恢复后增量合并）`);
-      report.push({ section: lockKey, carried: prevList.length, crossWeekFallback: true, emptyFallback: true, total: prevList.length, cap: sectionCap });
       continue;
     }
 

@@ -20,16 +20,14 @@ export const GENRE_ZH = {
   "Live": "现场", "Compilation": "合辑", "Remix": "混音",
 };
 
-// For music items: get best available genre tags (AI -> Last.fm -> MB)
+// For music items: get best available genre tags (AI tags -> genre -> auto tags)
 export function albumGenres(item) {
   if (item.tags?.length) return item.tags;
-  if (item.lfmTags?.length) return item.lfmTags.slice(0, 5);
   if (item.genre) return [item.genre];
   return [];
 }
 export function albumGenresEn(item) {
   if (item.tagsEn?.length) return item.tagsEn;
-  if (item.lfmTags?.length) return item.lfmTags.slice(0, 5);
   return [];
 }
 
@@ -167,6 +165,8 @@ export function makeEntry(item, type) {
     summaryEn: item.summaryEn || undefined,
     highlight: item.highlight || undefined,
     highlightEn: item.highlightEn || undefined,
+    ...(item.artist ? { artist: item.artist } : {}),
+    ...(item.links ? { links: item.links } : {}),
     ...(item.tmdbId ? { tmdbId: item.tmdbId } : {}),
     ...(item.mbid ? { mbid: item.mbid } : {}),
   };
@@ -480,113 +480,6 @@ export function TVCard({ show, locale, onViewDetail }) {
   );
 }
 
-// ── AlbumCard ──
-
-const TAG_STYLES = {
-  trending: { bg: "bg-red-600", text: "text-white" },
-  editor: { bg: "bg-blue-600", text: "text-white" },
-  "hidden-gem": { bg: "bg-purple-600", text: "text-white" },
-  world: { bg: "bg-teal-600", text: "text-white" },
-};
-
-function getTagStyle(tagId) {
-  return TAG_STYLES[tagId] || { bg: "bg-gray-600", text: "text-white" };
-}
-
-export function AlbumCard({ album, locale, onViewDetail }) {
-  const [coverError, setCoverError] = React.useState(false);
-  const title = album.title || "";
-  const artist = album.artist || "";
-  const displayTags = albumGenres(album);
-  const displayTagsEn = albumGenresEn(album);
-  const tagId = album.recommendationTagId || "";
-  const tagLabel = album.recommendationTag || "";
-  const tagStyle = getTagStyle(tagId);
-  const coverSrc = !coverError && (album.cover || (album.mbid ? `https://coverartarchive.org/release/${album.mbid}/front-250.jpg` : null));
-
-  return (
-    <CardShell>
-      <div className="bg-black text-white px-3 py-2 flex items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="font-black pixel-font text-[#ffff00] uppercase text-[9px] flex-shrink-0">
-            {locale === "en" ? "ALBUM" : "专辑"}
-          </span>
-          {tagLabel && (
-            <span className={`text-[8px] px-1.5 py-0.5 font-black ${tagStyle.bg} ${tagStyle.text} leading-none`}>
-              {locale === "en" ? (album.recommendationTagEn || tagLabel) : tagLabel}
-            </span>
-          )}
-        </div>
-        <span className="text-gray-400 text-[9px] flex-shrink-0">{album.releaseDate || album.year || ""}</span>
-      </div>
-
-      <div className="flex gap-3 max-sm:gap-2 p-3 max-sm:p-2">
-        {coverSrc ? (
-          <img src={posterUrl(coverSrc)} alt={title} className="w-20 max-sm:w-16 h-20 max-sm:h-16 object-cover border-2 border-black flex-shrink-0" loading="lazy" onError={() => setCoverError(true)} />
-        ) : (
-          <div className="w-20 max-sm:w-16 h-20 max-sm:h-16 bg-gray-800 border-2 border-black flex items-center justify-center text-[10px] text-gray-500 font-bold flex-shrink-0">
-            <Icons.Music />
-          </div>
-        )}
-
-        <div className="flex-1 min-w-0 flex flex-col">
-          <h3 className="text-sm font-black leading-tight mb-0.5 truncate">{title}</h3>
-          <p className="text-xs text-gray-600 font-bold mb-1 truncate">{artist}</p>
-
-          {displayTags.length > 0 && (
-            <div className="flex flex-wrap gap-1 mb-1">
-              {displayTags.map((g, i) => (
-                <span key={i} className="text-[8px] px-1 bg-black text-white font-bold">
-                  {locale === "zh" ? (GENRE_ZH[g] || g) : (displayTagsEn[i] || g)}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {/* Recommendation text (primary) */}
-          {(album.highlight || album.summary) && (
-            <p className="text-[10px] max-sm:text-[9px] text-gray-500 leading-relaxed line-clamp-2 mb-1">
-              {locale === "en" ? (album.highlightEn || album.summaryEn || album.highlight || album.summary) : (album.highlight || album.summary)}
-            </p>
-          )}
-
-          <AIScoreBadge score={album.aiScore} confidence={album.confidence} />
-          <div className="flex items-center gap-2 mt-1">
-            {onViewDetail && (
-              <button onClick={() => onViewDetail(album)}
-                className="flex items-center justify-center w-6 h-6 bg-black border-2 border-black hover:bg-gray-800 transition-colors flex-shrink-0"
-                title={locale === "en" ? "Details" : "详情"}>
-                <Icons.Info className="w-3.5 h-3.5 text-white" />
-              </button>
-            )}
-            <PlatformLink
-              service="spotify"
-              query={(artist + " " + title).trim()}
-              className="flex items-center justify-center w-6 h-6 bg-white border-2 border-black hover:bg-gray-100 transition-colors flex-shrink-0"
-              title="Open in Spotify">
-              <Icons.Spotify className="w-3.5 h-3.5" />
-            </PlatformLink>
-            <PlatformLink
-              service="appleMusic"
-              query={(artist + " " + title).trim()}
-              className="flex items-center justify-center w-6 h-6 bg-white border-2 border-black hover:bg-gray-100 transition-colors flex-shrink-0 overflow-hidden"
-              title="Open in Apple Music">
-              <Icons.AppleMusic className="w-full h-full" />
-            </PlatformLink>
-            <PlatformLink
-              service="netease"
-              query={(artist + " " + title).trim()}
-              className="flex items-center justify-center w-6 h-6 bg-[#C20C0C] border-2 border-black hover:bg-[#a00a0a] transition-colors flex-shrink-0 overflow-hidden"
-              title="Open in NetEase Cloud Music">
-              <Icons.NeteaseCloudMusic className="w-full h-full" />
-            </PlatformLink>
-            <FavoriteButton entry={makeEntry(album, "album")} size="w-5 h-5" />
-          </div>
-        </div>
-      </div>
-    </CardShell>
-  );
-}
 /* 收藏详情弹框的摘要取值：优先用保存时写下的文案，其次才用抓回来的 overview。
    旧收藏（保存时没有 summary）靠 enriched.overview 兜底；音乐没有可信来源时留空。 */
 export function pickSummary(item = {}, locale = "zh", enriched = {}) {

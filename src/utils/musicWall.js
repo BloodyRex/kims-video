@@ -26,7 +26,7 @@ export function normText(s) {
 }
 
 export function normKeyPart(s) {
-  return normText(s).replace(/[^a-z0-9\u4e00-\u9fff]+/g, "");
+  return normText(s).replace(/[^a-z0-9\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]+/g, "");
 }
 
 export function fnv1a(str) {
@@ -62,27 +62,21 @@ export function hasWorldSignal(work) {
 /**
  * Mutually exclusive category assignment (方案 A, 2026-12-22):
  * priority order special → trending → world → editor → hidden.
- * Multiple qualifying signals are unioned first, then resolved by priority so
- * each work belongs to exactly one bucket. Special works (soundtrack/live/
- * collab/concept or special themes) live only in 特别企划, never in the four
- * discovery categories.
- *   trending: covered by 2+ independent sources, an Apple Music chart entry
- *             (popularity signal) or a migrated trending pick
- *   world:    world/global music signals (or migrated world pick)
- *   editor:   editorial pick / review selection (or migrated editor pick)
+ * Multiple qualifying signals are resolved by priority so each work belongs to
+ * exactly one bucket. Special works (soundtrack/live/collab/concept or special
+ * themes) live only in 特别企划, never in the four discovery categories.
+ *   trending: covered by 2+ independent sources or an Apple Music chart entry
+ *   world:    world/global music signals
+ *   editor:   editorial pick / review selection / manual work
  *   hidden:   everything else
  */
 export function assignWorkCategories(work) {
   if (!work || typeof work !== "object") return [];
   if (isSpecialWork(work)) return [];
   const sourceIds = new Set((work.sources || []).map((s) => s?.source).filter(Boolean));
-  const stored = new Set((Array.isArray(work.categories) ? work.categories : []).filter((id) => CATEGORY_IDS.includes(id)));
-  if (CATEGORY_IDS.includes(work.recommendationTagId)) stored.add(work.recommendationTagId);
-  if (CATEGORY_IDS.includes(work.category)) stored.add(work.category);
-
-  if (sourceIds.size >= 2 || sourceIds.has("applemusic") || stored.has("trending") || work.recommendationTagId === "trending") return ["trending"];
-  if (hasWorldSignal(work) || stored.has("world") || work.recommendationTagId === "world") return ["world"];
-  if (work.editorialPick || work.manual || stored.has("editor") || work.recommendationTagId === "editor") return ["editor"];
+  if (sourceIds.size >= 2 || sourceIds.has("applemusic")) return ["trending"];
+  if (hasWorldSignal(work)) return ["world"];
+  if (work.editorialPick || work.manual) return ["editor"];
   return ["hidden"];
 }
 

@@ -390,21 +390,18 @@ function formatNumber(n) {
   return String(n);
 }
 
-// For music items: get best available genre tags (AI -> Last.fm -> MB)
+// For music items: get best available genre tags (AI tags -> genre -> auto tags)
 export function albumGenres(item) {
   if (item.tags?.length) return item.tags;
-  if (item.lfmTags?.length) return item.lfmTags.slice(0, 5);
   if (item.genre) return [item.genre];
   return [];
 }
 export function albumGenresEn(item) {
   if (item.tagsEn?.length) return item.tagsEn;
-  if (item.lfmTags?.length) return item.lfmTags.slice(0, 5);
   return [];
 }
 
-// For music items: get best available genre tags (AI -> Last.fm -> MB)
-// This is a duplicate for backward compatibility, will be removed after migration
+// For music items: get best available genre tags (AI tags -> genre -> auto tags)
 export function albumGenres_duplicate(item) {
   return albumGenres(item);
 }

@@ -10,7 +10,6 @@
 ![Tech Stack](https://img.shields.io/badge/Cloudflare_Workers_×6-F38020?logo=cloudflare)
 ![Tech Stack](https://img.shields.io/badge/DeepSeek-4F46E5)
 ![Tech Stack](https://img.shields.io/badge/TMDB-01D277?logo=themoviedatabase)
-![Tech Stack](https://img.shields.io/badge/MusicBrainz-BA478F)
 ![Tech Stack](https://img.shields.io/badge/Resend-000000?logo=resend)
 
 ---
@@ -32,7 +31,7 @@
   </tr>
 </table>
 
-> 截图取自线上 [bloodyrex.xyz](https://bloodyrex.xyz)（2026-12-22），已含最新版：音乐墙（四来源采集 + 今日音乐精选 + 每周循环 / 每日累加 + 特别企划）、折叠卡片收藏、影视墙今日精选、电影节今日折叠分组、周情报电影节精选、移动端适配与 PWA 安装。
+> 截图取自线上 [bloodyrex.xyz](https://bloodyrex.xyz)（2026-12-22），已含最新版：音乐墙（七来源采集 + 简要链接/试听解析 + 今日音乐精选 + 每周循环 / 每日累加 + 特别企划）、折叠卡片收藏、影视墙今日精选、电影节今日折叠分组、周情报电影节精选、移动端适配与 PWA 安装。
 
 ---
 
@@ -80,7 +79,7 @@ API 层：api.bloodyrex.xyz → Router Worker「kims-video」(workers/router.js)
   └── POST /*（AI 推荐 / AI 搜索）        → kims-video-intel（通用 AI 代理）
 
 存储：Cloudflare KV（DISCOVER_KV / SUBSCRIBE_KV）+ 边缘缓存 + 仓库内静态 JSON（public/api/、data/festivals/）
-外部：DeepSeek（AI）、TMDB v4（影视）、MusicBrainz + ListenBrainz（音乐热度，Last.fm 为 legacy fallback）、Bandcamp Daily / Pitchfork / The Quietus / Stereogum / Blow 吹音乐（音乐墙 RSS）、Modern Jazz Today（WP REST 专辑）、Apple Music 热门专辑榜（Apple Marketing Tools RSS JSON）、Resend（邮件）、电影节官方站点
+外部：DeepSeek（AI）、TMDB v4（影视）、Bandcamp Daily / Pitchfork / The Quietus / Stereogum / Blow 吹音乐（音乐墙 RSS）、Modern Jazz Today（WP REST 专辑）、Apple Music 热门专辑榜（Apple Marketing Tools RSS JSON）、Apple iTunes Search/Lookup API 与网易云音乐公开搜索（仅离线解析直达链接与 30 秒试听，不抓取音频流）、Resend（邮件）、电影节官方站点
 ```
 
 6 个 Worker 均为**自包含机械切片**（不互相 import，避免 KV 前缀漂移）。部署顺序固定：5 个子 worker（`workers_dev=false`，无公网路由）→ router（保住 `api.bloodyrex.xyz` 自定义域名）。
@@ -91,8 +90,8 @@ API 层：api.bloodyrex.xyz → Router Worker「kims-video」(workers/router.js)
 
 | 任务 | 时间（北京） | 触发 |
 |---|---|---|
-| 情报数据抓取（movies / tv / music / coming / wall / digest） | 01:28 | `intelligence-daily.yml` cron `28 17 * * *`，失败重试 3 次 |
-| 音乐墙采集（Bandcamp / Pitchfork / Quietus / Stereogum / Blow / Modern Jazz Today / Apple Music 热门榜） | 01:28 | `intelligence-daily.yml` 内独立 step（`scripts/music-wall-pipeline.mjs`，七来源隔离） |
+| 情报数据抓取（movies / tv / coming / wall / digest） | 01:28 | `intelligence-daily.yml` cron `28 17 * * *`，失败重试 3 次 |
+| 音乐墙采集与链接解析（Bandcamp / Pitchfork / Quietus / Stereogum / Blow / Modern Jazz Today / Apple Music 热门榜 + iTunes/网易云直达链接与试听） | 01:28 | `intelligence-daily.yml` 内独立 step（`scripts/music-wall-pipeline.mjs` + `music-wall-resolver.mjs`，七来源隔离） |
 | 电影节日历抓取 | 每 30 分钟（:07 / :37） | Cloudflare Worker Cron（`kims-video-discover`）→ `workflow_dispatch` 触发 `festival-daily.yml`；脚本按站点状态节流，无变化不 commit |
 | 每日邮件摘要（主） | 06:28 | `digest-backup.yml` 调 Worker `/intelligence/send-digest`（音乐板块取音乐墙今日精选） |
 | 每日邮件摘要（备） | 06:35 | digest worker Cron `35 22 * * *`，KV 幂等标记防重发 |
@@ -131,7 +130,7 @@ workers/                          # 6 个 Worker 源码：router + discover / in
 wrangler.toml                     # router（[[services]] 绑定 5 个子 worker）
 wrangler.{discover,intel,digest,admin,wall}.toml
 config/                           # music-wall.config.js、intelligence.config.js、壁纸主题/尺寸
-scripts/                          # fetch-intelligence-data.js、music-wall-pipeline.mjs、music-pipeline.js、festivals/*（11 站 adapter）
+scripts/                          # fetch-intelligence-data.js、music-wall-pipeline.mjs、music-wall-resolver.mjs、festivals/*（11 站 adapter）
 data/festivals/                   # registry / snapshots / changes / raw 快照
 public/api/                       # 线上消费的静态 JSON 快照
 public/entry/                     # 开屏四图（横/竖屏）
@@ -152,7 +151,7 @@ GitHub Pages 步骤为 `continue-on-error` 的旁路，不影响线上。
 push `workers/**` / `wrangler*.toml` / 壁纸配置 → `deploy-worker.yml`：先 5 个子 worker，最后 router。
 
 ### Actions Secrets
-`CLOUDFLARE_API_TOKEN` · `CLOUDFLARE_ACCOUNT_ID` · `TMDB_API_READ_ACCESS_TOKEN` · `DEEPSEEK_API_KEY` · `RESEND_API_KEY` · `DIGEST_SECRET` · `LASTFM_API_KEY`
+`CLOUDFLARE_API_TOKEN` · `CLOUDFLARE_ACCOUNT_ID` · `TMDB_API_READ_ACCESS_TOKEN` · `DEEPSEEK_API_KEY` · `RESEND_API_KEY` · `DIGEST_SECRET`
 Worker 运行时密钥（如 `ADMIN_PASSWORD`）用 `wrangler secret put` 手动维护。
 
 ### 本地开发
@@ -173,7 +172,7 @@ npm run build        # prebuild 生成 sitemap，postbuild 生成类型页/详�
 | 后端 | Cloudflare Workers ×6（ESM + Service Bindings） |
 | 存储 | Cloudflare KV + 边缘缓存 + 仓库静态 JSON |
 | AI | DeepSeek Chat（推荐问答 / 摘要 / 翻译） |
-| 数据 | TMDB v4 · MusicBrainz · ListenBrainz · 电影节官方站点（BIFF 釜山、BFI、Cannes、HKIFF、IDFA、IFFR、Venice、SIFF 上海、JCC 迦太基、Les Arcs、WFFT 东京） |
+| 数据 | TMDB v4 · Bandcamp Daily / Pitchfork / The Quietus / Stereogum / Blow / Modern Jazz Today / Apple Music 榜单 · iTunes Search API · 网易云公开搜索（链接解析）· 电影节官方站点（BIFF 釜山、BFI、Cannes、HKIFF、IDFA、IFFR、Venice、SIFF 上海、JCC 迦太基、Les Arcs、WFFT 东京） |
 | 邮件 | Resend（`digest@bloodyrex.xyz`） |
 | 部署 | Cloudflare Pages + GitHub Actions |
 

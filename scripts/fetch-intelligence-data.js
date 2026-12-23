@@ -8,7 +8,6 @@ import { writeFileSync, mkdirSync, existsSync, readFileSync, readdirSync } from 
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { INTELLIGENCE_CONFIG } from "../config/intelligence.config.js";
-import { collectMusicCandidates, stripDebugFields } from "./music-pipeline.js";
 import {
   applyWeeklyContinuity,
   loadWeeklyLock,
@@ -78,8 +77,6 @@ function filterChineseContent(data, fileName = "") {
     if (!sample || typeof sample !== "object") continue;
     // Only filter arrays where items have a title/name (content items)
     if (!("title" in sample || "name" in sample)) continue;
-    // Don't filter music items (global content, Chinese not required)
-    if (key === "music") continue;
     // Digest topTrends are small tags (title only, no summary/overview) — never
     // content-filter them, or every digest ships with empty trend tags
     if (key === "topTrends") continue;
@@ -284,7 +281,6 @@ async function main() {
     // independent selection whose TV picks diverged from tv.json.upcoming (7 of 8
     // titles mismatched, live data 2026-08-22). Built locally below by merging the
     // two files above — single source of truth, zero extra Worker subrequests.
-    // Music is handled separately via pipeline (see below)
     { endpoint: "/intelligence/weekly", file: "weekly.json" },
     { endpoint: "/intelligence/hidden-gems", file: "hidden-gems.json" },
     { endpoint: "/intelligence/digest", file: "digest.json" },
@@ -1046,104 +1042,6 @@ async function main() {
   // script hasn't run, pending entries simply remain without zh summary —
   // wall cards are unaffected. ──
   // await translateWall(); // DISABLED 2026-08-16 — see above
-
-  // ── Music Pipeline (separate, runs in Node.js, no Worker subrequest limits) ──
-  console.log("\n[MUSIC] Starting pipeline...");
-  const musicStart = Date.now();
-  try {
-    const { candidates, topCandidates, stats: musicStats } = await collectMusicCandidates(INTELLIGENCE_CONFIG);
-
-    // Write candidate.json (stripped debug fields, for Worker AI)
-    const candidatePayload = {
-      updated: beijingDate(),
-      candidates: topCandidates.map(stripDebugFields),
-    };
-    writeFileSync(join(API_DIR, "candidate.json"), JSON.stringify(candidatePayload, null, 2), "utf8");
-    console.log(`OK candidate.json — ${topCandidates.length} candidates for AI`);
-
-    // Write candidate-debug.json (full debug info)
-    const debugPayload = {
-      updated: beijingDate(),
-      config: INTELLIGENCE_CONFIG,
-      stats: musicStats,
-      candidates,
-    };
-    writeFileSync(join(API_DIR, "candidate-debug.json"), JSON.stringify(debugPayload, null, 2), "utf8");
-    console.log(`OK candidate-debug.json — ${candidates.length} total`);
-
-    // POST candidates to Worker V2 for AI curation
-    const musicRes = await fetch(`${WORKER_BASE}/intelligence/music/v2`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ candidates: topCandidates.map(stripDebugFields) }),
-    });
-    if (!musicRes.ok) {
-      const errBody = await musicRes.text().catch(() => "");
-      throw new Error(`Worker V2: ${musicRes.status} — ${errBody.slice(0, 200)}`);
-    }
-    const musicData = await musicRes.json();
-    const picksCount = musicData?.picks?.length || 0;
-
-    // Merge mbid/cover from original candidates (Worker may drop these)
-    if (musicData.picks) {
-      musicData.picks = musicData.picks.map(pick => {
-        const original = topCandidates[pick.index];
-        if (original?.mbid || original?.cover) {
-          return { ...pick, mbid: pick.mbid || original.mbid, cover: pick.cover || original.cover };
-        }
-        return pick;
-      });
-    }
-
-    // ── Weekly continuity for the music "本周精选" section (发行时间窗口栏目) ──
-    // Locked picks are carried forward verbatim from yesterday's music.json, so no
-    // extra MusicBrainz / Last.fm work is repeated for them.
-    try {
-      let oldMusic = null;
-      if (existsSync(join(API_DIR, "music.json"))) {
-        try { oldMusic = JSON.parse(readFileSync(join(API_DIR, "music.json"), "utf8")); } catch {}
-      }
-      const res = await applyWeeklyContinuity({
-        file: "music.json",
-        fresh: musicData,
-        previous: oldMusic,
-        state: weeklyState,
-        today: musicData.updated || beijingDate(),
-        cap: weeklyCap,
-        caps: weeklyCaps,
-        enabled: weeklyEnabled,
-      });
-      weeklyState = res.state;
-      for (const r of res.report) {
-        if (r.disabled) { console.log(`· weekly-lock — ${r.section}: 已停用（按每日规则）`); continue; }
-        if (r.emptyFallback) { console.log(`· weekly-lock — ${r.section}: 今日数据为空 → 沿用本周锁定 ${r.carried} 条`); continue; }
-        console.log(
-          `· weekly-lock — ${r.section}: 锁存 ${r.lockedBefore} + 锁定沿用 ${r.carried} + 今日新增 ${r.keptNew}/${r.newToday}`
-          + ` → ${r.total}/${r.cap}` + (r.dropped ? `（满额舍弃 ${r.dropped}）` : "")
-        );
-      }
-    } catch (e) {
-      console.warn(`⚠ weekly-lock (music) failed: ${e.message}`);
-    }
-
-    // Write music.json (same format as before — frontend unaffected)
-    writeFileSync(join(API_DIR, "music.json"), JSON.stringify(musicData, null, 2), "utf8");
-    console.log(`OK music.json — AI ${picksCount} picks → 发布 ${musicData.picks?.length || 0} 条`);
-    // Health guard (2026-12-19): surface an empty music board in the Actions UI
-    // instead of silently committing picks: [] for days (Last.fm outage Dec 2026).
-    if (!topCandidates.length) {
-      console.log(`::warning title=music candidates empty::音乐候选为 0（source=${musicStats.popularitySource || "-"}, LB failures=${musicStats.lbFailures || 0}, Last.fm failures=${musicStats.lfmFailures || 0}）— 检查 LISTENBRAINZ_TOKEN / LASTFM_API_KEY 与上游数据源`);
-    }
-    if (!(musicData.picks?.length || 0)) {
-      console.log("::warning title=music.json empty::music.json 发布 0 条 — 情报页音乐栏将为空，请检查音乐管线日志");
-    }
-    anyChange = true;
-    console.log(`[MUSIC] Done in ${((Date.now() - musicStart) / 1000).toFixed(1)}s`);
-  } catch (e) {
-    console.error(`FAIL music pipeline: ${e.message}`);
-    console.log(`::warning title=music pipeline failed::${String(e.message || "").replace(/\s+/g, " ").slice(0, 200)}`);
-    // Don't set exit code — music pipeline failure shouldn't block commit of other data
-  }
 
   // ── Persist the weekly lock (survives across runs; committed with public/api/) ──
   // 每日「今日 +N」计数在这里一次算清：Worker 侧的邮件只读 weekly-lock.json，

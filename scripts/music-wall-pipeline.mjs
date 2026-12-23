@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * Music Wall daily pipeline (Rex 2026-12-22).
+ * Music Wall daily pipeline (Rex 2026-12-22; link resolver 2026-12-23).
  * Fetches the configured public sources (RSS feeds, Modern Jazz Today WP REST
  * albums, Apple Music most-played albums chart JSON), keeps per-source
- * identity, dedups works across sources, accumulates history, and writes
- * public/api/music-wall.json + music-wall-sources.json.
+ * identity, dedups works across sources, accumulates history, resolves direct
+ * platform links + Apple 30s previews (scripts/music-wall-resolver.mjs), and
+ * writes public/api/music-wall.json + music-wall-sources.json.
  *
  * Isolation: each source is fetched/parsed independently. A failed source keeps
  * its previous records (stale) and logs the failure without touching others.
@@ -24,11 +25,11 @@ import {
   inferThemes,
   detectWorkType,
   stripHtml,
-  convertMusicPick,
   mjtAlbumToItem,
   appleChartToItems,
   appleChartKey,
 } from "./music-wall-lib.mjs";
+import { resolveWorkLinks, summarizeLinks } from "./music-wall-resolver.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
@@ -384,15 +385,17 @@ export async function runMusicWallPipeline({ now = new Date() } = {}) {
 
   const collected = results.flatMap((r) => r.collected);
 
-  // Migrate Intelligence music.json picks into Music Wall (four original categories).
-  // Dedup uses the same artist+title work id, so a pick also covered by a source merges.
-  const musicDoc = readJson(join(API_DIR, "music.json"), null);
-  const pickItems = (musicDoc?.picks || [])
-    .map((p) => ({ kind: "work", work: convertMusicPick(p, today), article: null }))
-    .filter((x) => x.work);
+  const merged = mergeWallData({ existing, collected, today });
 
-  const merged = mergeWallData({ existing, collected: [...collected, ...pickItems], today });
-  const pickWorkCount = merged.works.filter((w) => (w.sources || []).some((s) => s.source === "music-picks")).length;
+  // Direct platform links + Apple previews (cached on each work; budgeted).
+  let linkStats = { resolved: 0, apple: 0, preview: 0, netease: 0, failed: 0, examined: 0 };
+  try {
+    linkStats = await resolveWorkLinks(merged.works, { today });
+  } catch (e) {
+    console.warn("Music Wall link resolver failed:", e.message);
+  }
+  const linkSummary = summarizeLinks(merged.works);
+  // Recompute sourceTags/categories are unaffected by links; category counts below.
   const categoryCounts = {};
   for (const w of merged.works) for (const c of w.categories || []) categoryCounts[c] = (categoryCounts[c] || 0) + 1;
 
@@ -426,7 +429,7 @@ export async function runMusicWallPipeline({ now = new Date() } = {}) {
         itemCount: r.status.itemCount,
         workCount: r.status.workCount,
       }])),
-      musicPicks: { itemCount: musicDoc?.picks?.length || 0, totalWorks: pickWorkCount },
+      links: { ...linkStats, ...linkSummary },
       categories: categoryCounts,
     },
     works: merged.works,
@@ -445,6 +448,8 @@ if (isMain) {
   runMusicWallPipeline()
     .then(({ wallsDoc, sourcesDoc }) => {
       console.log(`OK music-wall — ${wallsDoc.stats.works} works (+${wallsDoc.stats.newWorks} new / ${wallsDoc.stats.updatedWorks} updated), ${wallsDoc.stats.specials} specials, ${wallsDoc.stats.articles} articles in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+      const lk = wallsDoc.stats.links || {};
+      console.log(`  links: apple=${lk.apple ?? 0} preview=${lk.preview ?? 0} netease=${lk.netease ?? 0} checked=${lk.checked ?? 0}/${lk.total ?? 0} missingBoth=${lk.missingBoth ?? 0} (this run resolved=${lk.resolved ?? 0})`);
       for (const [id, s] of Object.entries(sourcesDoc.sources)) {
         console.log(`· ${id}: ${s.status} items=${s.itemCount} works=${s.workCount}${s.errors?.length ? ` errors=${s.errors.join(" | ").slice(0, 160)}` : ""}`);
       }
