@@ -11,18 +11,18 @@
     "collider_tv"
   ],
   "stats": {
-    "works": 32,
+    "works": 33,
     "movie": 21,
-    "tv": 11,
+    "tv": 12,
     "buckets": {
       "releasedThisWeek": 3,
       "upcoming": 5,
       "nowPlaying": 14,
-      "ongoing": 10
+      "ongoing": 11
     },
-    "droppedThisRun": 3,
+    "droppedThisRun": 2,
     "newWorksThisRun": 3,
-    "resolvedCallsThisRun": 0
+    "resolvedCallsThisRun": 1
   },
   "resolved": {
     "any|3bodyproblemseason2|": {
@@ -115,6 +115,36 @@
         "season": 1,
         "episode": 8,
         "oldSeries": true
+      },
+      "reason": ""
+    },
+    "any|timberlake|": {
+      "checkedAt": "2026-12-24",
+      "query": "Timberlake",
+      "hint": "any",
+      "found": true,
+      "mediaType": "tv",
+      "item": {
+        "tmdbId": 343253,
+        "title": "TIMBERLAKE",
+        "titleEn": "TIMBERLAKE",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/w5BzmXAbe8sg4Acn2v4ieGvh6d1.jpg",
+        "rating": 6,
+        "genre": [
+          "Documentary"
+        ],
+        "summary": "享尽30年的斐然成就，也受尽大众无情的审视，贾斯汀·汀布莱克审视现在的生活，并回溯过去的种种风波、轰动全球的新闻，并正视从不放慢步伐的代价。",
+        "summaryEn": "After 30 years of unparalleled success and relentless scrutiny, Justin Timberlake looks at his life today and reckons with the drama, the headlines, and the cost of never slowing down.",
+        "releaseDate": "2026-12-10",
+        "year": "2026",
+        "latestAirDate": "2026-12-22",
+        "nextAirDate": "",
+        "season": 1,
+        "episode": 4
       },
       "reason": ""
     },
@@ -1398,6 +1428,49 @@
       "rssScore": 63.8,
       "rssIndependent": 1,
       "bucket": "releasedThisWeek"
+    },
+    {
+      "tmdbId": 343253,
+      "title": "TIMBERLAKE",
+      "titleEn": "TIMBERLAKE",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/w5BzmXAbe8sg4Acn2v4ieGvh6d1.jpg",
+      "rating": 6,
+      "genre": [
+        "Documentary"
+      ],
+      "summary": "享尽30年的斐然成就，也受尽大众无情的审视，贾斯汀·汀布莱克审视现在的生活，并回溯过去的种种风波、轰动全球的新闻，并正视从不放慢步伐的代价。",
+      "summaryEn": "After 30 years of unparalleled success and relentless scrutiny, Justin Timberlake looks at his life today and reckons with the drama, the headlines, and the cost of never slowing down.",
+      "releaseDate": "2026-12-10",
+      "year": "2026",
+      "latestAirDate": "2026-12-22",
+      "nextAirDate": "",
+      "season": 1,
+      "episode": 4,
+      "mediaType": "tv",
+      "key": "tv:343253",
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "rssSources": [
+        {
+          "sourceId": "theplaylist",
+          "sourceName": "The Playlist",
+          "quality": 7.5,
+          "kind": "review",
+          "articleTitle": "'Timberlake' Review: Fisher Stevens' Deceptively Layered Portrait Of A Pop Superstar Turns Our Rush To Judgment Against Us",
+          "url": "https://theplaylist.net/timberlake-review-justin-timberlake-fisher-stevens-20261223/",
+          "publishedAt": "2026-12-23T18:34:52.000Z",
+          "firstSeen": "2026-12-24"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 59,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
     },
     {
       "tmdbId": 296244,
