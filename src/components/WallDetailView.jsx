@@ -4,6 +4,7 @@ import { useLocale } from "../i18n";
 import { StarRating, TrailerButtons, GENRE_ZH } from "./Cards";
 import { posterUrl } from "../utils/poster";
 import { useMovieDetail } from "../hooks/useMovieDetail";
+import SourceRecords from "./SourceRecords";
 
 /**
  * Wall detail view — mirrors IntelDetailModal layout (intelligence page).
@@ -141,12 +142,8 @@ export default function WallDetailView({ item, locale, onClose }) {
                   </div>
                 )}
 
-        {/* Action buttons: TMDB + IMDb + YouTube + Bilibili (same styles as intelligence cards) */}
+        {/* Action buttons: IMDb + YouTube + Bilibili + TMDB (TMDB always last) */}
         <div className="flex flex-wrap items-center gap-2">
-          <a href={tmdbUrl} target="_blank" rel="noopener noreferrer"
-            className="inline-block px-4 py-2 bg-[#00dd00] hover:bg-[#00ff00] text-black border-4 border-black text-xs font-black uppercase transition-colors shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none pixel-font">
-            {zh ? "在 TMDB 查看完整资料 ↗" : "View on TMDB ↗"}
-          </a>
           <a href={imdbUrl} target="_blank" rel="noopener noreferrer"
             className="flex items-center justify-center w-10 h-10 bg-[#F5C518] border-4 border-black hover:bg-[#dbaa00] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none"
             title="Open in IMDb">
@@ -155,6 +152,14 @@ export default function WallDetailView({ item, locale, onClose }) {
           <TrailerButtons
             item={{ titleEn: item.titleEn || item.title, tmdbId: item.tmdbId }}
             locale={locale} size="lg" forceType={isTV ? "tv" : "movie"} />
+          <a href={tmdbUrl} target="_blank" rel="noopener noreferrer"
+            className="inline-block px-4 py-2 bg-[#00dd00] hover:bg-[#00ff00] text-black border-4 border-black text-xs font-black uppercase transition-colors shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none pixel-font">
+            {zh ? "在 TMDB 查看完整资料 ↗" : "View on TMDB ↗"}
+          </a>
+        </div>
+
+        <div className="mt-4">
+          <SourceRecords sources={item.rssSources} locale={locale} />
         </div>
       </div>
 

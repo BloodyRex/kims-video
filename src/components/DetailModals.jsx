@@ -8,6 +8,7 @@ import { fetchMovieByTmdbId } from "../services/api";
 import { toggleFavorite, listFavorites } from "../utils/personalStore";
 import { useMovieDetail } from "../hooks/useMovieDetail";
 import MusicPlatformActions from "./MusicPlatformActions";
+import SourceRecords from "./SourceRecords";
 
 export function IntelDetailModal({ item, type, locale, onClose }) {
   const zh = locale === "zh";
@@ -188,28 +189,34 @@ export function IntelDetailModal({ item, type, locale, onClose }) {
           </p>
         </div>
 
-        {/* Action buttons — music: Spotify/Apple Music/NetEase (legacy AlbumCard set);
-            film/TV: TMDB + IMDb + YouTube + Bilibili. Uniform lg sizing. */}
+        {/* Action buttons — music: Spotify/Apple Music/NetEase/Bandcamp;
+            film/TV: IMDb + YouTube + Bilibili + TMDB (TMDB always last). */}
         <div className="flex flex-wrap items-center gap-2">
           {isMusic ? (
             <MusicPlatformActions work={item} query={musicSearchQuery} locale={locale} />
           ) : (
             <>
-              {item.tmdbId && (
-                <a href={tmdbUrl} target="_blank" rel="noopener noreferrer"
-                  className="inline-block px-4 py-2 bg-[#00dd00] hover:bg-[#00ff00] text-black border-4 border-black text-xs font-black uppercase transition-colors shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none pixel-font self-center">
-                  {zh ? "在 TMDB 查看完整资料 ↗" : "View on TMDB ↗"}
-                </a>
-              )}
               <a href={imdbUrl} target="_blank" rel="noopener noreferrer"
                 className="flex items-center justify-center w-10 h-10 bg-[#F5C518] border-4 border-black hover:bg-[#dbaa00] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none"
                 title="Open in IMDb">
                 <Icons.Imdb className="w-full h-full" />
               </a>
               <TrailerButtons item={{ ...item, type: typeLabel }} locale={locale} size="lg" forceType={isTV ? "tv" : "movie"} />
+              {item.tmdbId && (
+                <a href={tmdbUrl} target="_blank" rel="noopener noreferrer"
+                  className="inline-block px-4 py-2 bg-[#00dd00] hover:bg-[#00ff00] text-black border-4 border-black text-xs font-black uppercase transition-colors shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none pixel-font self-center">
+                  {zh ? "在 TMDB 查看完整资料 ↗" : "View on TMDB ↗"}
+                </a>
+              )}
             </>
           )}
         </div>
+
+        {!isMusic && (
+          <div className="mt-4">
+            <SourceRecords sources={item.rssSources} locale={locale} />
+          </div>
+        )}
       </div>
 
       {/* Back button — 返回情报 kept per Rex */}

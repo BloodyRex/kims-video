@@ -167,6 +167,7 @@ export function makeEntry(item, type) {
     highlightEn: item.highlightEn || undefined,
     ...(item.artist ? { artist: item.artist } : {}),
     ...(item.links ? { links: item.links } : {}),
+    ...(Array.isArray(item.rssSources) && item.rssSources.length ? { rssSources: item.rssSources } : {}),
     ...(item.tmdbId ? { tmdbId: item.tmdbId } : {}),
     ...(item.mbid ? { mbid: item.mbid } : {}),
   };
