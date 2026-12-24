@@ -29,27 +29,49 @@ function withTimeout(promise, ms, label) {
   ]);
 }
 
-async function inlineImage(img) {
-  const src = img.getAttribute("src") || "";
-  if (!src || src.startsWith("data:")) return;
+const PROXY_BASE = "https://api.bloodyrex.xyz/poster-proxy?url=";
+
+async function fetchAsDataUrl(url, timeout = 6000) {
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 4000);
+  const timer = setTimeout(() => ctl.abort(), timeout);
   try {
-    const res = await fetch(src, { mode: "cors", credentials: "omit", signal: ctl.signal });
+    const res = await fetch(url, { mode: "cors", credentials: "omit", signal: ctl.signal });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const blob = await res.blob();
-    const dataUrl = await new Promise((resolve, reject) => {
+    return await new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(reader.result);
       reader.onerror = reject;
       reader.readAsDataURL(blob);
     });
-    img.setAttribute("src", dataUrl);
-  } catch {
-    img.setAttribute("src", placeholderImage(img.getAttribute("alt") || ""));
   } finally {
     clearTimeout(timer);
   }
+}
+
+/**
+ * 把 <img> 变成 data URL。
+ * 直连失败（大多数音乐来源 CDN 如 pitchfork / thequietus / bandcamp 不发 CORS 头，
+ * 或在国内网络直接不可达）→ 退到自家 poster-proxy（Worker 侧取图 + 允许跨域），
+ * 两者都失败才用品牌占位图。这是「音乐卡片生成图片时封面丢失」的修复点。
+ */
+async function inlineImage(img) {
+  const src = img.getAttribute("src") || "";
+  if (!src || src.startsWith("data:")) return;
+  let dataUrl = "";
+  if (!/^https?:/i.test(src)) {
+    // 站内相对路径（如 /og-image.png）
+    try { dataUrl = await fetchAsDataUrl(src); } catch { /* fall through */ }
+  } else if (src.includes("/poster-proxy?")) {
+    // 已走代理的图（TMDB 等）：直接取即可
+    try { dataUrl = await fetchAsDataUrl(src); } catch { /* fall through */ }
+  } else {
+    try { dataUrl = await fetchAsDataUrl(src); } catch { /* try proxy next */ }
+    if (!dataUrl) {
+      try { dataUrl = await fetchAsDataUrl(PROXY_BASE + encodeURIComponent(src)); } catch { /* placeholder */ }
+    }
+  }
+  img.setAttribute("src", dataUrl || placeholderImage(img.getAttribute("alt") || ""));
 }
 
 export function saveBlob(blob, filename) {
@@ -187,10 +209,12 @@ function composeWithQrFooter(canvas, capturedHeight, { url, caption, title }) {
 export async function captureDetailPng(node, { width = 760, scale = 2, qrText = "", title = "", caption = "" } = {}) {
   if (!node) throw new Error("No detail element");
   const originals = Array.from(node.querySelectorAll("img"));
+  // 关闭懒加载再等：详情里的封面可能是 loading="lazy"，刚打开就截图时会拿到空图
+  originals.forEach((img) => { try { img.loading = "eager"; } catch { /* ignore */ } });
   await Promise.all(originals.map((img) => img.complete
     ? Promise.resolve()
     : new Promise((resolve) => {
-        const timer = setTimeout(resolve, 3000);
+        const timer = setTimeout(resolve, 4500);
         img.addEventListener("load", () => { clearTimeout(timer); resolve(); }, { once: true });
         img.addEventListener("error", () => { clearTimeout(timer); resolve(); }, { once: true });
       })));
@@ -208,9 +232,8 @@ export async function captureDetailPng(node, { width = 760, scale = 2, qrText = 
   clone.querySelectorAll("[style*='position: sticky']").forEach((el) => { el.style.position = "static"; });
 
   const cloneImgs = Array.from(clone.querySelectorAll("img"));
-  await Promise.all(cloneImgs.map((img, i) => (originals[i] && originals[i].naturalWidth === 0
-    ? Promise.resolve(img.setAttribute("src", placeholderImage(img.getAttribute("alt") || "")))
-    : inlineImage(img))));
+  // 一张一张尝试：直连 → poster-proxy → 占位图（见 inlineImage）
+  await Promise.all(cloneImgs.map((img) => inlineImage(img)));
 
   // Replace <img> with CSS background spans so dom-to-image never fetches or
   // re-encodes image resources (the source of first-render stalls).
