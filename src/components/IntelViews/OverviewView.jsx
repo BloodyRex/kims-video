@@ -4,6 +4,7 @@ import { SectionHeader } from "../Cards";
 import { FavGroup, FavGrid, FavStyleCard } from "../FavGroup";
 import { useLocale } from "../../i18n";
 import { beijingToday, buildDailyIntelPicks } from "../../utils/intelDailyPicks";
+import { posterUrl } from "../../utils/poster";
 
 function LoadingSpinner({ locale }) {
   return (
@@ -114,7 +115,7 @@ function OverviewView({ locale, onViewDetail }) {
                       key={`dp-${p.mediaType}-${p.tmdbId}-${i}`}
                       title={titleOf(p)}
                       subtitle={yearOf(p)}
-                      cover={p.poster || ""}
+                      cover={posterUrl(p.poster || "")}
                       badge={zhLocale ? p.pickLabel?.zh : p.pickLabel?.en}
                       badgeColor={p.pickColor || "#ffff00"}
                       favoriteItem={p}
@@ -129,7 +130,7 @@ function OverviewView({ locale, onViewDetail }) {
                           key={`m-${p.tmdbId}-${i}`}
                           title={titleOf(p)}
                           subtitle={yearOf(p)}
-                          cover={p.poster || ""}
+                          cover={posterUrl(p.poster || "")}
                           badge={zhLocale ? "电影" : "MOVIE"}
                           badgeColor="#ff00ff"
                           favoriteItem={p}
@@ -142,7 +143,7 @@ function OverviewView({ locale, onViewDetail }) {
                           key={`tv-${s.tmdbId}-${i}`}
                           title={titleOf(s)}
                           subtitle={yearOf(s)}
-                          cover={s.poster || ""}
+                          cover={posterUrl(s.poster || "")}
                           badge={zhLocale ? "剧集" : "TV"}
                           badgeColor="#00ffff"
                           favoriteItem={s}
@@ -172,7 +173,7 @@ function OverviewView({ locale, onViewDetail }) {
                   key={`cm-${m.tmdbId}-${i}`}
                   title={titleOf(m)}
                   subtitle={yearOf(m)}
-                  cover={m.poster || ""}
+                  cover={posterUrl(m.poster || "")}
                   badge={zhLocale ? "电影" : "MOVIE"}
                   badgeColor="#ff00ff"
                   corner={countdownLabel(m.daysUntil)}
@@ -187,7 +188,7 @@ function OverviewView({ locale, onViewDetail }) {
                   key={`ct-${s.tmdbId}-${i}`}
                   title={titleOf(s)}
                   subtitle={yearOf(s)}
-                  cover={s.poster || ""}
+                  cover={posterUrl(s.poster || "")}
                   badge={zhLocale ? "剧集" : "TV"}
                   badgeColor="#00ffff"
                   corner={countdownLabel(s.daysUntil)}
