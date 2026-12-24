@@ -6,6 +6,7 @@ import { posterUrl } from "../utils/poster";
 import { useMovieDetail } from "../hooks/useMovieDetail";
 import SourceRecords from "./SourceRecords";
 import TrailerPreviewButton from "./TrailerPreview";
+import { detailShareAttrs } from "../utils/detailShare";
 
 /**
  * Wall detail view — mirrors IntelDetailModal layout (intelligence page).
@@ -47,7 +48,19 @@ export default function WallDetailView({ item, locale, onClose }) {
         </button>
       </div>
 
-      <div className="bg-white border-8 max-sm:border-4 border-black p-6 max-sm:p-4 md:p-8 shadow-[16px_16px_0_0_#ffff00] max-sm:shadow-[8px_8px_0_0_#ffff00]">
+      <div
+        {...detailShareAttrs({
+          locale, title, titleEn: item.titleEn, year: item.year,
+          typeLabel: isTV ? (zh ? "剧集" : "TV") : (zh ? "电影" : "MOVIE"),
+          subtitle: (!isTV && (detailData || {}).director) || "",
+          summary: item.summary || (detailData || {}).overview || "",
+          rating: item.rating, releaseDate: item.releaseDate,
+          genres: Array.isArray(item.genre) ? item.genre : [],
+          sourceCount: Array.isArray(item.rssSources) ? item.rssSources.length : 0,
+          image: posterUrl(item.poster || ""),
+        })}
+        className="bg-white border-8 max-sm:border-4 border-black p-6 max-sm:p-4 md:p-8 shadow-[16px_16px_0_0_#ffff00] max-sm:shadow-[8px_8px_0_0_#ffff00]"
+      >
         {/* Poster + Info row */}
         <div className="flex flex-col md:flex-row gap-6 max-sm:gap-4 mb-4">
           {/* Poster */}

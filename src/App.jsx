@@ -185,6 +185,7 @@ function ScrollManager() {
                           {/* Catch-all 404 */}
                           <Route path="*" element={<div style={{padding: '20px', color: 'white'}}>404: Not Found</div>} />
         </Routes>
+        <LangButtonWrapper />
         <ShareButtonWrapper />
       </LocaleProvider>
     </BrowserRouter>
@@ -514,8 +515,6 @@ function AppContent() {
         )}
       </main>
 
-      <LangButtonWrapper />
-
       <SiteFooter locale={locale} />
       </>
       )}
@@ -533,13 +532,17 @@ function AppContent() {
   );
 }
 
-function ShareButtonWrapper() {
-  const { locale } = useLocale();
-  const { pathname } = useLocation();
+function hideFloatingButtons(pathname) {
   // No floating buttons on the entry portal(s) — clean full-bleed card pages.
   // /entry = 4-card test portal; /recommend = legacy engine home.
   // Also hide on /admin (back office) and /my-data (personal data page).
-  if (pathname === ENTRY_ROUTE || pathname === "/entry" || pathname === "/admin" || pathname === "/my-data") return null;
+  return pathname === ENTRY_ROUTE || pathname === "/entry" || pathname === "/admin" || pathname === "/my-data";
+}
+
+function ShareButtonWrapper() {
+  const { locale } = useLocale();
+  const { pathname } = useLocation();
+  if (hideFloatingButtons(pathname)) return null;
   return <ShareButton locale={locale} />;
 }
 
@@ -549,6 +552,11 @@ const LANG_BUTTON_STYLE_APP = {
 
 function LangButtonWrapper() {
   const { locale, toggleLocale } = useLocale();
+  const { pathname } = useLocation();
+  if (hideFloatingButtons(pathname)) return null;
+  // App root level (outside .graffiti-bg's `isolation: isolate` stacking
+  // context) so it shares the exact same stacking behaviour as ShareButton:
+  // visible above card detail overlays on every page.
   return (
     <div className="fixed bottom-[116px] sm:bottom-[120px] right-3 sm:right-4 z-40 flex flex-col gap-2">
       <InstallAppButton locale={locale} />

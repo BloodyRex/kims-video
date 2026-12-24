@@ -111,7 +111,13 @@ export const DEFAULT_SHARE_IMAGE = "https://bloodyrex.xyz/og-image.png";
 
 // 详情页/列表页的社交与搜索结果标题必须与可见标题一致：
 // 仅改 document.title 会在 OG/Twitter 卡片与搜索结果里留下旧标题，故统一在此写入。
-export const setSocialMeta = ({ title, description, url, image, type = "website" } = {}) => {
+export const setSocialMeta = ({ title, description, url, image, type = "website", locale } = {}) => {
+  // Mark which UI language produced these social tags so ShareButton only
+  // reuses them when they match the visitor's current interface language.
+  if (typeof document !== "undefined") {
+    document.documentElement.dataset.socialLocale = locale || "";
+    document.documentElement.dataset.socialPath = `${window.location.pathname}${window.location.search}`;
+  }
   const upsertMeta = (attr, key, content) => {
     if (!content) return;
     let el = document.head.querySelector(`meta[${attr}="${key}"]`);

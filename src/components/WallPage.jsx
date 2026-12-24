@@ -13,7 +13,6 @@ import WallDetailView from "./WallDetailView";
 import DetailOverlay from "./DetailOverlay";
 import SiteFooter from "./SiteFooter";
 import SubscribeSection from "./SubscribeSection";
-import InstallAppButton from "./InstallAppButton";
 
 const LANG_BUTTON_STYLE = {
   fontFamily: "'Press Start 2P', 'Courier New', Courier, monospace",
@@ -201,7 +200,7 @@ function TvWallCard({ show, locale, todayStr, todayTs, onOpen }) {
 
 // ── Main WallPage ──
 const WallPage = () => {
-  const { t, locale, toggleLocale } = useLocale();
+  const { t, locale } = useLocale();
   // Triple mode (2026-12-22): /wall = 🎬 movie wall (default), /wall?type=tv = 📺 TV wall,
   // /wall?type=community = 👥 community wall (merged from the retired Discover page).
   // URL is the source of truth so refresh/back/forward/shared links keep the tab.
@@ -876,17 +875,6 @@ const WallPage = () => {
       <SubscribeSection locale={locale} />
 
       {/* Lang floating button — same as Discover/Intelligence */}
-      <div className="fixed bottom-[116px] sm:bottom-[120px] right-3 sm:right-4 z-40 flex flex-col gap-2">
-        <InstallAppButton locale={locale} />
-        <button
-          onClick={toggleLocale}
-          className="w-7 h-7 sm:w-8 sm:h-8 bg-[#ff00ff] border-2 border-black text-black flex items-center justify-center hover:bg-black hover:text-[#ff00ff] transition-colors font-black text-[10px] sm:text-xs shadow-[2px_2px_0_0_#000] active:translate-y-0.5 active:shadow-none"
-          style={LANG_BUTTON_STYLE}
-        >
-          {locale === "zh" ? "En" : "中"}
-        </button>
-      </div>
-
       <SiteFooter />
 
       {/* Detail overlay — full-screen above the wall (site-wide standard, 2026-08-24).

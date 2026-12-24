@@ -4,6 +4,8 @@ import { StarRating, TrailerButtons } from "../Cards";
 import { posterUrl } from "../../utils/poster";
 import { useOverlayLock } from "../../hooks/useOverlayLock";
 import SourceRecords from "../SourceRecords";
+import { posterUrl } from "../../utils/poster";
+import { detailShareAttrs } from "../../utils/detailShare";
 import TrailerPreviewButton from "../TrailerPreview";
 
 export function DailyPickDetailOverlay({ pick, locale, onClose }) {
@@ -12,7 +14,17 @@ export function DailyPickDetailOverlay({ pick, locale, onClose }) {
   useOverlayLock(onClose);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 overflow-y-auto" onClick={onClose}>
-      <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-white border-4 border-black shadow-[8px_8px_0_0_rgba(0,255,255,1)]" onClick={e => e.stopPropagation()}>
+      <div
+        {...detailShareAttrs({
+          locale, title: pick.title, titleEn: pick.titleEn, year: pick.year,
+          typeLabel: zh ? "电影" : "MOVIE",
+          summary: zh ? pick.summary : (pick.summaryEn || pick.summary),
+          rating: pick.rating, releaseDate: pick.releaseDate,
+          genres: pick.genre, image: posterUrl(pick.poster || ""),
+        })}
+        className="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-white border-4 border-black shadow-[8px_8px_0_0_rgba(0,255,255,1)]"
+        onClick={e => e.stopPropagation()}
+      >
         <button onClick={onClose} aria-label={zh ? "关闭详情" : "Close details"}
           className="sticky top-0 float-right z-20 m-2 w-9 h-9 bg-[#ff00ff] border-2 border-black text-white font-black flex items-center justify-center hover:bg-black hover:text-[#ff00ff] transition-colors">×</button>
         <div className="flex gap-3 p-4 max-sm:p-3">

@@ -10,6 +10,7 @@ import { useMovieDetail } from "../hooks/useMovieDetail";
 import MusicPlatformActions from "./MusicPlatformActions";
 import SourceRecords from "./SourceRecords";
 import TrailerPreviewButton from "./TrailerPreview";
+import { detailShareAttrs } from "../utils/detailShare";
 
 export function IntelDetailModal({ item, type, locale, onClose }) {
   const zh = locale === "zh";
@@ -43,6 +44,11 @@ export function IntelDetailModal({ item, type, locale, onClose }) {
     ? Math.ceil((Date.parse(item.releaseDate + "T00:00:00Z") - Date.parse(todayStr + "T00:00:00Z")) / 86400000)
     : 0;
 
+  const shareImage = posterUrl(item.poster || item.cover || enriched.poster || "");
+  const shareSubtitle = isMusic ? (item.artist || "") : (enriched.director || "");
+  const shareGenres = isMusic ? musicGenres : genres;
+  const shareSourceCount = Array.isArray(item.rssSources) ? item.rssSources.length : 0;
+
   return (
     <div>
       {/* Bar — identical to WallDetailView; sticky so mobile users can close
@@ -58,7 +64,15 @@ export function IntelDetailModal({ item, type, locale, onClose }) {
         </button>
       </div>
 
-      <div className="bg-white border-8 max-sm:border-4 border-black p-6 max-sm:p-4 md:p-8 shadow-[16px_16px_0_0_#ffff00] max-sm:shadow-[8px_8px_0_0_#ffff00]">
+      <div
+        {...detailShareAttrs({
+          locale, title, titleEn: item.titleEn, year: item.year, typeLabel,
+          subtitle: shareSubtitle, summary, rating: item.rating,
+          releaseDate: item.releaseDate, genres: shareGenres,
+          sourceCount: shareSourceCount, image: shareImage,
+        })}
+        className="bg-white border-8 max-sm:border-4 border-black p-6 max-sm:p-4 md:p-8 shadow-[16px_16px_0_0_#ffff00] max-sm:shadow-[8px_8px_0_0_#ffff00]"
+      >
         {/* Poster + Info row */}
         <div className="flex flex-col md:flex-row gap-6 max-sm:gap-4 mb-4">
           {/* Poster */}

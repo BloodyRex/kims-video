@@ -1,6 +1,8 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import qrcode from "qrcode-generator";
 import { Icons } from "./Icons";
+import { getActiveDetailShare } from "../utils/detailShare";
+import { captureDetailPng, saveBlob, blobToFile, safeImageFilename } from "../utils/captureDetailImage";
 
 /** 微信内置浏览器（MicroMessenger）检测 */
 const isWeChatBrowser = () =>
@@ -9,6 +11,12 @@ const isMobileDevice = () =>
   typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
 const canNativeShare = () =>
   typeof navigator !== "undefined" && typeof navigator.share === "function";
+const canNativeFileShare = () => {
+  if (typeof navigator === "undefined" || typeof navigator.share !== "function" || typeof navigator.canShare !== "function") return false;
+  try {
+    return navigator.canShare({ files: [new File(["x"], "test.png", { type: "image/png" })] });
+  } catch { return false; }
+};
 
 const DEFAULT_SHARE_IMAGE = "/og-image.png";
 
@@ -130,57 +138,121 @@ const PLATFORMS = [
     ),
     mailto: "rexhr@yahoo.com",
   },
+  {
+    id: "saveCardImage",
+    label: { zh: "保存卡片图片", en: "Save Card Image" },
+    detailOnly: true,
+    dividerBefore: true,
+    icon: () => (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+        <path d="M12 3v6"/><path d="M9 6l3 3 3-3"/>
+      </svg>
+    ),
+  },
+  {
+    id: "shareCardImage",
+    label: { zh: "分享卡片图片", en: "Share Card Image" },
+    detailOnly: true,
+    detailNativeImageOnly: true,
+    icon: () => (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+      </svg>
+    ),
+  },
 ];
 
-function getPageTitle(locale, pathname) {
-  if (pathname === "/" || pathname.startsWith("/?")) {
-    return locale === "zh" ? "Kim's Video - AI 电影推荐" : "Kim's Video - AI Movie Recommender";
+function getPageShareContent(locale, pathname, search = "") {
+  const zh = locale === "zh";
+  const wallType = new URLSearchParams(search).get("type");
+  if (pathname === "/" || pathname.startsWith("/search")) {
+    return zh
+      ? {
+          title: "Kim's Video — AI 电影推荐",
+          description: "输入你喜欢的电影，AI 帮你发现冷门佳作、口碑争议片。基于 DeepSeek 与 TMDB 的智能影视推荐引擎。",
+        }
+      : {
+          title: "Kim's Video — AI Movie Recommender",
+          description: "Enter movies you love and let AI discover hidden gems and cult classics. Powered by DeepSeek & TMDB.",
+        };
   }
   if (pathname.startsWith("/intelligence")) {
-    return locale === "zh" ? "Kim's Video 每日影音情报" : "Kim's Video Daily Intelligence";
+    return zh
+      ? {
+          title: "Kim's Video 每日影音情报",
+          description: "电影、剧集与音乐每日推荐：整合 TMDB 与影评/剧评 RSS 信息源，发现本周上映、即将播出与正在热播的作品。",
+        }
+      : {
+          title: "Kim's Video Daily Intelligence",
+          description: "Daily movie, TV and music picks: TMDB + editorial RSS sources for this week, upcoming and now-playing discoveries.",
+        };
   }
   if (pathname.startsWith("/music-wall")) {
-    return locale === "zh" ? "Kim's Video 音乐墙" : "Kim's Video Music Wall";
+    return zh
+      ? {
+          title: "Kim's Video 音乐墙",
+          description: "音乐发现与每日精选：热门趋势、编辑推荐、隐藏宝石、环球音乐，直达 Apple Music、网易云音乐与 Bandcamp。",
+        }
+      : {
+          title: "Kim's Video Music Wall",
+          description: "Music discovery and daily picks: trending, editor's picks, hidden gems and world music, with Apple Music, NetEase and Bandcamp links.",
+        };
   }
   if (pathname.startsWith("/wall")) {
-    const type = new URLSearchParams(window.location.search).get("type");
-    if (type === "tv") return locale === "zh" ? "Kim's Video 剧集墙" : "Kim's Video TV Wall";
-    if (type === "community") return locale === "zh" ? "Kim's Video 社区墙" : "Kim's Video Community Wall";
-    return locale === "zh" ? "Kim's Video 影视墙" : "Kim's Video Movie Wall";
+    if (wallType === "tv") return zh
+      ? { title: "Kim's Video 剧集墙", description: "按热度、上线时间与剧集更新排列的影视剧集墙。" }
+      : { title: "Kim's Video TV Wall", description: "A curated TV wall ranked by heat, premiere dates and latest episodes." };
+    if (wallType === "community") return zh
+      ? { title: "Kim's Video 社区墙", description: "社区成员共同推荐的电影与剧集收藏墙。" }
+      : { title: "Kim's Video Community Wall", description: "Movies and shows recommended by the Kim's Video community." };
+    return zh
+      ? { title: "Kim's Video 影视墙", description: "精选电影与剧集档案，按上映时间、热度与收藏状态浏览。" }
+      : { title: "Kim's Video Movie Wall", description: "Curated film and TV archive sorted by release date, heat and favorites." };
   }
   if (pathname.startsWith("/festivals")) {
-    return locale === "zh" ? "Kim's Video 电影节" : "Kim's Video Festivals";
+    return zh
+      ? { title: "Kim's Video 全球电影节排片日历", description: "全球主要电影节官方排片日历、获奖与今日精选。" }
+      : { title: "Kim's Video Global Festival Calendar", description: "Official screening calendars, awards and daily picks from major film festivals worldwide." };
   }
-  if (pathname.startsWith("/my-data")) {
-    return locale === "zh" ? "Kim's Video 我的数据" : "Kim's Video My Data";
-  }
-  if (pathname === "/entry") {
-    return locale === "zh" ? "Kim's Video — 影视娱乐入口" : "Kim's Video — Entertainment Portal";
-  }
-  return "Kim's Video";
+  return zh
+    ? { title: "Kim's Video — AI 电影推荐", description: "发现值得一看的电影、剧集与音乐。" }
+    : { title: "Kim's Video — AI Movie Recommender", description: "Discover movies, TV shows and music worth your time." };
 }
 
-/** 点击时实时读取页面 SEO meta（各页面会更新 document.title / og/meta） */
-function getShareInfo(locale) {
-  const url = window.location.href;
+function absUrl(url) {
+  try { return new URL(url || DEFAULT_SHARE_IMAGE, window.location.origin).href; }
+  catch { return `${window.location.origin}${DEFAULT_SHARE_IMAGE}`; }
+}
+
+/** Build share payload: active card detail > locale-matched page meta > localized page fallback. */
+function getShareInfo(locale, detail = null) {
+  const url = typeof window !== "undefined" ? window.location.href : "https://bloodyrex.xyz/";
+  if (detail) {
+    const title = detail.title ? `${detail.title} | Kim's Video` : "Kim's Video";
+    return { url, title, description: detail.description || title, image: absUrl(detail.image) };
+  }
+  if (typeof window === "undefined") return { url, ...getPageShareContent(locale, "/"), image: absUrl(DEFAULT_SHARE_IMAGE) };
   const meta = (key) =>
     document.querySelector(`meta[property="${key}"], meta[name="${key}"]`)?.getAttribute("content") || "";
-  const title = (document.title || "").trim() || getPageTitle(locale, window.location.pathname);
-  const description = meta("og:description") || meta("description") || "";
-  let image = meta("og:image") || DEFAULT_SHARE_IMAGE;
-  try {
-    image = new URL(image, window.location.origin).href;
-  } catch {
-    image = `${window.location.origin}${DEFAULT_SHARE_IMAGE}`;
-  }
+  const fallback = getPageShareContent(locale, window.location.pathname, window.location.search);
+  const ds = document.documentElement.dataset;
+  const sameLocale = ds.socialLocale === locale
+    && ds.socialPath === `${window.location.pathname}${window.location.search}`;
+  const title = (sameLocale ? meta("og:title") : "") || fallback.title;
+  const description = (sameLocale ? meta("og:description") : "") || fallback.description;
+  const image = absUrl((sameLocale ? meta("og:image") : "") || DEFAULT_SHARE_IMAGE);
   return { url, title, description, image };
 }
 
 export default function ShareButton({ locale = "zh" }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeDetail, setActiveDetail] = useState(null);
   const [showQr, setShowQr] = useState(false);
   const [qrSvg, setQrSvg] = useState("");
   const [showWeChatGuide, setShowWeChatGuide] = useState(false);
+  const [cardImage, setCardImage] = useState(null);
+  const [capturing, setCapturing] = useState(false);
   const [toast, setToast] = useState("");
   const toastTimer = useRef(null);
 
@@ -194,56 +266,103 @@ export default function ShareButton({ locale = "zh" }) {
 
   const handleOpen = useCallback((e) => {
     e.stopPropagation();
-    setIsOpen((o) => !o);
+    setIsOpen((o) => {
+      if (!o) setActiveDetail(getActiveDetailShare());
+      else setActiveDetail(null);
+      return !o;
+    });
   }, []);
 
-  const copyLink = useCallback(async (url) => {
+  const closePanel = useCallback(() => {
+    setIsOpen(false);
+    setActiveDetail(null);
+  }, []);
+
+  const copyLink = useCallback(async (text, asShareText = false) => {
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(text);
     } catch {
       const ta = document.createElement("textarea");
-      ta.value = url;
+      ta.value = text;
       document.body.appendChild(ta);
       ta.select();
       try { document.execCommand("copy"); } catch { /* ignore */ }
       document.body.removeChild(ta);
     }
-    showToast(locale === "zh" ? "链接已复制" : "Link copied");
+    showToast(asShareText
+      ? (locale === "zh" ? "分享文案已复制" : "Share text copied")
+      : (locale === "zh" ? "链接已复制" : "Link copied"));
+  }, [locale, showToast]);
+
+  const generateCardImage = useCallback(async (detail, mode) => {
+    if (!detail?.node) return;
+    setCapturing(true);
+    showToast(locale === "zh" ? "正在生成卡片图片…" : "Creating card image…");
+    try {
+      const { blob, dataUrl } = await captureDetailPng(detail.node);
+      const filename = safeImageFilename(detail.title);
+      if (mode === "native" && canNativeFileShare()) {
+        const file = blobToFile(blob, filename);
+        const info = getShareInfo(locale, detail);
+        await navigator.share({ files: [file], title: info.title, text: info.description });
+      } else {
+        saveBlob(blob, filename);
+        setCardImage({ dataUrl, filename });
+      }
+    } catch (e) {
+      if (e?.name !== "AbortError") console.error("Card image export failed", e);
+      showToast(locale === "zh" ? "卡片图片生成失败，请稍后重试" : "Failed to create card image — try again");
+    } finally {
+      setCapturing(false);
+    }
   }, [locale, showToast]);
 
   const handlePlatform = useCallback((platform) => {
-    const { url, title, description, image } = getShareInfo(locale);
+    if (capturing) return;
+    if (platform.id === "saveCardImage") {
+      const detail = activeDetail || getActiveDetailShare();
+      closePanel();
+      generateCardImage(detail, "save");
+      return;
+    }
+    if (platform.id === "shareCardImage") {
+      const detail = activeDetail || getActiveDetailShare();
+      closePanel();
+      generateCardImage(detail, "native");
+      return;
+    }
+    const { url, title, description, image } = getShareInfo(locale, activeDetail);
     const q = encodeURIComponent;
 
     if (platform.id === "wechat") {
       if (isWeChatBrowser()) {
         setShowWeChatGuide(true);
-        setIsOpen(false);
+        closePanel();
         return;
       }
       if (isMobileDevice() && canNativeShare()) {
         navigator.share({ title, text: description || title, url }).catch(() => {});
-        setIsOpen(false);
+        closePanel();
         return;
       }
       setQrSvg(buildQrSvg(url));
       setShowQr(true);
-      setIsOpen(false);
+      closePanel();
       return;
     }
     if (platform.id === "native") {
       navigator.share({ title, text: description || title, url }).catch(() => {});
-      setIsOpen(false);
+      closePanel();
       return;
     }
     if (platform.id === "copy") {
-      copyLink(url);
-      setIsOpen(false);
+      copyLink(activeDetail ? `${title}\n${description}\n${url}` : url, !!activeDetail);
+      closePanel();
       return;
     }
     if (platform.mailto) {
       window.location.href = `mailto:${platform.mailto}`;
-      setIsOpen(false);
+      closePanel();
       return;
     }
     let target = platform.href;
@@ -259,11 +378,16 @@ export default function ShareButton({ locale = "zh" }) {
       target = `https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=${q(url)}&title=${q(title)}&summary=${q(description)}&pics=${q(image)}`;
     }
     if (target) window.open(target, "_blank", "noopener,noreferrer,width=600,height=520");
-    setIsOpen(false);
-  }, [locale, copyLink]);
+    closePanel();
+  }, [locale, activeDetail, copyLink, closePanel, generateCardImage, capturing]);
 
   const hasNative = canNativeShare();
-  const platforms = PLATFORMS.filter((p) => !p.nativeOnly || hasNative);
+  const hasNativeImageShare = canNativeFileShare();
+  const platforms = PLATFORMS.filter((p) =>
+    (!p.nativeOnly || hasNative)
+    && (!p.detailOnly || !!activeDetail)
+    && (!p.detailNativeImageOnly || hasNativeImageShare)
+  );
 
   return (
     <>
@@ -272,18 +396,28 @@ export default function ShareButton({ locale = "zh" }) {
         onClick={handleOpen}
         className="fixed bottom-20 right-3 sm:right-4 z-40 w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center bg-[#ff00ff] border-2 border-black shadow-[2px_2px_0_0_#000] hover:bg-[#ff40ff] active:translate-y-0.5 active:shadow-none transition-all"
         aria-label="Share"
+        title={activeDetail ? (locale === "zh" ? "分享此卡片" : "Share this card") : (locale === "zh" ? "分享此页面" : "Share this page")}
       >
-        <Icons.Share2 className="text-black w-3.5 h-3.5 sm:w-4 sm:h-4" />
+        {capturing
+          ? <Icons.Loader2 className="text-black w-3.5 h-3.5 animate-spin" />
+          : <Icons.Share2 className="text-black w-3.5 h-3.5 sm:w-4 sm:h-4" />}
       </button>
 
       {/* Share Panel */}
       {isOpen && (
         <>
-          <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
-          <div className="fixed bottom-[calc(24px_+_44px)] right-3 sm:right-4 z-50 bg-black border-2 sm:border-4 border-[#ff00ff] shadow-[4px_4px_0_0_#000] p-1.5 sm:p-2 min-w-[160px] sm:min-w-[180px] max-h-[70vh] overflow-y-auto">
+          <div className="fixed inset-0 z-40" onClick={closePanel} />
+          <div className={`fixed bottom-[calc(24px_+_44px)] right-3 sm:right-4 z-50 bg-black border-2 sm:border-4 border-[#ff00ff] shadow-[4px_4px_0_0_#000] p-1.5 sm:p-2 ${activeDetail ? "min-w-[200px] sm:min-w-[250px] max-w-[85vw]" : "min-w-[160px] sm:min-w-[180px]"} max-h-[70vh] overflow-y-auto`}>
             <p className="text-[9px] sm:text-[10px] text-[#ff00ff] uppercase font-bold tracking-wider px-2 pb-1 border-b border-[#ff00ff]/30 mb-1">
-              {locale === "zh" ? "分享此页面" : "SHARE THIS PAGE"}
+              {activeDetail
+                ? (locale === "zh" ? "分享此卡片" : "SHARE THIS CARD")
+                : (locale === "zh" ? "分享此页面" : "SHARE THIS PAGE")}
             </p>
+            {activeDetail?.description && (
+              <div className="px-2 pb-1.5 mb-1 border-b border-[#ff00ff]/30 text-[10px] text-gray-300 leading-snug line-clamp-3">
+                {activeDetail.description}
+              </div>
+            )}
             {platforms.map((p) => (
               <div key={p.id} className={p.dividerBefore ? "mt-1 pt-1 border-t border-[#ff00ff]/30" : ""}>
                 <button
@@ -362,6 +496,37 @@ export default function ShareButton({ locale = "zh" }) {
                 onClick={() => setShowQr(false)}
                 className="bg-black border-2 border-[#ff00ff] text-[#ff00ff] px-4 py-1 text-sm font-bold hover:bg-[#ff00ff] hover:text-black transition-colors"
               >
+                {locale === "zh" ? "关闭" : "CLOSE"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Card image preview / save modal */}
+      {cardImage && (
+        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/90 p-3 sm:p-6 overflow-y-auto" onClick={() => setCardImage(null)}>
+          <div className="w-full max-w-[520px] bg-black border-4 border-[#ff00ff] shadow-[8px_8px_0_0_#00ffff] p-4" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between gap-2 border-b-2 border-[#ff00ff] pb-2 mb-3">
+              <span className="text-[11px] font-black pixel-font text-[#ff00ff] uppercase truncate">
+                {locale === "zh" ? "卡片图片" : "CARD IMAGE"}
+              </span>
+              <button onClick={() => setCardImage(null)} aria-label={locale === "zh" ? "关闭" : "Close"}
+                className="w-8 h-8 bg-[#ff00ff] border-2 border-black text-black font-black flex items-center justify-center flex-shrink-0">X</button>
+            </div>
+            <div className="max-h-[62vh] overflow-y-auto bg-[#05050a] flex justify-center">
+              <img src={cardImage.dataUrl} alt={cardImage.filename} className="w-full h-auto max-w-[480px] border-2 border-[#00ffff]" />
+            </div>
+            <p className="text-[10px] text-gray-400 font-bold mt-3 leading-relaxed">
+              {locale === "zh" ? "手机端可长按图片保存或分享，电脑端点击下方按钮下载 PNG。" : "On mobile, long-press the image to save or share. On desktop, download the PNG below."}
+            </p>
+            <div className="mt-3 flex items-center justify-center gap-2">
+              <a href={cardImage.dataUrl} download={cardImage.filename}
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#ffff00] text-black border-2 border-black text-xs font-black hover:bg-[#ffff99] shadow-[3px_3px_0_0_#000] active:translate-y-0.5 active:shadow-none">
+                {locale === "zh" ? "保存图片 ↗" : "Save Image ↗"}
+              </a>
+              <button onClick={() => setCardImage(null)}
+                className="px-4 py-2 bg-black text-[#ff00ff] border-2 border-[#ff00ff] text-xs font-black hover:bg-[#ff00ff] hover:text-black transition-colors">
                 {locale === "zh" ? "关闭" : "CLOSE"}
               </button>
             </div>

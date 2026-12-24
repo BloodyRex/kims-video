@@ -6,7 +6,6 @@ import { setCanonical } from "../services/seo";
 import { WallStyleCard } from "./Cards";
 import DetailOverlay from "./DetailOverlay";
 import SubscribeSection from "./SubscribeSection";
-import InstallAppButton from "./InstallAppButton";
 import SiteFooter from "./SiteFooter";
 import { MusicSpecialDetailOverlay, MusicWorkDetailView } from "./MusicWallDetailView";
 import { FavGroup, FavGrid, FavStyleCard } from "./FavGroup";
@@ -65,7 +64,7 @@ function buildPages(current, total) {
 }
 
 function MusicWallPage() {
-  const { locale, toggleLocale } = useLocale();
+  const { locale } = useLocale();
   const zh = locale === "zh";
   const { base, sourcesDoc, adminState, loading, error, reload } = useMusicWallData();
   const [tab, setTab] = useState("discover");
@@ -477,14 +476,6 @@ function MusicWallPage() {
       )}
 
       <SubscribeSection locale={locale} />
-
-      <div className="fixed bottom-[116px] sm:bottom-[120px] right-3 sm:right-4 z-40 flex flex-col gap-2">
-        <InstallAppButton locale={locale} />
-        <button onClick={toggleLocale}
-          className="w-7 h-7 sm:w-8 sm:h-8 bg-[#ff00ff] border-2 border-black text-black flex items-center justify-center hover:bg-black hover:text-[#ff00ff] transition-colors font-black text-[10px] sm:text-xs shadow-[2px_2px_0_0_#000]">
-          {zh ? "En" : "中"}
-        </button>
-      </div>
 
       <SiteFooter locale={locale} />
 

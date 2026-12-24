@@ -12,7 +12,6 @@ import { useActiveTabScroll } from "../hooks/useActiveTabScroll";
 import { CITY_ZH, COUNTRY_ZH, SECTION_ZH, VENUE_ZH, glossSourceLabel } from "./festivalGlossary.js";
 import SiteFooter from "./SiteFooter";
 import SubscribeSection from "./SubscribeSection";
-import InstallAppButton from "./InstallAppButton";
 
 /**
  * FESTIVAL CALENDAR / 全球电影节排片日历
@@ -1352,7 +1351,7 @@ function DetailView({ slug, locale, onBack }) {
         : `${label} official calendar: ${bits.join(" · ")}. Sourced from the festival's official channels.`;
     }
 
-    setSocialMeta({ title, description, url: `https://bloodyrex.xyz/festivals/${slug}` });
+    setSocialMeta({ title, description, url: `https://bloodyrex.xyz/festivals/${slug}`, locale });
   }, [slug, data, locale]);
 
   if (loading) return <LoadingSpinner locale={locale} />;
@@ -1648,7 +1647,7 @@ function DetailView({ slug, locale, onBack }) {
 
 // ── PAGE ─────────────────────────────────────────────
 export default function FestivalCalendarPage() {
-  const { t, locale, toggleLocale } = useLocale();
+  const { t, locale } = useLocale();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -1666,7 +1665,7 @@ export default function FestivalCalendarPage() {
       locale === "zh"
         ? "全球电影节排片日历 | FESTIVAL CALENDAR | Kim's Video"
         : "Global Festival Calendar | Kim's Video";
-    setSocialMeta({ title, description: t("festivals.subtitle"), url: "https://bloodyrex.xyz/festivals" });
+    setSocialMeta({ title, description: t("festivals.subtitle"), url: "https://bloodyrex.xyz/festivals", locale });
   }, [locale, slug]);
 
   const open = (s) => navigate(`/festivals/${s}`);
@@ -1737,17 +1736,6 @@ export default function FestivalCalendarPage() {
 
       {/* 每日摘要订阅 —— 与其他页面保持一致 (Rex 2026-12-17) */}
       <SubscribeSection locale={locale} />
-
-      <div className="fixed bottom-[116px] sm:bottom-[120px] right-3 sm:right-4 z-40 flex flex-col gap-2">
-        <InstallAppButton locale={locale} />
-        <button
-          onClick={toggleLocale}
-          className="w-7 h-7 sm:w-8 sm:h-8 bg-[#ff00ff] border-2 border-black text-black flex items-center justify-center hover:bg-black hover:text-[#ff00ff] transition-colors font-black text-[10px] sm:text-xs shadow-[2px_2px_0_0_#000] active:translate-y-0.5 active:shadow-none"
-          style={{ fontFamily: "'Press Start 2P','Courier New',Courier,monospace" }}
-        >
-          {locale === "zh" ? "En" : "中"}
-        </button>
-      </div>
 
       <SiteFooter />
     </div>

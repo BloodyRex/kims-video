@@ -6,6 +6,7 @@ import { scoreWork, assignWorkCategories, categoryLabel, isSpecialWork } from ".
 import MusicPlatformActions from "./MusicPlatformActions";
 import SafeCover from "./SafeCover";
 import useBackClose from "../hooks/useBackClose";
+import { detailShareAttrs } from "../utils/detailShare";
 
 function Cover({ work, locale }) {
   const zh = locale === "zh";
@@ -56,7 +57,14 @@ export function MusicWorkDetailView({ work, preferences, locale, onClose }) {
         </button>
       </div>
 
-      <div className="bg-white border-8 max-sm:border-4 border-black p-6 max-sm:p-4 md:p-8 shadow-[16px_16px_0_0_#ffff00] max-sm:shadow-[8px_8px_0_0_#ffff00]">
+      <div
+        {...detailShareAttrs({
+          locale, title: work.title, year: work.year || (work.releaseDate || "").slice(0, 4),
+          typeLabel, subtitle: work.artist || "", summary,
+          sourceCount: sources.length, image: work.cover || work.poster || "",
+        })}
+        className="bg-white border-8 max-sm:border-4 border-black p-6 max-sm:p-4 md:p-8 shadow-[16px_16px_0_0_#ffff00] max-sm:shadow-[8px_8px_0_0_#ffff00]"
+      >
         {/* Cover + info row — mirrors Intelligence music card/detail format */}
         <div className="flex flex-col md:flex-row gap-6 max-sm:gap-4 mb-4">
           <div className="w-full md:w-48 flex-shrink-0">
@@ -160,7 +168,17 @@ export function MusicSpecialDetailOverlay({ article, locale, onClose }) {
   useBackClose(true, onClose);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick={onClose}>
-      <div className="relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-white border-4 border-black shadow-[8px_8px_0_0_#00ffff]" onClick={(e) => e.stopPropagation()}>
+      <div
+        {...detailShareAttrs({
+          locale, title: article.title,
+          typeLabel: zh ? "专题 / 来源记录" : "SPECIAL / FEATURE",
+          subtitle: article.sourceName || article.source || "",
+          summary: article.excerpt || "",
+          image: article.image || "",
+        })}
+        className="relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-white border-4 border-black shadow-[8px_8px_0_0_#00ffff]"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Persistent header bar: close button stays visible while the article scrolls */}
         <div className="flex items-center justify-between gap-2 bg-black border-b-4 border-[#ff00ff] px-4 py-2 flex-shrink-0">
           <span className="text-[10px] font-black pixel-font text-[#ff00ff] uppercase truncate">
