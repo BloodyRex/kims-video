@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T14:37:52Z",
+ "updated": "2026-12-24T15:07:55Z",
  "today": "2026-12-24",
  "scopeNote": {
   "zh": "只收录已核实官方来源的电影节；尚未公布排片会明确标注状态，而不是留空。",
@@ -10,7 +10,7 @@
   "blocked": 0,
   "liveToday": 2,
   "screeningsToday": 7,
-  "eventsToday": 0,
+  "eventsToday": 6,
   "upcoming": 0,
   "changes7d": 6,
   "venuesToday": 1
@@ -69,7 +69,7 @@
     "guestVisits": 312
    },
    "today": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "screenings": 0,
     "events": 0,
     "entries": 0,
@@ -85,7 +85,7 @@
      "url": "https://www.biff.kr/eng/html/program/prog_all_list.asp?allYear=2026",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-24T08:37:56Z"
+     "fetchedAt": "2026-12-24T15:07:55Z"
     },
     {
      "kind": "SCHEDULE",
@@ -93,7 +93,7 @@
      "url": "https://www.biff.kr/eng/html/schedule/date.asp?day1=6",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-24T08:37:56Z"
+     "fetchedAt": "2026-12-24T15:07:55Z"
     },
     {
      "kind": "SCHEDULE",
@@ -101,7 +101,7 @@
      "url": "https://www.biff.kr/eng/html/schedule/date.asp?day1=7",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-24T08:37:56Z"
+     "fetchedAt": "2026-12-24T15:07:55Z"
     },
     {
      "kind": "SCHEDULE",
@@ -109,7 +109,7 @@
      "url": "https://www.biff.kr/eng/html/schedule/date.asp?day1=8",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-24T08:37:56Z"
+     "fetchedAt": "2026-12-24T15:07:55Z"
     },
     {
      "kind": "SCHEDULE",
@@ -117,7 +117,7 @@
      "url": "https://www.biff.kr/eng/html/schedule/date.asp?day1=9",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-24T08:37:56Z"
+     "fetchedAt": "2026-12-24T15:07:55Z"
     },
     {
      "kind": "SCHEDULE",
@@ -125,7 +125,7 @@
      "url": "https://www.biff.kr/eng/html/schedule/date.asp?day1=10",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-24T08:37:56Z"
+     "fetchedAt": "2026-12-24T15:07:55Z"
     },
     {
      "kind": "SCHEDULE",
@@ -133,7 +133,7 @@
      "url": "https://www.biff.kr/eng/html/schedule/date.asp?day1=11",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-24T08:37:56Z"
+     "fetchedAt": "2026-12-24T15:07:55Z"
     },
     {
      "kind": "SCHEDULE",
@@ -141,7 +141,7 @@
      "url": "https://www.biff.kr/eng/html/schedule/date.asp?day1=12",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-24T08:37:56Z"
+     "fetchedAt": "2026-12-24T15:07:55Z"
     },
     {
      "kind": "SCHEDULE",
@@ -149,7 +149,7 @@
      "url": "https://www.biff.kr/eng/html/schedule/date.asp?day1=13",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-24T08:37:56Z"
+     "fetchedAt": "2026-12-24T15:07:55Z"
     },
     {
      "kind": "SCHEDULE",
@@ -157,7 +157,7 @@
      "url": "https://www.biff.kr/eng/html/schedule/date.asp?day1=14",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-24T08:37:56Z"
+     "fetchedAt": "2026-12-24T15:07:55Z"
     },
     {
      "kind": "SCHEDULE",
@@ -165,12 +165,12 @@
      "url": "https://www.biff.kr/eng/html/schedule/date.asp?day1=15",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-24T08:37:56Z"
+     "fetchedAt": "2026-12-24T15:07:55Z"
     }
    ],
-   "fetchedAt": "2026-12-24T08:37:56Z",
-   "lastVerifiedAt": "2026-12-24T08:37:56Z",
-   "dataAgeMinutes": 360,
+   "fetchedAt": "2026-12-24T15:07:55Z",
+   "lastVerifiedAt": "2026-12-24T15:07:55Z",
+   "dataAgeMinutes": 1,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -256,7 +256,7 @@
    ],
    "fetchedAt": "2026-11-25T10:24:06Z",
    "lastVerifiedAt": "2026-11-25T10:24:06Z",
-   "dataAgeMinutes": 42014,
+   "dataAgeMinutes": 42045,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -459,7 +459,7 @@
    ],
    "fetchedAt": "2026-12-24T10:38:02Z",
    "lastVerifiedAt": "2026-12-24T10:38:02Z",
-   "dataAgeMinutes": 240,
+   "dataAgeMinutes": 271,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -844,7 +844,7 @@
    ],
    "fetchedAt": "2026-12-24T10:38:02Z",
    "lastVerifiedAt": "2026-12-24T10:38:02Z",
-   "dataAgeMinutes": 240,
+   "dataAgeMinutes": 271,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1014,7 +1014,7 @@
    ],
    "fetchedAt": "2026-12-16T07:58:45.534Z",
    "lastVerifiedAt": "2026-12-16T07:58:45.534Z",
-   "dataAgeMinutes": 11919,
+   "dataAgeMinutes": 11950,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1112,7 +1112,7 @@
    ],
    "fetchedAt": "2026-12-18T23:34:20Z",
    "lastVerifiedAt": "2026-12-18T23:34:20Z",
-   "dataAgeMinutes": 8104,
+   "dataAgeMinutes": 8134,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1202,7 +1202,7 @@
    ],
    "fetchedAt": "2026-12-23T23:45:19Z",
    "lastVerifiedAt": "2026-12-23T23:45:19Z",
-   "dataAgeMinutes": 893,
+   "dataAgeMinutes": 923,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1297,7 +1297,7 @@
    ],
    "fetchedAt": "2026-12-24T13:38:11Z",
    "lastVerifiedAt": "2026-12-24T13:38:11Z",
-   "dataAgeMinutes": 60,
+   "dataAgeMinutes": 90,
    "changes7d": 1,
    "dataSource": "official"
   },
@@ -1391,7 +1391,7 @@
    ],
    "fetchedAt": "2026-12-24T14:08:14Z",
    "lastVerifiedAt": "2026-12-24T14:08:14Z",
-   "dataAgeMinutes": 30,
+   "dataAgeMinutes": 60,
    "changes7d": 2,
    "dataSource": "official"
   },
@@ -1485,7 +1485,7 @@
    ],
    "fetchedAt": "2026-12-24T14:08:15Z",
    "lastVerifiedAt": "2026-12-24T14:08:15Z",
-   "dataAgeMinutes": 30,
+   "dataAgeMinutes": 60,
    "changes7d": 2,
    "dataSource": "official"
   },
@@ -1542,20 +1542,20 @@
     "guestVisits": 0
    },
    "today": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "screenings": 7,
-    "events": 0,
-    "entries": 7,
+    "events": 6,
+    "entries": 13,
     "venues": 1,
     "guestVisits": 0,
     "items": [
      {
-      "id": "wfft-2026-20261224-r104",
-      "kind": "SCREENING",
-      "time": "19:00",
-      "title": "SPEEDY!",
+      "id": "wfft-2026-20261225-r113-sadako-s-crane",
+      "kind": "EVENT",
+      "time": "09:00",
+      "title": "Sadako’s Crane",
       "venueName": "Sasazuka BBS Theater",
-      "section": "Governor of Tokyo Award / Candidate for the 99th Academy Awards",
+      "section": null,
       "grade": null,
       "subtitle": null,
       "qa": false,
@@ -1565,9 +1565,129 @@
       "officialUrl": "https://eurasia-film.com/schedule-en.html"
      },
      {
-      "id": "wfft-2026-20261224-r105",
+      "id": "wfft-2026-20261225-r114",
       "kind": "SCREENING",
-      "time": "19:20",
+      "time": "10:40",
+      "title": "The Spring of Goze",
+      "venueName": "Sasazuka BBS Theater",
+      "section": null,
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261225-r115-goze-song-performance",
+      "kind": "EVENT",
+      "time": "11:15",
+      "title": "Goze Song Performance",
+      "venueName": "Sasazuka BBS Theater",
+      "section": null,
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261225-r116-mama-s-promise",
+      "kind": "EVENT",
+      "time": "11:30",
+      "title": "Mama’s Promise",
+      "venueName": "Sasazuka BBS Theater",
+      "section": null,
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261225-r117-birthday-lunch-with-dire",
+      "kind": "EVENT",
+      "time": "13:05",
+      "title": "Birthday Lunch with Director Rena Masuyama (until 14:05 / bento & tea included, ¥2,000, reservation required)",
+      "venueName": "Sasazuka BBS Theater",
+      "section": null,
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261225-r118",
+      "kind": "SCREENING",
+      "time": "14:05",
+      "title": "FLOWER BLOOM",
+      "venueName": "Sasazuka BBS Theater",
+      "section": null,
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261225-r119-upcoming-projects",
+      "kind": "EVENT",
+      "time": "16:10",
+      "title": "Upcoming Projects",
+      "venueName": "Sasazuka BBS Theater",
+      "section": null,
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261225-r120",
+      "kind": "SCREENING",
+      "time": "16:45",
+      "title": "Momoiro no Jeanne d’Arc",
+      "venueName": "Sasazuka BBS Theater",
+      "section": "Rena Masuyama Retrospective",
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261225-r122",
+      "kind": "SCREENING",
+      "time": "19:00",
+      "title": "Kentucky Gaza",
+      "venueName": "Sasazuka BBS Theater",
+      "section": null,
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": null,
+      "eventUrl": null,
+      "officialUrl": "https://eurasia-film.com/schedule-en.html"
+     },
+     {
+      "id": "wfft-2026-20261225-r123",
+      "kind": "SCREENING",
+      "time": "19:24",
       "title": "Talking Stick",
       "venueName": "Sasazuka BBS Theater",
       "section": null,
@@ -1580,9 +1700,9 @@
       "officialUrl": "https://eurasia-film.com/schedule-en.html"
      },
      {
-      "id": "wfft-2026-20261224-r106",
+      "id": "wfft-2026-20261225-r124",
       "kind": "SCREENING",
-      "time": "19:40",
+      "time": "19:42",
       "title": "TANABATA",
       "venueName": "Sasazuka BBS Theater",
       "section": null,
@@ -1595,10 +1715,10 @@
       "officialUrl": "https://eurasia-film.com/schedule-en.html"
      },
      {
-      "id": "wfft-2026-20261224-r107",
+      "id": "wfft-2026-20261225-r125",
       "kind": "SCREENING",
-      "time": "20:00",
-      "title": "ATTITUDE",
+      "time": "20:02",
+      "title": "Baadarane",
       "venueName": "Sasazuka BBS Theater",
       "section": null,
       "grade": null,
@@ -1610,42 +1730,12 @@
       "officialUrl": "https://eurasia-film.com/schedule-en.html"
      },
      {
-      "id": "wfft-2026-20261224-r108",
-      "kind": "SCREENING",
-      "time": "20:23",
-      "title": "HOW TO BE HUMAN",
+      "id": "wfft-2026-20261225-r126-program-slot",
+      "kind": "EVENT",
+      "time": "20:20",
+      "title": "Program slot",
       "venueName": "Sasazuka BBS Theater",
       "section": null,
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261224-r109",
-      "kind": "SCREENING",
-      "time": "20:38",
-      "title": "LUMI STORY",
-      "venueName": "Sasazuka BBS Theater",
-      "section": "FOCUS ON JAPAN Best Visual Award",
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261224-r110",
-      "kind": "SCREENING",
-      "time": "20:56",
-      "title": "WORSHIP — Akane Sasu Umi",
-      "venueName": "Sasazuka BBS Theater",
-      "section": "Stage-AI cinema / produced by Theatre Company Atelier Edge",
       "grade": null,
       "subtitle": null,
       "qa": false,
@@ -1656,7 +1746,7 @@
      }
     ]
    },
-   "nextScreeningDate": "2026-12-25",
+   "nextScreeningDate": "2026-12-26",
    "sources": [
     {
      "kind": "SCHEDULE",
@@ -1664,7 +1754,7 @@
      "url": "https://eurasia-film.com/schedule-en.html",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-24T14:10:27Z"
+     "fetchedAt": "2026-12-24T15:08:36Z"
     },
     {
      "kind": "OFFICIAL_SITE",
@@ -1672,12 +1762,12 @@
      "url": "https://eurasia-film.com/world-film-festival-tokyo-2026-en.html",
      "ok": true,
      "httpStatus": null,
-     "fetchedAt": "2026-12-24T14:10:27Z"
+     "fetchedAt": "2026-12-24T15:08:36Z"
     }
    ],
-   "fetchedAt": "2026-12-24T14:10:27Z",
-   "lastVerifiedAt": "2026-12-24T14:10:27Z",
-   "dataAgeMinutes": 28,
+   "fetchedAt": "2026-12-24T15:08:36Z",
+   "lastVerifiedAt": "2026-12-24T15:08:36Z",
+   "dataAgeMinutes": 0,
    "changes7d": 1,
    "dataSource": "official"
   }
