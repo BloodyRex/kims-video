@@ -10,6 +10,7 @@ const MovieDetail = ({
   detailData,
   detailLoading,
   detailMovieId,
+  detailType = "movie",
   primaryMovie,
   recommendations,
   sourceTmdbId,
@@ -19,8 +20,11 @@ const MovieDetail = ({
 }) => {
   const { t, locale } = useLocale();
 
+  // 深链可能指向剧集（?type=tv）：详情读取与 TMDB 外链都要用同一个类型
+  const detailKind = detailType === "tv" ? "tv" : "movie";
+
   // Use shared hook when detailMovieId is provided but detailData not loaded
-  const { data: hookData, loading: hookLoading, error: hookError } = useMovieDetail(detailMovieId, locale, "movie");
+  const { data: hookData, loading: hookLoading, error: hookError } = useMovieDetail(detailMovieId, locale, detailKind);
   
   // Prefer prop data, fall back to hook data
   const data = detailData || hookData;
@@ -164,7 +168,7 @@ const MovieDetail = ({
 
           {/* TMDB 外部链接 */}
           <a
-            href={`https://www.themoviedb.org/movie/${detailMovieId || ""}`}
+            href={`https://www.themoviedb.org/${detailKind}/${detailMovieId || ""}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block px-4 py-2 bg-[#00dd00] hover:bg-[#00ff00] text-black border-4 border-black text-xs font-black uppercase transition-colors shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none pixel-font"

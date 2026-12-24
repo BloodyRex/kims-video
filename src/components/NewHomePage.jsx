@@ -44,6 +44,7 @@ const NewHomePage = () => {
     showSaveLayout, setShowSaveLayout,
     sourceTmdbId, setSourceTmdbId,
     detailMovieId, setDetailMovieId,
+    detailMediaType, setDetailMediaType,
     detailData, setDetailData,
     detailLoading, setDetailLoading,
     currentYear,
@@ -83,9 +84,18 @@ const NewHomePage = () => {
       // Only real numeric ids — non-numeric sources (email deep links) map to NaN
       const sourceId = (sourceRaw?.split(",").filter(Boolean).map(Number).filter(Number.isFinite) || [])[0];
 
+      // 邮件/分享深链（from=digest&r=123&type=tv）：source 不是数字 id，同样要能打开详情
+      if (detailId && !sourceId) {
+        setDetailMovieId(detailId);
+        setDetailMediaType(params.get("type") === "tv" ? "tv" : "movie");
+        setDetailData(null);
+        setStep("detail");
+        return;
+      }
       if (detailId && sourceId) {
         setSourceTmdbId(sourceId);
         setDetailMovieId(detailId);
+        setDetailMediaType(params.get("type") === "tv" ? "tv" : "movie");
         setDetailData(null);
         const cached = loadResultsFromCache(sourceId);
         if (cached) {
@@ -153,6 +163,8 @@ const NewHomePage = () => {
     if (detailId) {
       if (sourceId) setSourceTmdbId(sourceId);
       setDetailMovieId(detailId);
+      // 邮件剧集链接带 &type=tv → 详情按剧集读取（此前固定按 movie 取，剧集打不开）
+      setDetailMediaType(params.get("type") === "tv" ? "tv" : "movie");
       if (sourceId) {
         const cached = loadResultsFromCache(sourceId);
         if (cached) {
@@ -245,7 +257,7 @@ const NewHomePage = () => {
     setDetailLoading(true);
     let cancelled = false;
     (async () => {
-      const data = await fetchMovieByTmdbId(detailMovieId, locale);
+      const data = await fetchMovieByTmdbId(detailMovieId, locale, detailMediaType);
       if (cancelled) return;
       setDetailData(data || null);
       setDetailLoading(false);
@@ -254,7 +266,7 @@ const NewHomePage = () => {
       }
     })();
     return () => { cancelled = true; };
-  }, [step, detailMovieId, setDetailLoading, setDetailData, locale]);
+  }, [step, detailMovieId, detailMediaType, setDetailLoading, setDetailData, locale]);
 
   const navigate = useNavigate();
   const goToSplash = () => { navigate("/"); setStep("splash"); };
@@ -334,6 +346,7 @@ const NewHomePage = () => {
             detailData={detailData}
             detailLoading={detailLoading}
             detailMovieId={detailMovieId}
+            detailType={detailMediaType}
             primaryMovie={primaryMovie}
             recommendations={recommendations}
             sourceTmdbId={sourceTmdbId}

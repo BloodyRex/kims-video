@@ -224,6 +224,7 @@ function AppContent() {
     showSaveLayout, setShowSaveLayout,
     sourceTmdbId, setSourceTmdbId,
     detailMovieId, setDetailMovieId,
+    detailMediaType, setDetailMediaType,
     detailData, setDetailData,
     detailLoading, setDetailLoading,
     currentYear,
@@ -275,6 +276,7 @@ function AppContent() {
     if (detailId) {
       if (sourceId) setSourceTmdbId(sourceId);
       setDetailMovieId(detailId);
+      setDetailMediaType(params.get("type") === "tv" ? "tv" : "movie");
       if (sourceId) {
         const cached = loadResultsFromCache(sourceId);
         if (cached) {
@@ -311,6 +313,7 @@ function AppContent() {
       if (detailId && sourceId) {
         setSourceTmdbId(sourceId);
         setDetailMovieId(detailId);
+        setDetailMediaType(params.get("type") === "tv" ? "tv" : "movie");
         setDetailData(null);
         const cached = loadResultsFromCache(sourceId);
         if (cached) {
@@ -410,7 +413,7 @@ function AppContent() {
     setDetailLoading(true);
     let cancelled = false;
     (async () => {
-      const data = await fetchMovieByTmdbId(detailMovieId, locale);
+      const data = await fetchMovieByTmdbId(detailMovieId, locale, detailMediaType);
       if (cancelled) return;
       setDetailData(data || null);
       setDetailLoading(false);
@@ -422,7 +425,7 @@ function AppContent() {
       }
     })();
     return () => { cancelled = true; };
-  }, [step, detailMovieId, setDetailLoading, setDetailData]);
+  }, [step, detailMovieId, detailMediaType, setDetailLoading, setDetailData]);
 
   // Sub-page SEO update
   useEffect(() => {
@@ -505,6 +508,7 @@ function AppContent() {
             detailData={detailData}
             detailLoading={detailLoading}
             detailMovieId={detailMovieId}
+            detailType={detailMediaType}
             primaryMovie={primaryMovie}
             recommendations={recommendations}
             sourceTmdbId={sourceTmdbId}

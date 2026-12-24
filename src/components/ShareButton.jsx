@@ -1,8 +1,8 @@
 import { useState, useCallback, useRef, useEffect } from "react";
-import qrcode from "qrcode-generator";
 import { Icons } from "./Icons";
 import { getActiveDetailShare } from "../utils/detailShare";
 import { captureDetailPng, saveBlob, blobToFile, safeImageFilename } from "../utils/captureDetailImage";
+import { buildQrSvg } from "../utils/qrCode";
 
 /** 微信内置浏览器（MicroMessenger）检测 */
 const isWeChatBrowser = () =>
@@ -17,20 +17,10 @@ const canNativeFileShare = () => {
     return navigator.canShare({ files: [new File(["x"], "test.png", { type: "image/png" })] });
   } catch { return false; }
 };
+const canCopyImage = () =>
+  typeof navigator !== "undefined" && !!navigator.clipboard?.write && typeof window !== "undefined" && typeof window.ClipboardItem !== "undefined";
 
 const DEFAULT_SHARE_IMAGE = "/og-image.png";
-
-/** 本地生成二维码 SVG（不依赖第三方二维码 API） */
-function buildQrSvg(text) {
-  try {
-    const qr = qrcode(0, "M");
-    qr.addData(text);
-    qr.make();
-    return qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
-  } catch {
-    return "";
-  }
-}
 
 const QQIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
@@ -39,12 +29,12 @@ const QQIcon = () => (
   </svg>
 );
 
-const QZoneIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFCE00">
-    <path d="M12 2.5l2.94 6.26 6.86.84-5.06 4.7 1.33 6.78L12 17.7l-6.07 3.38 1.33-6.78-5.06-4.7 6.86-.84z" />
-  </svg>
-);
-
+/**
+ * 分享平台/动作清单（精简后）：
+ *  · 删除：QQ空间、GitHub 仓库、联系作者（不是「分享当前内容」的动作）；
+ *  · 合并：「保存卡片图片」+「分享卡片图片」→ 一个「卡片图片」，
+ *    点开预览后可选 复制 / 保存 / 系统分享（详见卡片图片弹窗）。
+ */
 const PLATFORMS = [
   {
     id: "wechat",
@@ -61,11 +51,6 @@ const PLATFORMS = [
     icon: QQIcon,
   },
   {
-    id: "qzone",
-    label: { zh: "QQ空间", en: "QZone" },
-    icon: QZoneIcon,
-  },
-  {
     id: "weibo",
     label: { zh: "微博", en: "Weibo" },
     icon: () => (
@@ -78,9 +63,9 @@ const PLATFORMS = [
   },
   {
     id: "twitter",
-    label: { zh: "Twitter / X", en: "Twitter / X" },
+    label: { zh: "X", en: "X" },
     icon: () => (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff">
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
       </svg>
     ),
@@ -98,7 +83,7 @@ const PLATFORMS = [
     id: "copy",
     label: { zh: "复制链接", en: "Copy Link" },
     icon: () => (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
         <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
       </svg>
@@ -109,57 +94,32 @@ const PLATFORMS = [
     label: { zh: "系统分享", en: "Share…" },
     nativeOnly: true,
     icon: () => (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
         <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
       </svg>
     ),
   },
   {
+    id: "cardImage",
+    label: { zh: "卡片图片", en: "Card Image" },
+    detailOnly: true,
+    icon: () => (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+      </svg>
+    ),
+  },
+  {
     id: "github",
     label: { zh: "GitHub 仓库", en: "GitHub" },
-    dividerBefore: true,
     icon: () => (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff">
         <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.73.083-.73 1.205.085 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12 24 5.37 18.63 0 12 0z"/>
       </svg>
     ),
     href: "https://github.com/BloodyRex/kims-video",
     external: true,
-  },
-  {
-    id: "contact",
-    label: { zh: "联系作者", en: "Contact" },
-    icon: () => (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-        <polyline points="22,6 12,13 2,6" />
-      </svg>
-    ),
-    mailto: "rexhr@yahoo.com",
-  },
-  {
-    id: "saveCardImage",
-    label: { zh: "保存卡片图片", en: "Save Card Image" },
-    detailOnly: true,
-    dividerBefore: true,
-    icon: () => (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
-        <path d="M12 3v6"/><path d="M9 6l3 3 3-3"/>
-      </svg>
-    ),
-  },
-  {
-    id: "shareCardImage",
-    label: { zh: "分享卡片图片", en: "Share Card Image" },
-    detailOnly: true,
-    detailNativeImageOnly: true,
-    icon: () => (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
-      </svg>
-    ),
   },
 ];
 
@@ -251,7 +211,7 @@ export default function ShareButton({ locale = "zh" }) {
   const [showQr, setShowQr] = useState(false);
   const [qrSvg, setQrSvg] = useState("");
   const [showWeChatGuide, setShowWeChatGuide] = useState(false);
-  const [cardImage, setCardImage] = useState(null);
+  const [cardImage, setCardImage] = useState(null); // { blob, dataUrl, filename }
   const [capturing, setCapturing] = useState(false);
   const [toast, setToast] = useState("");
   const toastTimer = useRef(null);
@@ -261,7 +221,7 @@ export default function ShareButton({ locale = "zh" }) {
   const showToast = useCallback((msg) => {
     setToast(msg);
     if (toastTimer.current) clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(""), 2200);
+    toastTimer.current = setTimeout(() => setToast(""), 2400);
   }, []);
 
   const handleOpen = useCallback((e) => {
@@ -294,20 +254,24 @@ export default function ShareButton({ locale = "zh" }) {
       : (locale === "zh" ? "链接已复制" : "Link copied"));
   }, [locale, showToast]);
 
+  /** 生成卡片图片（带右下角二维码）→ 打开预览弹窗（复制 / 保存 / 系统分享） */
   const generateCardImage = useCallback(async (detail, mode) => {
     if (!detail?.node) return;
     setCapturing(true);
     showToast(locale === "zh" ? "正在生成卡片图片…" : "Creating card image…");
     try {
-      const { blob, dataUrl } = await captureDetailPng(detail.node);
+      const info = getShareInfo(locale, detail);
+      const { blob, dataUrl } = await captureDetailPng(detail.node, {
+        qrText: info.url,
+        title: detail.title || info.title,
+        caption: locale === "zh" ? "扫码打开此页" : "Scan to open",
+      });
       const filename = safeImageFilename(detail.title);
       if (mode === "native" && canNativeFileShare()) {
         const file = blobToFile(blob, filename);
-        const info = getShareInfo(locale, detail);
         await navigator.share({ files: [file], title: info.title, text: info.description });
       } else {
-        saveBlob(blob, filename);
-        setCardImage({ dataUrl, filename });
+        setCardImage({ blob, dataUrl, filename });
       }
     } catch (e) {
       if (e?.name !== "AbortError") console.error("Card image export failed", e);
@@ -317,18 +281,53 @@ export default function ShareButton({ locale = "zh" }) {
     }
   }, [locale, showToast]);
 
+  /** 复制图片到剪贴板（PNG）——桌面端可直接粘贴进微信/QQ 发送 */
+  const copyCardImage = useCallback(async () => {
+    if (!cardImage?.blob) return;
+    const zh = locale === "zh";
+    if (!canCopyImage()) {
+      showToast(zh ? "当前浏览器不支持复制图片，请用「保存图片」" : "This browser can't copy images — use Save Image");
+      return;
+    }
+    try {
+      await navigator.clipboard.write([new window.ClipboardItem({ "image/png": cardImage.blob })]);
+      showToast(zh ? "图片已复制，可直接粘贴到微信" : "Image copied — paste into WeChat");
+      return;
+    } catch { /* Safari 需要 promise 形式，下面再试一次 */ }
+    try {
+      const blobPromise = Promise.resolve(cardImage.blob);
+      await navigator.clipboard.write([new window.ClipboardItem({ "image/png": blobPromise })]);
+      showToast(locale === "zh" ? "图片已复制，可直接粘贴到微信" : "Image copied — paste into WeChat");
+    } catch (e) {
+      console.error("Copy image failed", e);
+      showToast(locale === "zh" ? "复制图片失败，请改用「保存图片」" : "Copy failed — use Save Image instead");
+    }
+  }, [cardImage, locale, showToast]);
+
+  const shareCardImageNative = useCallback(async () => {
+    if (!cardImage?.blob || !canNativeFileShare()) return;
+    const zh = locale === "zh";
+    try {
+      const detail = activeDetail || getActiveDetailShare();
+      const info = getShareInfo(locale, detail);
+      await navigator.share({
+        files: [blobToFile(cardImage.blob, cardImage.filename)],
+        title: info.title,
+        text: info.description,
+      });
+    } catch (e) {
+      if (e?.name !== "AbortError") {
+        showToast(zh ? "系统分享失败，请长按图片保存" : "Share failed — long-press the image instead");
+      }
+    }
+  }, [cardImage, activeDetail, locale, showToast]);
+
   const handlePlatform = useCallback((platform) => {
     if (capturing) return;
-    if (platform.id === "saveCardImage") {
+    if (platform.id === "cardImage") {
       const detail = activeDetail || getActiveDetailShare();
       closePanel();
       generateCardImage(detail, "save");
-      return;
-    }
-    if (platform.id === "shareCardImage") {
-      const detail = activeDetail || getActiveDetailShare();
-      closePanel();
-      generateCardImage(detail, "native");
       return;
     }
     const { url, title, description, image } = getShareInfo(locale, activeDetail);
@@ -360,11 +359,6 @@ export default function ShareButton({ locale = "zh" }) {
       closePanel();
       return;
     }
-    if (platform.mailto) {
-      window.location.href = `mailto:${platform.mailto}`;
-      closePanel();
-      return;
-    }
     let target = platform.href;
     if (platform.id === "twitter") {
       target = `https://twitter.com/intent/tweet?text=${q(title)}&url=${q(url)}`;
@@ -374,8 +368,6 @@ export default function ShareButton({ locale = "zh" }) {
       target = `https://t.me/share/url?url=${q(url)}&text=${q(title)}`;
     } else if (platform.id === "qq") {
       target = `https://connect.qq.com/widget/shareqq/index.html?url=${q(url)}&title=${q(title)}&summary=${q(description)}&pics=${q(image)}`;
-    } else if (platform.id === "qzone") {
-      target = `https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=${q(url)}&title=${q(title)}&summary=${q(description)}&pics=${q(image)}`;
     }
     if (target) window.open(target, "_blank", "noopener,noreferrer,width=600,height=520");
     closePanel();
@@ -386,7 +378,6 @@ export default function ShareButton({ locale = "zh" }) {
   const platforms = PLATFORMS.filter((p) =>
     (!p.nativeOnly || hasNative)
     && (!p.detailOnly || !!activeDetail)
-    && (!p.detailNativeImageOnly || hasNativeImageShare)
   );
 
   return (
@@ -403,40 +394,31 @@ export default function ShareButton({ locale = "zh" }) {
           : <Icons.Share2 className="text-black w-3.5 h-3.5 sm:w-4 sm:h-4" />}
       </button>
 
-      {/* Share Panel */}
+      {/* Share Panel — 紧凑图标网格：固定窄宽度，不再被长文案撑宽 */}
       {isOpen && (
         <>
           <div className="fixed inset-0 z-40" onClick={closePanel} />
-          <div className={`fixed bottom-[calc(24px_+_44px)] right-3 sm:right-4 z-50 bg-black border-2 sm:border-4 border-[#ff00ff] shadow-[4px_4px_0_0_#000] p-1.5 sm:p-2 ${activeDetail ? "min-w-[200px] sm:min-w-[250px] max-w-[85vw]" : "min-w-[160px] sm:min-w-[180px]"} max-h-[70vh] overflow-y-auto`}>
-            <p className="text-[9px] sm:text-[10px] text-[#ff00ff] uppercase font-bold tracking-wider px-2 pb-1 border-b border-[#ff00ff]/30 mb-1">
+          <div className="fixed bottom-[calc(24px_+_44px)] right-3 sm:right-4 z-50 w-[176px] sm:w-[188px] bg-black border-2 sm:border-4 border-[#ff00ff] shadow-[4px_4px_0_0_#000] p-1.5 sm:p-2">
+            <p className="text-[9px] text-[#ff00ff] uppercase font-bold tracking-wider px-1 pb-1 border-b border-[#ff00ff]/30 mb-1 text-center truncate">
               {activeDetail
                 ? (locale === "zh" ? "分享此卡片" : "SHARE THIS CARD")
                 : (locale === "zh" ? "分享此页面" : "SHARE THIS PAGE")}
             </p>
-            {activeDetail?.description && (
-              <div className="px-2 pb-1.5 mb-1 border-b border-[#ff00ff]/30 text-[10px] text-gray-300 leading-snug line-clamp-3">
-                {activeDetail.description}
-              </div>
-            )}
-            {platforms.map((p) => (
-              <div key={p.id} className={p.dividerBefore ? "mt-1 pt-1 border-t border-[#ff00ff]/30" : ""}>
+            <div className="grid grid-cols-3 gap-1">
+              {platforms.map((p) => (
                 <button
-                  data-fake={p["data-fake"]}
+                  key={p.id}
                   onClick={() => handlePlatform(p)}
-                  className="w-full flex items-center gap-2 sm:gap-3 px-2 sm:px-3 py-1.5 sm:py-2 text-white hover:bg-white/10 transition-colors text-xs sm:text-sm group"
+                  title={p.label[locale] || p.label.en}
+                  className="flex flex-col items-center justify-center gap-1 py-1.5 px-0.5 bg-black border border-[#ff00ff]/25 hover:bg-white/10 hover:border-[#ff00ff] transition-colors"
                 >
                   <span className="w-5 h-5 flex items-center justify-center">{p.icon()}</span>
-                  <span className="font-bold text-xs uppercase tracking-wider">{p.label[locale] || p.label.en}</span>
-                  {p.external && (
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="ml-auto text-gray-600 group-hover:text-white">
-                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                      <polyline points="15 3 21 3 21 9"/>
-                      <line x1="10" y1="14" x2="21" y2="3"/>
-                    </svg>
-                  )}
+                  <span className="text-[8px] sm:text-[9px] font-bold text-white leading-tight text-center break-words w-full">
+                    {p.label[locale] || p.label.en}
+                  </span>
                 </button>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </>
       )}
@@ -503,10 +485,10 @@ export default function ShareButton({ locale = "zh" }) {
         </div>
       )}
 
-      {/* Card image preview / save modal */}
+      {/* Card image preview modal — 复制图片（桌面粘贴到微信）/ 保存 PNG / 系统分享（手机） */}
       {cardImage && (
         <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/90 p-3 sm:p-6 overflow-y-auto" onClick={() => setCardImage(null)}>
-          <div className="w-full max-w-[520px] bg-black border-4 border-[#ff00ff] shadow-[8px_8px_0_0_#00ffff] p-4" onClick={(e) => e.stopPropagation()}>
+          <div className="w-full max-w-[460px] bg-black border-4 border-[#ff00ff] shadow-[8px_8px_0_0_#00ffff] p-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between gap-2 border-b-2 border-[#ff00ff] pb-2 mb-3">
               <span className="text-[11px] font-black pixel-font text-[#ff00ff] uppercase truncate">
                 {locale === "zh" ? "卡片图片" : "CARD IMAGE"}
@@ -514,17 +496,29 @@ export default function ShareButton({ locale = "zh" }) {
               <button onClick={() => setCardImage(null)} aria-label={locale === "zh" ? "关闭" : "Close"}
                 className="w-8 h-8 bg-[#ff00ff] border-2 border-black text-black font-black flex items-center justify-center flex-shrink-0">X</button>
             </div>
-            <div className="max-h-[62vh] overflow-y-auto bg-[#05050a] flex justify-center">
-              <img src={cardImage.dataUrl} alt={cardImage.filename} className="w-full h-auto max-w-[480px] border-2 border-[#00ffff]" />
+            <div className="max-h-[58vh] overflow-y-auto bg-[#05050a] flex justify-center">
+              <img src={cardImage.dataUrl} alt={cardImage.filename} className="w-full h-auto max-w-[420px] border-2 border-[#00ffff]" />
             </div>
             <p className="text-[10px] text-gray-400 font-bold mt-3 leading-relaxed">
-              {locale === "zh" ? "手机端可长按图片保存或分享，电脑端点击下方按钮下载 PNG。" : "On mobile, long-press the image to save or share. On desktop, download the PNG below."}
+              {locale === "zh"
+                ? "电脑端：点「复制图片」后直接到微信/QQ 粘贴发送，或「保存图片」下载 PNG。手机端：点「系统分享」，或长按图片保存。"
+                : "Desktop: Copy Image then paste into WeChat/QQ, or Save Image. Mobile: Share… or long-press the image to save."}
             </p>
-            <div className="mt-3 flex items-center justify-center gap-2">
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+              <button onClick={copyCardImage}
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#00ffff] text-black border-2 border-black text-xs font-black hover:bg-[#66ffff] shadow-[3px_3px_0_0_#000] active:translate-y-0.5 active:shadow-none">
+                {locale === "zh" ? "复制图片" : "Copy Image"}
+              </button>
               <a href={cardImage.dataUrl} download={cardImage.filename}
                 className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#ffff00] text-black border-2 border-black text-xs font-black hover:bg-[#ffff99] shadow-[3px_3px_0_0_#000] active:translate-y-0.5 active:shadow-none">
                 {locale === "zh" ? "保存图片 ↗" : "Save Image ↗"}
               </a>
+              {hasNativeImageShare && (
+                <button onClick={shareCardImageNative}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-black text-[#ff00ff] border-2 border-[#ff00ff] text-xs font-black hover:bg-[#ff00ff] hover:text-black transition-colors">
+                  {locale === "zh" ? "系统分享" : "Share…"}
+                </button>
+              )}
               <button onClick={() => setCardImage(null)}
                 className="px-4 py-2 bg-black text-[#ff00ff] border-2 border-[#ff00ff] text-xs font-black hover:bg-[#ff00ff] hover:text-black transition-colors">
                 {locale === "zh" ? "关闭" : "CLOSE"}

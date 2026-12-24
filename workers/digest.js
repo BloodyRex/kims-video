@@ -5,6 +5,7 @@
 // ═══════════════════════════════════════════════════════════════════
 import { applyAdminState, buildMusicWallView, categoryLabel } from "../src/utils/musicWall.js";
 import { WORK_TYPE_LABEL } from "../config/music-wall.config.js";
+import { buildDailyIntelPicks, splitDailyPicksByType, rankStarCandidates, pickKey } from "../src/utils/intelDailyPicks.js";
 
 async function withCache(key, fetcher, ttl = 86400) { const c = caches.default; const r = new Request(`https://tmdb-cache/${key}`); const h = await c.match(r); if (h) { console.log("[CACHE HIT]", key); return h.json(); } console.log("[CACHE MISS]", key); const d = await fetcher(); // Empty arrays are NOT valid results (2026-08-24): a subrequest-budget blowup
   // mid-handler once cached on_the_air=[] for a full TTL, and the pipeline's
@@ -865,9 +866,29 @@ function renderDigestHtml(d, now, locale) {
   const wallNewShows = (tvWallDelta.shows || []).slice(0, 4);
   const hasWallNews = wallNewMovies.length > 0 || wallNewShows.length > 0;
 
-  // ── Movie picks — AI-curated from today's movie intelligence (gems, mediaType != tv) ──
+  // ── 今日电影/剧集推荐 = 站点 Intelligence 总览「今日精选」同一份（同源同算法）──
+  // 直接用当日推荐池 movies.json / tv.json 计算（src/utils/intelDailyPicks.js），
+  // 电影 3 张（本周上映/正在上映/即将上映）+ 剧集 3 张（本周首播/正在热播/即将播出）。
+  // 若某片同时被 AI 精选（hidden-gems）收录，补充 whyWatch 与标签，正文不变。
+  const dailyIntelPicks = buildDailyIntelPicks({ movies: moviesData, tv: tvData, today: now });
+  const dailySplit = splitDailyPicksByType(dailyIntelPicks);
   const gemsAll = gemsData.gems || [];
-  const moviePicks = gemsAll.filter(g => g.mediaType !== "tv").slice(0, 5);
+  const gemsByKey = new Map();
+  gemsAll.forEach(g => { if (g && g.tmdbId != null) gemsByKey.set(pickKey(g), g); });
+  const enrichPick = (p) => {
+    const g = gemsByKey.get(pickKey(p)) || {};
+    return {
+      ...p,
+      whyWatch: g.whyWatch || "",
+      whyWatchEn: g.whyWatchEn || "",
+      tags: g.tags || [],
+      tagsEn: g.tagsEn || [],
+    };
+  };
+
+  // ── Movie picks — 每日精选里的 3 部电影（池子不可用时回退到 AI 精选）──
+  const moviePicks = (dailySplit.movies.length ? dailySplit.movies.map(enrichPick) : gemsAll.filter(g => g.mediaType !== "tv")).slice(0, 5);
+  const slotLabel = (p) => (p.pickLabel ? L(p.pickLabel.zh, p.pickLabel.en) : "");
   const moviePicksHtml = moviePicks.length
     ? moviePicks.map(g => {
       const gtags = ((en ? (g.tagsEn || g.tags) : g.tags) || []).slice(0, 3).map(t => `<span style="display:inline-block;background:#ff00ff;color:#000;padding:1px 5px;font-size:9px;font-weight:bold;margin:2px 2px 0 0">${t}</span>`).join("");
@@ -877,7 +898,7 @@ function renderDigestHtml(d, now, locale) {
     ${poster ? `<td style="width:92px;vertical-align:top;padding-right:8px"><img src="${poster}" alt="" style="width:92px;height:138px;border:1px solid #333;display:block"></td>` : ""}
     <td style="vertical-align:top">
       <div style="font-size:14px;color:#ff00ff;font-weight:bold"><a href="https://bloodyrex.xyz/?from=digest&r=${g.tmdbId}" style="color:#ff00ff;text-decoration:none">${pickTitle(g) || ""}</a></div>
-      <div style="font-size:11px;color:#999;margin-top:2px">${L("评分", "Rated")} ${g.rating || 0}/10${g.year ? ` · ${g.year}` : ""}</div>
+      <div style="font-size:11px;color:#999;margin-top:2px">${slotLabel(g) ? `<span style="display:inline-block;background:#ff00ff;color:#000;padding:1px 5px;font-size:9px;font-weight:bold;margin-right:4px">${slotLabel(g)}</span>` : ""}${L("评分", "Rated")} ${g.rating || 0}/10${g.year ? ` · ${g.year}` : ""}</div>
       ${g.whyWatch ? `<div style="font-size:12px;color:#ccc;margin-top:4px;line-height:1.4">${en ? (g.whyWatchEn || g.whyWatch) : g.whyWatch}</div>` : (g.summary ? `<div style="font-size:12px;color:#ccc;margin-top:4px;line-height:1.4">${(en ? (g.summaryEn || g.summary) : g.summary).slice(0, 80)}</div>` : "")}
       ${gtags ? `<div style="margin-top:4px">${gtags}</div>` : ""}
     </td>
@@ -886,8 +907,8 @@ function renderDigestHtml(d, now, locale) {
     }).join("")
     : "";
 
-  // ── TV picks — AI-curated from today's TV intelligence (gems, mediaType = tv) ──
-  const tvPicks = gemsAll.filter(g => g.mediaType === "tv").slice(0, 5);
+  // ── TV picks — 每日精选里的 3 部剧集（池子不可用时回退到 AI 精选）──
+  const tvPicks = (dailySplit.tv.length ? dailySplit.tv.map(enrichPick) : gemsAll.filter(g => g.mediaType === "tv")).slice(0, 5);
   const tvPicksHtml = tvPicks.length
     ? tvPicks.map(s => {
       const g = genreStr(s.genre);
@@ -900,7 +921,7 @@ function renderDigestHtml(d, now, locale) {
     ${poster ? `<td style="width:92px;vertical-align:top;padding-right:8px"><img src="${poster}" alt="" style="width:92px;height:138px;border:1px solid #333;display:block"></td>` : ""}
     <td style="vertical-align:top">
       <div style="font-size:14px;color:#00ffff;font-weight:bold"><a href="https://bloodyrex.xyz/?from=digest&r=${s.tmdbId}&type=tv" style="color:#00ffff;text-decoration:none">${pickTitle(s) || ""}</a></div>
-      <div style="font-size:11px;color:#999;margin-top:2px">${tag}${g} · ${L("评分", "Rated")} ${s.rating || 0}/10</div>
+      <div style="font-size:11px;color:#999;margin-top:2px">${slotLabel(s) ? `<span style="display:inline-block;background:#00ffff;color:#000;padding:1px 5px;font-size:9px;font-weight:bold;margin-right:4px">${slotLabel(s)}</span>` : ""}${tag}${g} · ${L("评分", "Rated")} ${s.rating || 0}/10</div>
       ${s.whyWatch ? `<div style="font-size:12px;color:#ccc;margin-top:4px;line-height:1.4">${en ? (s.whyWatchEn || s.whyWatch) : s.whyWatch}</div>` : (s.summary ? `<div style="font-size:12px;color:#ccc;margin-top:4px;line-height:1.4">${(en ? (s.summaryEn || s.summary) : s.summary).slice(0, 80)}</div>` : "")}
       ${gtags ? `<div style="margin-top:4px">${gtags}</div>` : ""}
     </td>
@@ -1146,40 +1167,65 @@ async function pickTodayStar(env, data, today) {
   if (existing) {
     try { return JSON.parse(existing); } catch { /* fall through to rebuild */ }
   }
-  const gemsAll = data?.gemsData?.gems || [];
-  if (!Array.isArray(gemsAll) || !gemsAll.length) return null;
+  const gemsAll = Array.isArray(data?.gemsData?.gems) ? data.gemsData.gems : [];
 
-  const weekKey = `dailyStar:history:${weekStartOf(today) || today}`;
-  const histRaw = await env.SUBSCRIBE_KV.get(weekKey).catch(() => null);
-  let history = [];
-  try { history = (JSON.parse(histRaw) || []); } catch { history = []; }
-  const usedThisWeek = new Set(history.map(h => `${h.mediaType}:${h.tmdbId}`));
-  const shownToday = digestShownKeys(data);
-
+  // 今日之星与「每日精选」同源：主候选 = 当日推荐池里评分靠前、且没有出现在
+  // 今日 6 张每日精选里的作品（按日期轮换起点）；池子不可用时回退到 AI 精选 + 本周锁定。
+  const dailyPicks = buildDailyIntelPicks({ movies: data?.moviesData, tv: data?.tvData, today });
+  const dailyPickKeys = dailyPicks.map((p) => pickKey(p));
+  const poolCandidates = dailyPickKeys.length
+    ? rankStarCandidates({ movies: data?.moviesData, tv: data?.tvData, today, exclude: dailyPickKeys })
+    : [];
   const idx = buildWeeklyWorkIndex(data);
   const lockedWorks = weeklyLockedWorks(data?.weeklyLock, idx)
     .filter(w => w.rating > 0 && w.title && w.poster);
 
-  const scoreOf = (x) => (x.rating || 0) + (x.whyWatch ? 2 : x.summary ? 1 : 0) + (x.poster ? 1 : 0);
+  // 全局滚动历史（跨周），保留最近 STAR_HISTORY_DAYS 天的记录 →
+  // 只要池子还够大，同一部作品不会在窗口期内重复当选「今日之星」。
+  const STAR_HISTORY_DAYS = 30;
+  const histKey = "dailyStar:history";
+  const histRaw = await env.SUBSCRIBE_KV.get(histKey).catch(() => null);
+  let history = [];
+  try { history = JSON.parse(histRaw) || []; } catch { history = []; }
+  if (!Array.isArray(history)) history = [];
+  const todayMs = Date.parse(`${today}T00:00:00Z`);
+  const cutoffMs = Number.isFinite(todayMs) ? todayMs - STAR_HISTORY_DAYS * 86400000 : 0;
+  history = history.filter(h => h && h.tmdbId != null);
+  const usedRecently = new Set(
+    history
+      .filter(h => !h.date || !cutoffMs || Date.parse(`${h.date}T00:00:00Z`) >= cutoffMs)
+      .map(h => `${h.mediaType === "tv" ? "tv" : "movie"}:${h.tmdbId}`)
+  );
+  const shownToday = digestShownKeys(data);
+
   const keyOf = (x) => `${x.mediaType === "tv" ? "tv" : "movie"}:${x.tmdbId}`;
-  const pickFrom = (pool, excludeShown) => pool
-    .filter(x => x && x.tmdbId && !usedThisWeek.has(keyOf(x)))
-    .filter(x => (excludeShown ? !shownToday.has(keyOf(x)) : true))
-    .map(x => ({ x, score: scoreOf(x) }))
-    .sort((a, b) => b.score - a.score)[0]?.x || null;
+  const scoreOf = (x) => (x.rating || 0) + (x.whyWatch ? 2 : x.summary ? 1 : 0) + (x.poster ? 1 : 0);
+  const gemsPool = gemsAll.filter(g => g && g.tmdbId);
+  const legacyPool = [...gemsPool, ...lockedWorks];
 
   // Relaxation ladder — the section must never vanish:
-  //   ① fresh work, not shown anywhere else today (the intended case)
-  //   ② fresh for the week, even if it appears in the picks below
-  //   ③ best of today's gems regardless of history (only if the week truly ran dry)
-  const pool = [...gemsAll.filter(g => g && g.tmdbId), ...lockedWorks];
-  let picked = pickFrom(pool, true) || pickFrom(pool, false) || (() => {
-    const fallback = gemsAll
-      .filter(g => g && g.tmdbId)
-      .map(g => ({ x: g, score: scoreOf(g) }))
-      .sort((a, b) => b.score - a.score)[0];
-    return fallback ? fallback.x : null;
-  })();
+  //   ① 推荐池候选、近 30 天没当过星、今天邮件其它板块也没有出现（首选）
+  //   ② 同上但放宽「今天别处出现过」
+  //   ③ 近 30 天没当过星（AI 精选 + 本周锁定兜底）
+  //   ④ 最后的兜底：今天的最佳候选（允许重复）
+  const pickFirst = (pool, { skipShown = true } = {}) => {
+    for (const x of pool) {
+      if (!x || x.tmdbId == null) continue;
+      const k = keyOf(x);
+      if (usedRecently.has(k)) continue;
+      if (skipShown && shownToday.has(k)) continue;
+      return x;
+    }
+    return null;
+  };
+  const byScore = (pool) => [...pool].sort((a, b) => scoreOf(b) - scoreOf(a));
+  let picked = pickFirst(poolCandidates)
+    || pickFirst(poolCandidates, { skipShown: false })
+    || pickFirst(byScore(legacyPool))
+    || pickFirst(byScore(poolCandidates), { skipShown: false })
+    || poolCandidates[0]
+    || byScore(legacyPool)[0]
+    || null;
   if (!picked) return null;
 
   const type = picked.mediaType === "tv" ? "tv" : "movie";
@@ -1195,9 +1241,10 @@ async function pickTodayStar(env, data, today) {
     reasonEn: picked.whyWatchEn || picked.summaryEn || picked.whyWatch || picked.summary || `Rated ${picked.rating || 0}/10 — worth a look today`,
   };
   // Append then persist. Concurrency here is negligible (one cron build/day); the
-  // usedThisWeek Set makes a rare duplicate history row harmless.
-  if (!usedThisWeek.has(`${type}:${picked.tmdbId}`)) history.push({ mediaType: type, tmdbId: picked.tmdbId });
-  await env.SUBSCRIBE_KV.put(weekKey, JSON.stringify(history)).catch(() => {});
+  // usedRecently Set makes a rare duplicate history row harmless.
+  history.push({ mediaType: type, tmdbId: picked.tmdbId, date: today });
+  history = history.filter(h => !cutoffMs || !h.date || Date.parse(`${h.date}T00:00:00Z`) >= cutoffMs).slice(-90);
+  await env.SUBSCRIBE_KV.put(histKey, JSON.stringify(history)).catch(() => {});
   await env.SUBSCRIBE_KV.put(starKey, JSON.stringify(star), { expirationTtl: 172800 }).catch(() => {});
   return star;
 }

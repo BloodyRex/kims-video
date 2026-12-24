@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useJsonData } from "../../hooks/useJsonData";
 import { SectionHeader } from "../Cards";
 import { FavGroup, FavGrid, FavStyleCard } from "../FavGroup";
 import { useLocale } from "../../i18n";
+import { beijingToday, buildDailyIntelPicks } from "../../utils/intelDailyPicks";
 
 function LoadingSpinner({ locale }) {
   return (
@@ -31,15 +32,26 @@ function DataError({ locale, onRetry }) {
 function OverviewView({ locale, onViewDetail }) {
   const { data, loading, error, retry } = useJsonData("/api/overview.json");
   const { data: digestData } = useJsonData("/api/digest.json");
+  // 每日精选直接取自当日电影/剧集推荐池（与电影、剧集两个 Tab 同一份数据，
+  // 与每日邮件同源同算法）：见 src/utils/intelDailyPicks.js
+  const { data: moviesData } = useJsonData("/api/movies.json");
+  const { data: tvData } = useJsonData("/api/tv.json");
   // Collapsible groups (same design as MyDataPanel "我收藏的卡片" / FavGroup): expanded by default.
   const [openGroups, setOpenGroups] = useState({ picks: true, coming: true });
+  const todayStr = beijingToday();
+  const dailyPicks = useMemo(
+    () => buildDailyIntelPicks({ movies: moviesData, tv: tvData, today: todayStr }),
+    [moviesData, tvData, todayStr]
+  );
 
   if (loading) return <LoadingSpinner locale={locale} />;
   if (error) return <DataError locale={locale} onRetry={retry} />;
   const zhLocale = locale === "zh";
 
+  // 推荐池尚未加载完时沿用旧的总览精选，避免板块闪空
   const editorMovies = data?.editorsPicks || [];
   const hotTv = data?.weeklyHotTv || [];
+  const usePoolPicks = dailyPicks.length > 0;
   const comingMovies = data?.comingSoon || [];
   const comingTv = data?.comingSoonTv || [];
 
@@ -84,42 +96,62 @@ function OverviewView({ locale, onViewDetail }) {
         </section>
       )}
 
-      {/* 今日精选 — collapsible FavoriteCard-style group (default expanded) */}
-      {(editorMovies.length > 0 || hotTv.length > 0) && (
+      {/* 今日精选 — collapsible FavoriteCard-style group (default expanded).
+          每日推荐 = 当日电影/剧集推荐池的 6 个槽位（本周上映 / 正在上映 / 即将上映 /
+          本周首播 / 正在热播 / 即将播出），与电影剧集 Tab 及每日邮件同源。 */}
+      {(usePoolPicks || editorMovies.length > 0 || hotTv.length > 0) && (
         <section>
           <FavGroup
             title={zhLocale ? "★ 今日精选" : "★ Today's Picks"}
-            countText={countText(editorMovies.length + hotTv.length)}
+            countText={countText(usePoolPicks ? dailyPicks.length : editorMovies.length + hotTv.length)}
             open={openGroups.picks}
             onToggle={() => toggle("picks")}
           >
             <FavGrid>
-              {editorMovies.map((p, i) => (
-                <FavStyleCard
-                  key={`m-${p.tmdbId}-${i}`}
-                  title={titleOf(p)}
-                  subtitle={yearOf(p)}
-                  cover={p.poster || ""}
-                  badge={zhLocale ? "电影" : "MOVIE"}
-                  badgeColor="#ff00ff"
-                  favoriteItem={p}
-                  favoriteType="movie"
-                  onClick={() => onViewDetail(p, "movie")}
-                />
-              ))}
-              {hotTv.map((s, i) => (
-                <FavStyleCard
-                  key={`tv-${s.tmdbId}-${i}`}
-                  title={titleOf(s)}
-                  subtitle={yearOf(s)}
-                  cover={s.poster || ""}
-                  badge={zhLocale ? "剧集" : "TV"}
-                  badgeColor="#00ffff"
-                  favoriteItem={s}
-                  favoriteType="tv"
-                  onClick={() => onViewDetail(s, "tv")}
-                />
-              ))}
+              {usePoolPicks
+                ? dailyPicks.map((p, i) => (
+                    <FavStyleCard
+                      key={`dp-${p.mediaType}-${p.tmdbId}-${i}`}
+                      title={titleOf(p)}
+                      subtitle={yearOf(p)}
+                      cover={p.poster || ""}
+                      badge={zhLocale ? p.pickLabel?.zh : p.pickLabel?.en}
+                      badgeColor={p.pickColor || "#ffff00"}
+                      favoriteItem={p}
+                      favoriteType={p.mediaType === "tv" ? "tv" : "movie"}
+                      onClick={() => onViewDetail(p, p.mediaType === "tv" ? "tv" : "movie")}
+                    />
+                  ))
+                : (
+                    <>
+                      {editorMovies.map((p, i) => (
+                        <FavStyleCard
+                          key={`m-${p.tmdbId}-${i}`}
+                          title={titleOf(p)}
+                          subtitle={yearOf(p)}
+                          cover={p.poster || ""}
+                          badge={zhLocale ? "电影" : "MOVIE"}
+                          badgeColor="#ff00ff"
+                          favoriteItem={p}
+                          favoriteType="movie"
+                          onClick={() => onViewDetail(p, "movie")}
+                        />
+                      ))}
+                      {hotTv.map((s, i) => (
+                        <FavStyleCard
+                          key={`tv-${s.tmdbId}-${i}`}
+                          title={titleOf(s)}
+                          subtitle={yearOf(s)}
+                          cover={s.poster || ""}
+                          badge={zhLocale ? "剧集" : "TV"}
+                          badgeColor="#00ffff"
+                          favoriteItem={s}
+                          favoriteType="tv"
+                          onClick={() => onViewDetail(s, "tv")}
+                        />
+                      ))}
+                    </>
+                  )}
             </FavGrid>
           </FavGroup>
         </section>

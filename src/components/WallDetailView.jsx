@@ -106,7 +106,7 @@ export default function WallDetailView({ item, locale, onClose }) {
               )}
               <StarRating score={item.rating} max={10} />
               {!isTV && (detailData || {}).director && (
-                              <span className="bg-white text-black px-2 py-1 font-black text-xs border-2 border-black uppercase leading-none">
+                              <span className="bg-white text-black px-2 py-1 font-black text-xs border-2 border-black uppercase leading-snug break-words">
                                 🎬 {zh ? ((detailData || {}).directorEn || (detailData || {}).director) : (detailData || {}).director}
                               </span>
                             )}
@@ -132,7 +132,7 @@ export default function WallDetailView({ item, locale, onClose }) {
                         {(detailData || {}).cast && (detailData || {}).cast.length > 0 && (
                           <div className="flex flex-wrap gap-2 mb-4">
                             {(detailData || {}).cast.slice(0, 5).map((actor, i) => (
-                              <span key={i} className="bg-black text-white px-2 py-1 text-xs font-bold border border-gray-600 leading-none">🎭 {actor}</span>
+                              <span key={i} className="bg-black text-white px-2 py-1 text-xs font-bold border border-gray-600 leading-snug break-words">🎭 {actor}</span>
                             ))}
                           </div>
                         )}

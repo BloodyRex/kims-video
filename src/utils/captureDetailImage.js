@@ -1,4 +1,5 @@
 import domtoimage from "dom-to-image-more";
+import { drawQrToCanvas } from "./qrCode";
 
 /** Simple branded PNG placeholder (canvas-generated, no SVG-in-SVG recursion). */
 function placeholderImage(alt = "") {
@@ -75,11 +76,115 @@ export function safeImageFilename(title = "") {
 }
 
 /**
- * Render a full card detail DOM node to a high-resolution PNG.
- * External images are inlined first so dom-to-image-more does not fail on CORS;
- * audio/video nodes are removed because they block SVG serialization.
+ * 文本徽章（演员名/导演/类型标签等）在手机端截图时文字溢出黑框：
+ * dom-to-image 会把每个元素的 computed width/height 固定成 px 写进 SVG，
+ * 而 SVG 光栅化时的字体度量和测量时不一致（字体回退/emoji 更宽），
+ * 固定宽度的盒子就装不下重排后的文字。
+ *
+ * 对策：
+ *  1) filterStyles 里对「纯文本的 inline 徽章」不再写死 width/height，让它按
+ *     实际文字宽度自适应；
+ *  2) 克隆前把 leading-none（line-height:1）的多行文本抬高到 1.35，避免折行重叠。
  */
-export async function captureDetailPng(node, { width = 760, scale = 2 } = {}) {
+function relaxTextBadges(originalRoot, cloneRoot) {
+  const origEls = [originalRoot, ...originalRoot.querySelectorAll("*")];
+  const cloneEls = [cloneRoot, ...cloneRoot.querySelectorAll("*")];
+  const isBadgeLike = (orig, clone) => {
+    if (!clone || clone.tagName !== "SPAN") return false;
+    if (clone.querySelector("img")) return false;
+    const txt = (clone.textContent || "").trim();
+    if (!txt) return false;
+    return true;
+  };
+  for (let i = 0; i < origEls.length && i < cloneEls.length; i++) {
+    const orig = origEls[i];
+    const clone = cloneEls[i];
+    if (!isBadgeLike(orig, clone)) continue;
+    try {
+      const cs = window.getComputedStyle(orig);
+      const lh = parseFloat(cs.lineHeight);
+      const fs = parseFloat(cs.fontSize);
+      if (Number.isFinite(fs) && (!Number.isFinite(lh) || lh < fs * 1.25)) {
+        clone.style.lineHeight = "1.35";
+      }
+      clone.style.whiteSpace = "normal";
+      clone.style.overflowWrap = "anywhere";
+      clone.style.maxWidth = "100%";
+    } catch { /* ignore */ }
+  }
+}
+
+function filterStyleForBadges(el, prop) {
+  if (prop !== "width" && prop !== "height") return true;
+  if (!el || el.tagName !== "SPAN") return true;
+  if (el.querySelector && el.querySelector("img")) return true;
+  const txt = (el.textContent || "").trim();
+  if (!txt) return true;
+  return false; // 文本徽章不写死尺寸，交给渲染端按实际字体重新排版
+}
+
+/** 在图片底部拼一条信息栏：左侧站名 + 页面标题/链接，右下角二维码。 */
+function composeWithQrFooter(canvas, capturedHeight, { url, caption, title }) {
+  const scale = canvas.width / 760;
+  const footerLogical = 104;
+  const footerH = Math.round(footerLogical * scale);
+  const out = document.createElement("canvas");
+  out.width = canvas.width;
+  out.height = capturedHeight + footerH;
+  const ctx = out.getContext("2d");
+  ctx.fillStyle = "#05050a";
+  ctx.fillRect(0, 0, out.width, out.height);
+  ctx.drawImage(canvas, 0, 0);
+
+  // 顶部分隔线（像素风双线）
+  ctx.fillStyle = "#ff00ff";
+  ctx.fillRect(0, capturedHeight, out.width, Math.max(2, Math.round(4 * scale)));
+  ctx.fillStyle = "#ffff00";
+  ctx.fillRect(0, capturedHeight + Math.round(4 * scale), out.width, Math.max(1, Math.round(2 * scale)));
+
+  const padX = Math.round(26 * scale);
+  const qrSize = Math.round(84 * scale);
+  const qrX = out.width - padX - qrSize;
+  const qrY = capturedHeight + Math.round((footerH - qrSize) / 2);
+  // 白色二维码底板（静区由 drawQrToCanvas 内部留白提供）
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(qrX - Math.round(4 * scale), qrY - Math.round(4 * scale), qrSize + Math.round(8 * scale), qrSize + Math.round(8 * scale));
+  drawQrToCanvas(ctx, url, { x: qrX, y: qrY, size: qrSize, dark: "#000000", light: "#ffffff" });
+
+  const textMaxWidth = qrX - padX - Math.round(18 * scale);
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = "#ff00ff";
+  ctx.font = `900 ${Math.round(22 * scale)}px "Courier New", monospace`;
+  ctx.fillText("KIM'S VIDEO", padX, capturedHeight + Math.round(38 * scale));
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `bold ${Math.round(15 * scale)}px system-ui, -apple-system, "Microsoft YaHei", sans-serif`;
+  const line2 = String(title || caption || "").trim();
+  if (line2) {
+    let t = line2;
+    while (t.length > 4 && ctx.measureText(t).width > textMaxWidth) t = t.slice(0, -1);
+    if (t !== line2) t = `${t.slice(0, -1)}…`;
+    ctx.fillText(t, padX, capturedHeight + Math.round(64 * scale));
+  }
+
+  ctx.fillStyle = "#9a9a9a";
+  ctx.font = `${Math.round(12 * scale)}px system-ui, -apple-system, "Microsoft YaHei", sans-serif`;
+  let u = String(url || "").replace(/^https?:\/\//, "");
+  while (u.length > 8 && ctx.measureText(u).width > textMaxWidth) u = u.slice(0, -1);
+  ctx.fillText(u, padX, capturedHeight + Math.round(86 * scale));
+
+  return out;
+}
+
+/**
+ * Render a full card detail DOM node to a high-resolution PNG.
+ * - External images are inlined first so dom-to-image-more does not fail on CORS;
+ * - audio/video nodes are removed because they block SVG serialization;
+ * - 文本徽章不写死尺寸（避免手机端字体度量差异导致文字溢出）；
+ * - opts.qrText 提供时，在图片底部拼一条带二维码的信息栏（右下角扫码直达）。
+ * @returns {Promise<{blob: Blob, dataUrl: string, qrText: string}>}
+ */
+export async function captureDetailPng(node, { width = 760, scale = 2, qrText = "", title = "", caption = "" } = {}) {
   if (!node) throw new Error("No detail element");
   const originals = Array.from(node.querySelectorAll("img"));
   await Promise.all(originals.map((img) => img.complete
@@ -91,6 +196,7 @@ export async function captureDetailPng(node, { width = 760, scale = 2 } = {}) {
       })));
 
   const clone = node.cloneNode(true);
+  relaxTextBadges(node, clone);
   clone.querySelectorAll("audio, video, iframe, script, object, embed").forEach((el) => el.remove());
   clone.style.width = `${width}px`;
   clone.style.maxWidth = "none";
@@ -143,12 +249,13 @@ export async function captureDetailPng(node, { width = 760, scale = 2 } = {}) {
       width,
       height: Math.max(clone.scrollHeight, 320),
       httpTimeout: 2500,
+      filterStyles: filterStyleForBadges,
       filter: (el) => !(el && el.tagName && ["SCRIPT", "AUDIO", "VIDEO", "IFRAME", "OBJECT", "EMBED"].includes(String(el.tagName).toUpperCase())),
     };
     let svgDataUrl;
     try {
       svgDataUrl = await withTimeout(domtoimage.toSvg(clone, svgOptions), 10000, "SVG render");
-    } catch (e) {
+    } catch {
       // Some browsers stall the first stylesheet/resource pass on complex
       // nodes; one retry normally resolves from the warmed cache.
       svgDataUrl = await withTimeout(domtoimage.toSvg(clone, svgOptions), 15000, "SVG render retry");
@@ -163,9 +270,16 @@ export async function captureDetailPng(node, { width = 760, scale = 2 } = {}) {
     ctx.fillStyle = "#05050a";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+
+    // 右下角二维码：在图片底部追加信息栏（不遮挡卡片正文）
+    let finalCanvas = canvas;
+    const qrUrl = String(qrText || "").trim();
+    if (qrUrl) {
+      finalCanvas = composeWithQrFooter(canvas, canvas.height, { url: qrUrl, title, caption });
+    }
+    const blob = await new Promise((resolve) => finalCanvas.toBlob(resolve, "image/png"));
     if (!blob) throw new Error("PNG export failed");
-    return { blob, dataUrl: canvas.toDataURL("image/png") };
+    return { blob, dataUrl: finalCanvas.toDataURL("image/png"), qrText: qrUrl };
   } finally {
     document.body.removeChild(host);
   }

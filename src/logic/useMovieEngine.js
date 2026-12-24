@@ -48,6 +48,8 @@ export function useMovieEngine() {
 
   const [sourceTmdbId, setSourceTmdbId] = useState(null);
   const [detailMovieId, setDetailMovieId] = useState(null);
+  // 详情类型：AI 推荐详情固定 movie；邮件/分享深链带 ?type=tv 时按剧集读取
+  const [detailMediaType, setDetailMediaType] = useState("movie");
   const [detailData, setDetailData] = useState(null);
   const [detailLoading, setDetailLoading] = useState(false);
 
@@ -498,6 +500,7 @@ export function useMovieEngine() {
     everShownTitles, setEverShownTitles,
     sourceTmdbId, setSourceTmdbId,
     detailMovieId, setDetailMovieId,
+    detailMediaType, setDetailMediaType,
     detailData, setDetailData,
     detailLoading, setDetailLoading,
     currentYear,
