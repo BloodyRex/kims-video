@@ -35,11 +35,11 @@
     "films": 260,
     "screenings": 261
    },
-   "failCount": 275,
+   "failCount": 276,
    "lastError": "schedule covers only 5/11 days",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-24T00:07:56Z"
+   "lastAttemptAt": "2026-12-24T00:38:12Z"
   },
   "bfi-2026": {
    "lastFetchedAt": "2026-12-23T21:38:00Z",
@@ -96,11 +96,11 @@
     "films": 347,
     "screenings": 350
    },
-   "failCount": 232,
-   "lastError": "schedule covers only 0/11 days | regression: entries 0 vs previous 350 (<50%)",
+   "failCount": 233,
+   "lastError": "all official sources failed | 11 official schedule page(s) failed: date=2026-09-01, date=2026-09-02, date=2026-09-03, date=2026-09-04, date=2026-09-05 | schedule covers only 0/11 days",
    "changesLastRun": 132,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-24T00:07:56Z"
+   "lastAttemptAt": "2026-12-24T00:38:12Z"
   },
   "iffr-2026": {
    "lastFetchedAt": "2026-12-23T23:45:19Z",
@@ -137,15 +137,15 @@
     "films": 150,
     "screenings": 0
    },
-   "failCount": 220,
+   "failCount": 221,
    "lastError": "cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-24T00:07:56Z"
+   "lastAttemptAt": "2026-12-24T00:38:12Z"
   },
   "siff-2026": {
-   "lastFetchedAt": "2026-12-23T18:08:23Z",
-   "lastVerifiedAt": "2026-12-23T18:08:23Z",
+   "lastFetchedAt": "2026-12-24T00:45:25Z",
+   "lastVerifiedAt": "2026-12-24T00:45:25Z",
    "lastChangedAt": "2026-12-19T09:40:28Z",
    "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
@@ -184,8 +184,8 @@
    "collapsed": 0
   },
   "lesarcs-2026": {
-   "lastFetchedAt": "2026-12-23T18:08:25Z",
-   "lastVerifiedAt": "2026-12-23T18:08:25Z",
+   "lastFetchedAt": "2026-12-24T00:45:27Z",
+   "lastVerifiedAt": "2026-12-24T00:45:27Z",
    "lastChangedAt": "2026-12-20T05:07:55Z",
    "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
@@ -224,5 +224,5 @@
    "collapsed": 0
   }
  },
- "updated": "2026-12-24T00:07:56Z"
+ "updated": "2026-12-24T00:38:12Z"
 }
