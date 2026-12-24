@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "weekStart": "2026-12-21",
   "activeSourceIds": [
     "indiewire_movies",
@@ -11,20 +11,113 @@
     "collider_tv"
   ],
   "stats": {
-    "works": 33,
-    "movie": 21,
+    "works": 36,
+    "movie": 24,
     "tv": 12,
     "buckets": {
-      "releasedThisWeek": 3,
+      "releasedThisWeek": 4,
       "upcoming": 5,
-      "nowPlaying": 14,
+      "nowPlaying": 16,
       "ongoing": 11
     },
     "droppedThisRun": 2,
-    "newWorksThisRun": 3,
-    "resolvedCallsThisRun": 1
+    "newWorksThisRun": 5,
+    "resolvedCallsThisRun": 4
   },
   "resolved": {
+    "movie|artificial|": {
+      "checkedAt": "2026-12-25",
+      "query": "Artificial",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1492198,
+        "title": "人工智能",
+        "titleEn": "Artificial",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/zxsXhi17ItiLakD3mDFgU1C6SFf.jpg",
+        "rating": 6.3,
+        "genre": [
+          "Drama",
+          "Comedy"
+        ],
+        "summary": "2023年11月，在全球人工智能热潮达到顶峰之际，OpenAI联合创始人伊利亚·苏茨克维与公司董事会联手，作出了一项具有决定性意义的决策，彻底改变了我们今天所认识的这家公司：解雇现任首席执行官萨姆·奥特曼。这一备受争议的决定引发了巨大反弹，最终导致奥特曼在五天后重返公司。",
+        "summaryEn": "In November 2023, amidst the height of a global AI boom, OpenAI co-founder Ilya Sutskever teamed with the company board to make one of the defining decisions that has drastically reshaped the company as we know it, the firing of current CEO Sam Altman. This co",
+        "releaseDate": "2026-12-25",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "movie|raygunn|2026": {
+      "checkedAt": "2026-12-25",
+      "query": "Ray Gunn",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 940009,
+        "title": "雷·古恩：黑暗星城",
+        "titleEn": "Ray Gunn",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/ytFdjG6v1gytDfwIMPGcaDp5jJQ.jpg",
+        "rating": 7.859,
+        "genre": [
+          "Animation",
+          "Sci-Fi",
+          "Crime",
+          "Mystery"
+        ],
+        "summary": "在充满复古未来风格的大都会里，私家侦探雷·古恩被卷入一桩案件，牵涉到外星人、谋杀，以及全方位明星维纳斯·诺娃。",
+        "summaryEn": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova.",
+        "releaseDate": "2026-12-02",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "tv|imnotreadytosaygoodbyetotheotherbennetsisterafterchristmas|": {
+      "checkedAt": "2026-12-25",
+      "query": "I'm Not Ready To Say Goodbye to 'The Other Bennet Sister' After Christmas |",
+      "hint": "tv",
+      "found": false,
+      "mediaType": null,
+      "item": null,
+      "reason": "no-exact-tmdb-match"
+    },
+    "movie|coward|": {
+      "checkedAt": "2026-12-25",
+      "query": "Coward",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1437981,
+        "title": "懦夫",
+        "titleEn": "Les Braves",
+        "originalLanguage": "fr",
+        "originCountry": [
+          "BE"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/hzNLSUQmk1zPtdK3ooQ9WD4iHu7.jpg",
+        "rating": 7.352,
+        "genre": [
+          "Drama",
+          "Romance",
+          "War"
+        ],
+        "summary": "1916年，第一次世界大战期间，皮埃尔加入比利时前线部队，渴望证明自己的勇气。在后方负责补给的弗朗西斯组织演出，为士兵鼓舞士气。战火纷飞之际，两人试图寻找片刻喘息，逃离战争的残酷。",
+        "summaryEn": "Surrounded by brutality but bound by a tender intimacy, two World War I soldiers find a fragile sanctuary of love and art amid the shadows of the Belgian trenches.",
+        "releaseDate": "2026-10-21",
+        "year": "2026"
+      },
+      "reason": ""
+    },
     "any|3bodyproblemseason2|": {
       "checkedAt": "2026-12-24",
       "query": "3 Body Problem' Season 2",
@@ -1205,7 +1298,7 @@
       "mediaType": "movie",
       "key": "movie:1421903",
       "firstSeen": "2026-12-24",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "theplaylist",
@@ -1239,7 +1332,7 @@
         }
       ],
       "rssMentions": 3,
-      "rssScore": 82.6,
+      "rssScore": 80.4,
       "rssIndependent": 3,
       "bucket": "releasedThisWeek"
     },
@@ -1263,7 +1356,7 @@
       "mediaType": "movie",
       "key": "movie:1372443",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1287,7 +1380,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 74.3,
+      "rssScore": 72.3,
       "rssIndependent": 2,
       "bucket": "releasedThisWeek"
     },
@@ -1312,7 +1405,7 @@
       "mediaType": "movie",
       "key": "movie:1540936",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "filmstage",
@@ -1336,7 +1429,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 70.3,
+      "rssScore": 68.1,
       "rssIndependent": 2,
       "bucket": "upcoming"
     },
@@ -1360,7 +1453,7 @@
       "mediaType": "movie",
       "key": "movie:1154730",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1384,8 +1477,87 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 67.4,
+      "rssScore": 66.2,
       "rssIndependent": 2,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1492198,
+      "title": "人工智能",
+      "titleEn": "Artificial",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/zxsXhi17ItiLakD3mDFgU1C6SFf.jpg",
+      "rating": 6.3,
+      "genre": [
+        "Drama",
+        "Comedy"
+      ],
+      "summary": "2023年11月，在全球人工智能热潮达到顶峰之际，OpenAI联合创始人伊利亚·苏茨克维与公司董事会联手，作出了一项具有决定性意义的决策，彻底改变了我们今天所认识的这家公司：解雇现任首席执行官萨姆·奥特曼。这一备受争议的决定引发了巨大反弹，最终导致奥特曼在五天后重返公司。",
+      "summaryEn": "In November 2023, amidst the height of a global AI boom, OpenAI co-founder Ilya Sutskever teamed with the company board to make one of the defining decisions that has drastically reshaped the company as we know it, the firing of current CEO Sam Altman. This co",
+      "releaseDate": "2026-12-25",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1492198",
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "rssSources": [
+        {
+          "sourceId": "filmstage",
+          "sourceName": "The Film Stage",
+          "quality": 9,
+          "kind": "review",
+          "articleTitle": "Artificial Review: An Unsettling Look at Our Dark Future",
+          "url": "https://thefilmstage.com/nyff-review-artificial-takes-an-unsettling-look-at-our-dark-future/",
+          "publishedAt": "2026-12-24T19:29:11.000Z",
+          "firstSeen": "2026-12-25"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 63.6,
+      "rssIndependent": 1,
+      "bucket": "releasedThisWeek"
+    },
+    {
+      "tmdbId": 1437981,
+      "title": "懦夫",
+      "titleEn": "Les Braves",
+      "originalLanguage": "fr",
+      "originCountry": [
+        "BE"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/hzNLSUQmk1zPtdK3ooQ9WD4iHu7.jpg",
+      "rating": 7.352,
+      "genre": [
+        "Drama",
+        "Romance",
+        "War"
+      ],
+      "summary": "1916年，第一次世界大战期间，皮埃尔加入比利时前线部队，渴望证明自己的勇气。在后方负责补给的弗朗西斯组织演出，为士兵鼓舞士气。战火纷飞之际，两人试图寻找片刻喘息，逃离战争的残酷。",
+      "summaryEn": "Surrounded by brutality but bound by a tender intimacy, two World War I soldiers find a fragile sanctuary of love and art amid the shadows of the Belgian trenches.",
+      "releaseDate": "2026-10-21",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1437981",
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "rssSources": [
+        {
+          "sourceId": "filmstage",
+          "sourceName": "The Film Stage",
+          "quality": 9,
+          "kind": "review",
+          "articleTitle": "Coward Review: Lukas Dhont Sets Queer Love Story In Trenches of WWI",
+          "url": "https://thefilmstage.com/cannes-review-with-coward-lukas-dhont-sets-queer-love-story-in-trenches-of-wwi/",
+          "publishedAt": "2026-12-24T18:29:00.000Z",
+          "firstSeen": "2026-12-25"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 63.5,
+      "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
     {
@@ -1411,7 +1583,7 @@
       "mediaType": "movie",
       "key": "movie:1260649",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1425,9 +1597,50 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 63.8,
+      "rssScore": 61.8,
       "rssIndependent": 1,
       "bucket": "releasedThisWeek"
+    },
+    {
+      "tmdbId": 940009,
+      "title": "雷·古恩：黑暗星城",
+      "titleEn": "Ray Gunn",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/ytFdjG6v1gytDfwIMPGcaDp5jJQ.jpg",
+      "rating": 7.859,
+      "genre": [
+        "Animation",
+        "Sci-Fi",
+        "Crime",
+        "Mystery"
+      ],
+      "summary": "在充满复古未来风格的大都会里，私家侦探雷·古恩被卷入一桩案件，牵涉到外星人、谋杀，以及全方位明星维纳斯·诺娃。",
+      "summaryEn": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova.",
+      "releaseDate": "2026-12-02",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:940009",
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "rssSources": [
+        {
+          "sourceId": "mubi",
+          "sourceName": "MUBI Notebook",
+          "quality": 9,
+          "kind": "criticism",
+          "articleTitle": "Filmmaker Survey | Brad Bird",
+          "url": "https://mubi.com/en/notebook/posts/filmmaker-survey-brad-bird",
+          "publishedAt": "2026-12-24T08:00:00.000Z",
+          "firstSeen": "2026-12-25"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 61.5,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 343253,
@@ -1453,7 +1666,7 @@
       "mediaType": "tv",
       "key": "tv:343253",
       "firstSeen": "2026-12-24",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "theplaylist",
@@ -1467,7 +1680,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 59,
+      "rssScore": 56.7,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -1498,7 +1711,7 @@
       "mediaType": "tv",
       "key": "tv:296244",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -1512,7 +1725,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 56.9,
+      "rssScore": 55.6,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -1538,7 +1751,7 @@
       "mediaType": "movie",
       "key": "movie:1629064",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "filmstage",
@@ -1552,9 +1765,52 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 56.4,
+      "rssScore": 54.6,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 283220,
+      "title": "国民Quiz",
+      "titleEn": "国民クイズ",
+      "originalLanguage": "ja",
+      "originCountry": [
+        "JP"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/mThG1g4sGys1Os3kciE6VDwiErq.jpg",
+      "rating": 5.3,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "在平行世界的日本，政府特许的问答节目《国民Quiz》已成为至高无上的权威。凡是在节目中获胜的参赛者，政府都必须实现他们的任何愿望，不论要求多么荒诞。落败者则面临罚款、强制劳动或征兵等严厉后果。",
+      "summaryEn": "In an alternate Japan, a charismatic host runs a deadly quiz where winners get any wish and losers pay dearly. His world unravels when rebels target him.",
+      "releaseDate": "2026-12-17",
+      "year": "2026",
+      "latestAirDate": "2026-12-17",
+      "nextAirDate": "",
+      "season": 1,
+      "episode": 8,
+      "mediaType": "tv",
+      "key": "tv:283220",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-25",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Quiztopia' Review: Netflix's Dystopian Thriller Mimics 'Squid Game' Without Matching It",
+          "url": "https://www.indiewire.com/criticism/shows/quiztopia-review-netflix-new-squid-game-japanese-series-1235236748/",
+          "publishedAt": "2026-12-17T17:30:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 54.6,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
     },
     {
       "tmdbId": 1769248,
@@ -1590,9 +1846,52 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 56.3,
+      "rssScore": 54.4,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 289729,
+      "title": "反常的世界",
+      "titleEn": "Unaccustomed Earth",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/hpqaOIXKtJt0ZrXj0AZ0SapS5dg.jpg",
+      "rating": 5.8,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "一场健康危机迫使这位尽职尽责的母亲及其家人回到美国，面对颠覆其印度裔美国社区的隐藏欲望。",
+      "summaryEn": "When a health crisis forces a devoted mother and her family to return to the US, she confronts buried desires that upend her Indian American community.",
+      "releaseDate": "2026-12-17",
+      "year": "2026",
+      "latestAirDate": "2026-12-17",
+      "nextAirDate": "",
+      "season": 1,
+      "episode": 8,
+      "mediaType": "tv",
+      "key": "tv:289729",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-25",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Unaccustomed Earth' Review: Netflix's Cozy Cancer Romance Courts Everyone and No One at Once",
+          "url": "https://www.indiewire.com/criticism/shows/unaccustomed-earth-review-netflix-series-cancer-romance-1235236221/",
+          "publishedAt": "2026-12-17T13:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 54.4,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
     },
     {
       "tmdbId": 1601118,
@@ -1628,95 +1927,49 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 56,
+      "rssScore": 54.2,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
     {
-      "tmdbId": 283220,
-      "title": "国民Quiz",
-      "titleEn": "国民クイズ",
-      "originalLanguage": "ja",
-      "originCountry": [
-        "JP"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/mThG1g4sGys1Os3kciE6VDwiErq.jpg",
-      "rating": 5.3,
-      "genre": [
-        "Drama"
-      ],
-      "summary": "在平行世界的日本，政府特许的问答节目《国民Quiz》已成为至高无上的权威。凡是在节目中获胜的参赛者，政府都必须实现他们的任何愿望，不论要求多么荒诞。落败者则面临罚款、强制劳动或征兵等严厉后果。",
-      "summaryEn": "In an alternate Japan, a charismatic host runs a deadly quiz where winners get any wish and losers pay dearly. His world unravels when rebels target him.",
-      "releaseDate": "2026-12-17",
-      "year": "2026",
-      "latestAirDate": "2026-12-17",
-      "nextAirDate": "",
-      "season": 1,
-      "episode": 8,
-      "mediaType": "tv",
-      "key": "tv:283220",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_shows",
-          "sourceName": "IndieWire Shows",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Quiztopia' Review: Netflix's Dystopian Thriller Mimics 'Squid Game' Without Matching It",
-          "url": "https://www.indiewire.com/criticism/shows/quiztopia-review-netflix-new-squid-game-japanese-series-1235236748/",
-          "publishedAt": "2026-12-17T17:30:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 55.8,
-      "rssIndependent": 1,
-      "bucket": "ongoing",
-      "oldSeries": false
-    },
-    {
-      "tmdbId": 289729,
-      "title": "反常的世界",
-      "titleEn": "Unaccustomed Earth",
+      "tmdbId": 1003596,
+      "title": "复仇者联盟5",
+      "titleEn": "Avengers: Doomsday",
       "originalLanguage": "en",
       "originCountry": [
         "US"
       ],
-      "poster": "https://image.tmdb.org/t/p/w500/hpqaOIXKtJt0ZrXj0AZ0SapS5dg.jpg",
-      "rating": 5.8,
+      "poster": "https://image.tmdb.org/t/p/w500/8vLatLOSrVS5nyljHw6lBWA5aBu.jpg",
+      "rating": 6.608,
       "genre": [
-        "Drama"
+        "Sci-Fi",
+        "Action",
+        "Adventure"
       ],
-      "summary": "一场健康危机迫使这位尽职尽责的母亲及其家人回到美国，面对颠覆其印度裔美国社区的隐藏欲望。",
-      "summaryEn": "When a health crisis forces a devoted mother and her family to return to the US, she confronts buried desires that upend her Indian American community.",
-      "releaseDate": "2026-12-17",
+      "summary": "来自三个截然不同宇宙、深受喜爱的英雄们，被命运推向一场生死对决，并共同面对前所未见、足以威胁万物存亡的终极危机。漫威电影宇宙的多重宇宙传奇将由此翻开全新篇章。",
+      "summaryEn": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+      "releaseDate": "2026-12-16",
       "year": "2026",
-      "latestAirDate": "2026-12-17",
-      "nextAirDate": "",
-      "season": 1,
-      "episode": 8,
-      "mediaType": "tv",
-      "key": "tv:289729",
+      "mediaType": "movie",
+      "key": "movie:1003596",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
-          "sourceId": "indiewire_shows",
-          "sourceName": "IndieWire Shows",
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
           "quality": 10,
           "kind": "review",
-          "articleTitle": "'Unaccustomed Earth' Review: Netflix's Cozy Cancer Romance Courts Everyone and No One at Once",
-          "url": "https://www.indiewire.com/criticism/shows/unaccustomed-earth-review-netflix-series-cancer-romance-1235236221/",
-          "publishedAt": "2026-12-17T13:00:00.000Z",
+          "articleTitle": "'Avengers: Doomsday' Review: Robert Downey Jr. Tries to Destroy the Marvel Cinematic Universe in a Movie So Bad You'll Wish the Superheroes Let Him",
+          "url": "https://www.indiewire.com/criticism/movies/avengers-doomsday-movie-review-1235236613/",
+          "publishedAt": "2026-12-15T23:00:00.000Z",
           "firstSeen": "2026-12-23"
         }
       ],
       "rssMentions": 1,
-      "rssScore": 55.6,
+      "rssScore": 52.7,
       "rssIndependent": 1,
-      "bucket": "ongoing",
-      "oldSeries": false
+      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 307819,
@@ -1744,7 +1997,7 @@
       "mediaType": "tv",
       "key": "tv:307819",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "theplaylist",
@@ -1758,50 +2011,10 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 53.9,
+      "rssScore": 51.8,
       "rssIndependent": 1,
       "bucket": "upcoming",
       "oldSeries": false
-    },
-    {
-      "tmdbId": 1003596,
-      "title": "复仇者联盟5",
-      "titleEn": "Avengers: Doomsday",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/8vLatLOSrVS5nyljHw6lBWA5aBu.jpg",
-      "rating": 6.608,
-      "genre": [
-        "Sci-Fi",
-        "Action",
-        "Adventure"
-      ],
-      "summary": "来自三个截然不同宇宙、深受喜爱的英雄们，被命运推向一场生死对决，并共同面对前所未见、足以威胁万物存亡的终极危机。漫威电影宇宙的多重宇宙传奇将由此翻开全新篇章。",
-      "summaryEn": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
-      "releaseDate": "2026-12-16",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1003596",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Avengers: Doomsday' Review: Robert Downey Jr. Tries to Destroy the Marvel Cinematic Universe in a Movie So Bad You'll Wish the Superheroes Let Him",
-          "url": "https://www.indiewire.com/criticism/movies/avengers-doomsday-movie-review-1235236613/",
-          "publishedAt": "2026-12-15T23:00:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 53.7,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 1177369,
@@ -1839,7 +2052,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 53.3,
+      "rssScore": 51.4,
       "rssIndependent": 1,
       "bucket": "upcoming"
     },
@@ -1864,7 +2077,7 @@
       "mediaType": "movie",
       "key": "movie:1473784",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1878,7 +2091,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 50,
+      "rssScore": 49.3,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1903,7 +2116,7 @@
       "mediaType": "movie",
       "key": "movie:1532610",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1917,7 +2130,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 50,
+      "rssScore": 49.3,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1941,7 +2154,7 @@
       "mediaType": "movie",
       "key": "movie:1176962",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1955,7 +2168,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 49.3,
+      "rssScore": 48.7,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1981,7 +2194,7 @@
       "mediaType": "movie",
       "key": "movie:1736335",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1995,7 +2208,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 49.3,
+      "rssScore": 48.7,
       "rssIndependent": 1,
       "bucket": "upcoming"
     },
@@ -2024,7 +2237,7 @@
       "mediaType": "tv",
       "key": "tv:270596",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2038,7 +2251,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 49.1,
+      "rssScore": 48.5,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2065,7 +2278,7 @@
       "mediaType": "movie",
       "key": "movie:1170608",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2079,48 +2292,9 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48.9,
+      "rssScore": 48.3,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
-    },
-    {
-      "tmdbId": 1470198,
-      "title": "贝德福德公园",
-      "titleEn": "Bedford Park",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/esWMJcc1rUCHKyqtfaFUgUg9AAV.jpg",
-      "rating": 0,
-      "genre": [
-        "Drama",
-        "Romance"
-      ],
-      "summary": "影片围绕一场意外展开，这场意外将一位韩裔美国女性与一名被世人遗忘的前摔跤手的命运交织在一起：她挣扎于对家庭的忠诚与对个人理想的追求之间，而他则试图弥补自己破碎过往中的种种过错。",
-      "summaryEn": "Haunted by an abusive childhood, Audrey, a Korean American woman in her 30s, faces her emotional past. When her mother’s car accident brings her back to her parents’ home, she meets the man responsible for the accident. Their relationship builds, passions igni",
-      "releaseDate": "2027-03-05",
-      "year": "2027",
-      "mediaType": "movie",
-      "key": "movie:1470198",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Bedford Park' Review: Stephanie Ahn's Cloudy New Jersey Romance Eulogizes an American Dream",
-          "url": "https://www.indiewire.com/criticism/movies/bedford-park-review-1235173941/",
-          "publishedAt": "2026-12-09T21:47:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 48.9,
-      "rssIndependent": 1,
-      "bucket": "upcoming"
     },
     {
       "tmdbId": 1412795,
@@ -2157,9 +2331,48 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48.8,
+      "rssScore": 48.3,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1470198,
+      "title": "贝德福德公园",
+      "titleEn": "Bedford Park",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/esWMJcc1rUCHKyqtfaFUgUg9AAV.jpg",
+      "rating": 0,
+      "genre": [
+        "Drama",
+        "Romance"
+      ],
+      "summary": "影片围绕一场意外展开，这场意外将一位韩裔美国女性与一名被世人遗忘的前摔跤手的命运交织在一起：她挣扎于对家庭的忠诚与对个人理想的追求之间，而他则试图弥补自己破碎过往中的种种过错。",
+      "summaryEn": "Haunted by an abusive childhood, Audrey, a Korean American woman in her 30s, faces her emotional past. When her mother’s car accident brings her back to her parents’ home, she meets the man responsible for the accident. Their relationship builds, passions igni",
+      "releaseDate": "2027-03-05",
+      "year": "2027",
+      "mediaType": "movie",
+      "key": "movie:1470198",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-25",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Bedford Park' Review: Stephanie Ahn's Cloudy New Jersey Romance Eulogizes an American Dream",
+          "url": "https://www.indiewire.com/criticism/movies/bedford-park-review-1235173941/",
+          "publishedAt": "2026-12-09T21:47:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 48.3,
+      "rssIndependent": 1,
+      "bucket": "upcoming"
     },
     {
       "tmdbId": 288672,
@@ -2185,7 +2398,7 @@
       "mediaType": "tv",
       "key": "tv:288672",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2199,7 +2412,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46.1,
+      "rssScore": 45.8,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2225,7 +2438,7 @@
       "mediaType": "movie",
       "key": "movie:1736478",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -2239,7 +2452,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 45.1,
+      "rssScore": 44.5,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2269,7 +2482,7 @@
       "mediaType": "tv",
       "key": "tv:244447",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2283,7 +2496,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 44.6,
+      "rssScore": 44.4,
       "rssIndependent": 1,
       "bucket": "ongoing"
     },
@@ -2311,7 +2524,7 @@
       "mediaType": "tv",
       "key": "tv:171802",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2325,50 +2538,10 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 44.1,
+      "rssScore": 44,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
-    },
-    {
-      "tmdbId": 1381071,
-      "title": "哥斯拉-0.0",
-      "titleEn": "ゴジラ-0.0",
-      "originalLanguage": "ja",
-      "originCountry": [
-        "JP"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/51RBWzkFd4zEsOGg4ZIqYlNszHc.jpg",
-      "rating": 7.7,
-      "genre": [
-        "Sci-Fi",
-        "Horror",
-        "Action"
-      ],
-      "summary": "战争将日本摧毁至一无所有，哥斯拉更将这个国家推入绝望深渊。两年过去，日本历经艰难重建，终于逐渐恢复日常生活。然而，就在人类以为和平终于到来之际，新的绝望再次降临，彻底粉碎了来之不易的希望。",
-      "summaryEn": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new ",
-      "releaseDate": "2026-11-03",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1381071",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
-      "rssSources": [
-        {
-          "sourceId": "mubi",
-          "sourceName": "MUBI Notebook",
-          "quality": 9,
-          "kind": "criticism",
-          "articleTitle": "Letter from Tokyo",
-          "url": "https://mubi.com/en/notebook/posts/letter-from-tokyo",
-          "publishedAt": "2026-12-08T08:00:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 44,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 290826,
@@ -2394,7 +2567,7 @@
       "mediaType": "tv",
       "key": "tv:290826",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2408,7 +2581,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.8,
+      "rssScore": 43.7,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2438,7 +2611,7 @@
       "mediaType": "tv",
       "key": "tv:308007",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2452,43 +2625,43 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.8,
+      "rssScore": 43.7,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
     },
     {
-      "tmdbId": 1381273,
-      "title": "纸老虎",
-      "titleEn": "Paper Tiger",
-      "originalLanguage": "en",
+      "tmdbId": 1381071,
+      "title": "哥斯拉-0.0",
+      "titleEn": "ゴジラ-0.0",
+      "originalLanguage": "ja",
       "originCountry": [
-        "US"
+        "JP"
       ],
-      "poster": "https://image.tmdb.org/t/p/w500/t13FqN83IPYGfMAxaRuDt0YiGfn.jpg",
-      "rating": 7.084,
+      "poster": "https://image.tmdb.org/t/p/w500/51RBWzkFd4zEsOGg4ZIqYlNszHc.jpg",
+      "rating": 7.7,
       "genre": [
-        "Crime",
-        "Drama",
-        "Thriller"
+        "Sci-Fi",
+        "Horror",
+        "Action"
       ],
-      "summary": "1986年的纽约皇后区，两兄弟联手参与一桩与俄罗斯黑手党有关的灰色交易。原本看似美好的致富契机逐渐演变成噩梦，家庭、尊严与兄弟情谊均面临严峻考验。",
-      "summaryEn": "Two brothers become entangled in a scheme that turns out to be too good to be true. As they try to navigate their way through the dangerous world of the Russian mafia, family bonds begin to fray with life-altering consequences.",
-      "releaseDate": "2026-11-13",
+      "summary": "战争将日本摧毁至一无所有，哥斯拉更将这个国家推入绝望深渊。两年过去，日本历经艰难重建，终于逐渐恢复日常生活。然而，就在人类以为和平终于到来之际，新的绝望再次降临，彻底粉碎了来之不易的希望。",
+      "summaryEn": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new ",
+      "releaseDate": "2026-11-03",
       "year": "2026",
       "mediaType": "movie",
-      "key": "movie:1381273",
+      "key": "movie:1381071",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "mubi",
           "sourceName": "MUBI Notebook",
           "quality": 9,
           "kind": "criticism",
-          "articleTitle": "Shades of Gray",
-          "url": "https://mubi.com/en/notebook/posts/shades-of-gray",
-          "publishedAt": "2026-12-07T08:00:00.000Z",
+          "articleTitle": "Letter from Tokyo",
+          "url": "https://mubi.com/en/notebook/posts/letter-from-tokyo",
+          "publishedAt": "2026-12-08T08:00:00.000Z",
           "firstSeen": "2026-12-23"
         }
       ],
@@ -2522,7 +2695,7 @@
       "mediaType": "tv",
       "key": "tv:254630",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2540,6 +2713,46 @@
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
+    },
+    {
+      "tmdbId": 1381273,
+      "title": "纸老虎",
+      "titleEn": "Paper Tiger",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/t13FqN83IPYGfMAxaRuDt0YiGfn.jpg",
+      "rating": 7.084,
+      "genre": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "summary": "1986年的纽约皇后区，两兄弟联手参与一桩与俄罗斯黑手党有关的灰色交易。原本看似美好的致富契机逐渐演变成噩梦，家庭、尊严与兄弟情谊均面临严峻考验。",
+      "summaryEn": "Two brothers become entangled in a scheme that turns out to be too good to be true. As they try to navigate their way through the dangerous world of the Russian mafia, family bonds begin to fray with life-altering consequences.",
+      "releaseDate": "2026-11-13",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1381273",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-25",
+      "rssSources": [
+        {
+          "sourceId": "mubi",
+          "sourceName": "MUBI Notebook",
+          "quality": 9,
+          "kind": "criticism",
+          "articleTitle": "Shades of Gray",
+          "url": "https://mubi.com/en/notebook/posts/shades-of-gray",
+          "publishedAt": "2026-12-07T08:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 43.1,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 1370191,
@@ -2562,7 +2775,7 @@
       "mediaType": "movie",
       "key": "movie:1370191",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-25",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -2576,7 +2789,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 42,
+      "rssScore": 41.7,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     }
