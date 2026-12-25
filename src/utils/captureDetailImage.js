@@ -129,8 +129,26 @@ function relaxTextBadges(originalRoot, cloneRoot) {
       if (Number.isFinite(fs) && (!Number.isFinite(lh) || lh < fs * 1.25)) {
         clone.style.lineHeight = "1.35";
       }
-      clone.style.whiteSpace = "normal";
-      clone.style.overflowWrap = "anywhere";
+      // 「有色块/边框的徽章」（演员名、导演、类型标签等）不允许折行：
+      // 手机端渲染字体会比测量时略宽，一旦允许 normal 换行，长名字就会在徽章里
+      // 折成两行并被行盒裁掉（Rex 2026-12-25 剧集《哈利·波特》复现）。
+      // 徽章整体作为一个 flex 项，放不下就整块换到下一行；flexShrink:0 防止被压扁
+      // 后文字溢出黑框。纯文本 span（来源标题等）仍允许正常换行。
+      const bg = cs.backgroundColor || "";
+      const hasBg = bg && bg !== "transparent" && !/rgba\(0, 0, 0, 0\)/.test(bg);
+      const bw = Math.max(
+        parseFloat(cs.borderTopWidth) || 0, parseFloat(cs.borderRightWidth) || 0,
+        parseFloat(cs.borderBottomWidth) || 0, parseFloat(cs.borderLeftWidth) || 0,
+      );
+      const isChip = hasBg || bw > 0.5;
+      if (isChip) {
+        clone.style.whiteSpace = "nowrap";
+        clone.style.overflowWrap = "normal";
+        clone.style.flexShrink = "0";
+      } else {
+        clone.style.whiteSpace = "normal";
+        clone.style.overflowWrap = "anywhere";
+      }
       clone.style.maxWidth = "100%";
     } catch { /* ignore */ }
   }
@@ -233,6 +251,16 @@ function relaxTextBlocks(clone) {
       }
       if (cs.overflow === "hidden" || cs.overflowY === "hidden") el.style.overflow = "visible";
       if (Number.isFinite(fs) && (!Number.isFinite(lh) || lh < fs * 1.25)) el.style.lineHeight = "1.35";
+      // 兜底：徽章比所在列还宽（极端长名字）→ 才允许折行，且按字符断行 + 行高 1.35，
+      // 配合上面的 height:auto/min-height 保证折出来的行都完整显示
+      if (el.style.whiteSpace === "nowrap") {
+        const parentW = el.parentElement ? el.parentElement.clientWidth : 0;
+        if (parentW > 0 && el.scrollWidth > parentW - 4) {
+          el.style.whiteSpace = "normal";
+          el.style.overflowWrap = "anywhere";
+          el.style.lineHeight = "1.35";
+        }
+      }
     } catch { /* ignore */ }
   }
 }
