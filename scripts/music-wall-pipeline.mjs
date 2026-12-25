@@ -379,7 +379,8 @@ function collectMusicTexts(doc) {
   const out = [];
   const seen = new Set();
   const push = (text) => {
-    const t = String(text ?? "").replace(/\s+/g, " ").trim();
+    if (typeof text !== "string") return; // work.review 是布尔标记，不是文本
+    const t = text.replace(/\s+/g, " ").trim();
     if (!needsZh(t)) return;
     const key = musicTextKey(t);
     if (!key || seen.has(key)) return;
@@ -417,31 +418,49 @@ async function translateBatchRemote(texts, { timeout = 60000 } = {}) {
 export async function applyMusicTranslations(doc, { maxRequests = ZH_MAX_REQUESTS, batchSize = ZH_BATCH_SIZE } = {}) {
   if (!doc || typeof doc !== "object") return { translated: 0, pending: 0, requests: 0, failed: 0 };
   const zhMap = (doc.zhMap && typeof doc.zhMap === "object") ? doc.zhMap : {};
+  // zhSkip：纯专有名词（专辑名/艺人名，模型按规则保留原文）——记下来避免每次重复请求
+  const zhSkip = new Set(Array.isArray(doc.zhSkip) ? doc.zhSkip : []);
   const wanted = collectMusicTexts(doc);
   const wantedKeys = new Set(wanted.map((x) => x.key));
   for (const k of Object.keys(zhMap)) if (!wantedKeys.has(k)) delete zhMap[k]; // 清掉不再被引用的旧译文
+  for (const k of [...zhSkip]) if (!wantedKeys.has(k) || hasCjk(zhMap[k])) zhSkip.delete(k);
 
-  const pending = wanted.filter((x) => !hasCjk(zhMap[x.key]));
+  const pending = wanted.filter((x) => !hasCjk(zhMap[x.key]) && !zhSkip.has(x.key));
+  // 按「条数 ≤ batchSize 且总字符 ≤ ZH_MAX_BATCH_CHARS」组批，避免长摘要把 DeepSeek 输出顶爆
+  const batches = [];
+  let cur = [], curChars = 0;
+  for (const item of pending) {
+    const len = item.text.length;
+    if (cur.length && (cur.length >= batchSize || curChars + len > 3600)) {
+      batches.push(cur); cur = []; curChars = 0;
+    }
+    cur.push(item); curChars += len;
+  }
+  if (cur.length) batches.push(cur);
+
   let translated = 0, requests = 0, failed = 0;
-  for (let i = 0; i < pending.length && requests < maxRequests; i += batchSize) {
-    const batch = pending.slice(i, i + batchSize);
+  for (const batch of batches) {
+    if (requests >= maxRequests) break;
     requests++;
     try {
       const out = await translateBatchRemote(batch.map((b) => b.text));
       let ok = 0;
       batch.forEach((b, idx) => {
         const zh = String(out[idx] || "").trim();
-        if (zh && hasCjk(zh)) { zhMap[b.key] = zh; translated++; ok++; }
+        if (zh && hasCjk(zh)) { zhMap[b.key] = zh; translated++; ok++; return; }
+        // 模型返回了非空结果但没有中文 → 视为专有名词（保留原文），记入 zhSkip 不再重试
+        if (zh) { zhSkip.add(b.key); ok++; }
       });
       if (!ok) failed++;
     } catch (e) {
       failed++;
-      console.warn(`  zh batch ${Math.floor(i / batchSize) + 1} failed: ${e.message}`);
+      console.warn(`  zh batch ${requests} failed: ${e.message}`);
       if (failed >= 3) break; // 连续失败就收手，留给下一次运行
     }
   }
   doc.zhMap = zhMap;
-  return { translated, pending: pending.length, requests, failed, mapSize: Object.keys(zhMap).length };
+  if (zhSkip.size) doc.zhSkip = [...zhSkip]; else delete doc.zhSkip;
+  return { translated, pending: pending.length, requests, failed, mapSize: Object.keys(zhMap).length, skipped: zhSkip.size };
 }
 
 export async function runMusicWallPipeline({ now = new Date() } = {}) {
@@ -529,7 +548,9 @@ export async function runMusicWallPipeline({ now = new Date() } = {}) {
     articles: merged.articles,
   };
 
-  // 中文汉化（增量；失败不影响数据落盘）
+  // 中文汉化（增量；失败不影响数据落盘）——先继承上一版的 zhMap/zhSkip，只补新文本
+  if (existing?.zhMap && typeof existing.zhMap === "object") wallsDoc.zhMap = existing.zhMap;
+  if (Array.isArray(existing?.zhSkip)) wallsDoc.zhSkip = existing.zhSkip;
   try {
     const zh = await applyMusicTranslations(wallsDoc);
     console.log(`· music zh: +${zh.translated} translated / ${zh.pending} pending / ${zh.requests} requests / map=${zh.mapSize}`);
