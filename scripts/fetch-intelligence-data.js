@@ -1182,11 +1182,10 @@ async function main() {
       `OK wall-translate — +${translated} translated, ${noOverview} skipped (no EN overview), ${failed} failed, ${pending.length - batch.length} still pending`
     );
   }
-  // ── Wall translate: MOVED TO LOCAL (scripts/translate-wall-local.js, Ollama+
-  // DeepSeek fallback). CI no longer spends DeepSeek tokens on translation;
-  // local script handles it with qwen3.5:9b and falls back to the Worker's
-  // translate-overview endpoint only when Ollama is down or fails. If the local
-  // script hasn't run, pending entries simply remain without zh summary —
+  // ── Wall translate: MOVED TO LOCAL SCRIPT (scripts/translate-wall-local.js) —
+  // DeepSeek via the Worker's translate-overview endpoint only (local Ollama
+  // removed 2026-12-25 per Rex). CI still spends no DeepSeek tokens here; run the
+  // script manually when needed. Pending entries simply stay without zh summary —
   // wall cards are unaffected. ──
   // await translateWall(); // DISABLED 2026-08-16 — see above
 
