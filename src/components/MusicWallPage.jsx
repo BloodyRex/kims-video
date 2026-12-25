@@ -24,6 +24,7 @@ import {
   buildMusicWallView,
   categoryLabel,
   isSpecialWork,
+  musicText,
   todayStr,
   workMatchesTheme,
 } from "../utils/musicWall";
@@ -78,6 +79,9 @@ function MusicWallPage() {
   const [page, setPage] = useState(1);
   const [selectedWork, setSelectedWork] = useState(null);
   const [selectedSpecial, setSelectedSpecial] = useState(null);
+  // 中文界面：RSS 英文原文（专题标题/来源摘要/栏目名）查 zhMap 取译文（管线生成）
+  const zhMap = base?.zhMap || null;
+  const tr = (text) => musicText(zhMap, text, locale);
 
   useEffect(() => {
     const titles = TAB_TITLES[tab] || TAB_TITLES.archive;
@@ -146,9 +150,9 @@ function MusicWallPage() {
         const hay = item.kind === "work"
           ? [
               d.title, d.artist, ...(d.autoTags || []), ...(d.tagsEn || []), ...(d.manualTags || []), ...themeLabels,
-              ...(d.sources || []).map((s) => `${s.sourceName || ""} ${s.articleTitle || ""} ${s.excerpt || ""}`),
+              ...(d.sources || []).map((s) => `${s.sourceName || ""} ${s.articleTitle || ""} ${s.excerpt || ""} ${tr(s.articleTitle || "")} ${tr(s.excerpt || "")}`),
             ]
-          : [d.title, d.sourceName, d.author, ...(d.autoTags || []), ...themeLabels, d.excerpt];
+          : [d.title, d.sourceName, d.author, ...(d.autoTags || []), ...themeLabels, d.excerpt, tr(d.title), tr(d.excerpt)];
         if (!hay.filter(Boolean).join(" ").toLowerCase().includes(q)) return false;
       }
       return true;
@@ -197,7 +201,7 @@ function MusicWallPage() {
     <WallStyleCard
       key={`sp-${a.id || i}`}
       item={{
-        title: a.title,
+        title: tr(a.title),
         artist: a.sourceName || a.source,
         poster: a.image || "",
         cover: a.image || "",
@@ -481,11 +485,11 @@ function MusicWallPage() {
 
       {selectedWork && (
         <DetailOverlay onClose={() => setSelectedWork(null)}>
-          <MusicWorkDetailView work={selectedWork} preferences={derived?.merged?.preferences} locale={locale} onClose={() => setSelectedWork(null)} />
+          <MusicWorkDetailView work={selectedWork} preferences={derived?.merged?.preferences} locale={locale} zhMap={zhMap} onClose={() => setSelectedWork(null)} />
         </DetailOverlay>
       )}
       {selectedSpecial && (
-        <MusicSpecialDetailOverlay article={selectedSpecial} locale={locale} onClose={() => setSelectedSpecial(null)} />
+        <MusicSpecialDetailOverlay article={selectedSpecial} locale={locale} zhMap={zhMap} onClose={() => setSelectedSpecial(null)} />
       )}
     </div>
   );

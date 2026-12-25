@@ -2,7 +2,8 @@ import React from "react";
 import { Icons } from "./Icons";
 import { useLocale } from "../i18n";
 import { WORK_TYPE_LABEL } from "../../config/music-wall.config.js";
-import { scoreWork, assignWorkCategories, categoryLabel, isSpecialWork } from "../utils/musicWall";
+import { scoreWork, assignWorkCategories, categoryLabel, isSpecialWork, musicText, reasonLabel } from "../utils/musicWall";
+import { GENRE_ZH } from "./IntelCards";
 import MusicPlatformActions from "./MusicPlatformActions";
 import SafeCover from "./SafeCover";
 import useBackClose from "../hooks/useBackClose";
@@ -22,8 +23,10 @@ function Cover({ work, locale }) {
   );
 }
 
-export function MusicWorkDetailView({ work, preferences, locale, onClose }) {
+export function MusicWorkDetailView({ work, preferences, locale, onClose, zhMap }) {
   const zh = locale === "zh";
+  // 中文界面：RSS 原文（乐评/来源标题与摘要/栏目名）查 zhMap 取译文，缺译文回退英文
+  const tr = (text) => musicText(zhMap, text, locale);
   const typeInfo = WORK_TYPE_LABEL[work.workType] || WORK_TYPE_LABEL.other;
   const score = scoreWork(work, preferences || {});
   const sources = work.sources || [];
@@ -36,9 +39,9 @@ export function MusicWorkDetailView({ work, preferences, locale, onClose }) {
     : (cats.map((c) => categoryLabel(c, locale)).join(" · ") || categoryLabel("hidden", locale));
   const autoTags = zh ? (work.autoTags || []) : (work.tagsEn?.length ? work.tagsEn : (work.autoTags || []));
   const manualTags = work.manualTags || [];
-  const summary = zh
+  const summary = tr(zh
     ? (work.highlight || work.summary || sources[0]?.excerpt || "")
-    : (work.highlightEn || work.summaryEn || work.highlight || work.summary || sources[0]?.excerpt || "");
+    : (work.highlightEn || work.summaryEn || work.highlight || work.summary || sources[0]?.excerpt || ""));
   const typeLabel = zh ? typeInfo.zh : typeInfo.en;
   const searchQuery = `${work.artist || ""} ${work.title || ""}`.trim();
 
@@ -92,7 +95,7 @@ export function MusicWorkDetailView({ work, preferences, locale, onClose }) {
             {autoTags.length > 0 && (
               <div className="flex flex-wrap gap-2 mb-3">
                 {autoTags.map((tg, i) => (
-                  <span key={i} className="bg-black text-white px-2 py-1 font-black text-xs border-2 border-gray-600 pixel-font leading-none">{tg}</span>
+                  <span key={i} className="bg-black text-white px-2 py-1 font-black text-xs border-2 border-gray-600 pixel-font leading-none">{zh ? (GENRE_ZH[tg] || tg) : tg}</span>
                 ))}
               </div>
             )}
@@ -108,7 +111,7 @@ export function MusicWorkDetailView({ work, preferences, locale, onClose }) {
               <span>{zh ? "发行日期：" : "Release: "}{work.releaseDate || (zh ? "来源未提供" : "Not provided")}</span>
               <span>{zh ? "首次收录：" : "First seen: "}{work.firstSeen || "—"}</span>
               <span>{zh ? "作品类型：" : "Type: "}{typeLabel}</span>
-              <span>{zh ? "推荐权重：" : "Weight: "}{score.score}{score.reasons.length ? ` · ${score.reasons.join(", ")}` : ""}</span>
+              <span>{zh ? "推荐权重：" : "Weight: "}{score.score}{score.reasons.length ? ` · ${score.reasons.map((r) => reasonLabel(r, locale)).join(zh ? "、" : ", ")}` : ""}</span>
             </div>
 
             {/* Action buttons — preview + resolved platform links (shared component) */}
@@ -136,17 +139,17 @@ export function MusicWorkDetailView({ work, preferences, locale, onClose }) {
             <div key={`${s.source}-${s.url}-${i}`} className="border-2 border-black bg-[#f7f7f7] p-3">
               <div className="flex flex-wrap items-center gap-2 mb-1">
                 <span className="text-[10px] font-black px-1.5 py-0.5 bg-black text-white">{s.sourceName || s.source}</span>
-                <span className="text-[9px] font-black px-1.5 py-0.5 bg-[#ffff00] text-black border border-black">{s.sourceCategory || "—"}</span>
+                <span className="text-[9px] font-black px-1.5 py-0.5 bg-[#ffff00] text-black border border-black">{s.sourceCategory ? tr(s.sourceCategory) : "—"}</span>
                 <span className="text-[10px] text-gray-500 font-bold">{s.publishedAt ? s.publishedAt.slice(0, 10) : ""}{s.author ? ` · ${s.author}` : ""}</span>
               </div>
               {s.articleTitle && (s.url ? (
                 <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-xs font-black text-black hover:text-[#ff00ff] underline break-words">
-                  {s.articleTitle} ↗
+                  {tr(s.articleTitle)} ↗
                 </a>
               ) : (
-                <span className="text-xs font-black text-black">{s.articleTitle}</span>
+                <span className="text-xs font-black text-black">{tr(s.articleTitle)}</span>
               ))}
-              {s.excerpt && <p className="text-[11px] text-gray-600 leading-relaxed mt-1">{s.excerpt}</p>}
+              {s.excerpt && <p className="text-[11px] text-gray-600 leading-relaxed mt-1">{tr(s.excerpt)}</p>}
             </div>
           ))}
         </div>
@@ -163,8 +166,9 @@ export function MusicWorkDetailView({ work, preferences, locale, onClose }) {
   );
 }
 
-export function MusicSpecialDetailOverlay({ article, locale, onClose }) {
+export function MusicSpecialDetailOverlay({ article, locale, onClose, zhMap }) {
   const zh = locale === "zh";
+  const tr = (text) => musicText(zhMap, text, locale);
   useBackClose(true, onClose);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick={onClose}>
@@ -173,7 +177,7 @@ export function MusicSpecialDetailOverlay({ article, locale, onClose }) {
           locale, title: article.title,
           typeLabel: zh ? "专题 / 来源记录" : "SPECIAL / FEATURE",
           subtitle: article.sourceName || article.source || "",
-          summary: article.excerpt || "",
+          summary: musicText(zhMap, article.excerpt || "", locale),
           image: article.image || "",
         })}
         className="relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-white border-4 border-black shadow-[8px_8px_0_0_#00ffff]"
@@ -191,16 +195,16 @@ export function MusicSpecialDetailOverlay({ article, locale, onClose }) {
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <span className="text-[10px] font-black px-2 py-1 bg-black text-white">📰 {zh ? "专题 / 来源记录" : "SPECIAL / FEATURE"}</span>
             <span className="text-[10px] font-black px-2 py-1 bg-[#ffff00] text-black border border-black">{article.sourceName || article.source}</span>
-            {article.sourceCategory && <span className="text-[10px] font-black px-2 py-1 bg-[#00ffff] text-black border border-black">{article.sourceCategory}</span>}
+            {article.sourceCategory && <span className="text-[10px] font-black px-2 py-1 bg-[#00ffff] text-black border border-black">{tr(article.sourceCategory)}</span>}
           </div>
-          <h2 className="text-xl sm:text-2xl font-black leading-tight mb-2 break-words">{article.title}</h2>
+          <h2 className="text-xl sm:text-2xl font-black leading-tight mb-2 break-words">{tr(article.title)}</h2>
           <p className="text-[10px] text-gray-500 font-bold mb-3">
             {article.publishedAt ? article.publishedAt.slice(0, 10) : ""}{article.author ? ` · ${article.author}` : ""}
           </p>
           {article.image && (
             <img src={article.image} alt={article.title} className="w-full max-h-64 object-cover border-2 border-black mb-3" loading="lazy" />
           )}
-          {article.excerpt && <p className="text-sm text-gray-700 leading-relaxed mb-4">{article.excerpt}</p>}
+          {article.excerpt && <p className="text-sm text-gray-700 leading-relaxed mb-4">{tr(article.excerpt)}</p>}
           {article.url && (
             <a href={article.url} target="_blank" rel="noopener noreferrer"
               className="inline-block px-4 py-2 bg-black text-white border-4 border-[#ffff00] font-black text-xs pixel-font uppercase shadow-[4px_4px_0_0_#000] hover:bg-[#ffff00] hover:text-black transition-colors">

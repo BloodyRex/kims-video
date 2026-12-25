@@ -12,6 +12,8 @@ import SplashPage from "./SplashPage";
 import SubscribeSection from "./SubscribeSection";
 import SiteFooter from "./SiteFooter";
 import domtoimage from "dom-to-image-more";
+import CardImageModal from "./CardImageModal";
+import { appendQrFooter } from "../utils/captureDetailImage";
 import { fetchMovieByTmdbId } from "../services/api";
 import { loadResultsFromCache } from "../utils/cache";
 import { updateUrl } from "../utils/url";
@@ -27,6 +29,8 @@ const NewHomePage = () => {
   const { t, locale } = useLocale();
   const saveContainerRef = useRef(null);
   const [showInfoModal, setShowInfoModal] = useState(false);
+  // AI 推荐海报：生成后进预览弹窗（复制图片 / 保存 / 系统分享），不再自动下载
+  const [savedPoster, setSavedPoster] = useState(null);
 
   const {
     step, setStep,
@@ -233,13 +237,23 @@ const NewHomePage = () => {
         const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.download = `kims-video-${primaryMovie.title}-recommendations.png`;
-        link.href = url;
-        link.click();
-        URL.revokeObjectURL(url);
+        // 右下角二维码 + 底部信息栏（与详情卡片图片同款；原有版面一个像素都不动）
+        const qrTitle = [primaryMovie?.title, primaryMovie?.year].filter(Boolean).join(" ");
+        const qrUrl = sourceTmdbId
+          ? `https://bloodyrex.xyz/?from=${sourceTmdbId}&s=${encodeURIComponent(qrTitle)}`
+          : "https://bloodyrex.xyz/";
+        const finalCanvas = appendQrFooter(canvas, {
+          url: qrUrl,
+          title: `《${primaryMovie.title}》AI 推荐片单`,
+          caption: "扫码打开 Kim's Video",
+          baseWidth: 800,
+        });
+        const blob = await new Promise((resolve) => finalCanvas.toBlob(resolve, "image/png"));
+        setSavedPoster({
+          blob,
+          dataUrl: finalCanvas.toDataURL("image/png"),
+          filename: `kims-video-${primaryMovie.title}-recommendations.png`,
+        });
         gtag?.("event", "save_poster", { source_title: primaryMovie.title });
       } catch (err) {
         console.error("Save image failed", err);
@@ -249,7 +263,7 @@ const NewHomePage = () => {
         setIsCapturing(false);
       }
     })();
-  }, [showSaveLayout, primaryMovie.title, setShowSaveLayout, setIsCapturing, setError]);
+  }, [showSaveLayout, primaryMovie.title, primaryMovie.year, sourceTmdbId, setShowSaveLayout, setIsCapturing, setError]);
 
   // Detail data load
   useEffect(() => {
@@ -372,6 +386,7 @@ const NewHomePage = () => {
       {showInfoModal && (
         <SplashPage isModal onClose={() => setShowInfoModal(false)} />
       )}
+      {savedPoster && <CardImageModal image={savedPoster} locale={locale} onClose={() => setSavedPoster(null)} />}
     </div>
   );
 };

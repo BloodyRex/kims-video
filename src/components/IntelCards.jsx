@@ -19,6 +19,14 @@ export const GENRE_ZH = {
   "Thriller": "惊悚", "War": "战争", "Western": "西部",
   "Album": "专辑", "Single": "单曲", "EP": "EP", "Soundtrack": "原声",
   "Live": "现场", "Compilation": "合辑", "Remix": "混音",
+  // 音乐流派（音乐墙 autoTags，2026-12-25 汉化）
+  "Pop": "流行", "Jazz": "爵士", "Rock": "摇滚", "Folk": "民谣", "Hip-Hop": "嘻哈",
+  "Indie": "独立", "R&B/Soul": "节奏布鲁斯/灵魂乐", "R&B": "节奏布鲁斯", "Soul": "灵魂乐",
+  "Experimental": "实验", "Classical": "古典", "Electronic": "电子", "Punk": "朋克",
+  "Ambient": "氛围", "World": "世界音乐", "Metal": "金属", "Country": "乡村",
+  "K-Pop": "K-Pop", "J-Pop": "J-Pop", "Psychedelic": "迷幻", "Industrial": "工业",
+  "Blues": "蓝调", "Funk": "放克", "Reggae": "雷鬼", "Latin": "拉丁",
+  "Alternative": "另类", "House": "浩室", "Techno": "铁克诺", "Disco": "迪斯科",
 };
 
 // For music items: get best available genre tags (AI tags -> genre -> auto tags)

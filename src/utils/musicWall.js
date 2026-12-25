@@ -652,3 +652,46 @@ export function buildMusicWallView({ works, specials, preferences, today = today
   );
   return { ranked, categoryPools, categoryLists, dailyPicks, specialProjects, archive };
 }
+
+
+/* ───────────── 中文汉化辅助（2026-12-25） ─────────────
+ * zhMap 由 scripts/music-wall-pipeline.mjs 生成（DeepSeek 批量翻译，键=原文 FNV-1a），
+ * 前端只做查表：中文界面命中则用译文，否则回退英文原文。英文界面一律用原文。
+ */
+export function musicTextKey(text) {
+  const s = String(text ?? "").replace(/\s+/g, " ").trim();
+  if (!s) return "";
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(36);
+}
+
+export function musicText(zhMap, text, locale = "zh") {
+  const src = String(text ?? "");
+  if (!src || locale !== "zh" || !zhMap) return src;
+  const hit = zhMap[musicTextKey(src)];
+  return (typeof hit === "string" && hit.trim()) ? hit : src;
+}
+
+/** 推荐权重理由 token → 中文/英文标签（原本直接显示 editorial-pick 这类内部枚举）。 */
+export const MUSIC_REASON_LABEL = {
+  pinned: { zh: "管理员置顶", en: "pinned" },
+  featured: { zh: "重点推荐", en: "featured" },
+  "editorial-pick": { zh: "编辑推荐", en: "editorial pick" },
+  review: { zh: "有乐评", en: "reviewed" },
+  "multi-source": { zh: "多个来源", en: "multi-source" },
+  recent: { zh: "近期发行", en: "recent" },
+  "pref:artist": { zh: "偏好艺人", en: "pref: artist" },
+  "pref:genre": { zh: "偏好流派", en: "pref: genre" },
+  "pref:type": { zh: "偏好类型", en: "pref: type" },
+  "pref:theme": { zh: "偏好主题", en: "pref: theme" },
+};
+
+export function reasonLabel(token, locale = "zh") {
+  const hit = MUSIC_REASON_LABEL[token];
+  if (!hit) return String(token || "");
+  return locale === "zh" ? hit.zh : hit.en;
+}

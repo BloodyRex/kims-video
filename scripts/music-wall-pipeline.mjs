@@ -16,7 +16,7 @@ import { join, dirname } from "path";
 import { execFileSync } from "child_process";
 import { fileURLToPath } from "url";
 import { MUSIC_WALL_SOURCES, SOURCE_BY_ID } from "../config/music-wall.config.js";
-import { makeWorkId, todayStr } from "../src/utils/musicWall.js";
+import { makeWorkId, todayStr, musicTextKey } from "../src/utils/musicWall.js";
 import {
   parseRss,
   classifyItem,
@@ -352,6 +352,98 @@ async function fetchSource(source, today, existing, previousSource, linkMetaCach
   return { collected, status };
 }
 
+/* ───────────── 中文汉化（2026-12-25，Rex：A+B，取消本地 Ollama） ─────────────
+ * 音乐墙的乐评/来源标题/摘要/栏目名都是 RSS 英文原文。这里把**去重后**的待译文本
+ * 通过 Worker 的 /intelligence/translate-texts（DeepSeek）批量翻成简体中文，
+ * 结果按原文 FNV-1a 存进 doc.zhMap；前端中文界面查表取译文（src/utils/musicWall.js
+ * 的 musicText），缺译文/英文界面一律回退原文。
+ * 增量：命中的 key 不再重复翻译；每次运行有请求预算，历史积压会在多日里自动追平。
+ */
+const WORKER_BASE_URL = process.env.WORKER_BASE_URL || "https://api.bloodyrex.xyz";
+const ZH_MAX_REQUESTS = Number(process.env.MUSIC_ZH_MAX_REQUESTS || 90);
+const ZH_BATCH_SIZE = 12;
+
+const hasCjk = (t) => /[\u3400-\u9fff]/.test(String(t || ""));
+
+function needsZh(text) {
+  const t = String(text ?? "").replace(/\s+/g, " ").trim();
+  if (t.length < 3 || t.length > 1500) return false;
+  if (/^https?:\/\//i.test(t)) return false;
+  const latin = (t.match(/[A-Za-z]/g) || []).length;
+  const cjk = (t.match(/[\u3400-\u9fff]/g) || []).length;
+  return latin >= 6 && latin > cjk * 2;
+}
+
+/** 按展示优先级收集待译文本：作品 → 来源记录 → 特别企划 → 文章 */
+function collectMusicTexts(doc) {
+  const out = [];
+  const seen = new Set();
+  const push = (text) => {
+    const t = String(text ?? "").replace(/\s+/g, " ").trim();
+    if (!needsZh(t)) return;
+    const key = musicTextKey(t);
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    out.push({ key, text: t });
+  };
+  for (const w of doc.works || []) {
+    push(w.review); push(w.highlight); push(w.summary);
+    for (const src of w.sources || []) { push(src.articleTitle); push(src.excerpt); push(src.sourceCategory); }
+  }
+  for (const sp of doc.specials || []) { push(sp.title); push(sp.excerpt); push(sp.sourceCategory); }
+  for (const a of doc.articles || []) { push(a.title); push(a.excerpt); push(a.sourceCategory); }
+  return out;
+}
+
+async function translateBatchRemote(texts, { timeout = 60000 } = {}) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeout);
+  try {
+    const res = await fetch(`${WORKER_BASE_URL}/intelligence/translate-texts`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ texts }),
+      signal: ctl.signal,
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!Array.isArray(data?.translations)) throw new Error("bad response");
+    return data.translations;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function applyMusicTranslations(doc, { maxRequests = ZH_MAX_REQUESTS, batchSize = ZH_BATCH_SIZE } = {}) {
+  if (!doc || typeof doc !== "object") return { translated: 0, pending: 0, requests: 0, failed: 0 };
+  const zhMap = (doc.zhMap && typeof doc.zhMap === "object") ? doc.zhMap : {};
+  const wanted = collectMusicTexts(doc);
+  const wantedKeys = new Set(wanted.map((x) => x.key));
+  for (const k of Object.keys(zhMap)) if (!wantedKeys.has(k)) delete zhMap[k]; // 清掉不再被引用的旧译文
+
+  const pending = wanted.filter((x) => !hasCjk(zhMap[x.key]));
+  let translated = 0, requests = 0, failed = 0;
+  for (let i = 0; i < pending.length && requests < maxRequests; i += batchSize) {
+    const batch = pending.slice(i, i + batchSize);
+    requests++;
+    try {
+      const out = await translateBatchRemote(batch.map((b) => b.text));
+      let ok = 0;
+      batch.forEach((b, idx) => {
+        const zh = String(out[idx] || "").trim();
+        if (zh && hasCjk(zh)) { zhMap[b.key] = zh; translated++; ok++; }
+      });
+      if (!ok) failed++;
+    } catch (e) {
+      failed++;
+      console.warn(`  zh batch ${Math.floor(i / batchSize) + 1} failed: ${e.message}`);
+      if (failed >= 3) break; // 连续失败就收手，留给下一次运行
+    }
+  }
+  doc.zhMap = zhMap;
+  return { translated, pending: pending.length, requests, failed, mapSize: Object.keys(zhMap).length };
+}
+
 export async function runMusicWallPipeline({ now = new Date() } = {}) {
   const today = todayStr(now);
   const nowIso = now.toISOString();
@@ -437,13 +529,31 @@ export async function runMusicWallPipeline({ now = new Date() } = {}) {
     articles: merged.articles,
   };
 
+  // 中文汉化（增量；失败不影响数据落盘）
+  try {
+    const zh = await applyMusicTranslations(wallsDoc);
+    console.log(`· music zh: +${zh.translated} translated / ${zh.pending} pending / ${zh.requests} requests / map=${zh.mapSize}`);
+  } catch (e) {
+    console.warn("Music Wall translation failed:", e.message);
+  }
+
   writeFileSync(DATA_PATH, JSON.stringify(wallsDoc, null, 2) + "\n", "utf8");
   writeFileSync(SOURCES_PATH, JSON.stringify(sourcesDoc, null, 2) + "\n", "utf8");
   return { wallsDoc, sourcesDoc };
 }
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
-if (isMain) {
+if (isMain && process.argv.includes("--translate-only")) {
+  // 只跑汉化：读现有 music-wall.json → 增量翻译 → 写回（不重新抓源）
+  (async () => {
+    const t0 = Date.now();
+    const doc = readJson(DATA_PATH, null);
+    if (!doc) { console.error("music-wall.json not found"); process.exit(1); }
+    const zh = await applyMusicTranslations(doc);
+    writeFileSync(DATA_PATH, JSON.stringify(doc, null, 2) + "\n", "utf8");
+    console.log(`OK music zh-only — +${zh.translated} translated, ${zh.requests} requests, ${zh.pending - zh.translated} pending, map=${zh.mapSize} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+  })().catch((e) => { console.error("translate-only failed:", e); process.exit(1); });
+} else if (isMain) {
   const t0 = Date.now();
   runMusicWallPipeline()
     .then(({ wallsDoc, sourcesDoc }) => {

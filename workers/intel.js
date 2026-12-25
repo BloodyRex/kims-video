@@ -2322,6 +2322,59 @@ async function translateText(text, env) {
   }
 }
 
+/**
+ * 批量翻译（英文 → 简体中文），一次 1-16 段，保持顺序。
+ * 供音乐墙 RSS 文本汉化（zhMap）使用：保留人名/专辑名/站名原文。
+ */
+async function translateTextBatch(texts, env) {
+  const list = (Array.isArray(texts) ? texts : []).map((t) => String(t ?? ""));
+  if (!list.length) return [];
+  if (!env || !env.DEEPSEEK_API_KEY) throw new Error("DEEPSEEK_API_KEY missing");
+  const system = [
+    "你是专业的音乐与影视内容本地化翻译。",
+    "把用户给的 JSON 字符串数组逐条翻译成简体中文：",
+    "· 专辑名、艺人名、唱片公司、媒体站名保留英文原名（必要时在括号里给常见中文译名）；",
+    "· 专栏/栏目名（如 Featured Release、Album of the Day、Columns）译为自然的中文说法；",
+    "· 译文简洁自然，不要添加解释、不要扩写；",
+    "· 输出严格的 JSON 对象：{\"translations\":[...]}，数组长度与输入一致、顺序一一对应。",
+  ].join("\n");
+  const body = {
+    model: "deepseek-v4-flash",
+    messages: [
+      { role: "system", content: system },
+      { role: "user", content: JSON.stringify(list) },
+    ],
+    temperature: 0.2,
+    max_tokens: 3000,
+    response_format: { type: "json_object" },
+    thinking: { type: "disabled" },
+  };
+  let lastErr = "";
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, 1200));
+    try {
+      const res = await fetch("https://api.deepseek.com/chat/completions", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${env.DEEPSEEK_API_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) { lastErr = "HTTP " + res.status; continue; }
+      const data = await res.json();
+      const raw = data?.choices?.[0]?.message?.content || "";
+      if (!raw) { lastErr = "empty"; continue; }
+      let parsed;
+      try { parsed = JSON.parse(raw.replace(/```json/g, "").replace(/```/g, "").trim()); } catch { lastErr = "parse"; continue; }
+      const arr = Array.isArray(parsed?.translations) ? parsed.translations : (Array.isArray(parsed) ? parsed : null);
+      if (!arr) { lastErr = "shape"; continue; }
+      return list.map((srcText, idx) => {
+        const v = arr[idx];
+        return typeof v === "string" && v.trim() ? v.trim() : "";
+      });
+    } catch (e) { lastErr = e.message; }
+  }
+  throw new Error("translateTextBatch failed: " + lastErr);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const ALLOWED_ORIGINS = ["https://bloodyrex.xyz", "https://www.bloodyrex.xyz", "https://bloodyrex.github.io", "https://api.bloodyrex.xyz", "http://localhost:4173", "http://localhost:5173", "http://localhost:5174", "http://localhost:7850", "http://127.0.0.1:7850"];
@@ -2436,6 +2489,21 @@ export default {
       if (url.pathname === "/intelligence/hidden-gems") {
         try { return Response.json(await handleIntelHiddenGems(request, env), { headers: corsHeaders }); }
         catch (e) { return Response.json({ error: `hidden-gems: ${e.message}` }, { status: 500, headers: corsHeaders }); }
+      }
+
+      // Music Wall / 通用文本批量汉化（2026-12-25）：一次最多 16 段短文本，
+      // 返回同序译文；供 scripts/music-wall-pipeline.mjs 增量写入 zhMap。
+      if (path === "/intelligence/translate-texts") {
+        let tb; try { tb = await request.json(); } catch { return Response.json({ error: "Invalid JSON" }, { status: 400, headers: corsHeaders }); }
+        const texts = Array.isArray(tb.texts) ? tb.texts.slice(0, 16).map((t) => String(t ?? "")) : [];
+        if (!texts.length) return Response.json({ translations: [] }, { headers: corsHeaders });
+        if (texts.some((t) => t.length > 1600)) return Response.json({ error: "Text too long" }, { status: 400, headers: corsHeaders });
+        try {
+          const translations = await translateTextBatch(texts, env);
+          return Response.json({ translations }, { headers: corsHeaders });
+        } catch (e) {
+          return Response.json({ error: e.message }, { status: 500, headers: corsHeaders });
+        }
       }
 
       if (path === "/intelligence/translate-overview") {

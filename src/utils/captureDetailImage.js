@@ -237,9 +237,15 @@ function relaxTextBlocks(clone) {
   }
 }
 
-/** 在图片底部拼一条信息栏：左侧站名 + 页面标题/链接，右下角二维码。 */
-function composeWithQrFooter(canvas, capturedHeight, { url, caption, title }) {
-  const scale = canvas.width / 760;
+/**
+ * 在图片底部拼一条信息栏：左侧站名 + 标题/链接，右下角二维码。
+ * 导出供 AI 推荐结果页海报（SaveContent，baseWidth=800）复用同款信息栏。
+ * @param {HTMLCanvasElement} canvas 已画好的海报画布
+ * @param {{url: string, title?: string, caption?: string, baseWidth?: number}} opts
+ */
+export function appendQrFooter(canvas, { url, title = "", caption = "", baseWidth = 760 } = {}) {
+  const capturedHeight = canvas.height;
+  const scale = canvas.width / baseWidth;
   const footerLogical = 104;
   const footerH = Math.round(footerLogical * scale);
   const out = document.createElement("canvas");
@@ -395,7 +401,7 @@ export async function captureDetailPng(node, { width = 760, scale = 2, qrText = 
     let finalCanvas = canvas;
     const qrUrl = String(qrText || "").trim();
     if (qrUrl) {
-      finalCanvas = composeWithQrFooter(canvas, canvas.height, { url: qrUrl, title, caption });
+      finalCanvas = appendQrFooter(canvas, { url: qrUrl, title, caption, baseWidth: 760 });
     }
     const blob = await new Promise((resolve) => finalCanvas.toBlob(resolve, "image/png"));
     if (!blob) throw new Error("PNG export failed");
