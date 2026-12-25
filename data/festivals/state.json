@@ -35,11 +35,11 @@
     "films": 260,
     "screenings": 261
    },
-   "failCount": 355,
+   "failCount": 356,
    "lastError": "schedule covers only 5/11 days",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-25T16:38:00Z"
+   "lastAttemptAt": "2026-12-25T17:07:52Z"
   },
   "bfi-2026": {
    "lastFetchedAt": "2026-12-25T12:37:58Z",
@@ -96,11 +96,11 @@
     "films": 347,
     "screenings": 350
    },
-   "failCount": 312,
-   "lastError": "all official sources failed | 11 official schedule page(s) failed: date=2026-09-01, date=2026-09-02, date=2026-09-03, date=2026-09-04, date=2026-09-05 | schedule covers only 0/11 days",
+   "failCount": 313,
+   "lastError": "schedule covers only 0/11 days | regression: entries 0 vs previous 350 (<50%)",
    "changesLastRun": 132,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-25T16:38:00Z"
+   "lastAttemptAt": "2026-12-25T17:07:52Z"
   },
   "iffr-2026": {
    "lastFetchedAt": "2026-12-25T16:45:10Z",
@@ -137,11 +137,11 @@
     "films": 150,
     "screenings": 0
    },
-   "failCount": 300,
+   "failCount": 301,
    "lastError": "cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-25T16:38:00Z"
+   "lastAttemptAt": "2026-12-25T17:07:52Z"
   },
   "siff-2026": {
    "lastFetchedAt": "2026-12-25T15:38:24Z",
@@ -184,8 +184,8 @@
    "collapsed": 0
   },
   "lesarcs-2026": {
-   "lastFetchedAt": "2026-12-25T10:08:24Z",
-   "lastVerifiedAt": "2026-12-25T10:08:24Z",
+   "lastFetchedAt": "2026-12-25T17:08:11Z",
+   "lastVerifiedAt": "2026-12-25T17:08:11Z",
    "lastChangedAt": "2026-12-20T05:07:55Z",
    "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
@@ -198,15 +198,14 @@
     "films": 114,
     "screenings": 155
    },
-   "failCount": 1,
-   "lastError": "lesarcs guide failed: HTTP 503",
+   "failCount": 0,
+   "lastError": null,
    "changesLastRun": 0,
-   "collapsed": 0,
-   "lastAttemptAt": "2026-12-25T16:38:00Z"
+   "collapsed": 0
   },
   "wfft-2026": {
-   "lastFetchedAt": "2026-12-25T16:08:32Z",
-   "lastVerifiedAt": "2026-12-25T16:08:32Z",
+   "lastFetchedAt": "2026-12-25T17:10:32Z",
+   "lastVerifiedAt": "2026-12-25T17:10:32Z",
    "lastChangedAt": "2026-12-19T09:40:39Z",
    "lastStatus": "SCREENING_LIVE",
    "statusDetail": {
@@ -225,5 +224,5 @@
    "collapsed": 0
   }
  },
- "updated": "2026-12-25T16:38:00Z"
+ "updated": "2026-12-25T17:07:52Z"
 }

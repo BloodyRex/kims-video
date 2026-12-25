@@ -1,19 +1,19 @@
 {
- "at": "2026-12-25T16:38:00Z",
+ "at": "2026-12-25T17:07:52Z",
  "proxy": false,
  "force": false,
  "editions": [
   {
    "slug": "biff-2026",
    "due": false,
-   "reason": "age 60min < 360min",
+   "reason": "age 90min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "idfa-2026",
    "due": true,
-   "reason": "age 43574min ≥ 360min",
+   "reason": "age 43604min ≥ 360min",
    "status": "SCHEDULE_LIVE",
    "parsed": {
     "films": 260,
@@ -42,28 +42,28 @@
   {
    "slug": "bfi-2026",
    "due": false,
-   "reason": "age 240min < 360min",
+   "reason": "age 270min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "hkiff-cinefan-2026",
    "due": false,
-   "reason": "age 240min < 360min",
+   "reason": "age 270min < 360min",
    "status": "SCREENING_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "venice-2026",
    "due": true,
-   "reason": "age 13479min ≥ 360min",
+   "reason": "age 13509min ≥ 360min",
    "status": "SCHEDULE_LIVE",
    "parsed": {
     "films": 0,
     "screenings": 0,
     "venues": 0,
     "days": 0,
-    "sourcesOk": 0,
+    "sourcesOk": 12,
     "sourcesTotal": 12,
     "status": "SCHEDULE_PENDING",
     "lifecycle": "ENDED"
@@ -74,8 +74,6 @@
    ],
    "action": "REJECTED (kept previous data)",
    "errors": [
-    "all official sources failed",
-    "11 official schedule page(s) failed: date=2026-09-01, date=2026-09-02, date=2026-09-03, date=2026-09-04, date=2026-09-05",
     "schedule covers only 0/11 days",
     "regression: entries 0 vs previous 350 (<50%)"
    ]
@@ -83,67 +81,83 @@
   {
    "slug": "cannes-2026",
    "due": true,
-   "reason": "age 9664min ≥ 180min",
+   "reason": "age 9694min ≥ 180min",
    "status": "PROGRAM_RELEASED",
    "action": "fetch failed",
    "error": "cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)"
   },
   {
    "slug": "iffr-2026",
-   "due": true,
-   "reason": "age 2453min ≥ 180min",
+   "due": false,
+   "reason": "age 23min < 180min",
    "status": "PROGRAM_RELEASED",
-   "parsed": {
-    "films": 496,
-    "screenings": 0,
-    "venues": 0,
-    "days": 0,
-    "sourcesOk": 2,
-    "sourcesTotal": 2,
-    "status": "PROGRAM_RELEASED",
-    "lifecycle": "ENDED"
-   },
-   "warnings": [
-    "schedule covers 0/11 days"
-   ],
-   "action": "updated",
-   "changes": 0
+   "action": "skipped (throttled)"
   },
   {
    "slug": "siff-2026",
    "due": false,
-   "reason": "age 60min < 360min",
+   "reason": "age 89min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "jcc-2026",
    "due": false,
-   "reason": "age 30min < 360min",
+   "reason": "age 59min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "lesarcs-2026",
    "due": true,
-   "reason": "age 390min ≥ 360min",
+   "reason": "age 419min ≥ 360min",
    "status": "SCHEDULE_LIVE",
-   "action": "fetch failed",
-   "error": "lesarcs guide failed: HTTP 503"
+   "parsed": {
+    "films": 114,
+    "screenings": 155,
+    "venues": 5,
+    "days": 8,
+    "sourcesOk": 3,
+    "sourcesTotal": 3,
+    "status": "SCHEDULE_LIVE",
+    "lifecycle": "ENDED"
+   },
+   "warnings": [
+    "no title parsed: /en/guide/film/ban-dal",
+    "no title parsed: /en/guide/film/keyhole",
+    "no title parsed: /en/guide/film/loquita-por-ti",
+    "no title parsed: /en/guide/film/the-great-organ",
+    "no title parsed: /en/guide/film/the-lightning-rod",
+    "no title parsed: /en/guide/film/the-smith",
+    "no title parsed: /en/guide/film/you-never-fade-away"
+   ],
+   "action": "updated",
+   "changes": 0
   },
   {
    "slug": "wfft-2026",
-   "due": false,
-   "reason": "age 29min < 30min",
+   "due": true,
+   "reason": "age 59min ≥ 30min",
    "status": "SCREENING_LIVE",
-   "action": "skipped (throttled)"
+   "parsed": {
+    "films": 49,
+    "screenings": 89,
+    "venues": 3,
+    "days": 12,
+    "sourcesOk": 2,
+    "sourcesTotal": 2,
+    "status": "SCREENING_LIVE",
+    "lifecycle": "LIVE"
+   },
+   "warnings": [],
+   "action": "updated",
+   "changes": 0
   }
  ],
  "errors": [
   "idfa-2026: schedule covers only 5/11 days",
-  "venice-2026: all official sources failed | 11 official schedule page(s) failed: date=2026-09-01, date=2026-09-02, date=2026-09-03, date=2026-09-04, date=2026-09-05 | schedule covers only 0/11 days",
-  "cannes-2026: fetch threw cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)",
-  "lesarcs-2026: fetch threw lesarcs guide failed: HTTP 503"
+  "venice-2026: schedule covers only 0/11 days | regression: entries 0 vs previous 350 (<50%)",
+  "cannes-2026: fetch threw cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)"
  ],
  "blockedEditions": [],
  "published": {
