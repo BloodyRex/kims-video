@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-25T15:37:55Z",
- "today": "2026-12-25",
+ "updated": "2026-12-25T16:07:54Z",
+ "today": "2026-12-26",
  "scopeNote": {
   "zh": "只收录已核实官方来源的电影节；尚未公布排片会明确标注状态，而不是留空。",
   "en": "Only festivals with verified official sources. Unannounced schedules are labelled, never left blank."
@@ -9,11 +9,11 @@
   "festivals": 11,
   "blocked": 0,
   "liveToday": 2,
-  "screeningsToday": 0,
+  "screeningsToday": 2,
   "eventsToday": 2,
   "upcoming": 0,
   "changes7d": 6,
-  "venuesToday": 1
+  "venuesToday": 2
  },
  "festivals": [
   {
@@ -170,7 +170,7 @@
    ],
    "fetchedAt": "2026-12-25T15:37:56Z",
    "lastVerifiedAt": "2026-12-25T15:37:56Z",
-   "dataAgeMinutes": 1,
+   "dataAgeMinutes": 31,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -256,7 +256,7 @@
    ],
    "fetchedAt": "2026-11-25T10:24:06Z",
    "lastVerifiedAt": "2026-11-25T10:24:06Z",
-   "dataAgeMinutes": 43514,
+   "dataAgeMinutes": 43544,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -459,7 +459,7 @@
    ],
    "fetchedAt": "2026-12-25T12:37:58Z",
    "lastVerifiedAt": "2026-12-25T12:37:58Z",
-   "dataAgeMinutes": 180,
+   "dataAgeMinutes": 211,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -519,15 +519,46 @@
     "guestVisits": 15
    },
    "today": {
-    "date": "2026-12-25",
-    "screenings": 0,
+    "date": "2026-12-26",
+    "screenings": 2,
     "events": 0,
-    "entries": 0,
-    "venues": 0,
+    "entries": 2,
+    "venues": 1,
     "guestVisits": 0,
-    "items": []
+    "items": [
+     {
+      "id": "hkiff-cinefan-2026-20261226-202612261400",
+      "kind": "SCREENING",
+      "time": "14:00",
+      "title": "Lemmings",
+      "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+      "section": "Special Presentation",
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": null,
+      "ticketUrl": "https://www.urbtix.hk/event-detail/15764/",
+      "eventUrl": "https://cinefan.hkiff.org.hk/movie/lemmings-26",
+      "officialUrl": "https://cinefan.hkiff.org.hk/movie/lemmings-26"
+     },
+     {
+      "id": "hkiff-cinefan-2026-20261226-202612261900",
+      "kind": "SCREENING",
+      "time": "19:00",
+      "title": "Hidden",
+      "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
+      "section": "Anatomy of Violence: Michael Haneke",
+      "grade": null,
+      "subtitle": null,
+      "qa": false,
+      "ticketStatus": "Full House",
+      "ticketUrl": null,
+      "eventUrl": "https://cinefan.hkiff.org.hk/movie/hidden-26",
+      "officialUrl": "https://cinefan.hkiff.org.hk/movie/hidden-26"
+     }
+    ]
    },
-   "nextScreeningDate": "2026-12-26",
+   "nextScreeningDate": "2026-12-27",
    "sources": [
     {
      "kind": "SCHEDULE",
@@ -844,7 +875,7 @@
    ],
    "fetchedAt": "2026-12-25T12:37:58Z",
    "lastVerifiedAt": "2026-12-25T12:37:58Z",
-   "dataAgeMinutes": 180,
+   "dataAgeMinutes": 211,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1014,7 +1045,7 @@
    ],
    "fetchedAt": "2026-12-16T07:58:45.534Z",
    "lastVerifiedAt": "2026-12-16T07:58:45.534Z",
-   "dataAgeMinutes": 13420,
+   "dataAgeMinutes": 13450,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1112,7 +1143,7 @@
    ],
    "fetchedAt": "2026-12-18T23:34:20Z",
    "lastVerifiedAt": "2026-12-18T23:34:20Z",
-   "dataAgeMinutes": 9604,
+   "dataAgeMinutes": 9634,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1202,7 +1233,7 @@
    ],
    "fetchedAt": "2026-12-23T23:45:19Z",
    "lastVerifiedAt": "2026-12-23T23:45:19Z",
-   "dataAgeMinutes": 2393,
+   "dataAgeMinutes": 2423,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1260,7 +1291,7 @@
     "guestVisits": 0
    },
    "today": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "screenings": 0,
     "events": 0,
     "entries": 0,
@@ -1297,7 +1328,7 @@
    ],
    "fetchedAt": "2026-12-25T15:38:24Z",
    "lastVerifiedAt": "2026-12-25T15:38:24Z",
-   "dataAgeMinutes": 0,
+   "dataAgeMinutes": 30,
    "changes7d": 1,
    "dataSource": "official"
   },
@@ -1370,7 +1401,7 @@
      "url": "https://jcc.tn/en/page/projections",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-25T09:38:18Z"
+     "fetchedAt": "2026-12-25T16:08:30Z"
     },
     {
      "kind": "PROGRAMME",
@@ -1378,7 +1409,7 @@
      "url": "https://jcc.tn/en/films",
      "ok": true,
      "httpStatus": null,
-     "fetchedAt": "2026-12-25T09:38:18Z"
+     "fetchedAt": "2026-12-25T16:08:30Z"
     },
     {
      "kind": "OFFICIAL_SITE",
@@ -1386,12 +1417,12 @@
      "url": "https://jcc.tn/en/home",
      "ok": true,
      "httpStatus": null,
-     "fetchedAt": "2026-12-25T09:38:18Z"
+     "fetchedAt": "2026-12-25T16:08:30Z"
     }
    ],
-   "fetchedAt": "2026-12-25T09:38:18Z",
-   "lastVerifiedAt": "2026-12-25T09:38:18Z",
-   "dataAgeMinutes": 360,
+   "fetchedAt": "2026-12-25T16:08:30Z",
+   "lastVerifiedAt": "2026-12-25T16:08:30Z",
+   "dataAgeMinutes": 0,
    "changes7d": 2,
    "dataSource": "official"
   },
@@ -1485,7 +1516,7 @@
    ],
    "fetchedAt": "2026-12-25T10:08:24Z",
    "lastVerifiedAt": "2026-12-25T10:08:24Z",
-   "dataAgeMinutes": 330,
+   "dataAgeMinutes": 360,
    "changes7d": 2,
    "dataSource": "official"
   },
@@ -1589,7 +1620,7 @@
      "url": "https://eurasia-film.com/schedule-en.html",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-25T15:08:17Z"
+     "fetchedAt": "2026-12-25T16:08:32Z"
     },
     {
      "kind": "OFFICIAL_SITE",
@@ -1597,12 +1628,12 @@
      "url": "https://eurasia-film.com/world-film-festival-tokyo-2026-en.html",
      "ok": true,
      "httpStatus": null,
-     "fetchedAt": "2026-12-25T15:08:17Z"
+     "fetchedAt": "2026-12-25T16:08:32Z"
     }
    ],
-   "fetchedAt": "2026-12-25T15:08:17Z",
-   "lastVerifiedAt": "2026-12-25T15:08:17Z",
-   "dataAgeMinutes": 30,
+   "fetchedAt": "2026-12-25T16:08:32Z",
+   "lastVerifiedAt": "2026-12-25T16:08:32Z",
+   "dataAgeMinutes": 0,
    "changes7d": 1,
    "dataSource": "official"
   }
