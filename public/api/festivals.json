@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T14:38:08Z",
+ "updated": "2026-12-25T15:07:55Z",
  "today": "2026-12-25",
  "scopeNote": {
   "zh": "只收录已核实官方来源的电影节；尚未公布排片会明确标注状态，而不是留空。",
@@ -9,8 +9,8 @@
   "festivals": 11,
   "blocked": 0,
   "liveToday": 2,
-  "screeningsToday": 7,
-  "eventsToday": 6,
+  "screeningsToday": 0,
+  "eventsToday": 2,
   "upcoming": 0,
   "changes7d": 6,
   "venuesToday": 1
@@ -69,7 +69,7 @@
     "guestVisits": 312
    },
    "today": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "screenings": 0,
     "events": 0,
     "entries": 0,
@@ -170,7 +170,7 @@
    ],
    "fetchedAt": "2026-12-25T09:37:52Z",
    "lastVerifiedAt": "2026-12-25T09:37:52Z",
-   "dataAgeMinutes": 308,
+   "dataAgeMinutes": 330,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -256,7 +256,7 @@
    ],
    "fetchedAt": "2026-11-25T10:24:06Z",
    "lastVerifiedAt": "2026-11-25T10:24:06Z",
-   "dataAgeMinutes": 43461,
+   "dataAgeMinutes": 43484,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -459,7 +459,7 @@
    ],
    "fetchedAt": "2026-12-25T12:37:58Z",
    "lastVerifiedAt": "2026-12-25T12:37:58Z",
-   "dataAgeMinutes": 127,
+   "dataAgeMinutes": 150,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -844,7 +844,7 @@
    ],
    "fetchedAt": "2026-12-25T12:37:58Z",
    "lastVerifiedAt": "2026-12-25T12:37:58Z",
-   "dataAgeMinutes": 127,
+   "dataAgeMinutes": 150,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1014,7 +1014,7 @@
    ],
    "fetchedAt": "2026-12-16T07:58:45.534Z",
    "lastVerifiedAt": "2026-12-16T07:58:45.534Z",
-   "dataAgeMinutes": 13367,
+   "dataAgeMinutes": 13390,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1112,7 +1112,7 @@
    ],
    "fetchedAt": "2026-12-18T23:34:20Z",
    "lastVerifiedAt": "2026-12-18T23:34:20Z",
-   "dataAgeMinutes": 9551,
+   "dataAgeMinutes": 9574,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1202,7 +1202,7 @@
    ],
    "fetchedAt": "2026-12-23T23:45:19Z",
    "lastVerifiedAt": "2026-12-23T23:45:19Z",
-   "dataAgeMinutes": 2340,
+   "dataAgeMinutes": 2363,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1297,7 +1297,7 @@
    ],
    "fetchedAt": "2026-12-25T09:08:13Z",
    "lastVerifiedAt": "2026-12-25T09:08:13Z",
-   "dataAgeMinutes": 337,
+   "dataAgeMinutes": 360,
    "changes7d": 1,
    "dataSource": "official"
   },
@@ -1391,7 +1391,7 @@
    ],
    "fetchedAt": "2026-12-25T09:38:18Z",
    "lastVerifiedAt": "2026-12-25T09:38:18Z",
-   "dataAgeMinutes": 307,
+   "dataAgeMinutes": 330,
    "changes7d": 2,
    "dataSource": "official"
   },
@@ -1485,7 +1485,7 @@
    ],
    "fetchedAt": "2026-12-25T10:08:24Z",
    "lastVerifiedAt": "2026-12-25T10:08:24Z",
-   "dataAgeMinutes": 277,
+   "dataAgeMinutes": 300,
    "changes7d": 2,
    "dataSource": "official"
   },
@@ -1542,19 +1542,19 @@
     "guestVisits": 0
    },
    "today": {
-    "date": "2026-12-25",
-    "screenings": 7,
-    "events": 6,
-    "entries": 13,
+    "date": "2026-12-26",
+    "screenings": 0,
+    "events": 2,
+    "entries": 2,
     "venues": 1,
     "guestVisits": 0,
     "items": [
      {
-      "id": "wfft-2026-20261225-r113-sadako-s-crane",
+      "id": "wfft-2026-20261226-r128-doors-15-30-start-16-00",
       "kind": "EVENT",
-      "time": "09:00",
-      "title": "Sadako’s Crane",
-      "venueName": "Sasazuka BBS Theater",
+      "time": "15:30",
+      "title": "Doors 15:30 / Start 16:00",
+      "venueName": "DMM HQ, Roppongi",
       "section": null,
       "grade": null,
       "subtitle": null,
@@ -1565,176 +1565,11 @@
       "officialUrl": "https://eurasia-film.com/schedule-en.html"
      },
      {
-      "id": "wfft-2026-20261225-r114",
-      "kind": "SCREENING",
-      "time": "10:40",
-      "title": "The Spring of Goze",
-      "venueName": "Sasazuka BBS Theater",
-      "section": null,
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261225-r115-goze-song-performance",
+      "id": "wfft-2026-20261226-r136-after-party-from-19-00-n",
       "kind": "EVENT",
-      "time": "11:15",
-      "title": "Goze Song Performance",
-      "venueName": "Sasazuka BBS Theater",
-      "section": null,
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261225-r116-mama-s-promise",
-      "kind": "EVENT",
-      "time": "11:30",
-      "title": "Mama’s Promise",
-      "venueName": "Sasazuka BBS Theater",
-      "section": null,
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261225-r117-birthday-lunch-with-dire",
-      "kind": "EVENT",
-      "time": "13:05",
-      "title": "Birthday Lunch with Director Rena Masuyama (until 14:05 / bento & tea included, ¥2,000, reservation required)",
-      "venueName": "Sasazuka BBS Theater",
-      "section": null,
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261225-r118",
-      "kind": "SCREENING",
-      "time": "14:05",
-      "title": "FLOWER BLOOM",
-      "venueName": "Sasazuka BBS Theater",
-      "section": null,
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261225-r119-upcoming-projects",
-      "kind": "EVENT",
-      "time": "16:10",
-      "title": "Upcoming Projects",
-      "venueName": "Sasazuka BBS Theater",
-      "section": null,
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261225-r120",
-      "kind": "SCREENING",
-      "time": "16:45",
-      "title": "Momoiro no Jeanne d’Arc",
-      "venueName": "Sasazuka BBS Theater",
-      "section": "Rena Masuyama Retrospective",
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261225-r122",
-      "kind": "SCREENING",
       "time": "19:00",
-      "title": "Kentucky Gaza",
-      "venueName": "Sasazuka BBS Theater",
-      "section": null,
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261225-r123",
-      "kind": "SCREENING",
-      "time": "19:24",
-      "title": "Talking Stick",
-      "venueName": "Sasazuka BBS Theater",
-      "section": null,
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261225-r124",
-      "kind": "SCREENING",
-      "time": "19:42",
-      "title": "TANABATA",
-      "venueName": "Sasazuka BBS Theater",
-      "section": null,
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261225-r125",
-      "kind": "SCREENING",
-      "time": "20:02",
-      "title": "Baadarane",
-      "venueName": "Sasazuka BBS Theater",
-      "section": null,
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": null,
-      "eventUrl": null,
-      "officialUrl": "https://eurasia-film.com/schedule-en.html"
-     },
-     {
-      "id": "wfft-2026-20261225-r126-program-slot",
-      "kind": "EVENT",
-      "time": "20:20",
-      "title": "Program slot",
-      "venueName": "Sasazuka BBS Theater",
+      "title": "After-party from 19:00 (Nirvanam Atago, Atago Green Hills MORI Tower 3F / ¥5,000 incl. drinks)",
+      "venueName": "DMM HQ, Roppongi",
       "section": null,
       "grade": null,
       "subtitle": null,
@@ -1746,7 +1581,7 @@
      }
     ]
    },
-   "nextScreeningDate": "2026-12-26",
+   "nextScreeningDate": null,
    "sources": [
     {
      "kind": "SCHEDULE",
@@ -1754,7 +1589,7 @@
      "url": "https://eurasia-film.com/schedule-en.html",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-25T14:08:27Z"
+     "fetchedAt": "2026-12-25T15:08:17Z"
     },
     {
      "kind": "OFFICIAL_SITE",
@@ -1762,12 +1597,12 @@
      "url": "https://eurasia-film.com/world-film-festival-tokyo-2026-en.html",
      "ok": true,
      "httpStatus": null,
-     "fetchedAt": "2026-12-25T14:08:27Z"
+     "fetchedAt": "2026-12-25T15:08:17Z"
     }
    ],
-   "fetchedAt": "2026-12-25T14:08:27Z",
-   "lastVerifiedAt": "2026-12-25T14:08:27Z",
-   "dataAgeMinutes": 37,
+   "fetchedAt": "2026-12-25T15:08:17Z",
+   "lastVerifiedAt": "2026-12-25T15:08:17Z",
+   "dataAgeMinutes": 0,
    "changes7d": 1,
    "dataSource": "official"
   }
