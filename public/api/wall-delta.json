@@ -1,5 +1,102 @@
 {
-  "updated": "2026-12-24",
-  "count": 0,
-  "movies": []
+  "updated": "2026-12-25",
+  "count": 6,
+  "movies": [
+    {
+      "tmdbId": 1666330,
+      "mediaType": "movie",
+      "title": "恰同学少年",
+      "titleEn": "In the Prime of Life",
+      "year": "2026",
+      "releaseDate": "2026-12-26",
+      "poster": "https://image.tmdb.org/t/p/w500/d1xMexyYG5r8yX9GTtDqnppcn98.jpg",
+      "rating": 0,
+      "genre": [
+        "Drama",
+        "History"
+      ],
+      "firstSeen": "2026-12-25"
+    },
+    {
+      "tmdbId": 1620334,
+      "mediaType": "movie",
+      "title": "复仇大计",
+      "titleEn": "Revenge",
+      "year": "2026",
+      "releaseDate": "2026-12-23",
+      "poster": "https://image.tmdb.org/t/p/w500/lmB6WhCzgxLVNDu3dMUQYsdEcOo.jpg",
+      "rating": 5.5,
+      "genre": [
+        "Comedy",
+        "Thriller",
+        "Crime"
+      ],
+      "firstSeen": "2026-12-25"
+    },
+    {
+      "tmdbId": 359246,
+      "mediaType": "movie",
+      "title": "地狱屋",
+      "titleEn": "Hell House LLC",
+      "year": "2015",
+      "releaseDate": "2015-10-16",
+      "poster": "https://image.tmdb.org/t/p/w342/xUSCQEbbAy3Lv6r00RfXtdxhRDX.jpg",
+      "rating": 6.492,
+      "genre": [
+        "恐怖",
+        "悬疑"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-24"
+    },
+    {
+      "tmdbId": 508642,
+      "mediaType": "movie",
+      "title": "昆池岩",
+      "titleEn": "곤지암",
+      "year": "2018",
+      "releaseDate": "2018-03-28",
+      "poster": "https://image.tmdb.org/t/p/w342/fNqlsmu2tiI1bXcpU31yjHPkiJz.jpg",
+      "rating": 7.288,
+      "genre": [
+        "恐怖",
+        "悬疑"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-24"
+    },
+    {
+      "tmdbId": 591273,
+      "mediaType": "movie",
+      "title": "恐惧街",
+      "titleEn": "Fear Street: 1994",
+      "year": "2021",
+      "releaseDate": "2021-06-28",
+      "poster": "https://image.tmdb.org/t/p/w342/9J9Wy39ZjrVmfk7yMkulpcI5sy0.jpg",
+      "rating": 6.667,
+      "genre": [
+        "恐怖",
+        "悬疑",
+        "剧情"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-24"
+    },
+    {
+      "tmdbId": 753453,
+      "mediaType": "movie",
+      "title": "致命录像带 94",
+      "titleEn": "V/H/S/94",
+      "year": "2021",
+      "releaseDate": "2021-09-26",
+      "poster": "https://image.tmdb.org/t/p/w342/9fSogEkqDfJQTuGHsTFloQz3Tw8.jpg",
+      "rating": 6.092,
+      "genre": [
+        "恐怖",
+        "惊悚"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-24"
+    }
+  ]
 }
