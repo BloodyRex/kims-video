@@ -35,15 +35,15 @@
     "films": 260,
     "screenings": 261
    },
-   "failCount": 346,
+   "failCount": 347,
    "lastError": "schedule covers only 5/11 days",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-25T12:07:52Z"
+   "lastAttemptAt": "2026-12-25T12:37:52Z"
   },
   "bfi-2026": {
-   "lastFetchedAt": "2026-12-25T06:08:02Z",
-   "lastVerifiedAt": "2026-12-25T06:08:02Z",
+   "lastFetchedAt": "2026-12-25T12:37:58Z",
+   "lastVerifiedAt": "2026-12-25T12:37:58Z",
    "lastChangedAt": "2026-10-19T00:07:40Z",
    "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
@@ -62,8 +62,8 @@
    "collapsed": 0
   },
   "hkiff-cinefan-2026": {
-   "lastFetchedAt": "2026-12-25T06:08:02Z",
-   "lastVerifiedAt": "2026-12-25T06:08:02Z",
+   "lastFetchedAt": "2026-12-25T12:37:58Z",
+   "lastVerifiedAt": "2026-12-25T12:37:58Z",
    "lastChangedAt": "2026-12-15T16:58:58Z",
    "lastStatus": "SCREENING_LIVE",
    "statusDetail": {
@@ -96,11 +96,11 @@
     "films": 347,
     "screenings": 350
    },
-   "failCount": 303,
+   "failCount": 304,
    "lastError": "schedule covers only 0/11 days | regression: entries 0 vs previous 350 (<50%)",
    "changesLastRun": 132,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-25T12:07:52Z"
+   "lastAttemptAt": "2026-12-25T12:37:52Z"
   },
   "iffr-2026": {
    "lastFetchedAt": "2026-12-23T23:45:19Z",
@@ -117,11 +117,11 @@
     "films": 496,
     "screenings": 0
    },
-   "failCount": 66,
+   "failCount": 67,
    "lastError": "iffr feed yielded 0 films (parse warnings: feed fetch failed: HTTP 403; feed parse failed: Unexpected end of JSON input)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-25T12:07:52Z"
+   "lastAttemptAt": "2026-12-25T12:37:52Z"
   },
   "cannes-2026": {
    "lastFetchedAt": "2026-12-18T23:34:20Z",
@@ -138,11 +138,11 @@
     "films": 150,
     "screenings": 0
    },
-   "failCount": 291,
+   "failCount": 292,
    "lastError": "cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-25T12:07:52Z"
+   "lastAttemptAt": "2026-12-25T12:37:52Z"
   },
   "siff-2026": {
    "lastFetchedAt": "2026-12-25T09:08:13Z",
@@ -225,5 +225,5 @@
    "collapsed": 0
   }
  },
- "updated": "2026-12-25T12:07:52Z"
+ "updated": "2026-12-25T12:37:52Z"
 }
