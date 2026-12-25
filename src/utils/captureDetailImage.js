@@ -145,6 +145,98 @@ function filterStyleForBadges(el, prop) {
   return false; // 文本徽章不写死尺寸，交给渲染端按实际字体重新排版
 }
 
+/* ───────────── 统一「电脑端布局」 ─────────────
+ * 截图克隆体长在真实文档里，媒体查询按视口（手机 390px）判断：
+ * md:flex-row / md:w-48 不生效、max-sm:* 反而生效 → 海报变成整宽大图、文字被挤小。
+ * 对策（只作用于克隆体，不动页面）：
+ *   1) 去掉克隆体上的 max-sm:/max-md: 等「小屏专用」变体类；
+ *   2) 把 min-width ≤ 768px 的媒体查询规则按文档顺序内联到命中的克隆节点上
+ *      （等价于在桌面断点下的计算样式，且内联优先级高于原有 base 类）。
+ */
+const DESKTOP_MAX_BREAKPOINT_PX = 768;
+
+function stripSmallScreenVariantClasses(root) {
+  const els = [root, ...root.querySelectorAll("*")];
+  for (const el of els) {
+    const cls = el.getAttribute && el.getAttribute("class");
+    if (!cls || cls.indexOf("max-") < 0) continue;
+    const kept = cls.split(/\s+/).filter((c) => c && !/^max-(sm|md|lg|xl|2xl):/.test(c)).join(" ");
+    el.setAttribute("class", kept);
+  }
+}
+
+function collectDesktopRules() {
+  const rules = [];
+  const isMediaRule = (rule) => rule && (rule.type === 4 || (typeof rule.conditionText === "string" && rule.media));
+  const takeStyleRules = (list) => {
+    for (const r of list || []) {
+      if (r && r.selectorText && r.style) rules.push(r);
+      else if (r && r.cssRules && !r.selectorText) takeStyleRules(r.cssRules); // 嵌套 @layer/@supports
+    }
+  };
+  const walk = (list) => {
+    for (const rule of list || []) {
+      if (!rule) continue;
+      if (isMediaRule(rule)) {
+        const cond = String(rule.conditionText || rule.media?.mediaText || "").trim();
+        const m = cond.match(/^\(\s*min-width\s*:\s*([\d.]+)(rem|px)\s*\)$/i);
+        if (!m) continue; // max-width / "not all and (...)" 等小屏规则一律不应用
+        const px = m[2].toLowerCase() === "rem" ? parseFloat(m[1]) * 16 : parseFloat(m[1]);
+        if (px <= DESKTOP_MAX_BREAKPOINT_PX) takeStyleRules(rule.cssRules);
+        continue;
+      }
+      if (rule.cssRules && !rule.selectorText) walk(rule.cssRules); // @layer 等分组规则
+    }
+  };
+  for (const sheet of Array.from(document.styleSheets || [])) {
+    let list;
+    try { list = sheet.cssRules; } catch { continue; } // 跨域样式表跳过
+    if (list) walk(list);
+  }
+  return rules;
+}
+
+function applyDesktopRules(root, rules) {
+  const els = [root, ...root.querySelectorAll("*")];
+  for (const rule of rules) {
+    const sel = rule.selectorText;
+    if (!sel || /:(hover|focus|focus-visible|focus-within|active|visited|disabled)\b/.test(sel)) continue;
+    let matched;
+    try { matched = els.filter((el) => el.matches && el.matches(sel)); } catch { continue; }
+    if (!matched.length) continue;
+    for (const el of matched) {
+      for (let i = 0; i < rule.style.length; i++) {
+        const prop = rule.style[i];
+        try { el.style.setProperty(prop, rule.style.getPropertyValue(prop), rule.style.getPropertyPriority(prop)); } catch { /* ignore */ }
+      }
+    }
+  }
+}
+
+/** 文本盒子只允许「更高」不允许被固定高度裁掉：height:auto + min-height:原高度。 */
+function relaxTextBlocks(clone) {
+  const els = [clone, ...clone.querySelectorAll("*")];
+  for (const el of els) {
+    if (!el.tagName) continue;
+    const tag = el.tagName.toUpperCase();
+    if (["IMG", "SVG", "PATH", "INPUT", "TEXTAREA", "BR", "HR"].includes(tag)) continue;
+    const hasOwnText = Array.from(el.childNodes || []).some((n) => n.nodeType === 3 && (n.textContent || "").trim());
+    if (!hasOwnText) continue;
+    try {
+      const cs = window.getComputedStyle(el);
+      const h = parseFloat(cs.height);
+      const fs = parseFloat(cs.fontSize);
+      const lh = parseFloat(cs.lineHeight);
+      if (Number.isFinite(h) && h > 0) {
+        el.style.height = "auto";
+        el.style.minHeight = `${Math.ceil(h)}px`;
+      }
+      if (cs.overflow === "hidden" || cs.overflowY === "hidden") el.style.overflow = "visible";
+      if (Number.isFinite(fs) && (!Number.isFinite(lh) || lh < fs * 1.25)) el.style.lineHeight = "1.35";
+    } catch { /* ignore */ }
+  }
+}
+
 /** 在图片底部拼一条信息栏：左侧站名 + 页面标题/链接，右下角二维码。 */
 function composeWithQrFooter(canvas, capturedHeight, { url, caption, title }) {
   const scale = canvas.width / 760;
@@ -221,6 +313,9 @@ export async function captureDetailPng(node, { width = 760, scale = 2, qrText = 
 
   const clone = node.cloneNode(true);
   relaxTextBadges(node, clone);
+  // 统一按电脑端布局渲染（手机视口下的 md: 断点不生效、max-sm: 生效）
+  stripSmallScreenVariantClasses(clone);
+  applyDesktopRules(clone, collectDesktopRules());
   clone.querySelectorAll("audio, video, iframe, script, object, embed").forEach((el) => el.remove());
   clone.style.width = `${width}px`;
   clone.style.maxWidth = "none";
@@ -268,6 +363,8 @@ export async function captureDetailPng(node, { width = 760, scale = 2, qrText = 
   host.appendChild(clone);
   document.body.appendChild(host);
   try {
+    // 克隆体已进入文档并带上桌面端样式 → 此时量到的文字盒子高度才是最终的
+    relaxTextBlocks(clone);
     const svgOptions = {
       width,
       height: Math.max(clone.scrollHeight, 320),

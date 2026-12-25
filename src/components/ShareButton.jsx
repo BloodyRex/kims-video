@@ -496,14 +496,13 @@ export default function ShareButton({ locale = "zh" }) {
               <button onClick={() => setCardImage(null)} aria-label={locale === "zh" ? "关闭" : "Close"}
                 className="w-8 h-8 bg-[#ff00ff] border-2 border-black text-black font-black flex items-center justify-center flex-shrink-0">X</button>
             </div>
-            <div className="max-h-[58vh] overflow-y-auto bg-[#05050a] flex justify-center">
-              <img src={cardImage.dataUrl} alt={cardImage.filename} className="w-full h-auto max-w-[420px] border-2 border-[#00ffff]" />
+            <div className="bg-[#05050a] flex justify-center items-start">
+              <img
+                src={cardImage.dataUrl}
+                alt={cardImage.filename}
+                className="block max-w-full max-h-[58vh] w-auto h-auto object-contain border-2 border-[#00ffff]"
+              />
             </div>
-            <p className="text-[10px] text-gray-400 font-bold mt-3 leading-relaxed">
-              {locale === "zh"
-                ? "电脑端：点「复制图片」后直接到微信/QQ 粘贴发送，或「保存图片」下载 PNG。手机端：点「系统分享」，或长按图片保存。"
-                : "Desktop: Copy Image then paste into WeChat/QQ, or Save Image. Mobile: Share… or long-press the image to save."}
-            </p>
             <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
               <button onClick={copyCardImage}
                 className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#00ffff] text-black border-2 border-black text-xs font-black hover:bg-[#66ffff] shadow-[3px_3px_0_0_#000] active:translate-y-0.5 active:shadow-none">
