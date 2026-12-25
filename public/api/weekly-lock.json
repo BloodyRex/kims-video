@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "weekStart": "2026-12-21",
   "cap": 25,
   "sections": {
     "movies.json.releasedThisWeek": [
       "1421903",
-      "1372443",
       "1492198",
       "1437981",
+      "1372443",
+      "1145110",
       "1260649",
       "1165369",
       "1424330",
       "1666330",
-      "1145110",
       "1620334",
       "1300926",
       "1690780"
@@ -35,11 +35,11 @@
       "1370191",
       "1887601",
       "1619544",
+      "1457866",
       "1559982",
       "1389765",
-      "1457866",
-      "1515392",
       "693134",
+      "1515392",
       "1300968",
       "438631",
       "1400940",
@@ -79,6 +79,7 @@
       "153312",
       "85077",
       "220542",
+      "45790",
       "73223",
       "250670",
       "213375",
@@ -91,45 +92,41 @@
       "112470",
       "70672",
       "337372",
-      "45790",
       "303745",
       "84773",
       "310818"
     ],
     "coming.json.next30Days": [
-      "movie:1424330",
-      "movie:1666330",
       "movie:1736335",
       "movie:1440769",
       "tv:307819",
       "tv:93149",
-      "movie:1300926",
-      "movie:1600653",
       "tv:326902",
-      "tv:306120"
+      "tv:306120",
+      "movie:1600653"
     ]
   },
   "failures": {},
   "delta": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "bySection": {
-      "movies.json.releasedThisWeek": 2,
-      "movies.json.nowPlaying": 1,
+      "movies.json.releasedThisWeek": 0,
+      "movies.json.nowPlaying": 0,
       "tv.json.premieresThisWeek": 0,
-      "tv.json.ongoing": 1,
+      "tv.json.ongoing": 0,
       "coming.json.next30Days": 0
     },
-    "total": 4
+    "total": 0
   },
   "prevCounts": {
     "weekStart": "2026-12-21",
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "totals": {
       "movies.json.releasedThisWeek": 12,
       "movies.json.nowPlaying": 41,
       "tv.json.premieresThisWeek": 1,
       "tv.json.ongoing": 31,
-      "coming.json.next30Days": 10
+      "coming.json.next30Days": 7
     }
   }
 }

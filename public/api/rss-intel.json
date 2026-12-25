@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "weekStart": "2026-12-21",
   "activeSourceIds": [
     "indiewire_movies",
@@ -11,20 +11,112 @@
     "collider_tv"
   ],
   "stats": {
-    "works": 36,
-    "movie": 24,
-    "tv": 12,
+    "works": 38,
+    "movie": 25,
+    "tv": 13,
     "buckets": {
-      "releasedThisWeek": 4,
-      "upcoming": 5,
+      "releasedThisWeek": 5,
       "nowPlaying": 16,
+      "premieresThisWeek": 1,
+      "upcoming": 5,
       "ongoing": 11
     },
-    "droppedThisRun": 2,
-    "newWorksThisRun": 5,
-    "resolvedCallsThisRun": 4
+    "droppedThisRun": 1,
+    "newWorksThisRun": 3,
+    "resolvedCallsThisRun": 6
   },
   "resolved": {
+    "tv|theotherbennetsisterchristmasspecial|": {
+      "checkedAt": "2026-12-26",
+      "query": "The Other Bennet Sister' Christmas Special",
+      "hint": "tv",
+      "found": false,
+      "mediaType": null,
+      "item": null,
+      "reason": "no-exact-tmdb-match"
+    },
+    "tv|harrypotter|": {
+      "checkedAt": "2026-12-26",
+      "query": "Harry Potter",
+      "hint": "tv",
+      "found": true,
+      "mediaType": "tv",
+      "item": {
+        "tmdbId": 224377,
+        "title": "哈利·波特",
+        "titleEn": "Harry Potter",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/dqPKf8Ox9YGaeDIo7M9CKDbpQ1L.jpg",
+        "rating": 7,
+        "genre": [],
+        "summary": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。成长过程中，他与朋友们共同面对接连而来的危险与挑战。",
+        "summaryEn": "There is nothing special about Harry Potter - at least that's what his Aunt Petunia always says. On his 11th birthday, a letter of admittance to Hogwarts School of Witchcraft and Wizardry opens up a hidden world for Harry: one of fun, friendship and magic. But",
+        "releaseDate": "2026-12-25",
+        "year": "2026",
+        "latestAirDate": "",
+        "nextAirDate": "2026-12-25",
+        "season": 1,
+        "episode": 1
+      },
+      "reason": ""
+    },
+    "movie|king|": {
+      "checkedAt": "2026-12-26",
+      "query": "King",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1145110,
+        "title": "国王",
+        "titleEn": "किंग",
+        "originalLanguage": "hi",
+        "originCountry": [
+          "IN"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/uRJAI0Lu8Yj225e9OyodzrHK6jw.jpg",
+        "rating": 7.038,
+        "genre": [
+          "Action",
+          "Thriller"
+        ],
+        "summary": "导师和弟子踏上了危险的旅程，在压倒性的困难和无情的环境中，将他们的生存技能推到了极限。",
+        "summaryEn": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
+        "releaseDate": "2026-12-23",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "any|thewatcher|": {
+      "checkedAt": "2026-12-26",
+      "query": "The Watche r,",
+      "hint": "any",
+      "found": false,
+      "mediaType": null,
+      "item": null,
+      "reason": "no-exact-tmdb-match"
+    },
+    "any|bridgertonseason5teaser|": {
+      "checkedAt": "2026-12-26",
+      "query": "Bridgerton' Season 5 Teaser",
+      "hint": "any",
+      "found": false,
+      "mediaType": null,
+      "item": null,
+      "reason": "no-exact-tmdb-match"
+    },
+    "any|disneysoswald|": {
+      "checkedAt": "2026-12-26",
+      "query": "Disney's Oswald",
+      "hint": "any",
+      "found": false,
+      "mediaType": null,
+      "item": null,
+      "reason": "no-exact-tmdb-match"
+    },
     "movie|artificial|": {
       "checkedAt": "2026-12-25",
       "query": "Artificial",
@@ -1298,7 +1390,7 @@
       "mediaType": "movie",
       "key": "movie:1421903",
       "firstSeen": "2026-12-24",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "theplaylist",
@@ -1332,154 +1424,9 @@
         }
       ],
       "rssMentions": 3,
-      "rssScore": 80.4,
+      "rssScore": 78.4,
       "rssIndependent": 3,
       "bucket": "releasedThisWeek"
-    },
-    {
-      "tmdbId": 1372443,
-      "title": "最后一名：约翰·塔格尔的故事",
-      "titleEn": "Mr. Irrelevant",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/v9xESDLVKXw9CqzbzA7MNWs1ROT.jpg",
-      "rating": 0,
-      "genre": [
-        "Drama"
-      ],
-      "summary": "影片讲述了约翰·塔格尔的真实故事。作为1983年NFL选秀最后一轮、最后一位被选中的球员，他从一开始就被认为是个彻头彻尾的“局外人”。但这位真正的弱者并没有被命运定义——无论是在球场上还是场下，他都一次次打破预期，为当时刚刚执教球队的主教练比尔·帕塞尔斯、意外邂逅的恋人以及纽约巨人队带来了希望，也证明了非凡的希望与坚持，即使面对最艰难的挑战，也依然能够创造奇迹。",
-      "summaryEn": "The last player selected in the 1983 NFL draft by the New York Giants, underdog John Tuggle defies expectations on and off the field for head coach Bill Parcells, his newfound love, and his team, proving that remarkable hope and perseverance can transcend even",
-      "releaseDate": "2026-12-25",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1372443",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Mr. Irrelevant' Review: David Corenswet Proves His Movie Star Potential in a Very Likable Football Weepie",
-          "url": "https://www.indiewire.com/criticism/movies/mr-irrelevant-review-david-corenswet-movie-star-potential-1235238585/",
-          "publishedAt": "2026-12-22T16:15:00.000Z",
-          "firstSeen": "2026-12-23"
-        },
-        {
-          "sourceId": "theplaylist",
-          "sourceName": "The Playlist",
-          "quality": 7.5,
-          "kind": "review",
-          "articleTitle": "'Mr. Irrelevant' Review: David Corenswet's Winning Charm Carries An Affecting But Predictable NFL Drama",
-          "url": "https://theplaylist.net/mr-irrelevant-review-david-corenswet-20261221/",
-          "publishedAt": "2026-12-21T21:49:31.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 2,
-      "rssScore": 72.3,
-      "rssIndependent": 2,
-      "bucket": "releasedThisWeek"
-    },
-    {
-      "tmdbId": 1540936,
-      "title": "Anything but Ghosts",
-      "titleEn": "Anything but Ghosts",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/xGsoRq56KQ1PmMmq0VGDDHL0peE.jpg",
-      "rating": 0,
-      "genre": [
-        "Horror",
-        "Comedy"
-      ],
-      "summary": "When a group of fame-seeking wannabe \"ghosthunters\" find themselves in over their heads, things spiral wildly and terrifyingly out of control.",
-      "summaryEn": "When a group of fame-seeking wannabe \"ghosthunters\" find themselves in over their heads, things spiral wildly and terrifyingly out of control.",
-      "releaseDate": "2027-05-05",
-      "year": "2027",
-      "mediaType": "movie",
-      "key": "movie:1540936",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
-      "rssSources": [
-        {
-          "sourceId": "filmstage",
-          "sourceName": "The Film Stage",
-          "quality": 9,
-          "kind": "trailer",
-          "articleTitle": "Anything But Ghosts Trailer: Obsession Director Curry Barker Returns With Paranormal Tale",
-          "url": "https://thefilmstage.com/anything-but-ghosts-trailer-obsession-director-curry-barker-returns-with-paranormal-tale/",
-          "publishedAt": "2026-12-23T13:34:05.000Z",
-          "firstSeen": "2026-12-23"
-        },
-        {
-          "sourceId": "theplaylist",
-          "sourceName": "The Playlist",
-          "quality": 7.5,
-          "kind": "trailer",
-          "articleTitle": "'Anything But Ghosts' Trailer: 'Obsession' Director Curry Barker Returns With A Paranormal Horror Comedy",
-          "url": "https://theplaylist.net/anything-but-ghosts-trailer-curry-barker-20261223/",
-          "publishedAt": "2026-12-23T13:29:05.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 2,
-      "rssScore": 68.1,
-      "rssIndependent": 2,
-      "bucket": "upcoming"
-    },
-    {
-      "tmdbId": 1154730,
-      "title": "行走之人",
-      "titleEn": "La Gradiva",
-      "originalLanguage": "fr",
-      "originCountry": [
-        "FR"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/pO9N85MQbYS1vZVoUIXC26e7duL.jpg",
-      "rating": 7.2,
-      "genre": [
-        "Drama"
-      ],
-      "summary": "一群法国高中生前往那不勒斯进行游学，探访庞贝古城遗迹和维苏威火山下石化的遗体。在那里，他们身不由己地堕入眩晕的深渊。一个接一个，他们被欲望与愤怒所裹挟，直至彻底臣服。",
-      "summaryEn": "Amid the ancient ruins of Pompeii, a group of French teenagers on a class trip to Naples grapple with anxiety and exhilaration ahead of their high school graduation.",
-      "releaseDate": "2026-10-21",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1154730",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'La Gradiva' Review: Cannes Critics' Week Winner Is a Wholly Transporting Story of Youth",
-          "url": "https://www.indiewire.com/criticism/movies/la-gradiva-review-marine-atlan-1235195477/",
-          "publishedAt": "2026-12-17T20:45:00.000Z",
-          "firstSeen": "2026-12-23"
-        },
-        {
-          "sourceId": "mubi",
-          "sourceName": "MUBI Notebook",
-          "quality": 9,
-          "kind": "criticism",
-          "articleTitle": "Under the Volcano: Marine Atlan on \"La Gradiva\"",
-          "url": "https://mubi.com/en/notebook/posts/under-the-volcano-marine-atlan-on-la-gradiva",
-          "publishedAt": "2026-12-17T08:00:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 2,
-      "rssScore": 66.2,
-      "rssIndependent": 2,
-      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 1492198,
@@ -1502,8 +1449,18 @@
       "mediaType": "movie",
       "key": "movie:1492198",
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Artificial' Review: Luca Guadagnino's Dark and Campy Tech Comedy Shows Just How Stupid the Road to Smarter AI Has Already Been",
+          "url": "https://www.indiewire.com/criticism/movies/artificial-movie-review-andrew-garfield-1235220348/",
+          "publishedAt": "2026-12-25T18:09:00.000Z",
+          "firstSeen": "2026-12-26"
+        },
         {
           "sourceId": "filmstage",
           "sourceName": "The Film Stage",
@@ -1515,9 +1472,9 @@
           "firstSeen": "2026-12-25"
         }
       ],
-      "rssMentions": 1,
-      "rssScore": 63.6,
-      "rssIndependent": 1,
+      "rssMentions": 2,
+      "rssScore": 77.9,
+      "rssIndependent": 2,
       "bucket": "releasedThisWeek"
     },
     {
@@ -1542,8 +1499,18 @@
       "mediaType": "movie",
       "key": "movie:1437981",
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Coward' Review: Lukas Dhont's Study of the Gay Yearning Between Beautiful WWI Soldiers Is His Best Film Yet",
+          "url": "https://www.indiewire.com/criticism/movies/coward-review-lukas-dhont-1235195618/",
+          "publishedAt": "2026-12-25T14:02:00.000Z",
+          "firstSeen": "2026-12-26"
+        },
         {
           "sourceId": "filmstage",
           "sourceName": "The Film Stage",
@@ -1555,9 +1522,234 @@
           "firstSeen": "2026-12-25"
         }
       ],
+      "rssMentions": 2,
+      "rssScore": 77.5,
+      "rssIndependent": 2,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1372443,
+      "title": "最后一名：约翰·塔格尔的故事",
+      "titleEn": "Mr. Irrelevant",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/v9xESDLVKXw9CqzbzA7MNWs1ROT.jpg",
+      "rating": 0,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "影片讲述了约翰·塔格尔的真实故事。作为1983年NFL选秀最后一轮、最后一位被选中的球员，他从一开始就被认为是个彻头彻尾的“局外人”。但这位真正的弱者并没有被命运定义——无论是在球场上还是场下，他都一次次打破预期，为当时刚刚执教球队的主教练比尔·帕塞尔斯、意外邂逅的恋人以及纽约巨人队带来了希望，也证明了非凡的希望与坚持，即使面对最艰难的挑战，也依然能够创造奇迹。",
+      "summaryEn": "The last player selected in the 1983 NFL draft by the New York Giants, underdog John Tuggle defies expectations on and off the field for head coach Bill Parcells, his newfound love, and his team, proving that remarkable hope and perseverance can transcend even",
+      "releaseDate": "2026-12-25",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1372443",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-26",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Mr. Irrelevant' Review: David Corenswet Proves His Movie Star Potential in a Very Likable Football Weepie",
+          "url": "https://www.indiewire.com/criticism/movies/mr-irrelevant-review-david-corenswet-movie-star-potential-1235238585/",
+          "publishedAt": "2026-12-22T16:15:00.000Z",
+          "firstSeen": "2026-12-23"
+        },
+        {
+          "sourceId": "theplaylist",
+          "sourceName": "The Playlist",
+          "quality": 7.5,
+          "kind": "review",
+          "articleTitle": "'Mr. Irrelevant' Review: David Corenswet's Winning Charm Carries An Affecting But Predictable NFL Drama",
+          "url": "https://theplaylist.net/mr-irrelevant-review-david-corenswet-20261221/",
+          "publishedAt": "2026-12-21T21:49:31.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 2,
+      "rssScore": 70.5,
+      "rssIndependent": 2,
+      "bucket": "releasedThisWeek"
+    },
+    {
+      "tmdbId": 1145110,
+      "title": "国王",
+      "titleEn": "किंग",
+      "originalLanguage": "hi",
+      "originCountry": [
+        "IN"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/uRJAI0Lu8Yj225e9OyodzrHK6jw.jpg",
+      "rating": 7.038,
+      "genre": [
+        "Action",
+        "Thriller"
+      ],
+      "summary": "导师和弟子踏上了危险的旅程，在压倒性的困难和无情的环境中，将他们的生存技能推到了极限。",
+      "summaryEn": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
+      "releaseDate": "2026-12-23",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1145110",
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'King' Review: Siddharth Anand Once Again Delivers on Nonstop Action-Slop",
+          "url": "https://www.indiewire.com/criticism/movies/siddharth-anand-king-review-nonstop-action-slop-1235239454/",
+          "publishedAt": "2026-12-25T21:23:10.000Z",
+          "firstSeen": "2026-12-26"
+        }
+      ],
       "rssMentions": 1,
-      "rssScore": 63.5,
+      "rssScore": 66.7,
       "rssIndependent": 1,
+      "bucket": "releasedThisWeek"
+    },
+    {
+      "tmdbId": 224377,
+      "title": "哈利·波特",
+      "titleEn": "Harry Potter",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/dqPKf8Ox9YGaeDIo7M9CKDbpQ1L.jpg",
+      "rating": 7,
+      "genre": [],
+      "summary": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。成长过程中，他与朋友们共同面对接连而来的危险与挑战。",
+      "summaryEn": "There is nothing special about Harry Potter - at least that's what his Aunt Petunia always says. On his 11th birthday, a letter of admittance to Hogwarts School of Witchcraft and Wizardry opens up a hidden world for Harry: one of fun, friendship and magic. But",
+      "releaseDate": "2026-12-25",
+      "year": "2026",
+      "latestAirDate": "",
+      "nextAirDate": "2026-12-25",
+      "season": 1,
+      "episode": 1,
+      "mediaType": "tv",
+      "key": "tv:224377",
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Harry Potter' Review: HBO's Sluggish Adaptation Is the Content Makeover This Worn-Out Franchise Deserves",
+          "url": "https://www.indiewire.com/criticism/shows/harry-potter-review-hbo-series-d-rating-1235238722/",
+          "publishedAt": "2026-12-25T20:08:27.000Z",
+          "firstSeen": "2026-12-26"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 66.6,
+      "rssIndependent": 1,
+      "bucket": "premieresThisWeek",
+      "oldSeries": false
+    },
+    {
+      "tmdbId": 1540936,
+      "title": "Anything but Ghosts",
+      "titleEn": "Anything but Ghosts",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/xGsoRq56KQ1PmMmq0VGDDHL0peE.jpg",
+      "rating": 0,
+      "genre": [
+        "Horror",
+        "Comedy"
+      ],
+      "summary": "When a group of fame-seeking wannabe \"ghosthunters\" find themselves in over their heads, things spiral wildly and terrifyingly out of control.",
+      "summaryEn": "When a group of fame-seeking wannabe \"ghosthunters\" find themselves in over their heads, things spiral wildly and terrifyingly out of control.",
+      "releaseDate": "2027-05-05",
+      "year": "2027",
+      "mediaType": "movie",
+      "key": "movie:1540936",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-26",
+      "rssSources": [
+        {
+          "sourceId": "filmstage",
+          "sourceName": "The Film Stage",
+          "quality": 9,
+          "kind": "trailer",
+          "articleTitle": "Anything But Ghosts Trailer: Obsession Director Curry Barker Returns With Paranormal Tale",
+          "url": "https://thefilmstage.com/anything-but-ghosts-trailer-obsession-director-curry-barker-returns-with-paranormal-tale/",
+          "publishedAt": "2026-12-23T13:34:05.000Z",
+          "firstSeen": "2026-12-23"
+        },
+        {
+          "sourceId": "theplaylist",
+          "sourceName": "The Playlist",
+          "quality": 7.5,
+          "kind": "trailer",
+          "articleTitle": "'Anything But Ghosts' Trailer: 'Obsession' Director Curry Barker Returns With A Paranormal Horror Comedy",
+          "url": "https://theplaylist.net/anything-but-ghosts-trailer-curry-barker-20261223/",
+          "publishedAt": "2026-12-23T13:29:05.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 2,
+      "rssScore": 66.1,
+      "rssIndependent": 2,
+      "bucket": "upcoming"
+    },
+    {
+      "tmdbId": 1154730,
+      "title": "行走之人",
+      "titleEn": "La Gradiva",
+      "originalLanguage": "fr",
+      "originCountry": [
+        "FR"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/pO9N85MQbYS1vZVoUIXC26e7duL.jpg",
+      "rating": 7.2,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "一群法国高中生前往那不勒斯进行游学，探访庞贝古城遗迹和维苏威火山下石化的遗体。在那里，他们身不由己地堕入眩晕的深渊。一个接一个，他们被欲望与愤怒所裹挟，直至彻底臣服。",
+      "summaryEn": "Amid the ancient ruins of Pompeii, a group of French teenagers on a class trip to Naples grapple with anxiety and exhilaration ahead of their high school graduation.",
+      "releaseDate": "2026-10-21",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1154730",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-26",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'La Gradiva' Review: Cannes Critics' Week Winner Is a Wholly Transporting Story of Youth",
+          "url": "https://www.indiewire.com/criticism/movies/la-gradiva-review-marine-atlan-1235195477/",
+          "publishedAt": "2026-12-17T20:45:00.000Z",
+          "firstSeen": "2026-12-23"
+        },
+        {
+          "sourceId": "mubi",
+          "sourceName": "MUBI Notebook",
+          "quality": 9,
+          "kind": "criticism",
+          "articleTitle": "Under the Volcano: Marine Atlan on \"La Gradiva\"",
+          "url": "https://mubi.com/en/notebook/posts/under-the-volcano-marine-atlan-on-la-gradiva",
+          "publishedAt": "2026-12-17T08:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 2,
+      "rssScore": 65.1,
+      "rssIndependent": 2,
       "bucket": "nowPlaying"
     },
     {
@@ -1583,7 +1775,7 @@
       "mediaType": "movie",
       "key": "movie:1260649",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1597,7 +1789,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 61.8,
+      "rssScore": 60.1,
       "rssIndependent": 1,
       "bucket": "releasedThisWeek"
     },
@@ -1624,7 +1816,7 @@
       "mediaType": "movie",
       "key": "movie:940009",
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -1638,7 +1830,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 61.5,
+      "rssScore": 59.3,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1666,7 +1858,7 @@
       "mediaType": "tv",
       "key": "tv:343253",
       "firstSeen": "2026-12-24",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "theplaylist",
@@ -1680,7 +1872,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 56.7,
+      "rssScore": 54.7,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -1711,7 +1903,7 @@
       "mediaType": "tv",
       "key": "tv:296244",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -1725,7 +1917,93 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 55.6,
+      "rssScore": 54.4,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
+    },
+    {
+      "tmdbId": 283220,
+      "title": "国民Quiz",
+      "titleEn": "国民クイズ",
+      "originalLanguage": "ja",
+      "originCountry": [
+        "JP"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/mThG1g4sGys1Os3kciE6VDwiErq.jpg",
+      "rating": 5.3,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "在平行世界的日本，政府特许的问答节目《国民Quiz》已成为至高无上的权威。凡是在节目中获胜的参赛者，政府都必须实现他们的任何愿望，不论要求多么荒诞。落败者则面临罚款、强制劳动或征兵等严厉后果。",
+      "summaryEn": "In an alternate Japan, a charismatic host runs a deadly quiz where winners get any wish and losers pay dearly. His world unravels when rebels target him.",
+      "releaseDate": "2026-12-17",
+      "year": "2026",
+      "latestAirDate": "2026-12-17",
+      "nextAirDate": "",
+      "season": 1,
+      "episode": 8,
+      "mediaType": "tv",
+      "key": "tv:283220",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-26",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Quiztopia' Review: Netflix's Dystopian Thriller Mimics 'Squid Game' Without Matching It",
+          "url": "https://www.indiewire.com/criticism/shows/quiztopia-review-netflix-new-squid-game-japanese-series-1235236748/",
+          "publishedAt": "2026-12-17T17:30:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 53.5,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
+    },
+    {
+      "tmdbId": 289729,
+      "title": "反常的世界",
+      "titleEn": "Unaccustomed Earth",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/hpqaOIXKtJt0ZrXj0AZ0SapS5dg.jpg",
+      "rating": 5.8,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "一场健康危机迫使这位尽职尽责的母亲及其家人回到美国，面对颠覆其印度裔美国社区的隐藏欲望。",
+      "summaryEn": "When a health crisis forces a devoted mother and her family to return to the US, she confronts buried desires that upend her Indian American community.",
+      "releaseDate": "2026-12-17",
+      "year": "2026",
+      "latestAirDate": "2026-12-17",
+      "nextAirDate": "",
+      "season": 1,
+      "episode": 8,
+      "mediaType": "tv",
+      "key": "tv:289729",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-26",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Unaccustomed Earth' Review: Netflix's Cozy Cancer Romance Courts Everyone and No One at Once",
+          "url": "https://www.indiewire.com/criticism/shows/unaccustomed-earth-review-netflix-series-cancer-romance-1235236221/",
+          "publishedAt": "2026-12-17T13:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 53.3,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -1765,52 +2043,9 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 54.6,
+      "rssScore": 52.9,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
-    },
-    {
-      "tmdbId": 283220,
-      "title": "国民Quiz",
-      "titleEn": "国民クイズ",
-      "originalLanguage": "ja",
-      "originCountry": [
-        "JP"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/mThG1g4sGys1Os3kciE6VDwiErq.jpg",
-      "rating": 5.3,
-      "genre": [
-        "Drama"
-      ],
-      "summary": "在平行世界的日本，政府特许的问答节目《国民Quiz》已成为至高无上的权威。凡是在节目中获胜的参赛者，政府都必须实现他们的任何愿望，不论要求多么荒诞。落败者则面临罚款、强制劳动或征兵等严厉后果。",
-      "summaryEn": "In an alternate Japan, a charismatic host runs a deadly quiz where winners get any wish and losers pay dearly. His world unravels when rebels target him.",
-      "releaseDate": "2026-12-17",
-      "year": "2026",
-      "latestAirDate": "2026-12-17",
-      "nextAirDate": "",
-      "season": 1,
-      "episode": 8,
-      "mediaType": "tv",
-      "key": "tv:283220",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_shows",
-          "sourceName": "IndieWire Shows",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Quiztopia' Review: Netflix's Dystopian Thriller Mimics 'Squid Game' Without Matching It",
-          "url": "https://www.indiewire.com/criticism/shows/quiztopia-review-netflix-new-squid-game-japanese-series-1235236748/",
-          "publishedAt": "2026-12-17T17:30:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 54.6,
-      "rssIndependent": 1,
-      "bucket": "ongoing",
-      "oldSeries": false
     },
     {
       "tmdbId": 1769248,
@@ -1846,52 +2081,9 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 54.4,
+      "rssScore": 52.8,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
-    },
-    {
-      "tmdbId": 289729,
-      "title": "反常的世界",
-      "titleEn": "Unaccustomed Earth",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/hpqaOIXKtJt0ZrXj0AZ0SapS5dg.jpg",
-      "rating": 5.8,
-      "genre": [
-        "Drama"
-      ],
-      "summary": "一场健康危机迫使这位尽职尽责的母亲及其家人回到美国，面对颠覆其印度裔美国社区的隐藏欲望。",
-      "summaryEn": "When a health crisis forces a devoted mother and her family to return to the US, she confronts buried desires that upend her Indian American community.",
-      "releaseDate": "2026-12-17",
-      "year": "2026",
-      "latestAirDate": "2026-12-17",
-      "nextAirDate": "",
-      "season": 1,
-      "episode": 8,
-      "mediaType": "tv",
-      "key": "tv:289729",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_shows",
-          "sourceName": "IndieWire Shows",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Unaccustomed Earth' Review: Netflix's Cozy Cancer Romance Courts Everyone and No One at Once",
-          "url": "https://www.indiewire.com/criticism/shows/unaccustomed-earth-review-netflix-series-cancer-romance-1235236221/",
-          "publishedAt": "2026-12-17T13:00:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 54.4,
-      "rssIndependent": 1,
-      "bucket": "ongoing",
-      "oldSeries": false
     },
     {
       "tmdbId": 1601118,
@@ -1927,7 +2119,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 54.2,
+      "rssScore": 52.6,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1953,7 +2145,7 @@
       "mediaType": "movie",
       "key": "movie:1003596",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1967,7 +2159,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 52.7,
+      "rssScore": 51.8,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1997,7 +2189,7 @@
       "mediaType": "tv",
       "key": "tv:307819",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "theplaylist",
@@ -2011,7 +2203,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 51.8,
+      "rssScore": 50,
       "rssIndependent": 1,
       "bucket": "upcoming",
       "oldSeries": false
@@ -2052,7 +2244,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 51.4,
+      "rssScore": 49.6,
       "rssIndependent": 1,
       "bucket": "upcoming"
     },
@@ -2077,7 +2269,7 @@
       "mediaType": "movie",
       "key": "movie:1473784",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2091,7 +2283,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 49.3,
+      "rssScore": 48.7,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2116,7 +2308,7 @@
       "mediaType": "movie",
       "key": "movie:1532610",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2130,7 +2322,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 49.3,
+      "rssScore": 48.7,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2154,7 +2346,7 @@
       "mediaType": "movie",
       "key": "movie:1176962",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2168,7 +2360,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48.7,
+      "rssScore": 48.2,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2194,7 +2386,7 @@
       "mediaType": "movie",
       "key": "movie:1736335",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2208,7 +2400,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48.7,
+      "rssScore": 48.2,
       "rssIndependent": 1,
       "bucket": "upcoming"
     },
@@ -2237,7 +2429,7 @@
       "mediaType": "tv",
       "key": "tv:270596",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2251,7 +2443,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48.5,
+      "rssScore": 48,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2292,7 +2484,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48.3,
+      "rssScore": 47.8,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2331,7 +2523,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48.3,
+      "rssScore": 47.8,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2370,7 +2562,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48.3,
+      "rssScore": 47.8,
       "rssIndependent": 1,
       "bucket": "upcoming"
     },
@@ -2398,7 +2590,7 @@
       "mediaType": "tv",
       "key": "tv:288672",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2412,49 +2604,10 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 45.8,
+      "rssScore": 45.5,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
-    },
-    {
-      "tmdbId": 1736478,
-      "title": "先祖，借过一下",
-      "titleEn": "Makikiraan po",
-      "originalLanguage": "tl",
-      "originCountry": [
-        "PH"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/hwNCYExtvwC3SAWVSAoCq9yGvXt.jpg",
-      "rating": 5,
-      "genre": [
-        "History",
-        "Drama"
-      ],
-      "summary": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
-      "summaryEn": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
-      "releaseDate": "2026-09-11",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1736478",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
-      "rssSources": [
-        {
-          "sourceId": "mubi",
-          "sourceName": "MUBI Notebook",
-          "quality": 9,
-          "kind": "criticism",
-          "articleTitle": "In Praise of Imperfection: Lav Diaz on \"Let Us Through, Dear Ancestors\"",
-          "url": "https://mubi.com/en/notebook/posts/in-praise-of-imperfection-lav-diaz-on-let-us-through-dear-ancestors",
-          "publishedAt": "2026-12-10T08:00:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 44.5,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 244447,
@@ -2482,7 +2635,7 @@
       "mediaType": "tv",
       "key": "tv:244447",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2496,9 +2649,48 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 44.4,
+      "rssScore": 44.3,
       "rssIndependent": 1,
       "bucket": "ongoing"
+    },
+    {
+      "tmdbId": 1736478,
+      "title": "先祖，借过一下",
+      "titleEn": "Makikiraan po",
+      "originalLanguage": "tl",
+      "originCountry": [
+        "PH"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/hwNCYExtvwC3SAWVSAoCq9yGvXt.jpg",
+      "rating": 5,
+      "genre": [
+        "History",
+        "Drama"
+      ],
+      "summary": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
+      "summaryEn": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
+      "releaseDate": "2026-09-11",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1736478",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-26",
+      "rssSources": [
+        {
+          "sourceId": "mubi",
+          "sourceName": "MUBI Notebook",
+          "quality": 9,
+          "kind": "criticism",
+          "articleTitle": "In Praise of Imperfection: Lav Diaz on \"Let Us Through, Dear Ancestors\"",
+          "url": "https://mubi.com/en/notebook/posts/in-praise-of-imperfection-lav-diaz-on-let-us-through-dear-ancestors",
+          "publishedAt": "2026-12-10T08:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 44,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 171802,
@@ -2524,7 +2716,7 @@
       "mediaType": "tv",
       "key": "tv:171802",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2538,7 +2730,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 44,
+      "rssScore": 43.9,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2567,7 +2759,7 @@
       "mediaType": "tv",
       "key": "tv:290826",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2581,7 +2773,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.7,
+      "rssScore": 43.6,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2611,7 +2803,7 @@
       "mediaType": "tv",
       "key": "tv:308007",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2625,50 +2817,10 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.7,
+      "rssScore": 43.6,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
-    },
-    {
-      "tmdbId": 1381071,
-      "title": "哥斯拉-0.0",
-      "titleEn": "ゴジラ-0.0",
-      "originalLanguage": "ja",
-      "originCountry": [
-        "JP"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/51RBWzkFd4zEsOGg4ZIqYlNszHc.jpg",
-      "rating": 7.7,
-      "genre": [
-        "Sci-Fi",
-        "Horror",
-        "Action"
-      ],
-      "summary": "战争将日本摧毁至一无所有，哥斯拉更将这个国家推入绝望深渊。两年过去，日本历经艰难重建，终于逐渐恢复日常生活。然而，就在人类以为和平终于到来之际，新的绝望再次降临，彻底粉碎了来之不易的希望。",
-      "summaryEn": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new ",
-      "releaseDate": "2026-11-03",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1381071",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
-      "rssSources": [
-        {
-          "sourceId": "mubi",
-          "sourceName": "MUBI Notebook",
-          "quality": 9,
-          "kind": "criticism",
-          "articleTitle": "Letter from Tokyo",
-          "url": "https://mubi.com/en/notebook/posts/letter-from-tokyo",
-          "publishedAt": "2026-12-08T08:00:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 43.5,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 254630,
@@ -2709,10 +2861,50 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.4,
+      "rssScore": 43.3,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
+    },
+    {
+      "tmdbId": 1381071,
+      "title": "哥斯拉-0.0",
+      "titleEn": "ゴジラ-0.0",
+      "originalLanguage": "ja",
+      "originCountry": [
+        "JP"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/51RBWzkFd4zEsOGg4ZIqYlNszHc.jpg",
+      "rating": 7.7,
+      "genre": [
+        "Sci-Fi",
+        "Horror",
+        "Action"
+      ],
+      "summary": "战争将日本摧毁至一无所有，哥斯拉更将这个国家推入绝望深渊。两年过去，日本历经艰难重建，终于逐渐恢复日常生活。然而，就在人类以为和平终于到来之际，新的绝望再次降临，彻底粉碎了来之不易的希望。",
+      "summaryEn": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new ",
+      "releaseDate": "2026-11-03",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1381071",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-26",
+      "rssSources": [
+        {
+          "sourceId": "mubi",
+          "sourceName": "MUBI Notebook",
+          "quality": 9,
+          "kind": "criticism",
+          "articleTitle": "Letter from Tokyo",
+          "url": "https://mubi.com/en/notebook/posts/letter-from-tokyo",
+          "publishedAt": "2026-12-08T08:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 43.1,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 1381273,
@@ -2736,7 +2928,7 @@
       "mediaType": "movie",
       "key": "movie:1381273",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -2750,7 +2942,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.1,
+      "rssScore": 42.7,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2775,7 +2967,7 @@
       "mediaType": "movie",
       "key": "movie:1370191",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2026-12-26",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -2789,7 +2981,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 41.7,
+      "rssScore": 41.5,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     }

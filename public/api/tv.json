@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "premieresThisWeek": [
     {
       "tmdbId": 224377,
-      "title": "哈利·波特与魔法石",
+      "title": "哈利·波特",
       "titleEn": "Harry Potter",
       "originalLanguage": "en",
       "originCountry": [
@@ -11,13 +11,31 @@
       ],
       "year": "2026",
       "releaseDate": "2026-12-25",
-      "poster": "https://image.tmdb.org/t/p/w500/6TQxezv7QO20SAjIam9eqFRs6Fs.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/dqPKf8Ox9YGaeDIo7M9CKDbpQ1L.jpg",
       "rating": 7,
       "genre": [],
-      "summary": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。随着成长，他与朋友们共同面对接连而来的危险与挑战。",
-      "summaryEn": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。随着成长，他与朋友们共同面对接连而来的危险与挑战。",
+      "summary": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。成长过程中，他与朋友们共同面对接连而来的危险与挑战。",
+      "summaryEn": "There is nothing special about Harry Potter - at least that's what his Aunt Petunia always says. On his 11th birthday, a letter of admittance to Hogwarts School of Witchcraft and Wizardry opens up a hidden world for Harry: one of fun, friendship and magic. But",
+      "nextAirDate": "2026-12-25",
       "season": 1,
-      "episode": 1
+      "episode": 1,
+      "oldSeries": false,
+      "firstSeen": "2026-12-26",
+      "rssFirstSeen": "2026-12-26",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Harry Potter' Review: HBO's Sluggish Adaptation Is the Content Makeover This Worn-Out Franchise Deserves",
+          "url": "https://www.indiewire.com/criticism/shows/harry-potter-review-hbo-series-d-rating-1235238722/",
+          "publishedAt": "2026-12-25T20:08:27.000Z",
+          "firstSeen": "2026-12-26"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 66.6
     }
   ],
   "upcoming": [
@@ -169,7 +187,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 56.7
+      "rssScore": 54.7
     },
     {
       "tmdbId": 296244,
@@ -210,7 +228,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 55.6
+      "rssScore": 54.4
     },
     {
       "tmdbId": 283220,
@@ -248,7 +266,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 54.6
+      "rssScore": 53.5
     },
     {
       "tmdbId": 289729,
@@ -286,7 +304,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 54.4
+      "rssScore": 53.3
     },
     {
       "tmdbId": 270596,
@@ -325,7 +343,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48.5
+      "rssScore": 48
     },
     {
       "tmdbId": 288672,
@@ -363,7 +381,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 45.8
+      "rssScore": 45.5
     },
     {
       "tmdbId": 244447,
@@ -402,7 +420,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 44.4
+      "rssScore": 44.3
     },
     {
       "tmdbId": 171802,
@@ -440,7 +458,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 44
+      "rssScore": 43.9
     },
     {
       "tmdbId": 290826,
@@ -478,7 +496,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.7
+      "rssScore": 43.6
     },
     {
       "tmdbId": 308007,
@@ -517,7 +535,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.7
+      "rssScore": 43.6
     },
     {
       "tmdbId": 254630,
@@ -557,7 +575,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.4
+      "rssScore": 43.3
     },
     {
       "tmdbId": 312359,
@@ -640,7 +658,7 @@
       "year": "2023",
       "releaseDate": "2023-10-22",
       "poster": "https://image.tmdb.org/t/p/w500/nUFTbH417TqmCbw2b2mPSAESoTb.jpg",
-      "rating": 8.677,
+      "rating": 8.7,
       "genre": [
         "Animation",
         "Mystery",
@@ -652,6 +670,29 @@
       "season": 1,
       "episode": 60,
       "latestAirDate": "2026-12-18",
+      "oldSeries": true
+    },
+    {
+      "tmdbId": 45790,
+      "title": "JOJO的奇妙冒险",
+      "titleEn": "ジョジョの奇妙な冒険",
+      "originalLanguage": "ja",
+      "originCountry": [
+        "JP"
+      ],
+      "year": "2012",
+      "releaseDate": "2012-10-06",
+      "poster": "https://image.tmdb.org/t/p/w500/v3tg5I7DkyXjSVgV0MINbNaeR12.jpg",
+      "rating": 8.54,
+      "genre": [
+        "Animation"
+      ],
+      "summary": "乔斯达家族的数代人都有一个相同的绰号“JOJO”，他们在不同的时代与各种拥有超自然力量的反派战斗不休。",
+      "summaryEn": "乔斯达家族的数代人都有一个相同的绰号“JOJO”，他们在不同的时代与各种拥有超自然力量的反派战斗不休。",
+      "nextAirDate": "2027-06-25",
+      "season": 6,
+      "episode": 12,
+      "latestAirDate": "2026-12-04",
       "oldSeries": true
     },
     {
@@ -930,29 +971,6 @@
       "season": 1,
       "episode": 2,
       "latestAirDate": "2026-12-22"
-    },
-    {
-      "tmdbId": 45790,
-      "title": "JOJO的奇妙冒险",
-      "titleEn": "ジョジョの奇妙な冒険",
-      "originalLanguage": "ja",
-      "originCountry": [
-        "JP"
-      ],
-      "year": "2012",
-      "releaseDate": "2012-10-06",
-      "poster": "https://image.tmdb.org/t/p/w500/v3tg5I7DkyXjSVgV0MINbNaeR12.jpg",
-      "rating": 8.541,
-      "genre": [
-        "Animation"
-      ],
-      "summary": "乔斯达家族的数代人都有一个相同的绰号“JOJO”，他们在不同的时代与各种拥有超自然力量的反派战斗不休。",
-      "summaryEn": "乔斯达家族的数代人都有一个相同的绰号“JOJO”，他们在不同的时代与各种拥有超自然力量的反派战斗不休。",
-      "nextAirDate": "2027-06-25",
-      "season": 6,
-      "episode": 12,
-      "latestAirDate": "2026-12-04",
-      "oldSeries": true
     },
     {
       "tmdbId": 303745,
