@@ -1,19 +1,19 @@
 {
- "at": "2026-12-26T21:37:55Z",
+ "at": "2026-12-26T22:07:58Z",
  "proxy": false,
  "force": false,
  "editions": [
   {
    "slug": "biff-2026",
    "due": false,
-   "reason": "age 300min < 360min",
+   "reason": "age 330min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "idfa-2026",
    "due": true,
-   "reason": "age 45314min ≥ 360min",
+   "reason": "age 45344min ≥ 360min",
    "status": "SCHEDULE_LIVE",
    "parsed": {
     "films": 260,
@@ -42,21 +42,21 @@
   {
    "slug": "bfi-2026",
    "due": false,
-   "reason": "age 60min < 360min",
+   "reason": "age 90min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "hkiff-cinefan-2026",
    "due": false,
-   "reason": "age 60min < 360min",
+   "reason": "age 90min < 360min",
    "status": "SCREENING_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "venice-2026",
    "due": true,
-   "reason": "age 15219min ≥ 360min",
+   "reason": "age 15249min ≥ 360min",
    "status": "SCHEDULE_LIVE",
    "parsed": {
     "films": 0,
@@ -81,43 +81,44 @@
   {
    "slug": "cannes-2026",
    "due": true,
-   "reason": "age 11404min ≥ 180min",
+   "reason": "age 11434min ≥ 180min",
    "status": "PROGRAM_RELEASED",
    "action": "fetch failed",
    "error": "cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)"
   },
   {
    "slug": "iffr-2026",
-   "due": false,
-   "reason": "age 180min < 180min",
+   "due": true,
+   "reason": "age 210min ≥ 180min",
    "status": "PROGRAM_RELEASED",
-   "action": "skipped (throttled)"
+   "action": "fetch failed",
+   "error": "iffr feed yielded 0 films (parse warnings: feed fetch failed: HTTP 403; feed parse failed: Unexpected end of JSON input)"
   },
   {
    "slug": "siff-2026",
    "due": false,
-   "reason": "age 240min < 360min",
+   "reason": "age 270min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "jcc-2026",
    "due": false,
-   "reason": "age 210min < 360min",
+   "reason": "age 240min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "lesarcs-2026",
    "due": false,
-   "reason": "age 149min < 360min",
+   "reason": "age 180min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "wfft-2026",
    "due": false,
-   "reason": "age 59min < 360min",
+   "reason": "age 90min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   }
@@ -125,7 +126,8 @@
  "errors": [
   "idfa-2026: schedule covers only 5/11 days",
   "venice-2026: schedule covers only 0/11 days | regression: entries 0 vs previous 350 (<50%)",
-  "cannes-2026: fetch threw cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)"
+  "cannes-2026: fetch threw cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)",
+  "iffr-2026: fetch threw iffr feed yielded 0 films (parse warnings: feed fetch failed: HTTP 403; feed parse failed: Unexpected end of JSON input)"
  ],
  "blockedEditions": [],
  "published": {
