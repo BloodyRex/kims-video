@@ -1,8 +1,8 @@
 {
  "editions": {
   "biff-2026": {
-   "lastFetchedAt": "2026-12-26T03:38:05Z",
-   "lastVerifiedAt": "2026-12-26T03:38:05Z",
+   "lastFetchedAt": "2026-12-26T10:07:57Z",
+   "lastVerifiedAt": "2026-12-26T10:07:57Z",
    "lastChangedAt": "2026-11-10T11:40:04Z",
    "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
@@ -35,11 +35,11 @@
     "films": 260,
     "screenings": 261
    },
-   "failCount": 389,
+   "failCount": 390,
    "lastError": "schedule covers only 5/11 days",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-26T09:37:52Z"
+   "lastAttemptAt": "2026-12-26T10:07:57Z"
   },
   "bfi-2026": {
    "lastFetchedAt": "2026-12-26T07:38:16Z",
@@ -96,11 +96,11 @@
     "films": 347,
     "screenings": 350
    },
-   "failCount": 346,
+   "failCount": 347,
    "lastError": "schedule covers only 0/11 days | regression: entries 0 vs previous 350 (<50%)",
    "changesLastRun": 132,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-26T09:37:52Z"
+   "lastAttemptAt": "2026-12-26T10:07:57Z"
   },
   "iffr-2026": {
    "lastFetchedAt": "2026-12-26T07:38:40Z",
@@ -137,11 +137,11 @@
     "films": 150,
     "screenings": 0
    },
-   "failCount": 334,
+   "failCount": 335,
    "lastError": "cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-26T09:37:52Z"
+   "lastAttemptAt": "2026-12-26T10:07:57Z"
   },
   "siff-2026": {
    "lastFetchedAt": "2026-12-26T04:38:15Z",
@@ -204,8 +204,8 @@
    "collapsed": 0
   },
   "wfft-2026": {
-   "lastFetchedAt": "2026-12-26T09:08:23Z",
-   "lastVerifiedAt": "2026-12-26T09:08:23Z",
+   "lastFetchedAt": "2026-12-26T10:08:18Z",
+   "lastVerifiedAt": "2026-12-26T10:08:18Z",
    "lastChangedAt": "2026-12-19T09:40:39Z",
    "lastStatus": "SCREENING_LIVE",
    "statusDetail": {
@@ -224,5 +224,5 @@
    "collapsed": 0
   }
  },
- "updated": "2026-12-26T09:37:52Z"
+ "updated": "2026-12-26T10:07:57Z"
 }
