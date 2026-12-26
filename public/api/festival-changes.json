@@ -1,7 +1,27 @@
 {
- "updated": "2026-12-26T20:07:53Z",
- "count7d": 2,
+ "updated": "2026-12-26T20:37:53Z",
+ "count7d": 3,
  "changes": [
+  {
+   "id": "wfft-2026-STATUS-EDITION-wfft-2026-2026-12-26T20:37:53Z",
+   "at": "2026-12-26T20:37:53Z",
+   "slug": "wfft-2026",
+   "festivalId": "wfft",
+   "kind": "STATUS",
+   "entity": "EDITION",
+   "ref": "wfft-2026",
+   "label": "World Film Festival in Tokyo 2026",
+   "fields": [
+    {
+     "field": "status",
+     "from": "SCREENING_LIVE",
+     "to": "SCHEDULE_LIVE",
+     "fieldLabel": "届次状态"
+    }
+   ],
+   "sourceUrl": "https://eurasia-film.com/schedule-en.html",
+   "sourceLabel": "World Film Festival in Tokyo"
+  },
   {
    "id": "lesarcs-2026-STATUS-EDITION-lesarcs-2026-2026-12-20T05:07:55Z",
    "at": "2026-12-20T05:07:55Z",
@@ -4004,26 +4024,6 @@
     }
    ],
    "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/revolver-2026-09-07-19-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-london-2026-09-07-19-30-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-london-2026-09-07-19-30",
-   "label": "London — 2026-09-07 19:30 · Sala Corinto",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "London",
-     "to": "Revolver",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/london-2026-09-07-19-30",
    "sourceLabel": "Venice International Film Festival"
   }
  ]
