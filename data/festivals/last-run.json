@@ -1,19 +1,19 @@
 {
- "at": "2026-12-26T19:38:01Z",
+ "at": "2026-12-26T20:07:53Z",
  "proxy": false,
  "force": false,
  "editions": [
   {
    "slug": "biff-2026",
    "due": false,
-   "reason": "age 180min < 360min",
+   "reason": "age 210min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "idfa-2026",
    "due": true,
-   "reason": "age 45194min ≥ 360min",
+   "reason": "age 45224min ≥ 360min",
    "status": "SCHEDULE_LIVE",
    "parsed": {
     "films": 260,
@@ -42,28 +42,28 @@
   {
    "slug": "bfi-2026",
    "due": false,
-   "reason": "age 330min < 360min",
+   "reason": "age 360min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "hkiff-cinefan-2026",
    "due": false,
-   "reason": "age 330min < 360min",
+   "reason": "age 360min < 360min",
    "status": "SCREENING_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "venice-2026",
    "due": true,
-   "reason": "age 15099min ≥ 360min",
+   "reason": "age 15129min ≥ 360min",
    "status": "SCHEDULE_LIVE",
    "parsed": {
     "films": 0,
     "screenings": 0,
     "venues": 0,
     "days": 0,
-    "sourcesOk": 0,
+    "sourcesOk": 12,
     "sourcesTotal": 12,
     "status": "SCHEDULE_PENDING",
     "lifecycle": "ENDED"
@@ -74,8 +74,6 @@
    ],
    "action": "REJECTED (kept previous data)",
    "errors": [
-    "all official sources failed",
-    "11 official schedule page(s) failed: date=2026-09-01, date=2026-09-02, date=2026-09-03, date=2026-09-04, date=2026-09-05",
     "schedule covers only 0/11 days",
     "regression: entries 0 vs previous 350 (<50%)"
    ]
@@ -83,7 +81,7 @@
   {
    "slug": "cannes-2026",
    "due": true,
-   "reason": "age 11284min ≥ 180min",
+   "reason": "age 11314min ≥ 180min",
    "status": "PROGRAM_RELEASED",
    "action": "fetch failed",
    "error": "cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)"
@@ -91,42 +89,42 @@
   {
    "slug": "iffr-2026",
    "due": false,
-   "reason": "age 60min < 180min",
+   "reason": "age 89min < 180min",
    "status": "PROGRAM_RELEASED",
    "action": "skipped (throttled)"
   },
   {
    "slug": "siff-2026",
    "due": false,
-   "reason": "age 120min < 360min",
+   "reason": "age 150min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "jcc-2026",
    "due": false,
-   "reason": "age 90min < 360min",
+   "reason": "age 120min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "lesarcs-2026",
    "due": false,
-   "reason": "age 30min < 360min",
+   "reason": "age 59min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (throttled)"
   },
   {
    "slug": "wfft-2026",
    "due": false,
-   "reason": "age 329min < 360min",
+   "reason": "age 359min < 360min",
    "status": "SCREENING_LIVE",
    "action": "skipped (throttled)"
   }
  ],
  "errors": [
   "idfa-2026: schedule covers only 5/11 days",
-  "venice-2026: all official sources failed | 11 official schedule page(s) failed: date=2026-09-01, date=2026-09-02, date=2026-09-03, date=2026-09-04, date=2026-09-05 | schedule covers only 0/11 days",
+  "venice-2026: schedule covers only 0/11 days | regression: entries 0 vs previous 350 (<50%)",
   "cannes-2026: fetch threw cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)"
  ],
  "blockedEditions": [],
