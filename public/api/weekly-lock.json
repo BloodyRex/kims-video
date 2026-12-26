@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "weekStart": "2026-12-21",
   "cap": 25,
   "sections": {
@@ -10,12 +10,13 @@
       "1372443",
       "1145110",
       "1260649",
-      "1165369",
-      "1424330",
-      "1666330",
       "1620334",
+      "1165369",
+      "1579433",
+      "1424330",
       "1300926",
-      "1690780"
+      "1690780",
+      "1666330"
     ],
     "movies.json.nowPlaying": [
       "1154730",
@@ -35,23 +36,25 @@
       "1370191",
       "1887601",
       "1619544",
-      "1457866",
       "1559982",
       "1389765",
+      "1165366",
+      "1457866",
+      "1195803",
+      "1299329",
+      "1400940",
+      "1860352",
+      "1300968",
       "693134",
       "1515392",
-      "1300968",
       "438631",
-      "1400940",
       "656908",
-      "1165366",
       "1863399",
       "1623160",
       "1692422",
       "1417487",
       "1301248",
       "1286656",
-      "1195803",
       "791523",
       "1620662",
       "1765072",
@@ -64,8 +67,8 @@
       "224377"
     ],
     "tv.json.ongoing": [
-      "343253",
       "296244",
+      "343253",
       "283220",
       "289729",
       "270596",
@@ -99,31 +102,31 @@
     "coming.json.next30Days": [
       "movie:1736335",
       "movie:1440769",
+      "movie:1600653",
       "tv:307819",
       "tv:93149",
       "tv:326902",
-      "tv:306120",
-      "movie:1600653"
+      "tv:306120"
     ]
   },
   "failures": {},
   "delta": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "bySection": {
-      "movies.json.releasedThisWeek": 0,
-      "movies.json.nowPlaying": 0,
+      "movies.json.releasedThisWeek": 1,
+      "movies.json.nowPlaying": 2,
       "tv.json.premieresThisWeek": 0,
       "tv.json.ongoing": 0,
       "coming.json.next30Days": 0
     },
-    "total": 0
+    "total": 3
   },
   "prevCounts": {
     "weekStart": "2026-12-21",
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "totals": {
-      "movies.json.releasedThisWeek": 12,
-      "movies.json.nowPlaying": 41,
+      "movies.json.releasedThisWeek": 13,
+      "movies.json.nowPlaying": 43,
       "tv.json.premieresThisWeek": 1,
       "tv.json.ongoing": 31,
       "coming.json.next30Days": 7

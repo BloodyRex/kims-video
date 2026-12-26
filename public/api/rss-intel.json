@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "weekStart": "2026-12-21",
   "activeSourceIds": [
     "indiewire_movies",
@@ -22,10 +22,41 @@
       "ongoing": 11
     },
     "droppedThisRun": 1,
-    "newWorksThisRun": 3,
-    "resolvedCallsThisRun": 6
+    "newWorksThisRun": 1,
+    "resolvedCallsThisRun": 1
   },
   "resolved": {
+    "tv|thecountofmontecristo|": {
+      "checkedAt": "2026-12-27",
+      "query": "The Count of Monte Cristo",
+      "hint": "tv",
+      "found": true,
+      "mediaType": "tv",
+      "item": {
+        "tmdbId": 240456,
+        "title": "基督山伯爵",
+        "titleEn": "Il Conte di Montecristo",
+        "originalLanguage": "it",
+        "originCountry": [
+          "IT"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/naLLPC7bvu0ui8NdHya7Z8Tm0KE.jpg",
+        "rating": 7.908,
+        "genre": [
+          "Drama"
+        ],
+        "summary": "埃德蒙·唐泰斯（Edmond Dantès）是一位被诬陷叛国的年轻水手，被囚禁在马赛附近的伊夫堡（Château d’If）。他成功逃脱后，化名为基督山伯爵（The Count of Monte Cristo），并策划对那些陷害他的人进行精心的报复。",
+        "summaryEn": "Young sailor Edmond Dantès is wrongfully imprisoned, escapes, finds treasure, and reinvents himself as the wealthy Count of Monte Cristo to exact revenge on those who betrayed him.",
+        "releaseDate": "2025-01-13",
+        "year": "2025",
+        "latestAirDate": "2025-02-03",
+        "nextAirDate": "",
+        "season": 1,
+        "episode": 8,
+        "oldSeries": true
+      },
+      "reason": ""
+    },
     "tv|theotherbennetsisterchristmasspecial|": {
       "checkedAt": "2026-12-26",
       "query": "The Other Bennet Sister' Christmas Special",
@@ -1390,7 +1421,7 @@
       "mediaType": "movie",
       "key": "movie:1421903",
       "firstSeen": "2026-12-24",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "theplaylist",
@@ -1424,7 +1455,7 @@
         }
       ],
       "rssMentions": 3,
-      "rssScore": 78.4,
+      "rssScore": 76.6,
       "rssIndependent": 3,
       "bucket": "releasedThisWeek"
     },
@@ -1449,7 +1480,7 @@
       "mediaType": "movie",
       "key": "movie:1492198",
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1473,7 +1504,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 77.9,
+      "rssScore": 75.6,
       "rssIndependent": 2,
       "bucket": "releasedThisWeek"
     },
@@ -1499,7 +1530,7 @@
       "mediaType": "movie",
       "key": "movie:1437981",
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1523,7 +1554,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 77.5,
+      "rssScore": 75.3,
       "rssIndependent": 2,
       "bucket": "nowPlaying"
     },
@@ -1547,7 +1578,7 @@
       "mediaType": "movie",
       "key": "movie:1372443",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1571,7 +1602,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 70.5,
+      "rssScore": 68.9,
       "rssIndependent": 2,
       "bucket": "releasedThisWeek"
     },
@@ -1596,7 +1627,7 @@
       "mediaType": "movie",
       "key": "movie:1145110",
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1610,7 +1641,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 66.7,
+      "rssScore": 64.5,
       "rssIndependent": 1,
       "bucket": "releasedThisWeek"
     },
@@ -1636,7 +1667,7 @@
       "mediaType": "tv",
       "key": "tv:224377",
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -1650,7 +1681,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 66.6,
+      "rssScore": 64.4,
       "rssIndependent": 1,
       "bucket": "premieresThisWeek",
       "oldSeries": false
@@ -1676,7 +1707,7 @@
       "mediaType": "movie",
       "key": "movie:1540936",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "filmstage",
@@ -1700,7 +1731,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 66.1,
+      "rssScore": 64.3,
       "rssIndependent": 2,
       "bucket": "upcoming"
     },
@@ -1724,7 +1755,7 @@
       "mediaType": "movie",
       "key": "movie:1154730",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1748,7 +1779,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 65.1,
+      "rssScore": 64.1,
       "rssIndependent": 2,
       "bucket": "nowPlaying"
     },
@@ -1775,7 +1806,7 @@
       "mediaType": "movie",
       "key": "movie:1260649",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1789,7 +1820,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 60.1,
+      "rssScore": 58.4,
       "rssIndependent": 1,
       "bucket": "releasedThisWeek"
     },
@@ -1816,7 +1847,7 @@
       "mediaType": "movie",
       "key": "movie:940009",
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -1830,52 +1861,9 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 59.3,
+      "rssScore": 57.4,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
-    },
-    {
-      "tmdbId": 343253,
-      "title": "TIMBERLAKE",
-      "titleEn": "TIMBERLAKE",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/w5BzmXAbe8sg4Acn2v4ieGvh6d1.jpg",
-      "rating": 6,
-      "genre": [
-        "Documentary"
-      ],
-      "summary": "享尽30年的斐然成就，也受尽大众无情的审视，贾斯汀·汀布莱克审视现在的生活，并回溯过去的种种风波、轰动全球的新闻，并正视从不放慢步伐的代价。",
-      "summaryEn": "After 30 years of unparalleled success and relentless scrutiny, Justin Timberlake looks at his life today and reckons with the drama, the headlines, and the cost of never slowing down.",
-      "releaseDate": "2026-12-10",
-      "year": "2026",
-      "latestAirDate": "2026-12-22",
-      "nextAirDate": "",
-      "season": 1,
-      "episode": 4,
-      "mediaType": "tv",
-      "key": "tv:343253",
-      "firstSeen": "2026-12-24",
-      "lastSeen": "2026-12-26",
-      "rssSources": [
-        {
-          "sourceId": "theplaylist",
-          "sourceName": "The Playlist",
-          "quality": 7.5,
-          "kind": "review",
-          "articleTitle": "'Timberlake' Review: Fisher Stevens' Deceptively Layered Portrait Of A Pop Superstar Turns Our Rush To Judgment Against Us",
-          "url": "https://theplaylist.net/timberlake-review-justin-timberlake-fisher-stevens-20261223/",
-          "publishedAt": "2026-12-23T18:34:52.000Z",
-          "firstSeen": "2026-12-24"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 54.7,
-      "rssIndependent": 1,
-      "bucket": "ongoing",
-      "oldSeries": false
     },
     {
       "tmdbId": 296244,
@@ -1903,7 +1891,7 @@
       "mediaType": "tv",
       "key": "tv:296244",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -1917,7 +1905,50 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 54.4,
+      "rssScore": 53.3,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
+    },
+    {
+      "tmdbId": 343253,
+      "title": "TIMBERLAKE",
+      "titleEn": "TIMBERLAKE",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/w5BzmXAbe8sg4Acn2v4ieGvh6d1.jpg",
+      "rating": 6,
+      "genre": [
+        "Documentary"
+      ],
+      "summary": "享尽30年的斐然成就，也受尽大众无情的审视，贾斯汀·汀布莱克审视现在的生活，并回溯过去的种种风波、轰动全球的新闻，并正视从不放慢步伐的代价。",
+      "summaryEn": "After 30 years of unparalleled success and relentless scrutiny, Justin Timberlake looks at his life today and reckons with the drama, the headlines, and the cost of never slowing down.",
+      "releaseDate": "2026-12-10",
+      "year": "2026",
+      "latestAirDate": "2026-12-22",
+      "nextAirDate": "",
+      "season": 1,
+      "episode": 4,
+      "mediaType": "tv",
+      "key": "tv:343253",
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-27",
+      "rssSources": [
+        {
+          "sourceId": "theplaylist",
+          "sourceName": "The Playlist",
+          "quality": 7.5,
+          "kind": "review",
+          "articleTitle": "'Timberlake' Review: Fisher Stevens' Deceptively Layered Portrait Of A Pop Superstar Turns Our Rush To Judgment Against Us",
+          "url": "https://theplaylist.net/timberlake-review-justin-timberlake-fisher-stevens-20261223/",
+          "publishedAt": "2026-12-23T18:34:52.000Z",
+          "firstSeen": "2026-12-24"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 52.9,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -1946,7 +1977,7 @@
       "mediaType": "tv",
       "key": "tv:283220",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -1960,7 +1991,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 53.5,
+      "rssScore": 52.5,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -1989,7 +2020,7 @@
       "mediaType": "tv",
       "key": "tv:289729",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2003,7 +2034,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 53.3,
+      "rssScore": 52.3,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2043,7 +2074,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 52.9,
+      "rssScore": 51.4,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2081,7 +2112,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 52.8,
+      "rssScore": 51.3,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2119,7 +2150,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 52.6,
+      "rssScore": 51.1,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2145,7 +2176,7 @@
       "mediaType": "movie",
       "key": "movie:1003596",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2159,7 +2190,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 51.8,
+      "rssScore": 51,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2203,10 +2234,88 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 50,
+      "rssScore": 48.3,
       "rssIndependent": 1,
       "bucket": "upcoming",
       "oldSeries": false
+    },
+    {
+      "tmdbId": 1473784,
+      "title": "地堡",
+      "titleEn": "Bunker",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/gPo96q7vKzoCiZlLH4T78FYStk0.jpg",
+      "rating": 7.5,
+      "genre": [
+        "Drama",
+        "Thriller"
+      ],
+      "summary": "一位建筑师在为一位科技界亿万富翁建造求生地堡时，他的妻子开始质疑他们17年的婚姻。",
+      "summaryEn": "When an architect accepts a morally ambiguous project — building a survivalist bunker for a tech billionaire — his wife of 17 years begins to question their relationship.",
+      "releaseDate": "2026-12-11",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1473784",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-27",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Bunker' Review: A Tech Billionaire Asks Javier Bardem to Build a Doomsday Ark in Florian Zeller's Heavy-Handed Social Thriller",
+          "url": "https://www.indiewire.com/criticism/movies/bunker-review-javier-bardem-penelope-cruz-1235215377/",
+          "publishedAt": "2026-12-11T16:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 48.2,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1532610,
+      "title": "墨",
+      "titleEn": "INK",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/aZECpoGsveEXtxogaz0GMiyVB6n.jpg",
+      "rating": 6.1,
+      "genre": [
+        "History",
+        "Drama"
+      ],
+      "summary": "改编自詹姆斯·格雷厄姆创作的同名舞台剧。一群充满远见的异想者萌生了创办新型报纸的想法，希望迎合大众需求，改变世界新闻格局。",
+      "summaryEn": "In 1969, after buying a struggling British tabloid, mogul Rupert Murdoch and editor Larry Lamb band together a group of misfits and visionaries to reshape the image of the news industry as we know it.",
+      "releaseDate": "2026-12-10",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1532610",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-27",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Ink' Review: Danny Boyle's Rupert Murdoch Pressure Cooker Is a Journalism Thriller Tabloid-Ready for Our Political Apocalypse",
+          "url": "https://www.indiewire.com/criticism/movies/ink-movie-review-danny-boyle-rupert-murdoch-1235213549/",
+          "publishedAt": "2026-12-11T15:25:08.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 48.2,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 1177369,
@@ -2244,87 +2353,9 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 49.6,
+      "rssScore": 47.9,
       "rssIndependent": 1,
       "bucket": "upcoming"
-    },
-    {
-      "tmdbId": 1473784,
-      "title": "地堡",
-      "titleEn": "Bunker",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/gPo96q7vKzoCiZlLH4T78FYStk0.jpg",
-      "rating": 7.5,
-      "genre": [
-        "Drama",
-        "Thriller"
-      ],
-      "summary": "一位建筑师在为一位科技界亿万富翁建造求生地堡时，他的妻子开始质疑他们17年的婚姻。",
-      "summaryEn": "When an architect accepts a morally ambiguous project — building a survivalist bunker for a tech billionaire — his wife of 17 years begins to question their relationship.",
-      "releaseDate": "2026-12-11",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1473784",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Bunker' Review: A Tech Billionaire Asks Javier Bardem to Build a Doomsday Ark in Florian Zeller's Heavy-Handed Social Thriller",
-          "url": "https://www.indiewire.com/criticism/movies/bunker-review-javier-bardem-penelope-cruz-1235215377/",
-          "publishedAt": "2026-12-11T16:00:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 48.7,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
-    },
-    {
-      "tmdbId": 1532610,
-      "title": "墨",
-      "titleEn": "INK",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/aZECpoGsveEXtxogaz0GMiyVB6n.jpg",
-      "rating": 6.1,
-      "genre": [
-        "History",
-        "Drama"
-      ],
-      "summary": "改编自詹姆斯·格雷厄姆创作的同名舞台剧。一群充满远见的异想者萌生了创办新型报纸的想法，希望迎合大众需求，改变世界新闻格局。",
-      "summaryEn": "In 1969, after buying a struggling British tabloid, mogul Rupert Murdoch and editor Larry Lamb band together a group of misfits and visionaries to reshape the image of the news industry as we know it.",
-      "releaseDate": "2026-12-10",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1532610",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Ink' Review: Danny Boyle's Rupert Murdoch Pressure Cooker Is a Journalism Thriller Tabloid-Ready for Our Political Apocalypse",
-          "url": "https://www.indiewire.com/criticism/movies/ink-movie-review-danny-boyle-rupert-murdoch-1235213549/",
-          "publishedAt": "2026-12-11T15:25:08.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 48.7,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 1176962,
@@ -2346,7 +2377,7 @@
       "mediaType": "movie",
       "key": "movie:1176962",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2360,7 +2391,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48.2,
+      "rssScore": 47.7,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2386,7 +2417,7 @@
       "mediaType": "movie",
       "key": "movie:1736335",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2400,7 +2431,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48.2,
+      "rssScore": 47.7,
       "rssIndependent": 1,
       "bucket": "upcoming"
     },
@@ -2429,7 +2460,7 @@
       "mediaType": "tv",
       "key": "tv:270596",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2443,7 +2474,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48,
+      "rssScore": 47.5,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2484,7 +2515,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 47.8,
+      "rssScore": 47.3,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2523,7 +2554,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 47.8,
+      "rssScore": 47.3,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2562,7 +2593,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 47.8,
+      "rssScore": 47.3,
       "rssIndependent": 1,
       "bucket": "upcoming"
     },
@@ -2590,7 +2621,7 @@
       "mediaType": "tv",
       "key": "tv:288672",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2604,7 +2635,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 45.5,
+      "rssScore": 45.3,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2635,7 +2666,7 @@
       "mediaType": "tv",
       "key": "tv:244447",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2649,48 +2680,9 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 44.3,
+      "rssScore": 44.2,
       "rssIndependent": 1,
       "bucket": "ongoing"
-    },
-    {
-      "tmdbId": 1736478,
-      "title": "先祖，借过一下",
-      "titleEn": "Makikiraan po",
-      "originalLanguage": "tl",
-      "originCountry": [
-        "PH"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/hwNCYExtvwC3SAWVSAoCq9yGvXt.jpg",
-      "rating": 5,
-      "genre": [
-        "History",
-        "Drama"
-      ],
-      "summary": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
-      "summaryEn": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
-      "releaseDate": "2026-09-11",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1736478",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
-      "rssSources": [
-        {
-          "sourceId": "mubi",
-          "sourceName": "MUBI Notebook",
-          "quality": 9,
-          "kind": "criticism",
-          "articleTitle": "In Praise of Imperfection: Lav Diaz on \"Let Us Through, Dear Ancestors\"",
-          "url": "https://mubi.com/en/notebook/posts/in-praise-of-imperfection-lav-diaz-on-let-us-through-dear-ancestors",
-          "publishedAt": "2026-12-10T08:00:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 44,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 171802,
@@ -2716,7 +2708,7 @@
       "mediaType": "tv",
       "key": "tv:171802",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2730,7 +2722,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.9,
+      "rssScore": 43.8,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2759,7 +2751,7 @@
       "mediaType": "tv",
       "key": "tv:290826",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2803,7 +2795,7 @@
       "mediaType": "tv",
       "key": "tv:308007",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2821,6 +2813,45 @@
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
+    },
+    {
+      "tmdbId": 1736478,
+      "title": "先祖，借过一下",
+      "titleEn": "Makikiraan po",
+      "originalLanguage": "tl",
+      "originCountry": [
+        "PH"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/hwNCYExtvwC3SAWVSAoCq9yGvXt.jpg",
+      "rating": 5,
+      "genre": [
+        "History",
+        "Drama"
+      ],
+      "summary": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
+      "summaryEn": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
+      "releaseDate": "2026-09-11",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1736478",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-27",
+      "rssSources": [
+        {
+          "sourceId": "mubi",
+          "sourceName": "MUBI Notebook",
+          "quality": 9,
+          "kind": "criticism",
+          "articleTitle": "In Praise of Imperfection: Lav Diaz on \"Let Us Through, Dear Ancestors\"",
+          "url": "https://mubi.com/en/notebook/posts/in-praise-of-imperfection-lav-diaz-on-let-us-through-dear-ancestors",
+          "publishedAt": "2026-12-10T08:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 43.5,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 254630,
@@ -2888,7 +2919,7 @@
       "mediaType": "movie",
       "key": "movie:1381071",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -2902,7 +2933,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.1,
+      "rssScore": 42.7,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2928,7 +2959,7 @@
       "mediaType": "movie",
       "key": "movie:1381273",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -2942,7 +2973,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 42.7,
+      "rssScore": 42.4,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2967,7 +2998,7 @@
       "mediaType": "movie",
       "key": "movie:1370191",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
+      "lastSeen": "2026-12-27",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -2981,7 +3012,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 41.5,
+      "rssScore": 41.3,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     }
