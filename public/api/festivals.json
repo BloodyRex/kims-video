@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-27T15:38:16Z",
- "today": "2026-12-27",
+ "updated": "2026-12-27T16:07:55Z",
+ "today": "2026-12-28",
  "scopeNote": {
   "zh": "只收录已核实官方来源的电影节；尚未公布排片会明确标注状态，而不是留空。",
   "en": "Only festivals with verified official sources. Unannounced schedules are labelled, never left blank."
@@ -9,11 +9,11 @@
   "festivals": 11,
   "blocked": 0,
   "liveToday": 1,
-  "screeningsToday": 3,
+  "screeningsToday": 0,
   "eventsToday": 0,
   "upcoming": 0,
   "changes7d": 1,
-  "venuesToday": 1
+  "venuesToday": 0
  },
  "festivals": [
   {
@@ -170,7 +170,7 @@
    ],
    "fetchedAt": "2026-12-27T11:37:51Z",
    "lastVerifiedAt": "2026-12-27T11:37:51Z",
-   "dataAgeMinutes": 248,
+   "dataAgeMinutes": 271,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -256,7 +256,7 @@
    ],
    "fetchedAt": "2026-11-25T10:24:06Z",
    "lastVerifiedAt": "2026-11-25T10:24:06Z",
-   "dataAgeMinutes": 46402,
+   "dataAgeMinutes": 46424,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -459,7 +459,7 @@
    ],
    "fetchedAt": "2026-12-27T15:38:24Z",
    "lastVerifiedAt": "2026-12-27T15:38:24Z",
-   "dataAgeMinutes": 7,
+   "dataAgeMinutes": 30,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -519,59 +519,13 @@
     "guestVisits": 15
    },
    "today": {
-    "date": "2026-12-27",
-    "screenings": 3,
+    "date": "2026-12-28",
+    "screenings": 0,
     "events": 0,
-    "entries": 3,
-    "venues": 1,
+    "entries": 0,
+    "venues": 0,
     "guestVisits": 0,
-    "items": [
-     {
-      "id": "hkiff-cinefan-2026-20261227-202612271400",
-      "kind": "SCREENING",
-      "time": "14:00",
-      "title": "Funny Games (2007)",
-      "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
-      "section": "Special Presentation",
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": null,
-      "ticketUrl": "https://www.urbtix.hk/event-detail/15764/",
-      "eventUrl": "https://cinefan.hkiff.org.hk/movie/funny-games-2007-26",
-      "officialUrl": "https://cinefan.hkiff.org.hk/movie/funny-games-2007-26"
-     },
-     {
-      "id": "hkiff-cinefan-2026-20261227-202612271630",
-      "kind": "SCREENING",
-      "time": "16:30",
-      "title": "The White Ribbon",
-      "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
-      "section": "Anatomy of Violence: Michael Haneke",
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": "Full House",
-      "ticketUrl": null,
-      "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-white-ribbon-26",
-      "officialUrl": "https://cinefan.hkiff.org.hk/movie/the-white-ribbon-26"
-     },
-     {
-      "id": "hkiff-cinefan-2026-20261227-202612271945",
-      "kind": "SCREENING",
-      "time": "19:45",
-      "title": "Amour",
-      "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
-      "section": "Anatomy of Violence: Michael Haneke",
-      "grade": null,
-      "subtitle": null,
-      "qa": false,
-      "ticketStatus": "Full House",
-      "ticketUrl": null,
-      "eventUrl": "https://cinefan.hkiff.org.hk/movie/amour-26",
-      "officialUrl": "https://cinefan.hkiff.org.hk/movie/amour-26"
-     }
-    ]
+    "items": []
    },
    "nextScreeningDate": "2027-01-02",
    "sources": [
@@ -890,7 +844,7 @@
    ],
    "fetchedAt": "2026-12-27T15:38:24Z",
    "lastVerifiedAt": "2026-12-27T15:38:24Z",
-   "dataAgeMinutes": 7,
+   "dataAgeMinutes": 30,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1060,7 +1014,7 @@
    ],
    "fetchedAt": "2026-12-16T07:58:45.534Z",
    "lastVerifiedAt": "2026-12-16T07:58:45.534Z",
-   "dataAgeMinutes": 16307,
+   "dataAgeMinutes": 16330,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1158,7 +1112,7 @@
    ],
    "fetchedAt": "2026-12-18T23:34:20Z",
    "lastVerifiedAt": "2026-12-18T23:34:20Z",
-   "dataAgeMinutes": 12491,
+   "dataAgeMinutes": 12514,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1248,7 +1202,7 @@
    ],
    "fetchedAt": "2026-12-27T01:45:13Z",
    "lastVerifiedAt": "2026-12-27T01:45:13Z",
-   "dataAgeMinutes": 841,
+   "dataAgeMinutes": 863,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1306,7 +1260,7 @@
     "guestVisits": 0
    },
    "today": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "screenings": 0,
     "events": 0,
     "entries": 0,
@@ -1343,7 +1297,7 @@
    ],
    "fetchedAt": "2026-12-27T13:08:15Z",
    "lastVerifiedAt": "2026-12-27T13:08:15Z",
-   "dataAgeMinutes": 158,
+   "dataAgeMinutes": 180,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1437,7 +1391,7 @@
    ],
    "fetchedAt": "2026-12-27T13:38:12Z",
    "lastVerifiedAt": "2026-12-27T13:38:12Z",
-   "dataAgeMinutes": 128,
+   "dataAgeMinutes": 150,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1531,7 +1485,7 @@
    ],
    "fetchedAt": "2026-12-27T15:08:13Z",
    "lastVerifiedAt": "2026-12-27T15:08:13Z",
-   "dataAgeMinutes": 38,
+   "dataAgeMinutes": 60,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1604,7 +1558,7 @@
      "url": "https://eurasia-film.com/schedule-en.html",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-27T09:38:34Z"
+     "fetchedAt": "2026-12-27T16:08:29Z"
     },
     {
      "kind": "OFFICIAL_SITE",
@@ -1612,12 +1566,12 @@
      "url": "https://eurasia-film.com/world-film-festival-tokyo-2026-en.html",
      "ok": true,
      "httpStatus": null,
-     "fetchedAt": "2026-12-27T09:38:34Z"
+     "fetchedAt": "2026-12-27T16:08:29Z"
     }
    ],
-   "fetchedAt": "2026-12-27T09:38:34Z",
-   "lastVerifiedAt": "2026-12-27T09:38:34Z",
-   "dataAgeMinutes": 367,
+   "fetchedAt": "2026-12-27T16:08:29Z",
+   "lastVerifiedAt": "2026-12-27T16:08:29Z",
+   "dataAgeMinutes": 0,
    "changes7d": 1,
    "dataSource": "official"
   }
