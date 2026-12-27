@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-27",
-  "weekStart": "2026-12-21",
+  "updated": "2026-12-28",
+  "weekStart": "2026-12-28",
   "activeSourceIds": [
     "indiewire_movies",
     "filmstage",
@@ -15,15 +15,13 @@
     "movie": 25,
     "tv": 13,
     "buckets": {
-      "releasedThisWeek": 5,
-      "nowPlaying": 16,
-      "premieresThisWeek": 1,
+      "nowPlaying": 21,
       "upcoming": 5,
-      "ongoing": 11
+      "ongoing": 12
     },
-    "droppedThisRun": 1,
-    "newWorksThisRun": 1,
-    "resolvedCallsThisRun": 1
+    "droppedThisRun": 0,
+    "newWorksThisRun": 0,
+    "resolvedCallsThisRun": 0
   },
   "resolved": {
     "tv|thecountofmontecristo|": {
@@ -1421,7 +1419,7 @@
       "mediaType": "movie",
       "key": "movie:1421903",
       "firstSeen": "2026-12-24",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "theplaylist",
@@ -1455,9 +1453,9 @@
         }
       ],
       "rssMentions": 3,
-      "rssScore": 76.6,
+      "rssScore": 75,
       "rssIndependent": 3,
-      "bucket": "releasedThisWeek"
+      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 1492198,
@@ -1480,7 +1478,7 @@
       "mediaType": "movie",
       "key": "movie:1492198",
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1504,9 +1502,9 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 75.6,
+      "rssScore": 73.6,
       "rssIndependent": 2,
-      "bucket": "releasedThisWeek"
+      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 1437981,
@@ -1530,7 +1528,7 @@
       "mediaType": "movie",
       "key": "movie:1437981",
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1554,7 +1552,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 75.3,
+      "rssScore": 73.3,
       "rssIndependent": 2,
       "bucket": "nowPlaying"
     },
@@ -1578,7 +1576,7 @@
       "mediaType": "movie",
       "key": "movie:1372443",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1602,89 +1600,57 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 68.9,
+      "rssScore": 67.4,
       "rssIndependent": 2,
-      "bucket": "releasedThisWeek"
+      "bucket": "nowPlaying"
     },
     {
-      "tmdbId": 1145110,
-      "title": "国王",
-      "titleEn": "किंग",
-      "originalLanguage": "hi",
+      "tmdbId": 1154730,
+      "title": "行走之人",
+      "titleEn": "La Gradiva",
+      "originalLanguage": "fr",
       "originCountry": [
-        "IN"
+        "FR"
       ],
-      "poster": "https://image.tmdb.org/t/p/w500/uRJAI0Lu8Yj225e9OyodzrHK6jw.jpg",
-      "rating": 7.038,
+      "poster": "https://image.tmdb.org/t/p/w500/pO9N85MQbYS1vZVoUIXC26e7duL.jpg",
+      "rating": 7.2,
       "genre": [
-        "Action",
-        "Thriller"
+        "Drama"
       ],
-      "summary": "导师和弟子踏上了危险的旅程，在压倒性的困难和无情的环境中，将他们的生存技能推到了极限。",
-      "summaryEn": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
-      "releaseDate": "2026-12-23",
+      "summary": "一群法国高中生前往那不勒斯进行游学，探访庞贝古城遗迹和维苏威火山下石化的遗体。在那里，他们身不由己地堕入眩晕的深渊。一个接一个，他们被欲望与愤怒所裹挟，直至彻底臣服。",
+      "summaryEn": "Amid the ancient ruins of Pompeii, a group of French teenagers on a class trip to Naples grapple with anxiety and exhilaration ahead of their high school graduation.",
+      "releaseDate": "2026-10-21",
       "year": "2026",
       "mediaType": "movie",
-      "key": "movie:1145110",
-      "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27",
+      "key": "movie:1154730",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
           "sourceName": "IndieWire Movies",
           "quality": 10,
           "kind": "review",
-          "articleTitle": "'King' Review: Siddharth Anand Once Again Delivers on Nonstop Action-Slop",
-          "url": "https://www.indiewire.com/criticism/movies/siddharth-anand-king-review-nonstop-action-slop-1235239454/",
-          "publishedAt": "2026-12-25T21:23:10.000Z",
-          "firstSeen": "2026-12-26"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 64.5,
-      "rssIndependent": 1,
-      "bucket": "releasedThisWeek"
-    },
-    {
-      "tmdbId": 224377,
-      "title": "哈利·波特",
-      "titleEn": "Harry Potter",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/dqPKf8Ox9YGaeDIo7M9CKDbpQ1L.jpg",
-      "rating": 7,
-      "genre": [],
-      "summary": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。成长过程中，他与朋友们共同面对接连而来的危险与挑战。",
-      "summaryEn": "There is nothing special about Harry Potter - at least that's what his Aunt Petunia always says. On his 11th birthday, a letter of admittance to Hogwarts School of Witchcraft and Wizardry opens up a hidden world for Harry: one of fun, friendship and magic. But",
-      "releaseDate": "2026-12-25",
-      "year": "2026",
-      "latestAirDate": "",
-      "nextAirDate": "2026-12-25",
-      "season": 1,
-      "episode": 1,
-      "mediaType": "tv",
-      "key": "tv:224377",
-      "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27",
-      "rssSources": [
+          "articleTitle": "'La Gradiva' Review: Cannes Critics' Week Winner Is a Wholly Transporting Story of Youth",
+          "url": "https://www.indiewire.com/criticism/movies/la-gradiva-review-marine-atlan-1235195477/",
+          "publishedAt": "2026-12-17T20:45:00.000Z",
+          "firstSeen": "2026-12-23"
+        },
         {
-          "sourceId": "indiewire_shows",
-          "sourceName": "IndieWire Shows",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Harry Potter' Review: HBO's Sluggish Adaptation Is the Content Makeover This Worn-Out Franchise Deserves",
-          "url": "https://www.indiewire.com/criticism/shows/harry-potter-review-hbo-series-d-rating-1235238722/",
-          "publishedAt": "2026-12-25T20:08:27.000Z",
-          "firstSeen": "2026-12-26"
+          "sourceId": "mubi",
+          "sourceName": "MUBI Notebook",
+          "quality": 9,
+          "kind": "criticism",
+          "articleTitle": "Under the Volcano: Marine Atlan on \"La Gradiva\"",
+          "url": "https://mubi.com/en/notebook/posts/under-the-volcano-marine-atlan-on-la-gradiva",
+          "publishedAt": "2026-12-17T08:00:00.000Z",
+          "firstSeen": "2026-12-23"
         }
       ],
-      "rssMentions": 1,
-      "rssScore": 64.4,
-      "rssIndependent": 1,
-      "bucket": "premieresThisWeek",
-      "oldSeries": false
+      "rssMentions": 2,
+      "rssScore": 63.1,
+      "rssIndependent": 2,
+      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 1540936,
@@ -1731,57 +1697,89 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 64.3,
+      "rssScore": 62.7,
       "rssIndependent": 2,
       "bucket": "upcoming"
     },
     {
-      "tmdbId": 1154730,
-      "title": "行走之人",
-      "titleEn": "La Gradiva",
-      "originalLanguage": "fr",
+      "tmdbId": 1145110,
+      "title": "国王",
+      "titleEn": "किंग",
+      "originalLanguage": "hi",
       "originCountry": [
-        "FR"
+        "IN"
       ],
-      "poster": "https://image.tmdb.org/t/p/w500/pO9N85MQbYS1vZVoUIXC26e7duL.jpg",
-      "rating": 7.2,
+      "poster": "https://image.tmdb.org/t/p/w500/uRJAI0Lu8Yj225e9OyodzrHK6jw.jpg",
+      "rating": 7.038,
       "genre": [
-        "Drama"
+        "Action",
+        "Thriller"
       ],
-      "summary": "一群法国高中生前往那不勒斯进行游学，探访庞贝古城遗迹和维苏威火山下石化的遗体。在那里，他们身不由己地堕入眩晕的深渊。一个接一个，他们被欲望与愤怒所裹挟，直至彻底臣服。",
-      "summaryEn": "Amid the ancient ruins of Pompeii, a group of French teenagers on a class trip to Naples grapple with anxiety and exhilaration ahead of their high school graduation.",
-      "releaseDate": "2026-10-21",
+      "summary": "导师和弟子踏上了危险的旅程，在压倒性的困难和无情的环境中，将他们的生存技能推到了极限。",
+      "summaryEn": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
+      "releaseDate": "2026-12-23",
       "year": "2026",
       "mediaType": "movie",
-      "key": "movie:1154730",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
+      "key": "movie:1145110",
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
           "sourceName": "IndieWire Movies",
           "quality": 10,
           "kind": "review",
-          "articleTitle": "'La Gradiva' Review: Cannes Critics' Week Winner Is a Wholly Transporting Story of Youth",
-          "url": "https://www.indiewire.com/criticism/movies/la-gradiva-review-marine-atlan-1235195477/",
-          "publishedAt": "2026-12-17T20:45:00.000Z",
-          "firstSeen": "2026-12-23"
-        },
-        {
-          "sourceId": "mubi",
-          "sourceName": "MUBI Notebook",
-          "quality": 9,
-          "kind": "criticism",
-          "articleTitle": "Under the Volcano: Marine Atlan on \"La Gradiva\"",
-          "url": "https://mubi.com/en/notebook/posts/under-the-volcano-marine-atlan-on-la-gradiva",
-          "publishedAt": "2026-12-17T08:00:00.000Z",
-          "firstSeen": "2026-12-23"
+          "articleTitle": "'King' Review: Siddharth Anand Once Again Delivers on Nonstop Action-Slop",
+          "url": "https://www.indiewire.com/criticism/movies/siddharth-anand-king-review-nonstop-action-slop-1235239454/",
+          "publishedAt": "2026-12-25T21:23:10.000Z",
+          "firstSeen": "2026-12-26"
         }
       ],
-      "rssMentions": 2,
-      "rssScore": 64.1,
-      "rssIndependent": 2,
+      "rssMentions": 1,
+      "rssScore": 62.4,
+      "rssIndependent": 1,
       "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 224377,
+      "title": "哈利·波特",
+      "titleEn": "Harry Potter",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/dqPKf8Ox9YGaeDIo7M9CKDbpQ1L.jpg",
+      "rating": 7,
+      "genre": [],
+      "summary": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。成长过程中，他与朋友们共同面对接连而来的危险与挑战。",
+      "summaryEn": "There is nothing special about Harry Potter - at least that's what his Aunt Petunia always says. On his 11th birthday, a letter of admittance to Hogwarts School of Witchcraft and Wizardry opens up a hidden world for Harry: one of fun, friendship and magic. But",
+      "releaseDate": "2026-12-25",
+      "year": "2026",
+      "latestAirDate": "",
+      "nextAirDate": "2026-12-25",
+      "season": 1,
+      "episode": 1,
+      "mediaType": "tv",
+      "key": "tv:224377",
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-28",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Harry Potter' Review: HBO's Sluggish Adaptation Is the Content Makeover This Worn-Out Franchise Deserves",
+          "url": "https://www.indiewire.com/criticism/shows/harry-potter-review-hbo-series-d-rating-1235238722/",
+          "publishedAt": "2026-12-25T20:08:27.000Z",
+          "firstSeen": "2026-12-26"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 62.3,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
     },
     {
       "tmdbId": 1260649,
@@ -1806,7 +1804,7 @@
       "mediaType": "movie",
       "key": "movie:1260649",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1820,9 +1818,9 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 58.4,
+      "rssScore": 57,
       "rssIndependent": 1,
-      "bucket": "releasedThisWeek"
+      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 940009,
@@ -1847,7 +1845,7 @@
       "mediaType": "movie",
       "key": "movie:940009",
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -1861,7 +1859,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 57.4,
+      "rssScore": 55.6,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1891,7 +1889,7 @@
       "mediaType": "tv",
       "key": "tv:296244",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -1905,50 +1903,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 53.3,
-      "rssIndependent": 1,
-      "bucket": "ongoing",
-      "oldSeries": false
-    },
-    {
-      "tmdbId": 343253,
-      "title": "TIMBERLAKE",
-      "titleEn": "TIMBERLAKE",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/w5BzmXAbe8sg4Acn2v4ieGvh6d1.jpg",
-      "rating": 6,
-      "genre": [
-        "Documentary"
-      ],
-      "summary": "享尽30年的斐然成就，也受尽大众无情的审视，贾斯汀·汀布莱克审视现在的生活，并回溯过去的种种风波、轰动全球的新闻，并正视从不放慢步伐的代价。",
-      "summaryEn": "After 30 years of unparalleled success and relentless scrutiny, Justin Timberlake looks at his life today and reckons with the drama, the headlines, and the cost of never slowing down.",
-      "releaseDate": "2026-12-10",
-      "year": "2026",
-      "latestAirDate": "2026-12-22",
-      "nextAirDate": "",
-      "season": 1,
-      "episode": 4,
-      "mediaType": "tv",
-      "key": "tv:343253",
-      "firstSeen": "2026-12-24",
-      "lastSeen": "2026-12-27",
-      "rssSources": [
-        {
-          "sourceId": "theplaylist",
-          "sourceName": "The Playlist",
-          "quality": 7.5,
-          "kind": "review",
-          "articleTitle": "'Timberlake' Review: Fisher Stevens' Deceptively Layered Portrait Of A Pop Superstar Turns Our Rush To Judgment Against Us",
-          "url": "https://theplaylist.net/timberlake-review-justin-timberlake-fisher-stevens-20261223/",
-          "publishedAt": "2026-12-23T18:34:52.000Z",
-          "firstSeen": "2026-12-24"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 52.9,
+      "rssScore": 52.3,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -1977,7 +1932,7 @@
       "mediaType": "tv",
       "key": "tv:283220",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -1991,7 +1946,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 52.5,
+      "rssScore": 51.6,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2020,7 +1975,7 @@
       "mediaType": "tv",
       "key": "tv:289729",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2034,10 +1989,93 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 52.3,
+      "rssScore": 51.4,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
+    },
+    {
+      "tmdbId": 343253,
+      "title": "TIMBERLAKE",
+      "titleEn": "TIMBERLAKE",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/w5BzmXAbe8sg4Acn2v4ieGvh6d1.jpg",
+      "rating": 6,
+      "genre": [
+        "Documentary"
+      ],
+      "summary": "享尽30年的斐然成就，也受尽大众无情的审视，贾斯汀·汀布莱克审视现在的生活，并回溯过去的种种风波、轰动全球的新闻，并正视从不放慢步伐的代价。",
+      "summaryEn": "After 30 years of unparalleled success and relentless scrutiny, Justin Timberlake looks at his life today and reckons with the drama, the headlines, and the cost of never slowing down.",
+      "releaseDate": "2026-12-10",
+      "year": "2026",
+      "latestAirDate": "2026-12-22",
+      "nextAirDate": "",
+      "season": 1,
+      "episode": 4,
+      "mediaType": "tv",
+      "key": "tv:343253",
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-28",
+      "rssSources": [
+        {
+          "sourceId": "theplaylist",
+          "sourceName": "The Playlist",
+          "quality": 7.5,
+          "kind": "review",
+          "articleTitle": "'Timberlake' Review: Fisher Stevens' Deceptively Layered Portrait Of A Pop Superstar Turns Our Rush To Judgment Against Us",
+          "url": "https://theplaylist.net/timberlake-review-justin-timberlake-fisher-stevens-20261223/",
+          "publishedAt": "2026-12-23T18:34:52.000Z",
+          "firstSeen": "2026-12-24"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 51.2,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
+    },
+    {
+      "tmdbId": 1003596,
+      "title": "复仇者联盟5",
+      "titleEn": "Avengers: Doomsday",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/8vLatLOSrVS5nyljHw6lBWA5aBu.jpg",
+      "rating": 6.608,
+      "genre": [
+        "Sci-Fi",
+        "Action",
+        "Adventure"
+      ],
+      "summary": "来自三个截然不同宇宙、深受喜爱的英雄们，被命运推向一场生死对决，并共同面对前所未见、足以威胁万物存亡的终极危机。漫威电影宇宙的多重宇宙传奇将由此翻开全新篇章。",
+      "summaryEn": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+      "releaseDate": "2026-12-16",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1003596",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-28",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Avengers: Doomsday' Review: Robert Downey Jr. Tries to Destroy the Marvel Cinematic Universe in a Movie So Bad You'll Wish the Superheroes Let Him",
+          "url": "https://www.indiewire.com/criticism/movies/avengers-doomsday-movie-review-1235236613/",
+          "publishedAt": "2026-12-15T23:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 50.2,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 1629064,
@@ -2074,7 +2112,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 51.4,
+      "rssScore": 50,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2112,7 +2150,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 51.3,
+      "rssScore": 49.9,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2150,49 +2188,327 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 51.1,
+      "rssScore": 49.8,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
     {
-      "tmdbId": 1003596,
-      "title": "复仇者联盟5",
-      "titleEn": "Avengers: Doomsday",
+      "tmdbId": 1473784,
+      "title": "地堡",
+      "titleEn": "Bunker",
       "originalLanguage": "en",
       "originCountry": [
         "US"
       ],
-      "poster": "https://image.tmdb.org/t/p/w500/8vLatLOSrVS5nyljHw6lBWA5aBu.jpg",
-      "rating": 6.608,
+      "poster": "https://image.tmdb.org/t/p/w500/gPo96q7vKzoCiZlLH4T78FYStk0.jpg",
+      "rating": 7.5,
       "genre": [
-        "Sci-Fi",
-        "Action",
-        "Adventure"
+        "Drama",
+        "Thriller"
       ],
-      "summary": "来自三个截然不同宇宙、深受喜爱的英雄们，被命运推向一场生死对决，并共同面对前所未见、足以威胁万物存亡的终极危机。漫威电影宇宙的多重宇宙传奇将由此翻开全新篇章。",
-      "summaryEn": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
-      "releaseDate": "2026-12-16",
+      "summary": "一位建筑师在为一位科技界亿万富翁建造求生地堡时，他的妻子开始质疑他们17年的婚姻。",
+      "summaryEn": "When an architect accepts a morally ambiguous project — building a survivalist bunker for a tech billionaire — his wife of 17 years begins to question their relationship.",
+      "releaseDate": "2026-12-11",
       "year": "2026",
       "mediaType": "movie",
-      "key": "movie:1003596",
+      "key": "movie:1473784",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
           "sourceName": "IndieWire Movies",
           "quality": 10,
           "kind": "review",
-          "articleTitle": "'Avengers: Doomsday' Review: Robert Downey Jr. Tries to Destroy the Marvel Cinematic Universe in a Movie So Bad You'll Wish the Superheroes Let Him",
-          "url": "https://www.indiewire.com/criticism/movies/avengers-doomsday-movie-review-1235236613/",
-          "publishedAt": "2026-12-15T23:00:00.000Z",
+          "articleTitle": "'Bunker' Review: A Tech Billionaire Asks Javier Bardem to Build a Doomsday Ark in Florian Zeller's Heavy-Handed Social Thriller",
+          "url": "https://www.indiewire.com/criticism/movies/bunker-review-javier-bardem-penelope-cruz-1235215377/",
+          "publishedAt": "2026-12-11T16:00:00.000Z",
           "firstSeen": "2026-12-23"
         }
       ],
       "rssMentions": 1,
-      "rssScore": 51,
+      "rssScore": 47.7,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1532610,
+      "title": "墨",
+      "titleEn": "INK",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/aZECpoGsveEXtxogaz0GMiyVB6n.jpg",
+      "rating": 6.1,
+      "genre": [
+        "History",
+        "Drama"
+      ],
+      "summary": "改编自詹姆斯·格雷厄姆创作的同名舞台剧。一群充满远见的异想者萌生了创办新型报纸的想法，希望迎合大众需求，改变世界新闻格局。",
+      "summaryEn": "In 1969, after buying a struggling British tabloid, mogul Rupert Murdoch and editor Larry Lamb band together a group of misfits and visionaries to reshape the image of the news industry as we know it.",
+      "releaseDate": "2026-12-10",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1532610",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-28",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Ink' Review: Danny Boyle's Rupert Murdoch Pressure Cooker Is a Journalism Thriller Tabloid-Ready for Our Political Apocalypse",
+          "url": "https://www.indiewire.com/criticism/movies/ink-movie-review-danny-boyle-rupert-murdoch-1235213549/",
+          "publishedAt": "2026-12-11T15:25:08.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 47.7,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1176962,
+      "title": "罗斯",
+      "titleEn": "Rose",
+      "originalLanguage": "de",
+      "originCountry": [
+        "DE"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/c4p2lQ5JdubYmPiY1gyizOhSJ71.jpg",
+      "rating": 7.7,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "三十年战争结束后，一名神秘士兵来到偏僻的新教村庄，自称是废弃庄园的继承人。为了获得村民的接纳与追求新的生活，他竭力隐瞒自己的真实身份。故事取材于欧洲历史上女性女扮男装的真实事件。",
+      "summaryEn": "In the early 17th century, a soldier arrives at an isolated Protestant village in Germany claiming to be the heir to an abandoned farmstead. Even though he proves to be a good man, the villagers' suspicions about his identity grow and they force a reckoning.",
+      "releaseDate": "2026-04-17",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1176962",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-28",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Rose' Review: A Gender-Bending Sandra Hüller Astounds in a 17th-Century Historical Fiction Knockout of Devastating Power",
+          "url": "https://www.indiewire.com/criticism/movies/rose-review-sandra-huller-markus-schleinzer-1235179192/",
+          "publishedAt": "2026-12-10T16:15:57.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 47.2,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1736335,
+      "title": "Gods Don't Give Gifts",
+      "titleEn": "Gods Don't Give Gifts",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/okncenYPZPIYjXEuuC4FSMtgR0o.jpg",
+      "rating": 0,
+      "genre": [
+        "Animation",
+        "Sci-Fi",
+        "Thriller"
+      ],
+      "summary": "\"Gods Don't Give Gifts\" traces the fallout of humanity besting earthly limitations like death and memory through technology and how it grapples with humanity as a result.",
+      "summaryEn": "\"Gods Don't Give Gifts\" traces the fallout of humanity besting earthly limitations like death and memory through technology and how it grapples with humanity as a result.",
+      "releaseDate": "2027-01-22",
+      "year": "2027",
+      "mediaType": "movie",
+      "key": "movie:1736335",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-28",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Gods Don't Give Gifts' Review: The First Fully AI-Generated Movie Released in U.S. Theaters Is as Hideous and Miserable as You Might Expect",
+          "url": "https://www.indiewire.com/criticism/movies/gods-dont-give-gifts-ai-movie-review-1235234403/",
+          "publishedAt": "2026-12-10T15:30:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 47.2,
+      "rssIndependent": 1,
+      "bucket": "upcoming"
+    },
+    {
+      "tmdbId": 270596,
+      "title": "头条背后：琼贝尼特·拉姆齐谋杀案",
+      "titleEn": "The Murder of JonBenét Ramsey",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/eWA3mbTQx1kTvo70cwYSiJmq3BY.jpg",
+      "rating": 7.067,
+      "genre": [
+        "Drama",
+        "Crime"
+      ],
+      "summary": "女儿遇害后，佩茜和约翰·拉姆齐在悲痛中承受着外界的审视与质疑，而一场漏洞百出的调查也在各方冲突和媒体狂热的裹挟下逐渐失控。",
+      "summaryEn": "Patsy and John Ramsey navigate grief and scrutiny after their daughter's murder — while a flawed investigation unravels amid conflict and media frenzy.",
+      "releaseDate": "2026-12-10",
+      "year": "2026",
+      "latestAirDate": "2026-12-10",
+      "nextAirDate": "",
+      "season": 1,
+      "episode": 6,
+      "mediaType": "tv",
+      "key": "tv:270596",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-28",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'The Murder of JonBenét Ramsey' Review: Netflix's Bleak True-Crime Retelling Is as Senseless as Reality",
+          "url": "https://www.indiewire.com/criticism/shows/murder-of-jonbenet-ramsey-review-netflix-series-1235234351/",
+          "publishedAt": "2026-12-10T08:02:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 47.1,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
+    },
+    {
+      "tmdbId": 1170608,
+      "title": "沙丘3",
+      "titleEn": "Dune: Part Three",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/KDlLzHTTE7vjplaXT5SfRZahwZ.jpg",
+      "rating": 7.5,
+      "genre": [
+        "Sci-Fi",
+        "Drama",
+        "Action"
+      ],
+      "summary": "保罗·厄崔迪夺取帝国统治权近二十年后，成为冷酷的皇帝。面对旧盟友回归、新威胁浮现与暗中背叛，保罗深陷一场阴谋，并必须直面权力的代价与所爱之人的命运。改编自弗兰克·赫伯特的科幻小说《沙丘2：沙丘救世主》。",
+      "summaryEn": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Impe",
+      "releaseDate": "2026-12-15",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1170608",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-25",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Dune: Part Three' Review: Denis Villeneuve's Epic Spice Opera Ends with a Fun but Frustrating Whimper",
+          "url": "https://www.indiewire.com/criticism/movies/dune-part-3-movie-review-1235234249/",
+          "publishedAt": "2026-12-09T22:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 46.9,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1412795,
+      "title": "不速之母",
+      "titleEn": "L'estranea",
+      "originalLanguage": "it",
+      "originCountry": [
+        "IT"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/6GisyPsQBvnpgMKXqtPuwJqpZzl.jpg",
+      "rating": 7.5,
+      "genre": [
+        "Drama",
+        "Thriller"
+      ],
+      "summary": "一场暴雨中，安娜突然来到女儿爱丽丝的住处，坦白家族往事源于一个隐瞒多年的谎言：20年前，为挽救女儿，她曾与神秘陌生人达成契约。",
+      "summaryEn": "A mother arrives at her daughter's apartment during a storm to confess a lie that undermines their family's foundation, leading to an unraveling relationship between them.",
+      "releaseDate": "2026-10-08",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1412795",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'The Spiral' Review: Italy's Most Stylish New Horror Director Circles the Drain in a Faustian Morality Play",
+          "url": "https://www.indiewire.com/criticism/movies/the-spiral-italian-horror-movie-review-1235234776/",
+          "publishedAt": "2026-12-09T20:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 46.9,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1470198,
+      "title": "贝德福德公园",
+      "titleEn": "Bedford Park",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/esWMJcc1rUCHKyqtfaFUgUg9AAV.jpg",
+      "rating": 0,
+      "genre": [
+        "Drama",
+        "Romance"
+      ],
+      "summary": "影片围绕一场意外展开，这场意外将一位韩裔美国女性与一名被世人遗忘的前摔跤手的命运交织在一起：她挣扎于对家庭的忠诚与对个人理想的追求之间，而他则试图弥补自己破碎过往中的种种过错。",
+      "summaryEn": "Haunted by an abusive childhood, Audrey, a Korean American woman in her 30s, faces her emotional past. When her mother’s car accident brings her back to her parents’ home, she meets the man responsible for the accident. Their relationship builds, passions igni",
+      "releaseDate": "2027-03-05",
+      "year": "2027",
+      "mediaType": "movie",
+      "key": "movie:1470198",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-25",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Bedford Park' Review: Stephanie Ahn's Cloudy New Jersey Romance Eulogizes an American Dream",
+          "url": "https://www.indiewire.com/criticism/movies/bedford-park-review-1235173941/",
+          "publishedAt": "2026-12-09T21:47:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 46.9,
+      "rssIndependent": 1,
+      "bucket": "upcoming"
     },
     {
       "tmdbId": 307819,
@@ -2234,88 +2550,10 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48.3,
+      "rssScore": 46.8,
       "rssIndependent": 1,
       "bucket": "upcoming",
       "oldSeries": false
-    },
-    {
-      "tmdbId": 1473784,
-      "title": "地堡",
-      "titleEn": "Bunker",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/gPo96q7vKzoCiZlLH4T78FYStk0.jpg",
-      "rating": 7.5,
-      "genre": [
-        "Drama",
-        "Thriller"
-      ],
-      "summary": "一位建筑师在为一位科技界亿万富翁建造求生地堡时，他的妻子开始质疑他们17年的婚姻。",
-      "summaryEn": "When an architect accepts a morally ambiguous project — building a survivalist bunker for a tech billionaire — his wife of 17 years begins to question their relationship.",
-      "releaseDate": "2026-12-11",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1473784",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Bunker' Review: A Tech Billionaire Asks Javier Bardem to Build a Doomsday Ark in Florian Zeller's Heavy-Handed Social Thriller",
-          "url": "https://www.indiewire.com/criticism/movies/bunker-review-javier-bardem-penelope-cruz-1235215377/",
-          "publishedAt": "2026-12-11T16:00:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 48.2,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
-    },
-    {
-      "tmdbId": 1532610,
-      "title": "墨",
-      "titleEn": "INK",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/aZECpoGsveEXtxogaz0GMiyVB6n.jpg",
-      "rating": 6.1,
-      "genre": [
-        "History",
-        "Drama"
-      ],
-      "summary": "改编自詹姆斯·格雷厄姆创作的同名舞台剧。一群充满远见的异想者萌生了创办新型报纸的想法，希望迎合大众需求，改变世界新闻格局。",
-      "summaryEn": "In 1969, after buying a struggling British tabloid, mogul Rupert Murdoch and editor Larry Lamb band together a group of misfits and visionaries to reshape the image of the news industry as we know it.",
-      "releaseDate": "2026-12-10",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1532610",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Ink' Review: Danny Boyle's Rupert Murdoch Pressure Cooker Is a Journalism Thriller Tabloid-Ready for Our Political Apocalypse",
-          "url": "https://www.indiewire.com/criticism/movies/ink-movie-review-danny-boyle-rupert-murdoch-1235213549/",
-          "publishedAt": "2026-12-11T15:25:08.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 48.2,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 1177369,
@@ -2353,247 +2591,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 47.9,
-      "rssIndependent": 1,
-      "bucket": "upcoming"
-    },
-    {
-      "tmdbId": 1176962,
-      "title": "罗斯",
-      "titleEn": "Rose",
-      "originalLanguage": "de",
-      "originCountry": [
-        "DE"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/c4p2lQ5JdubYmPiY1gyizOhSJ71.jpg",
-      "rating": 7.7,
-      "genre": [
-        "Drama"
-      ],
-      "summary": "三十年战争结束后，一名神秘士兵来到偏僻的新教村庄，自称是废弃庄园的继承人。为了获得村民的接纳与追求新的生活，他竭力隐瞒自己的真实身份。故事取材于欧洲历史上女性女扮男装的真实事件。",
-      "summaryEn": "In the early 17th century, a soldier arrives at an isolated Protestant village in Germany claiming to be the heir to an abandoned farmstead. Even though he proves to be a good man, the villagers' suspicions about his identity grow and they force a reckoning.",
-      "releaseDate": "2026-04-17",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1176962",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Rose' Review: A Gender-Bending Sandra Hüller Astounds in a 17th-Century Historical Fiction Knockout of Devastating Power",
-          "url": "https://www.indiewire.com/criticism/movies/rose-review-sandra-huller-markus-schleinzer-1235179192/",
-          "publishedAt": "2026-12-10T16:15:57.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 47.7,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
-    },
-    {
-      "tmdbId": 1736335,
-      "title": "Gods Don't Give Gifts",
-      "titleEn": "Gods Don't Give Gifts",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/okncenYPZPIYjXEuuC4FSMtgR0o.jpg",
-      "rating": 0,
-      "genre": [
-        "Animation",
-        "Sci-Fi",
-        "Thriller"
-      ],
-      "summary": "\"Gods Don't Give Gifts\" traces the fallout of humanity besting earthly limitations like death and memory through technology and how it grapples with humanity as a result.",
-      "summaryEn": "\"Gods Don't Give Gifts\" traces the fallout of humanity besting earthly limitations like death and memory through technology and how it grapples with humanity as a result.",
-      "releaseDate": "2027-01-22",
-      "year": "2027",
-      "mediaType": "movie",
-      "key": "movie:1736335",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Gods Don't Give Gifts' Review: The First Fully AI-Generated Movie Released in U.S. Theaters Is as Hideous and Miserable as You Might Expect",
-          "url": "https://www.indiewire.com/criticism/movies/gods-dont-give-gifts-ai-movie-review-1235234403/",
-          "publishedAt": "2026-12-10T15:30:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 47.7,
-      "rssIndependent": 1,
-      "bucket": "upcoming"
-    },
-    {
-      "tmdbId": 270596,
-      "title": "头条背后：琼贝尼特·拉姆齐谋杀案",
-      "titleEn": "The Murder of JonBenét Ramsey",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/eWA3mbTQx1kTvo70cwYSiJmq3BY.jpg",
-      "rating": 7.067,
-      "genre": [
-        "Drama",
-        "Crime"
-      ],
-      "summary": "女儿遇害后，佩茜和约翰·拉姆齐在悲痛中承受着外界的审视与质疑，而一场漏洞百出的调查也在各方冲突和媒体狂热的裹挟下逐渐失控。",
-      "summaryEn": "Patsy and John Ramsey navigate grief and scrutiny after their daughter's murder — while a flawed investigation unravels amid conflict and media frenzy.",
-      "releaseDate": "2026-12-10",
-      "year": "2026",
-      "latestAirDate": "2026-12-10",
-      "nextAirDate": "",
-      "season": 1,
-      "episode": 6,
-      "mediaType": "tv",
-      "key": "tv:270596",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_shows",
-          "sourceName": "IndieWire Shows",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'The Murder of JonBenét Ramsey' Review: Netflix's Bleak True-Crime Retelling Is as Senseless as Reality",
-          "url": "https://www.indiewire.com/criticism/shows/murder-of-jonbenet-ramsey-review-netflix-series-1235234351/",
-          "publishedAt": "2026-12-10T08:02:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 47.5,
-      "rssIndependent": 1,
-      "bucket": "ongoing",
-      "oldSeries": false
-    },
-    {
-      "tmdbId": 1170608,
-      "title": "沙丘3",
-      "titleEn": "Dune: Part Three",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/KDlLzHTTE7vjplaXT5SfRZahwZ.jpg",
-      "rating": 7.5,
-      "genre": [
-        "Sci-Fi",
-        "Drama",
-        "Action"
-      ],
-      "summary": "保罗·厄崔迪夺取帝国统治权近二十年后，成为冷酷的皇帝。面对旧盟友回归、新威胁浮现与暗中背叛，保罗深陷一场阴谋，并必须直面权力的代价与所爱之人的命运。改编自弗兰克·赫伯特的科幻小说《沙丘2：沙丘救世主》。",
-      "summaryEn": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Impe",
-      "releaseDate": "2026-12-15",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1170608",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Dune: Part Three' Review: Denis Villeneuve's Epic Spice Opera Ends with a Fun but Frustrating Whimper",
-          "url": "https://www.indiewire.com/criticism/movies/dune-part-3-movie-review-1235234249/",
-          "publishedAt": "2026-12-09T22:00:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 47.3,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
-    },
-    {
-      "tmdbId": 1412795,
-      "title": "不速之母",
-      "titleEn": "L'estranea",
-      "originalLanguage": "it",
-      "originCountry": [
-        "IT"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/6GisyPsQBvnpgMKXqtPuwJqpZzl.jpg",
-      "rating": 7.5,
-      "genre": [
-        "Drama",
-        "Thriller"
-      ],
-      "summary": "一场暴雨中，安娜突然来到女儿爱丽丝的住处，坦白家族往事源于一个隐瞒多年的谎言：20年前，为挽救女儿，她曾与神秘陌生人达成契约。",
-      "summaryEn": "A mother arrives at her daughter's apartment during a storm to confess a lie that undermines their family's foundation, leading to an unraveling relationship between them.",
-      "releaseDate": "2026-10-08",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1412795",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'The Spiral' Review: Italy's Most Stylish New Horror Director Circles the Drain in a Faustian Morality Play",
-          "url": "https://www.indiewire.com/criticism/movies/the-spiral-italian-horror-movie-review-1235234776/",
-          "publishedAt": "2026-12-09T20:00:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 47.3,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
-    },
-    {
-      "tmdbId": 1470198,
-      "title": "贝德福德公园",
-      "titleEn": "Bedford Park",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/esWMJcc1rUCHKyqtfaFUgUg9AAV.jpg",
-      "rating": 0,
-      "genre": [
-        "Drama",
-        "Romance"
-      ],
-      "summary": "影片围绕一场意外展开，这场意外将一位韩裔美国女性与一名被世人遗忘的前摔跤手的命运交织在一起：她挣扎于对家庭的忠诚与对个人理想的追求之间，而他则试图弥补自己破碎过往中的种种过错。",
-      "summaryEn": "Haunted by an abusive childhood, Audrey, a Korean American woman in her 30s, faces her emotional past. When her mother’s car accident brings her back to her parents’ home, she meets the man responsible for the accident. Their relationship builds, passions igni",
-      "releaseDate": "2027-03-05",
-      "year": "2027",
-      "mediaType": "movie",
-      "key": "movie:1470198",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Bedford Park' Review: Stephanie Ahn's Cloudy New Jersey Romance Eulogizes an American Dream",
-          "url": "https://www.indiewire.com/criticism/movies/bedford-park-review-1235173941/",
-          "publishedAt": "2026-12-09T21:47:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 47.3,
+      "rssScore": 46.5,
       "rssIndependent": 1,
       "bucket": "upcoming"
     },
@@ -2621,7 +2619,7 @@
       "mediaType": "tv",
       "key": "tv:288672",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2635,7 +2633,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 45.3,
+      "rssScore": 45.1,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2666,7 +2664,7 @@
       "mediaType": "tv",
       "key": "tv:244447",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2680,7 +2678,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 44.2,
+      "rssScore": 44.1,
       "rssIndependent": 1,
       "bucket": "ongoing"
     },
@@ -2708,7 +2706,7 @@
       "mediaType": "tv",
       "key": "tv:171802",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2751,7 +2749,7 @@
       "mediaType": "tv",
       "key": "tv:290826",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2765,7 +2763,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.6,
+      "rssScore": 43.5,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2795,7 +2793,7 @@
       "mediaType": "tv",
       "key": "tv:308007",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2809,49 +2807,10 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.6,
+      "rssScore": 43.5,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
-    },
-    {
-      "tmdbId": 1736478,
-      "title": "先祖，借过一下",
-      "titleEn": "Makikiraan po",
-      "originalLanguage": "tl",
-      "originCountry": [
-        "PH"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/hwNCYExtvwC3SAWVSAoCq9yGvXt.jpg",
-      "rating": 5,
-      "genre": [
-        "History",
-        "Drama"
-      ],
-      "summary": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
-      "summaryEn": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
-      "releaseDate": "2026-09-11",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1736478",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
-      "rssSources": [
-        {
-          "sourceId": "mubi",
-          "sourceName": "MUBI Notebook",
-          "quality": 9,
-          "kind": "criticism",
-          "articleTitle": "In Praise of Imperfection: Lav Diaz on \"Let Us Through, Dear Ancestors\"",
-          "url": "https://mubi.com/en/notebook/posts/in-praise-of-imperfection-lav-diaz-on-let-us-through-dear-ancestors",
-          "publishedAt": "2026-12-10T08:00:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 43.5,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 254630,
@@ -2898,6 +2857,45 @@
       "oldSeries": false
     },
     {
+      "tmdbId": 1736478,
+      "title": "先祖，借过一下",
+      "titleEn": "Makikiraan po",
+      "originalLanguage": "tl",
+      "originCountry": [
+        "PH"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/hwNCYExtvwC3SAWVSAoCq9yGvXt.jpg",
+      "rating": 5,
+      "genre": [
+        "History",
+        "Drama"
+      ],
+      "summary": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
+      "summaryEn": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
+      "releaseDate": "2026-09-11",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1736478",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-28",
+      "rssSources": [
+        {
+          "sourceId": "mubi",
+          "sourceName": "MUBI Notebook",
+          "quality": 9,
+          "kind": "criticism",
+          "articleTitle": "In Praise of Imperfection: Lav Diaz on \"Let Us Through, Dear Ancestors\"",
+          "url": "https://mubi.com/en/notebook/posts/in-praise-of-imperfection-lav-diaz-on-let-us-through-dear-ancestors",
+          "publishedAt": "2026-12-10T08:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 43.1,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
       "tmdbId": 1381071,
       "title": "哥斯拉-0.0",
       "titleEn": "ゴジラ-0.0",
@@ -2919,7 +2917,7 @@
       "mediaType": "movie",
       "key": "movie:1381071",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -2933,7 +2931,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 42.7,
+      "rssScore": 42.4,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2959,7 +2957,7 @@
       "mediaType": "movie",
       "key": "movie:1381273",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -2973,7 +2971,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 42.4,
+      "rssScore": 42,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2998,7 +2996,7 @@
       "mediaType": "movie",
       "key": "movie:1370191",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -3012,7 +3010,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 41.3,
+      "rssScore": 41,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     }

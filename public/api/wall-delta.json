@@ -1,86 +1,70 @@
 {
-  "updated": "2026-12-27",
-  "count": 5,
+  "updated": "2026-12-28",
+  "count": 4,
   "movies": [
     {
-      "tmdbId": 1579433,
+      "tmdbId": 1880651,
       "mediaType": "movie",
-      "title": "跨界任务2",
-      "titleEn": "Mission: Cross 2",
+      "title": "大漠孤鹰",
+      "titleEn": "大漠孤鹰",
       "year": "2026",
-      "releaseDate": "2026-12-25",
-      "poster": "https://image.tmdb.org/t/p/w500/948fNXU6uCO1SA2q7BMKVrzyYr8.jpg",
+      "releaseDate": "2026-12-18",
+      "poster": "https://image.tmdb.org/t/p/w500/1NVomt5H9RY9Vtr5vUEHsBlPLyT.jpg",
+      "rating": 0,
+      "genre": [
+        "Action"
+      ],
+      "firstSeen": "2026-12-28"
+    },
+    {
+      "tmdbId": 1847,
+      "mediaType": "movie",
+      "title": "漫长的告别",
+      "titleEn": "The Long Goodbye",
+      "year": "1973",
+      "releaseDate": "1973-03-08",
+      "poster": "https://image.tmdb.org/t/p/w342/16Gu0Vg7tBdoRxg1NJDwlTKx1hG.jpg",
+      "rating": 7.446,
+      "genre": [
+        "悬疑",
+        "犯罪",
+        "剧情",
+        "惊悚"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-28"
+    },
+    {
+      "tmdbId": 19236,
+      "mediaType": "movie",
+      "title": "圣血",
+      "titleEn": "Santa Sangre",
+      "year": "1989",
+      "releaseDate": "1989-11-24",
+      "poster": "https://image.tmdb.org/t/p/w342/6VTra0NR4ygRnq3bD922I4rU0Mq.jpg",
       "rating": 7.2,
       "genre": [
-        "Action",
-        "Comedy"
+        "恐怖",
+        "剧情",
+        "惊悚"
       ],
+      "source": "rec",
       "firstSeen": "2026-12-27"
     },
     {
-      "tmdbId": 1860352,
+      "tmdbId": 945675,
       "mediaType": "movie",
-      "title": "无畏战士2：勇士之战",
-      "titleEn": "Jagun Jagun 2 (War of Warriors)",
-      "year": "2026",
-      "releaseDate": "2026-12-04",
-      "poster": "https://image.tmdb.org/t/p/w500/6UFLqNmlHZMYeYWq3dyGEBbJIUf.jpg",
-      "rating": 7,
+      "title": "一周的朋友",
+      "titleEn": "一周的朋友",
+      "year": "2022",
+      "releaseDate": "2022-06-18",
+      "poster": "https://image.tmdb.org/t/p/w342/ouCdOH6pBZmWkjDxuODaUD1QbtP.jpg",
+      "rating": 6.136,
       "genre": [
-        "Action",
-        "Drama",
-        "History"
-      ],
-      "firstSeen": "2026-12-27"
-    },
-    {
-      "tmdbId": 1593,
-      "mediaType": "movie",
-      "title": "博物馆奇妙夜",
-      "titleEn": "Night at the Museum",
-      "year": "2006",
-      "releaseDate": "2006-12-20",
-      "poster": "https://image.tmdb.org/t/p/w342/pDsAAYf6Zn0yiAGJ6lYGs6hoZ4E.jpg",
-      "rating": 6.603,
-      "genre": [
-        "奇幻",
-        "家庭",
-        "喜剧"
+        "剧情"
       ],
       "source": "rec",
-      "firstSeen": "2026-12-26"
-    },
-    {
-      "tmdbId": 6283,
-      "mediaType": "movie",
-      "title": "捕鼠记",
-      "titleEn": "MouseHunt",
-      "year": "1997",
-      "releaseDate": "1997-12-19",
-      "poster": "https://image.tmdb.org/t/p/w342/aqBPrWOzXEO3rWEk3DYTHBjXNZb.jpg",
-      "rating": 6.6,
-      "genre": [
-        "喜剧",
-        "家庭"
-      ],
-      "source": "rec",
-      "firstSeen": "2026-12-26"
-    },
-    {
-      "tmdbId": 9714,
-      "mediaType": "movie",
-      "title": "小鬼当家3",
-      "titleEn": "Home Alone 3",
-      "year": "1997",
-      "releaseDate": "1997-12-12",
-      "poster": "https://image.tmdb.org/t/p/w342/6uOadrCfle0n2LOOxHbgWEdnrm2.jpg",
-      "rating": 5.277,
-      "genre": [
-        "喜剧",
-        "家庭"
-      ],
-      "source": "rec",
-      "firstSeen": "2026-12-26"
+      "firstSeen": "2026-12-28"
     }
   ]
 }
