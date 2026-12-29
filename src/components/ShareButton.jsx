@@ -1,7 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import { Icons } from "./Icons";
 import { getActiveDetailShare } from "../utils/detailShare";
-import { captureDetailPng, saveBlob, blobToFile, safeImageFilename } from "../utils/captureDetailImage";
 import { buildQrSvg } from "../utils/qrCode";
 
 /** 微信内置浏览器（MicroMessenger）检测 */
@@ -265,6 +264,8 @@ export default function ShareButton({ locale = "zh", raised = false }) {
     setCapturing(true);
     showToast(locale === "zh" ? "正在生成卡片图片…" : "Creating card image…");
     try {
+      // 截图模块（含 dom-to-image-more）按需加载，不进首屏包（2026-12-30）
+      const { captureDetailPng, blobToFile, safeImageFilename } = await import("../utils/captureDetailImage");
       const info = getShareInfo(locale, detail);
       const { blob, dataUrl } = await captureDetailPng(detail.node, {
         qrText: info.url,
@@ -322,6 +323,7 @@ export default function ShareButton({ locale = "zh", raised = false }) {
     if (!cardImage?.blob || !canNativeFileShare()) return;
     const zh = locale === "zh";
     try {
+      const { blobToFile } = await import("../utils/captureDetailImage");
       const detail = activeDetail || getActiveDetailShare();
       const info = getShareInfo(locale, detail);
       await navigator.share({

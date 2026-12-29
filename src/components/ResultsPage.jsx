@@ -6,7 +6,6 @@ import { posterUrl } from "../utils/poster";
 import { publishToDiscover, uploadDiscoverThumbnail } from "../services/discoverApi";
 import { fetchMovieByTmdbId } from "../services/api";
 import SaveContent from "./SaveContent";
-import domtoimage from "dom-to-image-more";
 import { FavoriteButton, makeEntry } from "./Cards";
 
 const CATEGORIES = ["科幻", "悬疑", "恐怖", "动画", "战争", "犯罪", "剧情", "奇幻"];
@@ -135,6 +134,7 @@ const ResultsPage = ({
         );
         await new Promise(r => setTimeout(r, 150));
 
+        const { default: domtoimage } = await import("dom-to-image-more");
         const svgDataUrl = await domtoimage.toSvg(el, {
           width: 800,
           height: el.scrollHeight,

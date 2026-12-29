@@ -11,9 +11,7 @@ import NewInputPage from "./NewInputPage";
 import SplashPage from "./SplashPage";
 import SubscribeSection from "./SubscribeSection";
 import SiteFooter from "./SiteFooter";
-import domtoimage from "dom-to-image-more";
 import CardImageModal from "./CardImageModal";
-import { appendQrFooter } from "../utils/captureDetailImage";
 import { fetchMovieByTmdbId } from "../services/api";
 import { loadResultsFromCache } from "../utils/cache";
 import { updateUrl } from "../utils/url";
@@ -221,6 +219,11 @@ const NewHomePage = () => {
         );
         await new Promise((r) => setTimeout(r, 150));
 
+        // 截图依赖按需加载（dom-to-image-more + captureDetailImage 不进首屏包）
+        const [{ default: domtoimage }, { appendQrFooter }] = await Promise.all([
+          import("dom-to-image-more"),
+          import("../utils/captureDetailImage"),
+        ]);
         const svgDataUrl = await domtoimage.toSvg(el, {
           width: 800,
           height: el.scrollHeight,

@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Icons } from "./components/Icons";
 import Loading from "./components/Loading";
 import InputPage from "./components/InputPage";
@@ -7,20 +7,21 @@ import ResultsPage from "./components/ResultsPage";
 import MovieDetail from "./components/MovieDetail";
 import SaveContent from "./components/SaveContent";
 import SplashPage from "./components/SplashPage";
-import MusicWallPage from "./components/MusicWallPage";
-import IntelligencePage from "./components/IntelligencePage";
-import WallPage from "./components/WallPage";
-import EntryPage from "./components/EntryPage";
 import NewHomePage from "./components/NewHomePage";
-import AdminPage from "./components/AdminPage";
-import MyDataPage from "./components/MyDataPage";
-import FestivalCalendarPage from "./components/FestivalCalendarPage";
 import InstallAppButton from "./components/InstallAppButton";
 import FavoritesCartOverlay, { FavoritesCartButton } from "./components/FavoritesCart";
 
-import domtoimage from "dom-to-image-more";
+// 首屏只加载首页必需代码；以下页面按路由懒加载（2026-12-30 中国大陆首屏优化）。
+// 截图用的 dom-to-image-more（约 47KB）+ captureDetailImage 同样改成用到时才 import。
+const MusicWallPage = lazy(() => import("./components/MusicWallPage"));
+const IntelligencePage = lazy(() => import("./components/IntelligencePage"));
+const WallPage = lazy(() => import("./components/WallPage"));
+const EntryPage = lazy(() => import("./components/EntryPage"));
+const AdminPage = lazy(() => import("./components/AdminPage"));
+const MyDataPage = lazy(() => import("./components/MyDataPage"));
+const FestivalCalendarPage = lazy(() => import("./components/FestivalCalendarPage"));
+
 import CardImageModal from "./components/CardImageModal";
-import { appendQrFooter } from "./utils/captureDetailImage";
 import { fetchMovieByTmdbId } from "./services/api";
 import { loadResultsFromCache } from "./utils/cache";
 import { updateUrl } from "./utils/url";
@@ -156,6 +157,7 @@ function ScrollManager() {
     <BrowserRouter>
       <ScrollManager />
       <LocaleProvider>
+        <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-gray-500 text-xs pixel-font">加载中… / Loading…</div>}>
         <Routes>
                           <Route path="/search" element={<NewHomePage />} />
                           <Route path="/" element={<NewHomePage />} />
@@ -191,6 +193,7 @@ function ScrollManager() {
                           {/* Catch-all 404 */}
                           <Route path="*" element={<div style={{padding: '20px', color: 'white'}}>404: Not Found</div>} />
         </Routes>
+        </Suspense>
         <LangButtonWrapper cartOpen={cartOpen} setCartOpen={setCartOpen} />
         <ShareButtonWrapper cartOpen={cartOpen} />
       </LocaleProvider>
@@ -366,6 +369,10 @@ function AppContent() {
       try {
         const el = saveContainerRef.current;
         if (!el) return;
+        const [{ default: domtoimage }, { appendQrFooter }] = await Promise.all([
+          import("dom-to-image-more"),
+          import("./utils/captureDetailImage"),
+        ]);
         const imgs = el.querySelectorAll("img");
         await Promise.all(
           Array.from(imgs).map((img) =>

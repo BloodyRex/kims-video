@@ -12,10 +12,21 @@
  *  - only Vite hashed /assets/* and static images are cached;
  *  - cache name is bumped to v2; activate deletes every older cache.
  *
- * Registered as /sw.js?v=3 with { updateViaCache: "none" } so the old
+ * 2026-12-30 (v4): + /api/*.json stale-while-revalidate（先用缓存，后台拉新写回）
+ *                  + api.bloodyrex.xyz/poster-proxy cache-first（海报，上限 400 张）
+ *                  目的：中国大陆重复访问 / 弱网下不再每次跨洋下载。
+ *
+ * Registered as /sw.js?v=4 with { updateViaCache: "none" } so the old
  * 4-hour HTTP cache on /sw.js cannot delay this migration.
  */
-const CACHE = "kims-shell-v3";
+const CACHE = "kims-shell-v4";
+// 2026-12-30（中国大陆体验优化）：SW 额外接管两类跨洋请求 ——
+//   1) /api/*.json 每日数据：stale-while-revalidate（先用缓存秒开，后台拉新写回）；
+//   2) api.bloodyrex.xyz/poster-proxy 海报：cache-first（海报基本不变），上限 400 张。
+// 目的：中国大陆用户第一次打开要跨洋取几百 KB JSON + 几十张海报，第二次起必须接近瞬时；
+// 网络抖动时也能用上次的数据把页面撑起来。
+const API_ORIGIN = "https://api.bloodyrex.xyz";
+const POSTER_MAX = 400;
 const CORE = [
   "/manifest.webmanifest",
   "/favicon.svg",
@@ -75,6 +86,29 @@ function isCacheableAsset(url) {
   return /\.(png|svg|ico|webp|woff2?)$/i.test(url.pathname);
 }
 
+function isApiJson(url) {
+  return url.origin === self.location.origin && url.pathname.startsWith("/api/") && url.pathname.endsWith(".json");
+}
+
+function isPosterRequest(url) {
+  return url.origin === API_ORIGIN && url.pathname === "/poster-proxy";
+}
+
+/** 海报缓存超过上限时，按写入顺序淘汰最早的（cache.keys() 按插入序返回）。 */
+async function prunePosters(cache) {
+  const keys = await cache.keys();
+  const posters = keys.filter((k) => {
+    try {
+      const u = new URL(k.url);
+      return u.origin === API_ORIGIN && u.pathname === "/poster-proxy";
+    } catch {
+      return false;
+    }
+  });
+  if (posters.length <= POSTER_MAX) return;
+  await Promise.all(posters.slice(0, posters.length - POSTER_MAX).map((k) => cache.delete(k)));
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -103,7 +137,65 @@ self.addEventListener("fetch", (event) => {
   }
 
   const url = new URL(req.url);
-  if (!isCacheableAsset(url)) return; // browser/network handles APIs, HTML, sw.js, etc.
+
+  // ── 每日数据 JSON：stale-while-revalidate ──
+  // 有缓存先秒开（中国大陆跨洋取 200KB+ 要 1-2 秒），同时后台拉新写回；
+  // 没缓存就走网络。只在「确实拿到新响应」时覆盖，避免把坏响应写进缓存。
+  if (isApiJson(url)) {
+    const refresh = caches.open(CACHE).then(async (cache) => {
+      const resp = await fetch(req);
+      if (resp && resp.ok) {
+        try { await cache.put(req, resp.clone()); } catch { /* quota */ }
+      }
+      return resp;
+    });
+    // waitUntil 必须在事件同步阶段调用，否则浏览器会抛 InvalidStateError
+    event.waitUntil(refresh.catch(() => {}));
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(CACHE);
+        const hit = await cache.match(req);
+        if (hit) return hit;
+        try {
+          return await refresh;
+        } catch (_) {
+          return (await cache.match(req)) || Response.error();
+        }
+      })()
+    );
+    return;
+  }
+
+  // ── 海报（跨域 api.bloodyrex.xyz/poster-proxy）：cache-first ──
+  // 只服务 no-cors（<img>）请求；cors 模式的 fetch（例如卡片截图里的 inlineImage）
+  // 一律走网络，避免把不透明的 opaque 响应喂给需要读内容的代码。
+  if (isPosterRequest(url)) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(CACHE);
+        if (req.mode === "no-cors") {
+          const hit = await cache.match(req);
+          if (hit) return hit;
+        }
+        try {
+          const resp = await fetch(req);
+          if (req.mode === "no-cors" && resp && (resp.ok || resp.type === "opaque")) {
+            try {
+              await cache.put(req, resp.clone());
+              await prunePosters(cache);
+            } catch { /* quota / 不允许缓存 */ }
+          }
+          return resp;
+        } catch (_) {
+          const stale = await cache.match(req);
+          return stale || Response.error();
+        }
+      })()
+    );
+    return;
+  }
+
+  if (!isCacheableAsset(url)) return; // browser/network handles the rest
 
   // Hashed assets: cache-first (immutable). Images: stale-while-revalidate.
   event.respondWith(

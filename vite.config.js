@@ -15,6 +15,9 @@ export default defineConfig({
           if (/[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/.test(id)) {
             return "vendor-react";
           }
+          // 2026-12-30：截图库单独成块——只在点「保存图片 / 卡片图片」时按需加载，
+          // 不再被 vendor 块带着进首屏（中国大陆首屏 JS 减半的关键之一）。
+          if (/[\\/]node_modules[\\/]dom-to-image-more[\\/]/.test(id)) return "vendor-capture";
           return "vendor";
         },
       },
