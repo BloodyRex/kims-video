@@ -205,7 +205,7 @@ function getShareInfo(locale, detail = null) {
   return { url, title, description, image };
 }
 
-export default function ShareButton({ locale = "zh" }) {
+export default function ShareButton({ locale = "zh", raised = false }) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeDetail, setActiveDetail] = useState(null);
   const [showQr, setShowQr] = useState(false);
@@ -385,7 +385,7 @@ export default function ShareButton({ locale = "zh" }) {
       {/* FAB Button */}
       <button
         onClick={handleOpen}
-        className="fixed bottom-20 right-3 sm:right-4 z-40 w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center bg-[#ff00ff] border-2 border-black text-black shadow-[2px_2px_0_0_#000] hover:bg-black hover:text-[#ff00ff] active:translate-y-0.5 active:shadow-none transition-colors"
+        className={`fixed bottom-20 right-3 sm:right-4 ${raised ? "z-[55]" : "z-40"} w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center bg-[#ff00ff] border-2 border-black text-black shadow-[2px_2px_0_0_#000] hover:bg-black hover:text-[#ff00ff] active:translate-y-0.5 active:shadow-none transition-colors`}
         aria-label="Share"
         title={activeDetail ? (locale === "zh" ? "分享此卡片" : "Share this card") : (locale === "zh" ? "分享此页面" : "Share this page")}
       >
@@ -397,8 +397,8 @@ export default function ShareButton({ locale = "zh" }) {
       {/* Share Panel — 紧凑图标网格：固定窄宽度，不再被长文案撑宽 */}
       {isOpen && (
         <>
-          <div className="fixed inset-0 z-40" onClick={closePanel} />
-          <div className="fixed bottom-[calc(24px_+_44px)] right-3 sm:right-4 z-50 w-[176px] sm:w-[188px] bg-black border-2 sm:border-4 border-[#ff00ff] shadow-[4px_4px_0_0_#000] p-1.5 sm:p-2">
+          <div className={`fixed inset-0 ${raised ? "z-[55]" : "z-40"}`} onClick={closePanel} />
+          <div className={`fixed bottom-[calc(24px_+_44px)] right-3 sm:right-4 ${raised ? "z-[56]" : "z-50"} w-[176px] sm:w-[188px] bg-black border-2 sm:border-4 border-[#ff00ff] shadow-[4px_4px_0_0_#000] p-1.5 sm:p-2`}>
             <p className="text-[9px] text-[#ff00ff] uppercase font-bold tracking-wider px-1 pb-1 border-b border-[#ff00ff]/30 mb-1 text-center truncate">
               {activeDetail
                 ? (locale === "zh" ? "分享此卡片" : "SHARE THIS CARD")
@@ -455,7 +455,7 @@ export default function ShareButton({ locale = "zh" }) {
 
       {/* QR Code Modal（桌面端：本地生成二维码，不依赖第三方接口） */}
       {showQr && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80" onClick={() => setShowQr(false)}>
+        <div className={`fixed inset-0 ${raised ? "z-[56]" : "z-50"} flex items-center justify-center bg-black/80`} onClick={() => setShowQr(false)}>
           <div className="bg-black border-4 border-[#ff00ff] shadow-[4px_4px_0_0_#000] p-6 text-center max-w-[300px]" onClick={(e) => e.stopPropagation()}>
             <p className="text-[#ff00ff] font-bold text-sm uppercase tracking-wider mb-3">
               {locale === "zh" ? "微信扫码分享" : "Scan with WeChat"}

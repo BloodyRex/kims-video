@@ -149,6 +149,9 @@ function ScrollManager() {
   }
 
   function App() {
+    // 购物车（我的收藏）开关放在 App 级：打开时右侧悬浮按钮组 + 分享按钮要抬到
+    // 浮层之上继续可见可点（Rex 2026-12-29）。
+    const [cartOpen, setCartOpen] = useState(false);
     return (
     <BrowserRouter>
       <ScrollManager />
@@ -188,8 +191,8 @@ function ScrollManager() {
                           {/* Catch-all 404 */}
                           <Route path="*" element={<div style={{padding: '20px', color: 'white'}}>404: Not Found</div>} />
         </Routes>
-        <LangButtonWrapper />
-        <ShareButtonWrapper />
+        <LangButtonWrapper cartOpen={cartOpen} setCartOpen={setCartOpen} />
+        <ShareButtonWrapper cartOpen={cartOpen} />
       </LocaleProvider>
     </BrowserRouter>
   );
@@ -557,31 +560,32 @@ function hideFloatingButtons(pathname) {
   return pathname === ENTRY_ROUTE || pathname === "/entry" || pathname === "/admin" || pathname === "/my-data";
 }
 
-function ShareButtonWrapper() {
+function ShareButtonWrapper({ cartOpen = false }) {
   const { locale } = useLocale();
   const { pathname } = useLocation();
   if (hideFloatingButtons(pathname)) return null;
-  return <ShareButton locale={locale} />;
+  return <ShareButton locale={locale} raised={!!cartOpen} />;
 }
 
 const LANG_BUTTON_STYLE_APP = {
   fontFamily: "'Press Start 2P','Courier New',Courier,monospace",
 };
 
-function LangButtonWrapper() {
+function LangButtonWrapper({ cartOpen = false, setCartOpen }) {
   const { locale, toggleLocale } = useLocale();
   const { pathname } = useLocation();
   const hidden = hideFloatingButtons(pathname);
-  const [cartOpen, setCartOpen] = useState(false);
+  const setOpen = (v) => setCartOpen(typeof v === "function" ? v(cartOpen) : v);
   // App root level (outside .graffiti-bg's `isolation: isolate` stacking
   // context) so it shares the exact same stacking behaviour as ShareButton:
   // visible above card detail overlays on every page.
   // 2026-12-29：右侧悬浮组 = 安装(可选) → 我的收藏(购物车，所有页面常驻) → 语言。
+  // 购物车打开时整组抬到浮层之上（z-[55] > DetailOverlay z-50），四个按钮依旧可见可点。
   return (
     <>
-      <div className="fixed bottom-[116px] sm:bottom-[120px] right-3 sm:right-4 z-40 flex flex-col gap-2">
+      <div className={`fixed bottom-[116px] sm:bottom-[120px] right-3 sm:right-4 ${cartOpen ? "z-[55]" : "z-40"} flex flex-col gap-2`}>
         {!hidden && <InstallAppButton locale={locale} />}
-        <FavoritesCartButton locale={locale} open={cartOpen} onClick={() => setCartOpen((o) => !o)} />
+        <FavoritesCartButton locale={locale} open={cartOpen} onClick={() => setOpen(!cartOpen)} />
         {!hidden && (
           <button onClick={toggleLocale}
             className="w-7 h-7 sm:w-8 sm:h-8 bg-[#ff00ff] border-2 border-black text-black flex items-center justify-center hover:bg-black hover:text-[#ff00ff] transition-colors font-black text-[10px] sm:text-xs shadow-[2px_2px_0_0_#000] active:translate-y-0.5 active:shadow-none"
@@ -590,7 +594,7 @@ function LangButtonWrapper() {
           </button>
         )}
       </div>
-      {cartOpen && <FavoritesCartOverlay locale={locale} onClose={() => setCartOpen(false)} />}
+      {cartOpen && <FavoritesCartOverlay locale={locale} onClose={() => setOpen(false)} />}
     </>
   );
 }
