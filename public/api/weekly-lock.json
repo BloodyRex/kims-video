@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "weekStart": "2026-12-28",
   "cap": 25,
   "sections": {
@@ -10,7 +10,6 @@
       "1372443",
       "1154730",
       "1145110",
-      "1260649",
       "940009",
       "1003596",
       "1629064",
@@ -25,16 +24,20 @@
       "1381071",
       "1381273",
       "1370191",
-      "1620334",
-      "1579433",
+      "1300926",
       "1165369",
       "1424330",
-      "1666330",
-      "1300926",
       "1887601",
+      "1690780",
+      "1666330",
+      "1620334",
+      "1579433",
+      "1260649",
       "1880651"
     ],
     "tv.json.premieresThisWeek": [
+      "321956",
+      "tv:282894",
       "tv:286160"
     ],
     "tv.json.ongoing": [
@@ -52,6 +55,8 @@
       "254630",
       "312359",
       "153312",
+      "220542",
+      "45790",
       "85077",
       "73223",
       "105009"
@@ -59,33 +64,37 @@
     "coming.json.next30Days": [
       "movie:1736335",
       "movie:1440769",
+      "tv:321956",
       "tv:307819",
       "tv:248334",
-      "tv:326902",
-      "tv:248172",
       "tv:215528",
-      "tv:290825"
+      "tv:326902",
+      "tv:290825",
+      "tv:296551",
+      "tv:284751",
+      "tv:300700",
+      "tv:248172"
     ]
   },
   "failures": {},
   "delta": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "bySection": {
-      "movies.json.nowPlaying": 0,
-      "tv.json.premieresThisWeek": 0,
-      "tv.json.ongoing": 0,
-      "coming.json.next30Days": 0
+      "movies.json.nowPlaying": 1,
+      "tv.json.premieresThisWeek": 2,
+      "tv.json.ongoing": 2,
+      "coming.json.next30Days": 4
     },
-    "total": 0
+    "total": 9
   },
   "prevCounts": {
     "weekStart": "2026-12-28",
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "totals": {
-      "movies.json.nowPlaying": 29,
-      "tv.json.premieresThisWeek": 1,
-      "tv.json.ongoing": 17,
-      "coming.json.next30Days": 8
+      "movies.json.nowPlaying": 30,
+      "tv.json.premieresThisWeek": 3,
+      "tv.json.ongoing": 19,
+      "coming.json.next30Days": 12
     }
   }
 }

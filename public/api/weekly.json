@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "movies": [
     {
       "tmdbId": 1003596,
@@ -10,7 +10,7 @@
       "year": "2026",
       "releaseDate": "2026-12-16",
       "poster": "https://image.tmdb.org/t/p/w500/8vLatLOSrVS5nyljHw6lBWA5aBu.jpg",
-      "rating": 6.552,
+      "rating": 6.5,
       "genre": [
         "Sci-Fi",
         "Action",
@@ -30,7 +30,7 @@
       "year": "2026",
       "releaseDate": "2026-12-15",
       "poster": "https://image.tmdb.org/t/p/w500/KDlLzHTTE7vjplaXT5SfRZahwZ.jpg",
-      "rating": 7.43,
+      "rating": 7.416,
       "genre": [
         "Sci-Fi",
         "Drama",
@@ -50,7 +50,7 @@
       "year": "2026",
       "releaseDate": "2026-11-24",
       "poster": "https://image.tmdb.org/t/p/w500/9dKbvjMiNHVBCARsyk2r5JEmqCy.jpg",
-      "rating": 7.317,
+      "rating": 7.338,
       "genre": [
         "Comedy",
         "Crime"
@@ -58,6 +58,26 @@
       "summary": "1977年的洛杉矶，昔日特技演员克里夫·布斯转行成为好莱坞掮客，专门替圈内名流解决棘手麻烦。一通来自经纪人的电话，将他卷入电视明星、昔日球星与神秘黑帮交织的犯罪风波。",
       "summaryEn": "Eight years after the events of Once Upon a Time in... Hollywood, Cliff Booth returns to a changing Los Angeles. Now working as a fixer in the shadows of the Hollywood studio system, Cliff finds himse",
       "rank": 3,
+      "trend": "new"
+    },
+    {
+      "tmdbId": 1300968,
+      "title": "饥饿游戏：收获日出",
+      "titleEn": "The Hunger Games: Sunrise on the Reaping",
+      "originalLanguage": "en",
+      "originCountry": [],
+      "year": "2026",
+      "releaseDate": "2026-11-18",
+      "poster": "https://image.tmdb.org/t/p/w500/r47dh8cGfgJ7yCq07oBY7bS1sKs.jpg",
+      "rating": 7.595,
+      "genre": [
+        "Sci-Fi",
+        "Action",
+        "Adventure"
+      ],
+      "summary": "故事设定在《饥饿游戏》事件发生前24年。第十二区少年海姆伊奇·阿伯纳西入选第50届饥饿游戏，亦称第二次四分区叛乱纪念赛。在这场参赛人数翻倍的残酷竞赛中，他与其他贡品结盟，试图挑战斯诺总统对国会区的统治。改编自苏珊·柯林斯的同名小说。",
+      "summaryEn": "24 years before The Hunger Games, Haymitch Abernathy enters the 50th Hunger Games, also known as the Second Quarter Quell, setting in motion a rebellion that will change Panem forever.",
+      "rank": 4,
       "trend": "new"
     },
     {
@@ -76,26 +96,6 @@
       ],
       "summary": "一位年迈的吝啬商人遭遇故友亡灵及圣诞过去、现在与未来的幽灵造访，被迫直面自己的过往，并踏上一段寻求幸福与救赎的超自然旅程。改编自查尔斯·狄更斯小说《圣诞颂歌》。",
       "summaryEn": "An elderly miser embarks on a supernatural journey after visits from the ghost of his former business partner and the Spirits of Christmas Past, Present, and Yet to Come force him to confront his past",
-      "rank": 4,
-      "trend": "new"
-    },
-    {
-      "tmdbId": 969681,
-      "title": "蜘蛛侠：崭新之日",
-      "titleEn": "Spider-Man: Brand New Day",
-      "originalLanguage": "en",
-      "originCountry": [],
-      "year": "2026",
-      "releaseDate": "2026-07-29",
-      "poster": "https://image.tmdb.org/t/p/w500/9zFVOpQ0QSg0pOHQdFtNj7NDamp.jpg",
-      "rating": 8.398,
-      "genre": [
-        "Sci-Fi",
-        "Action",
-        "Adventure"
-      ],
-      "summary": "彼得·帕克以蜘蛛侠的身份全职打击犯罪，但在一个无人记得他的世界里，看着昔日好友各自开启新生活的压力，正引发他无法掌控的变化。而这场蜕变，或许也是阻止威胁城市及他所爱之人的强大隐形反派的唯一希望。改编自漫威漫画旗下角色蜘蛛侠及相关漫画。",
-      "summaryEn": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to ",
       "rank": 5,
       "trend": "new"
     },
@@ -108,7 +108,7 @@
       "year": "2026",
       "releaseDate": "2026-11-04",
       "poster": "https://image.tmdb.org/t/p/w500/joSkX4O55b68q5gDRlHuQGtGVa2.jpg",
-      "rating": 7.745,
+      "rating": 7.663,
       "genre": [
         "Action",
         "Thriller"
@@ -119,23 +119,21 @@
       "trend": "new"
     },
     {
-      "tmdbId": 940009,
-      "title": "雷·古恩：黑暗星城",
-      "titleEn": "Ray Gunn",
+      "tmdbId": 1248832,
+      "title": "挖掘者",
+      "titleEn": "Digger",
       "originalLanguage": "en",
       "originCountry": [],
       "year": "2026",
-      "releaseDate": "2026-12-02",
-      "poster": "https://image.tmdb.org/t/p/w500/ytFdjG6v1gytDfwIMPGcaDp5jJQ.jpg",
-      "rating": 7.891,
+      "releaseDate": "2026-09-28",
+      "poster": "https://image.tmdb.org/t/p/w500/c8UJ50GM0jiVIk6YO9hEiqEe0dP.jpg",
+      "rating": 7.458,
       "genre": [
-        "Animation",
-        "Sci-Fi",
-        "Crime",
-        "Mystery"
+        "Comedy",
+        "Drama"
       ],
-      "summary": "在充满复古未来风格的大都会里，私家侦探雷·古恩被卷入一桩案件，牵涉到外星人、谋杀，以及全方位明星维纳斯·诺娃。",
-      "summaryEn": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova.",
+      "summary": "世界上最有权势的男子极力证明自己其实是人类的救世主，结果等来了他酝酿的灾难要摧毁万物。",
+      "summaryEn": "The most powerful man in the world embarks on a frantic mission to prove he is humanity's savior before the disaster he's unleashed destroys everything.",
       "rank": 7,
       "trend": "new"
     },
@@ -148,7 +146,7 @@
       "year": "2026",
       "releaseDate": "2026-07-15",
       "poster": "https://image.tmdb.org/t/p/w500/Aj0Uykxj0vhwVsyrRJka0aM3SP1.jpg",
-      "rating": 8.046,
+      "rating": 8.047,
       "genre": [
         "Adventure",
         "Action",
@@ -160,65 +158,70 @@
       "trend": "new"
     },
     {
-      "tmdbId": 1145110,
-      "title": "国王",
-      "titleEn": "King",
-      "originalLanguage": "hi",
+      "tmdbId": 969681,
+      "title": "蜘蛛侠：崭新之日",
+      "titleEn": "Spider-Man: Brand New Day",
+      "originalLanguage": "en",
       "originCountry": [],
       "year": "2026",
-      "releaseDate": "2026-12-23",
-      "poster": "https://image.tmdb.org/t/p/w500/uRJAI0Lu8Yj225e9OyodzrHK6jw.jpg",
-      "rating": 5.9,
+      "releaseDate": "2026-07-29",
+      "poster": "https://image.tmdb.org/t/p/w500/9zFVOpQ0QSg0pOHQdFtNj7NDamp.jpg",
+      "rating": 8.396,
       "genre": [
+        "Sci-Fi",
         "Action",
-        "Thriller"
+        "Adventure"
       ],
-      "summary": "导师和弟子踏上了危险的旅程，在压倒性的困难和无情的环境中，将他们的生存技能推到了极限。",
-      "summaryEn": "A ruthless assassin known as King finds his life taking an unexpected turn when he crosses paths with Mahek, a young woman seeking vengeance for the brutal murder of her family. As he takes her under ",
+      "summary": "彼得·帕克以蜘蛛侠的身份全职打击犯罪，但在一个无人记得他的世界里，看着昔日好友各自开启新生活的压力，正引发他无法掌控的变化。而这场蜕变，或许也是阻止威胁城市及他所爱之人的强大隐形反派的唯一希望。改编自漫威漫画旗下角色蜘蛛侠及相关漫画。",
+      "summaryEn": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to ",
       "rank": 9,
       "trend": "new"
     },
     {
-      "tmdbId": 1585239,
-      "title": "夜店小子",
-      "titleEn": "Club Kid",
+      "tmdbId": 940009,
+      "title": "雷·古恩：黑暗星城",
+      "titleEn": "Ray Gunn",
       "originalLanguage": "en",
       "originCountry": [],
       "year": "2026",
-      "releaseDate": "2026-11-04",
-      "poster": "https://image.tmdb.org/t/p/w500/qqyBaNdquQ7dZAngX50uYBtTElG.jpg",
-      "rating": 7.8,
+      "releaseDate": "2026-12-02",
+      "poster": "https://image.tmdb.org/t/p/w500/ytFdjG6v1gytDfwIMPGcaDp5jJQ.jpg",
+      "rating": 7.869,
       "genre": [
-        "Drama",
-        "Comedy"
+        "Animation",
+        "Sci-Fi",
+        "Crime",
+        "Mystery"
       ],
-      "summary": "一个事业失败的派对发起人被迫照顾一个他此前根本不知道自己有的儿子，人生面临大转折。",
-      "summaryEn": "A hard-partying New York City club promoter sees his whirlwind lifestyle upended by the arrival of the 10-year-old son he never knew he had.",
+      "summary": "在充满复古未来风格的大都会里，私家侦探雷·古恩被卷入一桩案件，牵涉到外星人、谋杀，以及全方位明星维纳斯·诺娃。",
+      "summaryEn": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova.",
       "rank": 10,
       "trend": "new"
     }
   ],
   "tv": [
     {
-      "tmdbId": 224377,
-      "title": "哈利·波特",
-      "titleEn": "Harry Potter",
-      "originalLanguage": "en",
+      "tmdbId": 337372,
+      "title": "埃什夫·泰克",
+      "titleEn": "Eshref Tek",
+      "originalLanguage": "tr",
       "originCountry": [
-        "US"
+        "TR"
       ],
       "year": "2026",
-      "releaseDate": "2026-12-25",
-      "poster": "https://image.tmdb.org/t/p/w500/6TQxezv7QO20SAjIam9eqFRs6Fs.jpg",
-      "rating": 7.9,
-      "genre": [],
-      "summary": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。成长过程中，他与朋友们共同面对接连而来的危险与挑战。",
-      "summaryEn": "There is nothing special about Harry Potter - at least that's what his Aunt Petunia always says. On his 11th birthday, a letter of admittance to Hogwarts School of Witchcraft and Wizardry opens up a h",
-      "nextAirDate": "2027-01-03",
+      "releaseDate": "2026-12-15",
+      "poster": "https://image.tmdb.org/t/p/w500/A4Hc8XPc6c96OUzCpq5zCSauXTU.jpg",
+      "rating": 8.966,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "2018年，为寻找儿时恋人露雅，埃什夫前往塞浦路斯，并在那里结识卡迪尔。两人将友谊延续至伊斯坦布尔，逐渐卷入当地黑暗的地下犯罪世界。面对势力纷争与复杂的人际关系，埃什夫也由此走上改变命运的道路。",
+      "summaryEn": "Fleeing a bloody incident in Cyprus with his friend Kadir, Eşref Tek opens Istanbul's highest-stakes secret casino to buy a $1M classic car, the last memory of his childhood love, Rüya. Crossing paths",
+      "nextAirDate": "2026-12-29",
       "season": 1,
       "episode": 2,
-      "latestAirDate": "2026-12-25",
-      "rank": 1,
+      "latestAirDate": "2026-12-22",
+      "rank": 2,
       "trend": "new"
     },
     {
@@ -232,7 +235,7 @@
       "year": "2025",
       "releaseDate": "2025-07-13",
       "poster": "https://image.tmdb.org/t/p/w500/7VEnzLC07bIlOtSxnNKrXd5vMWO.jpg",
-      "rating": 8.571,
+      "rating": 8.573,
       "genre": [
         "Crime",
         "Drama",
@@ -240,36 +243,112 @@
       ],
       "summary": "迈阿密血迹分析师德克斯特·摩根以连环杀手为目标，在隐藏真实身份的同时，继续遵循自己的杀戮准则，并面对儿子哈里森及过往带来的种种纠葛。",
       "summaryEn": "Set 10 weeks after Dexter: New Blood, Dexter Morgan chases a missing Harrison to New York City, where Captain Angel Batista is hot on their trail from way down in Miami.",
-      "nextAirDate": "2026-12-27",
+      "nextAirDate": "2027-01-03",
       "season": 2,
-      "episode": 8,
-      "latestAirDate": "2026-12-20",
+      "episode": 9,
+      "latestAirDate": "2026-12-27",
       "oldSeries": true,
-      "rank": 2,
+      "rank": 3,
       "trend": "new"
     },
     {
-      "tmdbId": 337372,
-      "title": "埃什夫·泰克",
-      "titleEn": "Eshref Tek",
-      "originalLanguage": "tr",
+      "tmdbId": 82596,
+      "title": "艾米丽在巴黎",
+      "titleEn": "Emily in Paris",
+      "originalLanguage": "en",
       "originCountry": [
-        "TR"
+        "US"
+      ],
+      "year": "2020",
+      "releaseDate": "2020-10-02",
+      "poster": "https://image.tmdb.org/t/p/w500/2J6vGuR0Ba7b9i2kTNdjPNQ43uj.jpg",
+      "rating": 7.519,
+      "genre": [
+        "Drama",
+        "Comedy"
+      ],
+      "summary": "芝加哥市场营销主管艾米丽·库珀得到一份在巴黎供职的理想工作，她一面拥抱充满挑战的新生活，一面努力兼顾职业、友情和爱情。",
+      "summaryEn": "New passions. New fashions. New Emily? A plucky American marketing whiz spreads her wings in life and love after landing her dream job in Paris.",
+      "season": 6,
+      "episode": 10,
+      "latestAirDate": "2026-12-24",
+      "oldSeries": true,
+      "rank": 4,
+      "trend": "new"
+    },
+    {
+      "tmdbId": 153312,
+      "title": "塔尔萨之王",
+      "titleEn": "Tulsa King",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "year": "2022",
+      "releaseDate": "2022-11-13",
+      "poster": "https://image.tmdb.org/t/p/w500/7kIKWlPZraQNQTHrUZWKEZft9hp.jpg",
+      "rating": 8.315,
+      "genre": [
+        "Crime",
+        "Drama",
+        "Comedy"
+      ],
+      "summary": "纽约黑手党头目德怀特·曼弗雷迪服刑25年后获释，却被组织放逐至俄克拉何马州塔尔萨。他逐步招募一群意想不到的伙伴，在这座陌生城市建立自己的犯罪帝国。",
+      "summaryEn": "New York mafia capo Dwight \"The General\" Manfredi is released from prison after 25 years and exiled by his boss to set up shop in Tulsa, Oklahoma. Realizing that his mob family may not have his best i",
+      "season": 4,
+      "episode": 10,
+      "latestAirDate": "2026-12-18",
+      "oldSeries": true,
+      "rank": 5,
+      "trend": "new"
+    },
+    {
+      "tmdbId": 254630,
+      "title": "生死追逐",
+      "titleEn": "12 12 12",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
       ],
       "year": "2026",
-      "releaseDate": "2026-12-15",
-      "poster": "https://image.tmdb.org/t/p/w500/A4Hc8XPc6c96OUzCpq5zCSauXTU.jpg",
-      "rating": 8.929,
+      "releaseDate": "2026-11-12",
+      "poster": "https://image.tmdb.org/t/p/w500/8q6BvFQuKM1Rud4E9NQDaMGy9EL.jpg",
+      "rating": 6.1,
       "genre": [
+        "Crime",
         "Drama"
       ],
-      "summary": "2018年，为寻找儿时恋人露雅，埃什夫前往塞浦路斯，并在那里结识卡迪尔。两人将友谊延续至伊斯坦布尔，逐渐卷入当地黑暗的地下犯罪世界。面对势力纷争与复杂的人际关系，埃什夫也由此走上改变命运的道路。",
-      "summaryEn": "Fleeing a bloody incident in Cyprus with his friend Kadir, Eşref Tek opens Istanbul's highest-stakes secret casino to buy a $1M classic car, the last memory of his childhood love, Rüya. Crossing paths",
-      "nextAirDate": "2026-12-29",
+      "summary": "一宗劫案，经历12个月密谋、12小时行动。盗贼若在12天内逃过法网，就会从此逍遥法外。故事横跨三条惊心动魄的时间线，一名联邦探员与一名职业罪犯在欧洲展开生死追逐。",
+      "summaryEn": "A heist takes 12 months to plan, 12 hours to execute—and a thief not caught within 12 days won't be caught at all. Across three pulse-pounding timelines, an FBI agent and a career criminal face off in",
       "season": 1,
-      "episode": 2,
+      "episode": 8,
       "latestAirDate": "2026-12-22",
-      "rank": 3,
+      "rank": 6,
+      "trend": "new"
+    },
+    {
+      "tmdbId": 292741,
+      "title": "夜行杀机",
+      "titleEn": "Nocturne",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "year": "2026",
+      "releaseDate": "2026-10-29",
+      "poster": "https://image.tmdb.org/t/p/w500/8mUgCj3ucAt2gzf5lb23EfM2HjH.jpg",
+      "rating": 7.482,
+      "genre": [
+        "Crime",
+        "Drama",
+        "Mystery"
+      ],
+      "summary": "恶名昭彰的连环杀手尤里克·沃尔特的一名受害者意外生还，警探乔纳·林分秒必争务求找出唯一仍然失踪的人，同时他的徒弟萨加·鲍尔则充当卧底，试图从杀手身上获得答案。改编自拉尔斯·克卜勒的小说《拉撒路》和《睡魔》。",
+      "summaryEn": "When a victim of notorious serial killer Jurek Walter unexpectedly turns up alive, detective Jonah Lynn races against time to find the one person still missing, while his protégé Saga Bauer goes under",
+      "season": 1,
+      "episode": 10,
+      "latestAirDate": "2026-12-22",
+      "rank": 7,
       "trend": "new"
     },
     {
@@ -295,32 +374,7 @@
       "season": 1,
       "episode": 3,
       "latestAirDate": "2026-12-25",
-      "rank": 4,
-      "trend": "new"
-    },
-    {
-      "tmdbId": 82596,
-      "title": "艾米丽在巴黎",
-      "titleEn": "Emily in Paris",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "year": "2020",
-      "releaseDate": "2020-10-02",
-      "poster": "https://image.tmdb.org/t/p/w500/2J6vGuR0Ba7b9i2kTNdjPNQ43uj.jpg",
-      "rating": 7.516,
-      "genre": [
-        "Drama",
-        "Comedy"
-      ],
-      "summary": "芝加哥市场营销主管艾米丽·库珀得到一份在巴黎供职的理想工作，她一面拥抱充满挑战的新生活，一面努力兼顾职业、友情和爱情。",
-      "summaryEn": "New passions. New fashions. New Emily? A plucky American marketing whiz spreads her wings in life and love after landing her dream job in Paris.",
-      "season": 6,
-      "episode": 10,
-      "latestAirDate": "2026-12-24",
-      "oldSeries": true,
-      "rank": 5,
+      "rank": 8,
       "trend": "new"
     },
     {
@@ -334,7 +388,7 @@
       "year": "2026",
       "releaseDate": "2026-12-11",
       "poster": "https://image.tmdb.org/t/p/w500/oZ9F9MB1zQFBIpJQ1CMm6G5filQ.jpg",
-      "rating": 8,
+      "rating": 8.067,
       "genre": [
         "Drama"
       ],
@@ -343,57 +397,6 @@
       "season": 1,
       "episode": 22,
       "latestAirDate": "2026-12-25",
-      "rank": 6,
-      "trend": "new"
-    },
-    {
-      "tmdbId": 292741,
-      "title": "夜行杀机",
-      "titleEn": "Nocturne",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "year": "2026",
-      "releaseDate": "2026-10-29",
-      "poster": "https://image.tmdb.org/t/p/w500/8mUgCj3ucAt2gzf5lb23EfM2HjH.jpg",
-      "rating": 7.5,
-      "genre": [
-        "Crime",
-        "Drama",
-        "Mystery"
-      ],
-      "summary": "恶名昭彰的连环杀手尤里克·沃尔特的一名受害者意外生还，警探乔纳·林分秒必争务求找出唯一仍然失踪的人，同时他的徒弟萨加·鲍尔则充当卧底，试图从杀手身上获得答案。改编自拉尔斯·克卜勒的小说《拉撒路》和《睡魔》。",
-      "summaryEn": "When a victim of notorious serial killer Jurek Walter unexpectedly turns up alive, detective Jonah Lynn races against time to find the one person still missing, while his protégé Saga Bauer goes under",
-      "season": 1,
-      "episode": 10,
-      "latestAirDate": "2026-12-22",
-      "rank": 8,
-      "trend": "new"
-    },
-    {
-      "tmdbId": 153312,
-      "title": "塔尔萨之王",
-      "titleEn": "Tulsa King",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "year": "2022",
-      "releaseDate": "2022-11-13",
-      "poster": "https://image.tmdb.org/t/p/w500/7kIKWlPZraQNQTHrUZWKEZft9hp.jpg",
-      "rating": 8.316,
-      "genre": [
-        "Crime",
-        "Drama",
-        "Comedy"
-      ],
-      "summary": "纽约黑手党头目德怀特·曼弗雷迪服刑25年后获释，却被组织放逐至俄克拉何马州塔尔萨。他逐步招募一群意想不到的伙伴，在这座陌生城市建立自己的犯罪帝国。",
-      "summaryEn": "New York mafia capo Dwight \"The General\" Manfredi is released from prison after 25 years and exiled by his boss to set up shop in Tulsa, Oklahoma. Realizing that his mob family may not have his best i",
-      "season": 4,
-      "episode": 10,
-      "latestAirDate": "2026-12-18",
-      "oldSeries": true,
       "rank": 9,
       "trend": "new"
     },
@@ -408,7 +411,7 @@
       "year": "2016",
       "releaseDate": "2016-01-22",
       "poster": "https://image.tmdb.org/t/p/w500/ch9wtPm9cQBTrR5jcCoc5OvyRUP.jpg",
-      "rating": 8.1,
+      "rating": 8.105,
       "genre": [
         "Crime",
         "Mystery",
