@@ -16,6 +16,7 @@ import AdminPage from "./components/AdminPage";
 import MyDataPage from "./components/MyDataPage";
 import FestivalCalendarPage from "./components/FestivalCalendarPage";
 import InstallAppButton from "./components/InstallAppButton";
+import FavoritesCartOverlay, { FavoritesCartButton } from "./components/FavoritesCart";
 
 import domtoimage from "dom-to-image-more";
 import CardImageModal from "./components/CardImageModal";
@@ -570,19 +571,27 @@ const LANG_BUTTON_STYLE_APP = {
 function LangButtonWrapper() {
   const { locale, toggleLocale } = useLocale();
   const { pathname } = useLocation();
-  if (hideFloatingButtons(pathname)) return null;
+  const hidden = hideFloatingButtons(pathname);
+  const [cartOpen, setCartOpen] = useState(false);
   // App root level (outside .graffiti-bg's `isolation: isolate` stacking
   // context) so it shares the exact same stacking behaviour as ShareButton:
   // visible above card detail overlays on every page.
+  // 2026-12-29：右侧悬浮组 = 安装(可选) → 我的收藏(购物车，所有页面常驻) → 语言。
   return (
-    <div className="fixed bottom-[116px] sm:bottom-[120px] right-3 sm:right-4 z-40 flex flex-col gap-2">
-      <InstallAppButton locale={locale} />
-      <button onClick={toggleLocale}
-        className="w-7 h-7 sm:w-8 sm:h-8 bg-[#ff00ff] border-2 border-black text-black flex items-center justify-center hover:bg-black hover:text-[#ff00ff] transition-colors font-black text-[10px] sm:text-xs shadow-[2px_2px_0_0_#000] active:translate-y-0.5 active:shadow-none"
-        style={LANG_BUTTON_STYLE_APP}>
-        {locale === "zh" ? "En" : "中"}
-      </button>
-    </div>
+    <>
+      <div className="fixed bottom-[116px] sm:bottom-[120px] right-3 sm:right-4 z-40 flex flex-col gap-2">
+        {!hidden && <InstallAppButton locale={locale} />}
+        <FavoritesCartButton locale={locale} open={cartOpen} onClick={() => setCartOpen((o) => !o)} />
+        {!hidden && (
+          <button onClick={toggleLocale}
+            className="w-7 h-7 sm:w-8 sm:h-8 bg-[#ff00ff] border-2 border-black text-black flex items-center justify-center hover:bg-black hover:text-[#ff00ff] transition-colors font-black text-[10px] sm:text-xs shadow-[2px_2px_0_0_#000] active:translate-y-0.5 active:shadow-none"
+            style={LANG_BUTTON_STYLE_APP}>
+            {locale === "zh" ? "En" : "中"}
+          </button>
+        )}
+      </div>
+      {cartOpen && <FavoritesCartOverlay locale={locale} onClose={() => setCartOpen(false)} />}
+    </>
   );
 }
 

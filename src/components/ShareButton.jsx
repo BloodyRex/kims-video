@@ -385,13 +385,13 @@ export default function ShareButton({ locale = "zh" }) {
       {/* FAB Button */}
       <button
         onClick={handleOpen}
-        className="fixed bottom-20 right-3 sm:right-4 z-40 w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center bg-[#ff00ff] border-2 border-black shadow-[2px_2px_0_0_#000] hover:bg-[#ff40ff] active:translate-y-0.5 active:shadow-none transition-all"
+        className="fixed bottom-20 right-3 sm:right-4 z-40 w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center bg-[#ff00ff] border-2 border-black text-black shadow-[2px_2px_0_0_#000] hover:bg-black hover:text-[#ff00ff] active:translate-y-0.5 active:shadow-none transition-colors"
         aria-label="Share"
         title={activeDetail ? (locale === "zh" ? "分享此卡片" : "Share this card") : (locale === "zh" ? "分享此页面" : "Share this page")}
       >
         {capturing
-          ? <Icons.Loader2 className="text-black w-3.5 h-3.5 animate-spin" />
-          : <Icons.Share2 className="text-black w-3.5 h-3.5 sm:w-4 sm:h-4" />}
+          ? <Icons.Loader2 className="text-current w-3.5 h-3.5 animate-spin" />
+          : <Icons.Share2 className="text-current w-3.5 h-3.5 sm:w-4 sm:h-4" />}
       </button>
 
       {/* Share Panel — 紧凑图标网格：固定窄宽度，不再被长文案撑宽 */}

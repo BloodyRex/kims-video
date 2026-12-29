@@ -125,10 +125,13 @@ const NewHomePage = () => {
         return;
       }
       // Plain "/" — splash grid (or AI input when ?search=1)
+      // ⚠️ 必须读 window.location.pathname 而不是闭包里的 pathname：这个监听只依赖
+      // [locale] 建立，从 /search 进站再 navigate("/") 后闭包里还是 "/search"，
+      // 关闭收藏详情（useBackClose 会 history.back() 触发 popstate）就会误跳回 AI 输入页。
       setDetailMovieId(null);
       setDetailData(null);
       setSourceTmdbId(null);
-      setStep(pathname === "/search" ? "input" : "splash");
+      setStep(window.location.pathname === "/search" ? "input" : "splash");
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);

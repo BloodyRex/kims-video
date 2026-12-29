@@ -58,7 +58,10 @@ export function detailShareAttrs({
 /** Read the currently open card detail (or null when no detail overlay is open). */
 export function getActiveDetailShare() {
   if (typeof document === "undefined") return null;
-  const node = document.querySelector('[data-share-detail="true"]');
+  // 取 DOM 里最后一个匹配节点：后打开的浮层（如购物车内再点开的详情）在文档顺序里靠后，
+  // 分享应指向最上层那个。
+  const nodes = document.querySelectorAll('[data-share-detail="true"]');
+  const node = nodes.length ? nodes[nodes.length - 1] : null;
   if (!node) return null;
   return {
     node,

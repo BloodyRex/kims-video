@@ -360,4 +360,24 @@ export const Icons = {
       <circle cx="12" cy="7" r="4" />
     </svg>
   ),
+  /* 购物车图标（右侧悬浮「我的收藏」按钮，2026-12-29） */
+  ShoppingCart: ({ className, ...rest }) => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      {...rest}
+    >
+      <circle cx="9" cy="20" r="1.4" />
+      <circle cx="18" cy="20" r="1.4" />
+      <path d="M2 3h2.2l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h9.6a1.6 1.6 0 0 0 1.6-1.25l1.5-7.25H5.2" />
+    </svg>
+  ),
 };

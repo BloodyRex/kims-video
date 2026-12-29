@@ -21,6 +21,7 @@ import { IntelDetailModal } from "./Cards";
 import PixelAvatar from "./PixelAvatar";
 import { siteLevelFromUser, SITE_LEVEL_XP, gameStartForSiteLevel } from "../utils/stylePreference";
 import { classifyGenre, categoryToStyle } from "../utils/discoverGenre";
+import { FAV_GROUPS, groupFavorites, groupIcon } from "../utils/favoriteGroups";
 import useBackClose from "../hooks/useBackClose";
 
 /**
@@ -168,18 +169,40 @@ export function FavoriteCard({ fav, removeLabel, onOpen, onRemove, onMove, moveL
   );
 }
 
-const PixelSection = ({ icon, title, right, children, borderClass = "border-white/15" }) => (
-  <div className="mt-6 first:mt-0">
-    <div className={`flex w-full items-end justify-between gap-3 mb-3 border-b-4 ${borderClass} pb-2`}>
-      <h4 className="min-w-0 flex items-center gap-2 text-sm sm:text-lg font-black uppercase tracking-wider pixel-font text-white break-words">
-        <span className="text-[#ffff00]">{icon}</span>
-        {title}
-      </h4>
-      {right}
+const PixelSection = ({ icon, title, right, children, borderClass = "border-white/15", collapsible = false, open = true, onToggle }) => {
+  const heading = (
+    <h4 className="min-w-0 flex items-center gap-2 text-sm sm:text-lg font-black uppercase tracking-wider pixel-font text-white break-words">
+      {collapsible && (
+        <span className={`inline-flex transition-transform ${open ? "rotate-90" : ""}`}>
+          <Icons.ChevronRight className="w-4 h-4" />
+        </span>
+      )}
+      <span className="text-[#ffff00]">{icon}</span>
+      {title}
+    </h4>
+  );
+  return (
+    <div className="mt-6 first:mt-0">
+      {collapsible ? (
+        <button
+          type="button"
+          aria-expanded={open ? "true" : "false"}
+          onClick={onToggle}
+          className={`flex w-full items-end justify-between gap-3 mb-3 border-b-4 ${borderClass} pb-2 text-left`}
+        >
+          {heading}
+          {right}
+        </button>
+      ) : (
+        <div className={`flex w-full items-end justify-between gap-3 mb-3 border-b-4 ${borderClass} pb-2`}>
+          {heading}
+          {right}
+        </div>
+      )}
+      {(!collapsible || open) && children}
     </div>
-    {children}
-  </div>
-);
+  );
+};
 
 const MyDataPanel = () => {
   const { t, locale } = useLocale();
@@ -365,9 +388,16 @@ const MyDataPanel = () => {
   const favCount = favs.length;
   const recoCount = recos.length;
   // 收藏两态（Rex 2026-12-17）：想看 / 喜欢（旧数据无 status 时按「喜欢」处理，listFavorites 已兜底）
-  const wantFavs = favs.filter((f) => f.status === "want");
-  const likeFavs = favs.filter((f) => f.status !== "want");
-  const [openFavGroups, setOpenFavGroups] = useState({ want: true, like: true });
+  // 细分（Rex 2026-12-29）：两态 × 电影/剧集/音乐 = 6 组（音乐状态名用「想听」）
+  const favByGroup = useMemo(() => groupFavorites(favs), [favs]);
+  const [openFavGroups, setOpenFavGroups] = useState(() => {
+    const init = {};
+    for (const g of FAV_GROUPS) init[g.key] = true;
+    return init;
+  });
+  // 折叠面板：我收藏的卡片默认展开，其余三个默认折叠（Rex 2026-12-29）
+  const [openSections, setOpenSections] = useState({ favs: true, recos: false, game: false, stats: false });
+  const toggleSection = (key) => setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
 
   // 网站等级（1–10）：由收藏/搜索/推荐历史算出，直接作为游戏内生物的起始等级
   // （Rex 2026-12-17：去掉像素头像风格分析，只保留等级；两种收藏状态都计入）
@@ -433,10 +463,13 @@ const MyDataPanel = () => {
           </div>
         ) : (
           <>
-            {/* 1. 我收藏的卡片 */}
+            {/* 1. 我收藏的卡片（可折叠；内部再按 想看/想听 × 电影/剧集/音乐 细分 6 组） */}
             <PixelSection
                 icon={<Icons.Star className="w-4 h-4" fill="#ffff00" stroke="#ffff00" />}
                 title={t("panel.favs.title")}
+                collapsible
+                open={openSections.favs}
+                onToggle={() => toggleSection("favs")}
                 right={
                   <span className="text-[10px] sm:text-xs font-black text-[#00ffff] bg-black border-2 border-[#00ffff] px-2 py-0.5 whitespace-nowrap">
                     {t("panel.favs.count", { n: favCount })}
@@ -445,25 +478,29 @@ const MyDataPanel = () => {
                   <p className="py-6 text-center text-xs sm:text-sm text-gray-200 font-bold">{t("panel.favs.empty")}</p>
                 ) : (
                   <div className="space-y-4">
-                    {[["want", t("panel.favs.want"), wantFavs], ["like", t("panel.favs.like"), likeFavs]].map(([key, label, list]) => {
-                      const open = openFavGroups[key];
+                    {FAV_GROUPS.map((g) => {
+                      const list = favByGroup[g.key] || [];
+                      const open = !!openFavGroups[g.key];
+                      const gi = groupIcon(g);
                       return (
-                        <div key={key}>
+                        <div key={g.key}>
                           <button
                             type="button"
                             aria-expanded={open ? "true" : "false"}
-                            onClick={() => setOpenFavGroups((prev) => ({ ...prev, [key]: !prev[key] }))}
+                            onClick={() => setOpenFavGroups((prev) => ({ ...prev, [g.key]: !prev[g.key] }))}
                             className="w-full flex items-center justify-between gap-2 border-2 border-[#ffff00]/70 bg-black text-white px-2 py-1.5 mb-2 hover:bg-[#ffff00]/10 transition-colors"
                           >
                             <span className="flex items-center gap-2 text-xs sm:text-sm font-black tracking-wider pixel-font">
                               <span className={`inline-flex transition-transform ${open ? "rotate-90" : ""}`}>
                                 <Icons.ChevronRight className="w-4 h-4" />
                               </span>
-                              {/* 分类固定图标：想看 ★ / 喜欢 ♥；文字在手机端也显示并保持白色 */}
-                              {key === "want"
-                                ? <Icons.Star className="w-4 h-4" style={{ fill: "#ffd700", stroke: "#ffd700", strokeWidth: 2 }} />
-                                : <Icons.Heart className="w-4 h-4" style={{ fill: "#ff00ff", stroke: "#ff00ff", strokeWidth: 2 }} />}
-                              <span className="inline text-white">{label}</span>
+                              {/* 分类固定图标：想看 ★ / 想听 ♪ / 喜欢 ♥；文字在手机端也显示并保持白色 */}
+                              {gi === "heart"
+                                ? <Icons.Heart className="w-4 h-4" style={{ fill: "#ff00ff", stroke: "#ff00ff", strokeWidth: 2 }} />
+                                : gi === "music"
+                                  ? <Icons.Music className="w-4 h-4 text-[#00ffff]" />
+                                  : <Icons.Star className="w-4 h-4" style={{ fill: "#ffd700", stroke: "#ffd700", strokeWidth: 2 }} />}
+                              <span className="inline text-white">{t(g.labelKey)}</span>
                             </span>
                             <span className="text-[10px] sm:text-xs font-black text-[#00ffff] bg-black border-2 border-[#00ffff] px-2 py-0.5 whitespace-nowrap">
                               {t("panel.favs.count", { n: list.length })}
@@ -479,10 +516,13 @@ const MyDataPanel = () => {
                 )}
               </PixelSection>
 
-            {/* 2. 我的推荐历史 */}
+            {/* 2. 我的推荐历史（可折叠，默认折叠） */}
             <PixelSection
               icon={<Icons.Film className="w-4 h-4" />}
               title={t("panel.recos.title")}
+              collapsible
+              open={openSections.recos}
+              onToggle={() => toggleSection("recos")}
               right={
                 <span className="text-[10px] sm:text-xs font-black text-[#00ffff] bg-black border-2 border-[#00ffff] px-2 py-0.5 whitespace-nowrap">
                   {recoCount}
@@ -576,6 +616,9 @@ const MyDataPanel = () => {
             <PixelSection
               icon={<Icons.User className="w-4 h-4" />}
               title={t("pixel.avatar.title")}
+              collapsible
+              open={openSections.game}
+              onToggle={() => toggleSection("game")}
               right={
                 <span className="text-[10px] sm:text-xs font-black text-[#ffff00] bg-black border-2 border-[#ffff00] px-2 py-0.5 whitespace-nowrap">
                   Lv.{urlLevel ? gameLevel : siteLv.level}
@@ -595,8 +638,14 @@ const MyDataPanel = () => {
             </PixelSection>
             )}
 
-            {/* 4. 存储概览 */}
-            <PixelSection icon={<Icons.Target className="w-4 h-4" />} title={t("mydata.stats.title")}><div className="grid grid-cols-2 gap-3 sm:gap-4">
+            {/* 4. 存储概览（可折叠，默认折叠） */}
+            <PixelSection
+              icon={<Icons.Target className="w-4 h-4" />}
+              title={t("mydata.stats.title")}
+              collapsible
+              open={openSections.stats}
+              onToggle={() => toggleSection("stats")}
+            ><div className="grid grid-cols-2 gap-3 sm:gap-4">
                 <div className="border-4 border-black bg-[#111] p-2 sm:p-3 shadow-[2px_2px_0_0_#00ffff] sm:shadow-[3px_3px_0_0_#00ffff] w-full">
                   <div className="text-xs sm:text-lg font-black text-white">{favCount}</div>
                   <div className="text-[9px] leading-tight sm:text-[10px] pixel-font font-bold text-gray-200">{t("panel.favs.short")}</div>
