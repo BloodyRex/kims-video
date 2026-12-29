@@ -16,15 +16,21 @@
  *                  + api.bloodyrex.xyz/poster-proxy cache-first（海报，上限 400 张）
  *                  目的：中国大陆重复访问 / 弱网下不再每次跨洋下载。
  *
- * Registered as /sw.js?v=4 with { updateViaCache: "none" } so the old
+ * Registered as /sw.js?v=5 with { updateViaCache: "none" } so the old
  * 4-hour HTTP cache on /sw.js cannot delay this migration.
  */
-const CACHE = "kims-shell-v4";
+const CACHE = "kims-shell-v5";
 // 2026-12-30（中国大陆体验优化）：SW 额外接管两类跨洋请求 ——
 //   1) /api/*.json 每日数据：stale-while-revalidate（先用缓存秒开，后台拉新写回）；
 //   2) api.bloodyrex.xyz/poster-proxy 海报：cache-first（海报基本不变），上限 400 张。
 // 目的：中国大陆用户第一次打开要跨洋取几百 KB JSON + 几十张海报，第二次起必须接近瞬时；
 // 网络抖动时也能用上次的数据把页面撑起来。
+//
+// ⚠️ 2026-12-30 事故教训：Cloudflare Pages 的 SPA 回退（/* /index.html 200）会让
+// 「还没部署到边缘的 /assets/xxx.js」返回 200 + text/html 的 index.html。
+// 旧实现只要 resp.ok 就写进 cache-first 的 /assets/ 缓存 → 模块加载失败、整页白屏，
+// 而且因为 immutable 永远自愈不了。现在所有缓存写入/命中都校验 Content-Type：
+// 期望 JS/CSS/JSON 却拿到 text/html（回退页）一律不缓存、命中到也当未命中重取。
 const API_ORIGIN = "https://api.bloodyrex.xyz";
 const POSTER_MAX = 400;
 const CORE = [
@@ -94,6 +100,17 @@ function isPosterRequest(url) {
   return url.origin === API_ORIGIN && url.pathname === "/poster-proxy";
 }
 
+/** 期望类型校验：js/css/json 必须拿到对应 Content-Type；拿到 text/html 说明是 SPA 回退页。 */
+function typeOk(resp, url) {
+  const ct = (resp.headers.get("content-type") || "").toLowerCase();
+  if (ct.includes("text/html")) return false;
+  const p = url.pathname;
+  if (p.endsWith(".js") || p.endsWith(".mjs")) return ct.includes("javascript");
+  if (p.endsWith(".css")) return ct.includes("css");
+  if (p.endsWith(".json")) return ct.includes("json");
+  return true;
+}
+
 /** 海报缓存超过上限时，按写入顺序淘汰最早的（cache.keys() 按插入序返回）。 */
 async function prunePosters(cache) {
   const keys = await cache.keys();
@@ -144,7 +161,7 @@ self.addEventListener("fetch", (event) => {
   if (isApiJson(url)) {
     const refresh = caches.open(CACHE).then(async (cache) => {
       const resp = await fetch(req);
-      if (resp && resp.ok) {
+      if (resp && resp.ok && typeOk(resp, url)) {
         try { await cache.put(req, resp.clone()); } catch { /* quota */ }
       }
       return resp;
@@ -155,11 +172,12 @@ self.addEventListener("fetch", (event) => {
       (async () => {
         const cache = await caches.open(CACHE);
         const hit = await cache.match(req);
-        if (hit) return hit;
+        if (hit && typeOk(hit, url)) return hit;
+        if (hit) cache.delete(req).catch(() => {});
         try {
           return await refresh;
         } catch (_) {
-          return (await cache.match(req)) || Response.error();
+          return Response.error();
         }
       })()
     );
@@ -198,15 +216,21 @@ self.addEventListener("fetch", (event) => {
   if (!isCacheableAsset(url)) return; // browser/network handles the rest
 
   // Hashed assets: cache-first (immutable). Images: stale-while-revalidate.
+  // ⚠️ Content-Type 校验：SPA 回退会把不存在的 /assets/xxx.js 返回成 200 + text/html，
+  // 这种「回退页」绝不能写进缓存，命中到也要当未命中重取（见文件头 2026-12-30 注释）。
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE);
-      const hit = await cache.match(req);
+      let hit = await cache.match(req);
+      if (hit && !typeOk(hit, url)) {
+        cache.delete(req).catch(() => {});
+        hit = undefined;
+      }
       if (hit) {
         if (!url.pathname.startsWith("/assets/")) {
           fetch(req)
             .then((resp) => {
-              if (resp && resp.ok) cache.put(req, resp.clone()).catch(() => {});
+              if (resp && resp.ok && typeOk(resp, url)) cache.put(req, resp.clone()).catch(() => {});
             })
             .catch(() => {});
         }
@@ -214,7 +238,7 @@ self.addEventListener("fetch", (event) => {
       }
       try {
         const resp = await fetch(req);
-        if (resp && resp.ok) cache.put(req, resp.clone()).catch(() => {});
+        if (resp && resp.ok && typeOk(resp, url)) cache.put(req, resp.clone()).catch(() => {});
         return resp;
       } catch (_) {
         return (await cache.match(req)) || Response.error();
