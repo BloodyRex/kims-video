@@ -1,6 +1,26 @@
 {
  "changes": [
   {
+   "id": "wfft-2026-STATUS-EDITION-wfft-2026-2026-12-26T20:37:53Z",
+   "at": "2026-12-26T20:37:53Z",
+   "slug": "wfft-2026",
+   "festivalId": "wfft",
+   "kind": "STATUS",
+   "entity": "EDITION",
+   "ref": "wfft-2026",
+   "label": "World Film Festival in Tokyo 2026",
+   "fields": [
+    {
+     "field": "status",
+     "from": "SCREENING_LIVE",
+     "to": "SCHEDULE_LIVE",
+     "fieldLabel": "届次状态"
+    }
+   ],
+   "sourceUrl": "https://eurasia-film.com/schedule-en.html",
+   "sourceLabel": "World Film Festival in Tokyo"
+  },
+  {
    "id": "lesarcs-2026-STATUS-EDITION-lesarcs-2026-2026-12-20T05:07:55Z",
    "at": "2026-12-20T05:07:55Z",
    "slug": "lesarcs-2026",
@@ -20003,27 +20023,7 @@
    ],
    "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/holy-wood-dust-2026-09-06-17-00",
    "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260906-road-jericho-2026-09-06-17-00-2026-12-12T09:23:08Z",
-   "at": "2026-12-12T09:23:08Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260906-road-jericho-2026-09-06-17-00",
-   "label": "The road to Jericho — 2026-09-06 17:00 · Sala Volpi",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "The road to Jericho",
-     "to": "Eklipse",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/road-jericho-2026-09-06-17-00",
-   "sourceLabel": "Venice International Film Festival"
   }
  ],
- "updated": "2026-12-20T05:07:55Z"
+ "updated": "2026-12-26T20:37:53Z"
 }
