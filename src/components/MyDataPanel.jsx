@@ -17,7 +17,8 @@ import {
   subscribe,
 } from "../utils/personalStore";
 import { createRemoteMigrationCode, fetchRemoteMigrationCode } from "../services/migrationApi";
-import { IntelDetailModal } from "./Cards";
+import { lazy, Suspense } from "react";
+const FavoriteDetailModal = lazy(() => import("./FavoriteDetailModal"));
 import PixelAvatar from "./PixelAvatar";
 import { siteLevelFromUser, SITE_LEVEL_XP, gameStartForSiteLevel } from "../utils/stylePreference";
 import { classifyGenre, categoryToStyle } from "../utils/discoverGenre";
@@ -827,25 +828,15 @@ const MyDataPanel = () => {
         </div>
       )}
 
-      {/* 收藏卡片详情弹框 */}
+      {/* 收藏卡片详情弹框；音乐作品走音乐墙同款详情 */}
       {detailFav && (
-        <div
-          className="fixed inset-0 z-50 bg-black/90 flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto"
-          role="dialog"
-          aria-modal="true"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setDetailFav(null);
-          }}
-        >
-          <div className="w-full max-w-4xl bg-black border-8 border-[#ff00ff] shadow-[12px_12px_0_0_#00ffff] my-6">
-            <IntelDetailModal
-              item={detailFav}
-              type={detailFav.type || "movie"}
-              locale={locale}
-              onClose={() => setDetailFav(null)}
-            />
-          </div>
-        </div>
+        <Suspense fallback={null}>
+          <FavoriteDetailModal
+            fav={detailFav}
+            locale={locale}
+            onClose={() => setDetailFav(null)}
+          />
+        </Suspense>
       )}
     </section>
   );

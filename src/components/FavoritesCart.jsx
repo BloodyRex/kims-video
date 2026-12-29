@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocale } from "../i18n";
 import { Icons } from "./Icons";
 import DetailOverlay from "./DetailOverlay";
-import { IntelDetailModal } from "./Cards";
+import { lazy, Suspense } from "react";
+const FavoriteDetailModal = lazy(() => import("./FavoriteDetailModal"));
 import { FavoriteCard } from "./MyDataPanel";
 import { posterProxy } from "../utils/url";
 import { detailShareAttrs } from "../utils/detailShare";
@@ -259,25 +260,16 @@ export default function FavoritesCartOverlay({ locale, onClose }) {
         </div>
       </DetailOverlay>
 
-      {/* 收藏卡片详情（在白卡之上，关闭后回到购物车） */}
+      {/* 收藏卡片详情（在白卡之上，关闭后回到购物车）；音乐作品走音乐墙同款详情 */}
       {detailFav && (
-        <div
-          className="fixed inset-0 z-[60] bg-black/90 flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto"
-          role="dialog"
-          aria-modal="true"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setDetailFav(null);
-          }}
-        >
-          <div className="w-full max-w-4xl bg-black border-8 border-[#ff00ff] shadow-[12px_12px_0_0_#00ffff] my-6">
-            <IntelDetailModal
-              item={detailFav}
-              type={detailFav.type || "movie"}
-              locale={locale}
-              onClose={() => setDetailFav(null)}
-            />
-          </div>
-        </div>
+        <Suspense fallback={null}>
+          <FavoriteDetailModal
+            fav={detailFav}
+            locale={locale}
+            onClose={() => setDetailFav(null)}
+            zClass="z-[60]"
+          />
+        </Suspense>
       )}
     </>
   );

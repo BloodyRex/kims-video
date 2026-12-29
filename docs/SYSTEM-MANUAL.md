@@ -131,6 +131,20 @@ SPA 路由修复：`public/_redirects` = `/* /index.html 200` + index.html 内 s
 
 JSON-LD（WebSite + SearchAction + 详情页）、OG 标签、hreflang（zh/en/x-default）、`generate-sitemap.js` 构建时生成 sitemap（30 URL）、`generate-detail-pages.js` 预渲染 18 个电影详情静态页 + 8 个类型页（`dist/genre/`、`dist/d/`）。
 
+### 4.6 性能与弱网 / 中国大陆体验（2026-12-30）
+
+**现状测量（从武汉电信网络直测线上，2026-12-30 凌晨）**：
+- HTML 7.6KB（br）约 0.3–1.0s；`/api/wall.json` 原始 1.18MB、br 235KB，取一次 0.5–2.3s（`cf-cache-status: DYNAMIC`——Pages 的 `_headers` 只给浏览器缓存，**边缘不会缓存 JSON**）；海报走 poster-proxy 首次 MISS 后 HIT，单张 330–960ms（主要是国内到 Cloudflare 边缘的 RTT）。
+
+**已做**：
+1. **路由懒加载**（`React.lazy` + `Suspense`）：`WallPage / IntelligencePage / MusicWallPage / FestivalCalendarPage / MyDataPage / AdminPage / EntryPage` 拆成独立 chunk；`dom-to-image-more` 只在点「保存图片 / 卡片图片」时 `import()`，并在 `vite.config.js` 里单独成块 `vendor-capture`（否则会被 vendor 块带着进首屏）。首屏 JS 从 794KB（index 564 + vendor-react 182 + vendor 47.6）降到 484KB（281 + 182 + 21），gzip 约 154KB。
+2. **`index.html`**：`preconnect` + `dns-prefetch` 到 `https://api.bloodyrex.xyz`（省跨洋 DNS/TCP/TLS 的 2 个 RTT），并 `preload` 像素字体主分片（latn，U+0000-00FF）。
+3. **Service Worker v5（`public/sw.js`，缓存名 `kims-shell-v5`，注册 `sw.js?v=5`）**：
+   - `/api/*.json`：**stale-while-revalidate**——有缓存立刻返回，同时后台 `fetch` 拉新写回（线上实测二次读取 `wall.json` 7–9ms，对网络 458–1800ms）；无缓存走网络。
+   - `api.bloodyrex.xyz/poster-proxy`：**cache-first**，只对 `no-cors`（`<img>`）请求服务/写入，cors 的 `fetch`（卡片截图的 inlineImage）始终走网络，避免把 opaque 响应喂给需要读内容的代码；缓存上限 400 张，超出按写入顺序淘汰。
+   - 所有缓存读写都做 **Content-Type 校验**（见 §12 第 14 条）。
+4. **数据体积**：`wall.json` br 235KB / `music-wall.json` 120KB / `movies.json` 43KB / `festival-films.json` 41KB（est. gzip）。后续可做的：把 `wall.json` 的 `summary`（86KB）与 `poster`（140KB）做成详情按需加载；CF 边缘缓存 JSON 需在后台加 Cache Rule（当前 API Token 缺 Zone Cache Rules 权限）。
+
 ---
 
 ## 5. 后端（Cloudflare Workers ×6，`workers/` 目录）
@@ -341,7 +355,8 @@ tasks 顺序（刻意设计）：**movies → tv → coming → weekly → hidde
 - **精选单元 / 电影节精选同源（2026-12-29）**：`festival-films.json` 266 部同时驱动影视墙「精选单元」（+ 按电影节二级分组 + 角标）与周情报「电影节精选」tab（见 6.10）。此前两者数量不一致（177 vs 266）已修正。
 - **音乐墙（2026-12-22 上线，12-23 / 12-24 / 12-25 迭代）**：`/music-wall` 三 tab、七来源、链接与试听解析、`zhMap` 中文化、每日 6 项精选与特别企划。旧 `/discover` 与 `/intelligence/music` 均重定向到音乐墙。
 - **PWA 复验（2026-12-30）**：线上 installability 无报错、SW 已接管、安装按钮可点（详见 4.2 ⑦）；本地已安装过时按钮按设计不渲染。
-- 文档基线：本手册更新于 2026-12-30（同步精选单元/电影节精选同源、音乐墙、我的收藏 6 组细分与购物车、卡片图片导出、PWA 复验；修正 6.6 重复段落与 6.8 重复编号）。
+- **中国大陆访问优化（2026-12-30）**：路由懒加载 + 首屏 JS 794KB→484KB、preconnect/字体预加载、SW v5 接管 `/api/*.json`（SWR）与海报（cache-first，上限 400），二次读取 `wall.json` 7–9ms（网络 458–1800ms）；详见 4.6。同日修复 SW 把 SPA 回退的 index.html 当 `/assets/*.js` 缓存导致的白屏事故（§12.14）。
+- 文档基线：本手册更新于 2026-12-30（同步精选单元/电影节精选同源、音乐墙、我的收藏 6 组细分与购物车、卡片图片导出、PWA 复验、性能/弱网优化与 SW v5；修正 6.6 重复段落与 6.8 重复编号）。
 
 ---
 
@@ -360,3 +375,6 @@ tasks 顺序（刻意设计）：**movies → tv → coming → weekly → hidde
 11. **收藏卡片是快照**：信息源补上中文名不会自动改用户已存的收藏，必须有前端同步（`favoriteSync`，只做「非中文 → 中文」升级）+ 来源侧周频重查（`ZH_RECHECK_DAYS`），两边缺一个都不同步。
 12. **同一份数据多个消费方必须对齐口径**：影视墙「精选单元」曾只看 `wall.json` 的 `source:"festival"`（177 部），周情报「电影节精选」看 `festival-films.json`（266 部），数字对不上。现统一以 `festival-films.json` 为准。
 13. **列表 UI 改一处要查三处**：收藏分组在 `FavoritesCart`（购物车）、`MyDataPanel`（首页内嵌）、`MyDataPage`（独立页）都有实现；空分组过滤、`data-capture-hide` 标记等必须三处同步。
+14. **SPA 回退页会污染 Service Worker 缓存**（2026-12-30 线上白屏事故）：Cloudflare Pages 的 `_redirects` 是 `/* /index.html 200`，所以一个「边缘还没同步到的 `/assets/index-xxx.js`」会返回 **200 + text/html 的 index.html**。旧 SW 只要 `resp.ok` 就把 `/assets/*` 写进 cache-first 缓存 → 之后永远拿到 HTML 当 JS → 白屏、且 `immutable` 让它自愈不了（本地实测 `caches.match()` 拿到 `text/html` 7171 字节，真文件 267KB）。修法：SW 所有缓存读写都校验 `Content-Type`（js 必须 javascript、css 必须 css、json 必须 json、任何 `text/html` 一律不缓存且命中当未命中），并 bump 缓存名清掉中毒条目。改 SW 一定同时 `?v=N`，否则旧缓存要等 4 小时 HTTP 缓存过期。
+15. **改 Vite manualChunks 后要实测首屏**：把 `dom-to-image-more` 拆成独立块前它在 `vendor` 块里，被首页静态依赖带着进首屏；`manualChunks` 里给它单开 `vendor-capture` 并只经 `import()` 引用，首屏才真正减掉 26KB。判断标准看 `dist/index.html` 的 `modulepreload` 列表，而不是 chunk 大小。
+16. **懒加载页面记得包 `Suspense`**：`React.lazy` 在 `<Routes>` 里必须在 `Suspense` 内（否则 Suspense boundary 缺失直接报错）；`dom-to-image-more` 是 CJS 默认导出，动态 `import()` 后要取 `{ default }`。改完后逐路由点一遍确认渲染。
