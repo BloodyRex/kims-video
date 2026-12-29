@@ -213,10 +213,15 @@ export default function ShareButton({ locale = "zh", raised = false }) {
   const [showWeChatGuide, setShowWeChatGuide] = useState(false);
   const [cardImage, setCardImage] = useState(null); // { blob, dataUrl, filename }
   const [capturing, setCapturing] = useState(false);
+  const [copiedImage, setCopiedImage] = useState(false);
   const [toast, setToast] = useState("");
   const toastTimer = useRef(null);
+  const copiedTimer = useRef(null);
 
-  useEffect(() => () => { if (toastTimer.current) clearTimeout(toastTimer.current); }, []);
+  useEffect(() => () => {
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    if (copiedTimer.current) clearTimeout(copiedTimer.current);
+  }, []);
 
   const showToast = useCallback((msg) => {
     setToast(msg);
@@ -271,11 +276,13 @@ export default function ShareButton({ locale = "zh", raised = false }) {
         const file = blobToFile(blob, filename);
         await navigator.share({ files: [file], title: info.title, text: info.description });
       } else {
+        setCopiedImage(false);
         setCardImage({ blob, dataUrl, filename });
       }
     } catch (e) {
       if (e?.name !== "AbortError") console.error("Card image export failed", e);
-      showToast(locale === "zh" ? "卡片图片生成失败，请稍后重试" : "Failed to create card image — try again");
+      const reason = e?.message ? `：${e.message}` : "";
+      showToast(locale === "zh" ? `卡片图片生成失败${reason}` : `Failed to create card image: ${e?.message || "unknown"}`);
     } finally {
       setCapturing(false);
     }
@@ -285,6 +292,11 @@ export default function ShareButton({ locale = "zh", raised = false }) {
   const copyCardImage = useCallback(async () => {
     if (!cardImage?.blob) return;
     const zh = locale === "zh";
+    const markCopied = () => {
+      setCopiedImage(true);
+      if (copiedTimer.current) clearTimeout(copiedTimer.current);
+      copiedTimer.current = setTimeout(() => setCopiedImage(false), 1800);
+    };
     if (!canCopyImage()) {
       showToast(zh ? "当前浏览器不支持复制图片，请用「保存图片」" : "This browser can't copy images — use Save Image");
       return;
@@ -292,12 +304,14 @@ export default function ShareButton({ locale = "zh", raised = false }) {
     try {
       await navigator.clipboard.write([new window.ClipboardItem({ "image/png": cardImage.blob })]);
       showToast(zh ? "图片已复制，可直接粘贴到微信" : "Image copied — paste into WeChat");
+      markCopied();
       return;
     } catch { /* Safari 需要 promise 形式，下面再试一次 */ }
     try {
       const blobPromise = Promise.resolve(cardImage.blob);
       await navigator.clipboard.write([new window.ClipboardItem({ "image/png": blobPromise })]);
       showToast(locale === "zh" ? "图片已复制，可直接粘贴到微信" : "Image copied — paste into WeChat");
+      markCopied();
     } catch (e) {
       console.error("Copy image failed", e);
       showToast(locale === "zh" ? "复制图片失败，请改用「保存图片」" : "Copy failed — use Save Image instead");
@@ -505,8 +519,12 @@ export default function ShareButton({ locale = "zh", raised = false }) {
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
               <button onClick={copyCardImage}
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#00ffff] text-black border-2 border-black text-xs font-black hover:bg-[#66ffff] shadow-[3px_3px_0_0_#000] active:translate-y-0.5 active:shadow-none">
-                {locale === "zh" ? "复制图片" : "Copy Image"}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 border-2 border-black text-xs font-black shadow-[3px_3px_0_0_#000] active:translate-y-0.5 active:shadow-none ${
+                  copiedImage ? "bg-[#00ff87] text-black" : "bg-[#00ffff] text-black hover:bg-[#66ffff]"
+                }`}>
+                {copiedImage
+                  ? (locale === "zh" ? "已复制 ✓" : "Copied ✓")
+                  : (locale === "zh" ? "复制图片" : "Copy Image")}
               </button>
               <a href={cardImage.dataUrl} download={cardImage.filename}
                 className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#ffff00] text-black border-2 border-black text-xs font-black hover:bg-[#ffff99] shadow-[3px_3px_0_0_#000] active:translate-y-0.5 active:shadow-none">
@@ -527,9 +545,9 @@ export default function ShareButton({ locale = "zh", raised = false }) {
         </div>
       )}
 
-      {/* Copy toast */}
+      {/* Copy toast —— 放在卡片图片弹窗(z-[90])之上，否则复制成功的提示会被盖住 */}
       {toast && (
-        <div className="fixed bottom-28 left-1/2 -translate-x-1/2 z-[70] bg-black border-2 border-[#ffff00] text-[#ffff00] px-4 py-2 text-xs font-bold shadow-[3px_3px_0_0_#000] pointer-events-none">
+        <div className="fixed bottom-28 left-1/2 -translate-x-1/2 z-[100] bg-black border-2 border-[#ffff00] text-[#ffff00] px-4 py-2 text-xs font-bold shadow-[3px_3px_0_0_#000] pointer-events-none">
           {toast}
         </div>
       )}

@@ -112,6 +112,7 @@ export function FavoriteCard({ fav, removeLabel, onOpen, onRemove, onMove, moveL
       {onMove && (
         <button
           type="button"
+          data-capture-hide
           onClick={(e) => {
             e.stopPropagation();
             onMove();
@@ -128,6 +129,7 @@ export function FavoriteCard({ fav, removeLabel, onOpen, onRemove, onMove, moveL
       {!pending ? (
         <button
           type="button"
+          data-capture-hide
           onClick={(e) => {
             e.stopPropagation();
             setPending(true);
@@ -139,7 +141,7 @@ export function FavoriteCard({ fav, removeLabel, onOpen, onRemove, onMove, moveL
           ✕
         </button>
       ) : (
-        <div className="absolute top-1 right-1 flex flex-col gap-0.5">
+        <div className="absolute top-1 right-1 flex flex-col gap-0.5" data-capture-hide>
           <button
             type="button"
             onClick={(e) => {
@@ -478,7 +480,7 @@ const MyDataPanel = () => {
                   <p className="py-6 text-center text-xs sm:text-sm text-gray-200 font-bold">{t("panel.favs.empty")}</p>
                 ) : (
                   <div className="space-y-4">
-                    {FAV_GROUPS.map((g) => {
+                    {FAV_GROUPS.filter((g) => (favByGroup[g.key] || []).length > 0).map((g) => {
                       const list = favByGroup[g.key] || [];
                       const open = !!openFavGroups[g.key];
                       const gi = groupIcon(g);

@@ -167,7 +167,7 @@ export default function FavoritesCartOverlay({ locale, onClose }) {
             </div>
 
             {/* 视图切换：大图 / 小图 */}
-            <div className="flex flex-wrap items-center gap-2 mb-5">
+            <div className="flex flex-wrap items-center gap-2 mb-5" data-capture-hide>
               <span className="text-[11px] sm:text-xs text-gray-500 font-bold">
                 {zh ? "视图" : "VIEW"}
               </span>
@@ -200,7 +200,7 @@ export default function FavoritesCartOverlay({ locale, onClose }) {
               <p className="py-10 text-center text-xs sm:text-sm text-gray-500 font-bold">{t("cart.empty")}</p>
             ) : (
               <div className="space-y-4">
-                {FAV_GROUPS.map((g) => {
+                {FAV_GROUPS.filter((g) => (byGroup[g.key] || []).length > 0).map((g) => {
                   const list = byGroup[g.key] || [];
                   const open = !!openGroups[g.key];
                   const gi = groupIcon(g);

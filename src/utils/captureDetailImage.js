@@ -214,11 +214,33 @@ function collectDesktopRules() {
   return rules;
 }
 
+// 选择器里所有 class 片段的快速预筛：命中的规则才做 matches()。
+// Tailwind 的每个 sm:/md: 工具类就是一个 class 选择器，克隆体里没有这个 class 时
+// 该规则不可能命中 —— 用集合判断替代「每条规则 × 每个元素」的全量 matches()。
+// 收藏列表这种上千元素的截图，这一步能从秒级降到百毫秒级（Rex 2026-12-29 卡片图片失败排查）。
+function selectorClasses(sel) {
+  const out = [];
+  const re = /\.((?:\\.|[A-Za-z0-9_-])+)/g;
+  let m;
+  while ((m = re.exec(sel))) {
+    out.push(m[1].replace(/\\(.)/g, "$1"));
+  }
+  return out;
+}
+
 function applyDesktopRules(root, rules) {
   const els = [root, ...root.querySelectorAll("*")];
+  const classSet = new Set();
+  for (const el of els) {
+    const cls = el.getAttribute && el.getAttribute("class");
+    if (!cls) continue;
+    for (const c of cls.split(/\s+/)) if (c) classSet.add(c);
+  }
   for (const rule of rules) {
     const sel = rule.selectorText;
     if (!sel || /:(hover|focus|focus-visible|focus-within|active|visited|disabled)\b/.test(sel)) continue;
+    const classes = selectorClasses(sel);
+    if (classes.length && !classes.some((c) => classSet.has(c))) continue; // 克隆体里没有用到这个类
     let matched;
     try { matched = els.filter((el) => el.matches && el.matches(sel)); } catch { continue; }
     if (!matched.length) continue;
@@ -351,6 +373,9 @@ export async function captureDetailPng(node, { width = 760, scale = 2, qrText = 
   stripSmallScreenVariantClasses(clone);
   applyDesktopRules(clone, collectDesktopRules());
   clone.querySelectorAll("audio, video, iframe, script, object, embed").forEach((el) => el.remove());
+  // 截图里不出现的交互装饰（大图/小图切换条、每张卡的 ✕ / 分类切换按钮）——
+  // 组件上打 data-capture-hide 即可（必须在 relaxTextBadges 配对之后删，否则索引错位）。
+  clone.querySelectorAll("[data-capture-hide]").forEach((el) => el.remove());
   clone.style.width = `${width}px`;
   clone.style.maxWidth = "none";
   clone.style.margin = "0";
@@ -408,18 +433,32 @@ export async function captureDetailPng(node, { width = 760, scale = 2, qrText = 
     };
     let svgDataUrl;
     try {
-      svgDataUrl = await withTimeout(domtoimage.toSvg(clone, svgOptions), 10000, "SVG render");
-    } catch {
+      svgDataUrl = await withTimeout(domtoimage.toSvg(clone, svgOptions), 20000, "SVG render");
+    } catch (e) {
       // Some browsers stall the first stylesheet/resource pass on complex
       // nodes; one retry normally resolves from the warmed cache.
-      svgDataUrl = await withTimeout(domtoimage.toSvg(clone, svgOptions), 15000, "SVG render retry");
+      // 收藏列表可能很长，首轮超时后给更宽的第二次机会。
+      if (!e || e.message !== "SVG render timed out") throw e;
+      svgDataUrl = await withTimeout(domtoimage.toSvg(clone, svgOptions), 30000, "SVG render retry");
     }
+    // ⚠️ 必须直接把 SVG data URL 交给 Image：试过 blob: URL（fetch(dataURL)→blob→
+    // createObjectURL），Chrome 会把 blob 里的 SVG 视作跨源图 → drawImage 后画布
+    // 被标脏、toBlob 抛 "Tainted canvases may not be exported"（空收藏购物车实测必现）。
     const img = new Image();
     img.src = svgDataUrl;
     await img.decode();
+
+    // 画布尺寸保护：手机 Safari 画布上限约 16.7M 像素、单边 16384；收藏很多时
+    // 整张长图按 scale=2 会超限 → toBlob 返回 null（历史上“生成失败”的主因）。
+    // 统一按最保守的平台上限自动降采样（至少 0.5x），保证任何设备都能导出。
+    const outH = Math.max(img.naturalHeight || 0, 320);
+    const MAX_AREA = 12_000_000;
+    const MAX_SIDE = 16000;
+    const fitted = Math.min(scale, MAX_SIDE / outH, Math.sqrt(MAX_AREA / ((img.naturalWidth || width) * outH)));
+    const effScale = Math.max(0.5, fitted);
     const canvas = document.createElement("canvas");
-    canvas.width = Math.round(img.naturalWidth * scale);
-    canvas.height = Math.round(img.naturalHeight * scale);
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * effScale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * effScale));
     const ctx = canvas.getContext("2d");
     ctx.fillStyle = "#05050a";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
