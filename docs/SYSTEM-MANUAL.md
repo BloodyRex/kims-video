@@ -1,4 +1,4 @@
-# Kim's Video — 系统使用手册（v1.5.0）
+# Kim's Video — 系统使用手册（v1.5.0 · 文档基线 2026-12-30）
 
 > 本文档面向任何 AI 工具或开发者：读完即可完整理解本网站的架构、页面功能、推荐算法、隐藏设计、数据流水线与运维方式。配套的面向用户的 README.md 更侧重功能介绍，本文档侧重**运行逻辑**。
 
@@ -6,7 +6,7 @@
 
 ## 1. 项目概览与网址
 
-一句话：**AI 影视推荐 + 每日影音情报 + 影视墙 + 全球电影节排片 + 社区精选 + 个人数据** 的娱乐平台，数据由 Cloudflare Workers 聚合、DeepSeek AI 增强、GitHub Actions 每日快照、Cloudflare Pages 托管（GitHub Pages 仅旁路备份）。
+一句话：**AI 影视推荐 + 每日影音情报 + 音乐墙 + 影视墙 + 全球电影节排片 + 个人收藏** 的娱乐平台，数据由 Cloudflare Workers 聚合、DeepSeek AI 增强、GitHub Actions 每日快照、Cloudflare Pages 托管（GitHub Pages 仅旁路备份）。
 
 | 资源 | 地址 |
 |---|---|
@@ -71,10 +71,11 @@ React 18 + react-router-dom 7 + Vite 6 + Tailwind CSS 4（前端，2026-12-19 �
 | 路径 | 组件 | 说明 |
 |---|---|---|
 | `/` `/search` | NewHomePage | AI 推荐引擎首页（输入 1-2 部参考片，含首页内嵌面板） |
-| `/discover` `/discover/*` | DiscoverPage | 社区精选 / 精选辑（15+ 分类，可分享 URL） |
+| `/music-wall` `/music-wall/*` | MusicWallPage | 音乐墙：音乐发现（今日精选 6 项）/ 特别企划 / 音乐墙档案（筛选 + 搜索 + 分页） |
+| `/discover` `/discover/*` | → `/music-wall` | 旧社区精选路径，整段 302 到音乐墙（数据接口仍保留，见 5.1） |
 | `/recommend` | EntryPage 外壳 | 推荐流程旧入口别名 |
 | `/entry` | EntryPage | 开屏四图入口页 |
-| `/intelligence(/movies\|tv\|coming\|weekly\|search)` | IntelligencePage | 情报中心，tab 切换（旧 `/intelligence/music` 重定向至音乐墙） |
+| `/intelligence(/movies\|tv\|festivals\|coming\|weekly\|search)` | IntelligencePage | 情报中心，tab 切换（旧 `/intelligence/music` 重定向至音乐墙） |
 | `/wall` | WallPage | 影视墙 |
 | `/festivals(/week\|month\|all\|changes\|:slug)` | FestivalCalendarPage | 全球电影节排片日历（5 个 tab + 电影节详情页） |
 | `/my-data` | MyDataPage | 个人数据：导出/导入、口令加密、跨设备迁移码 |
@@ -86,20 +87,36 @@ SPA 路由修复：`public/_redirects` = `/* /index.html 200` + index.html 内 s
 
 **① 首页（AI 推荐引擎）**：输入 1-2 部参考片 → DeepSeek 渐进式问答（5-8 题，动态生成，测试不同电影特征）→ 输出 **5 个推荐 = 2 热门 + 2 冷门 + 1 惊喜**（结构化 JSON schema 输出）。支持：任意单张替换（记录已展示标题避免重复）、URL 分享（含详情路由）、PNG 截图下载（dom-to-image-more）、每部电影独立详情页（TMDB 双语数据）。AI 输出经 `repairRecommendationFields` 用 TMDB 校验/修复字段。
 
-**② 情报中心**：5 个 tab——总览 / 电影 / 剧集 / 电影节精选 / 搜索（2026-12-19 实况，旧「本周热榜 / 即将上映」独立 tab 已并入电影/剧集子标签；2026-12-23 起旧音乐栏已移除，音乐内容全部在独立「音乐墙」页面）。数据全部来自 `public/api/*.json` 静态快照（零实时 API 调用）。电影 tab 内：本周上映 / 即将上映 / 热映中；剧集 tab 内：本周首播 / 即将播出 / 热播中（带 S/E 追踪）。搜索 tab 为本地全文搜索。
+**② 情报中心**：5 个 tab——总览 / 电影 / 剧集 / 电影节精选 / 搜索（2026-12-19 实况，旧「本周热榜 / 即将上映」独立 tab 已并入电影/剧集子标签；2026-12-23 起旧音乐栏已移除，音乐内容全部在独立「音乐墙」页面）。数据全部来自 `public/api/*.json` 静态快照（零实时 API 调用）。电影 tab 内：本周上映 / 即将上映 / 热映中；剧集 tab 内：本周首播 / 即将播出 / 热播中（带 S/E 追踪）。搜索 tab 为本地全文搜索（支持导演/演员/歌手名联想）。**电影节精选 tab**（`IntelViews/FestivalPicksView.jsx`）：按电影节分组展示 `festival-films.json` 收录的影片（与影视墙「精选单元」同源，见 6.10），合并 `movies.json` 里的同名条目补评分/海报，没有影片的电影节置灰并排到末尾。
 
 **③ 影视墙**：按上映日期降序累积的电影墙（数据 `public/api/wall.json`），每页 24 张。筛选：
 - 状态：已上线 / 未上线
 - 类型标签：9 个桶 = 8 个常见类型（Action/Sci-Fi/Comedy/Romance/Horror/Drama/Animation/Thriller/Documentary）+ **"其他/OTHER"**（其余全部落入，`COMMON_GENRES` 外归桶）
 - **隐藏分类按钮"来自社区 / FROM COMMUNITY"**：按 `source: "rec"` 过滤用户通过 `/wall/collect` 提交的片（卡片本身不显示来源徽标，仅过滤）。按钮有专属彗星边框动画（CSS keyframes，顺时针实头拖尾）。
+- **精选单元（CURATED UNITS，2026-12-29）**：按 `public/api/festival-films.json` 的 tmdbId 全集（266 部）过滤，而不是只看 `wall.json` 里 `source:"festival"` 的 177 部；点开后出现二级筛选 = 按电影节分组（戛纳 45 / 威尼斯 54 / 釜山 49 / 伦敦 67 / 阿姆斯特丹 26 / 鹿特丹 24 / 香港 1），卡片在角标显示归属电影节短名（戛纳 / 伦敦 / 威尼斯…）。数据懒加载：只有切到该筛选才请求 `festival-films.json` + `festivals.json`。
+- **三墙合一**：电影墙 / 剧集墙（`?type=tv`，数据 `tvwall.json`）/ 社区墙（`?type=community`）同一页面切换。
 
-**④ 社区精选（Curated Picks）**：预配置推荐对画廊（`src/data/discover.json`），按类型/主题分类；用户可上传缩略图、点赞（存 KV）；推荐对一键跳转首页自动载入两部电影。
+**④ 社区精选（旧，2026-12-22 起下架）**：`/discover*` 已重定向到音乐墙 `/music-wall`；底层能力保留——`/discover/results*`（KV `result:*` + R2 缩略图，Admin 仍可管理）与 `/wall/collect`（用户推荐片 → `wallRec:*`，流水线并入影视墙 `source:"rec"`）。
 
 **⑤ 电影节日历（Festivals）**：5 个 tab——今天 / 本周 / 月历 / 电影节库 / 变更记录，另有 `/:slug` 电影节详情页。数据来自 `public/api/festivals.json` + `public/api/festivals/<slug>.json` + `festival-changes.json`，由 `scripts/festivals/*` 抓取 11 个官方来源（BIFF 釜山、BFI 伦敦、Cannes、HKIFF、IDFA、IFFR、Venice，2026-12-19 新增上海国际电影节 SIFF、迦太基电影节 JCC、莱萨尔克电影节 Les Arcs、东京世界电影节 WFFT）后生成；状态机（SCREENING_LIVE / SCHEDULE_LIVE / PROGRAM_RELEASED / CONFIRMED / SCHEDULE_PENDING / CHANGED / CANCELLED）+ 授权门禁（`FESTIVALS_AUTHORIZATION_GATE`，CI 强开）控制详情文件能否上线。
 
 **⑥ 我的数据（My Data）**：收藏（**两态：想看 ★ 金 `#ffd700` / 喜欢 ♥ 品红 `#ff00ff`**，`personalStore.setFavoriteStatus(entry,'want'|'like')`，旧记录无 status 兜底为 `like`）、AI 搜索历史、推荐记录全部存浏览器本地（`src/utils/personalStore.js`）；支持口令加密导出 JSON / 导入合并、生成跨设备迁移码（走 discover worker 的 `/migrate/*`，R2 `migrate/` 前缀，定时 purge）。首页内嵌 `MyDataPanel` 与独立页 `MyDataPage` 共享同一套逻辑，改一处必须同步另一处。收藏两态**不参与推荐**（不碰 prompt / 排除列表）。
 
-**⑦ PWA 与安装入口**：`public/manifest.webmanifest` + Service Worker（`public/sw.js`，缓存名 `kims-shell-v3`；导航网络优先、不设超时，断网才回退离线页；仅缓存 Vite 哈希 `/assets/*` 与静态图片；注册 `/sw.js?v=3` 且 `updateViaCache:"none"`）。`InstallAppButton` 用 `src/utils/pwaInstall.js` 模块级单例捕获 `beforeinstallprompt`，浮动在语言切换按钮上方（三按钮间距统一 8px）。图标由 `scripts/generate-pwa-icons.py` 从 `public/favicon.svg` 生成（pwa-192/512 + maskable 独立出图 + apple-touch-icon）。**改 `sw.js` 或 SW 引用的静态资源必须同步 bump `?v=N`**。
+**收藏细分 6 组（2026-12-29）**：`src/utils/favoriteGroups.js` 把收藏按「状态（想看/想听、喜欢）× 类型（电影、剧集、音乐）」分成 6 组，顺序固定 `want-movie → want-tv → want-music → like-movie → like-tv → like-music`；类型判定看条目保存时写入的 `type`（`movie` / `tv` / `album`|`music`），没有 `type` 的旧记录按电影处理。分组图标：想看=黄星、想听=音符、喜欢=粉心。**空分组不渲染**（没收藏的分类直接不出现），购物车与首页「我收藏的卡片」、独立页 `/my-data` 三处行为一致。
+
+**右侧悬浮购物车（2026-12-29）**：右侧竖排悬浮组共 4 个按钮——安装（可选）→ 我的收藏（购物车，全站常驻）→ 语言（中/En）→ 分享；4 个统一 hover 变色（黑底+品红前景）与 `active` 按下位移。点购物车打开 `FavoritesCart` 浮层：复用详情页外框（黑底 + 品红粗边 + 像素标题），六组折叠卡片，**大图/小图**两种视图可切换（大图与首页「我收藏的卡片」同排版），手机端返回手势 / ESC / 点遮罩 / ✕ 都能关闭（`useBackClose`），浮层内分享按钮分享的是**购物车内容本身**（`data-share-detail` 节点）。**悬浮按钮在购物车打开时抬到 `z-[55]`（> 详情浮层 `z-50`）**，四个按钮保持可见可点。
+
+首页 4 个区块（我收藏的卡片 / 我的推荐历史 / 像素游戏 / 存储概览）统一为可折叠卡片，默认折叠。首页点收藏卡片进详情再关闭会回到首页（`useBackClose` 的 history 状态，不再误跳 AI 推荐页）。
+
+**收藏标题同步（2026-12-29，`src/utils/favoriteSync.js`）**：收藏卡片是「保存那一刻的快照」，信息源以后补上中文名不会自动改。每次启动（每人每天一次，meta `favSyncDate`）拉 `/api/festival-films.json`，只做「收藏标题不含中文、信息源已含中文」这一种升级（覆盖 `title` + `titleEn`），其它一律不动；来源侧由流水线周频重查 TMDB 别名（见 6.10）。
+
+**详情页「想看 / 想听 · 喜欢」按钮（`DetailFavButtons.jsx`）**：并入详情操作按钮行右侧（不再单开区块、不改卡片尺寸），8-bit 硬阴影 + 轻微倾斜，`h-10` 高；音乐作品第一个按钮是「想听」。覆盖 `WallDetailView` / `DetailModals`（情报卡片详情）/ `MusicWallDetailView` / `MovieDetail` / `DailyPickDetailOverlay` / `PairDetailOverlay`。
+
+**⑦ PWA 与安装入口**：`public/manifest.webmanifest` + Service Worker（`public/sw.js`，缓存名 `kims-shell-v3`；导航网络优先、不设超时，断网才回退离线页；仅缓存 Vite 哈希 `/assets/*` 与静态图片；注册 `/sw.js?v=3` 且 `updateViaCache:"none"`）。`InstallAppButton` 用 `src/utils/pwaInstall.js` 模块级单例捕获 `beforeinstallprompt`，是右侧悬浮组第 1 个按钮（安装 → 购物车 → 语言 → 分享，间距统一 8px）；已安装 / 独立窗口 / 不支持（Safari、桌面 Firefox）时不渲染。图标由 `scripts/generate-pwa-icons.py` 从 `public/favicon.svg` 生成（pwa-192/512 + maskable 独立出图 + apple-touch-icon）。**改 `sw.js` 或 SW 引用的静态资源必须同步 bump `?v=N`**。2026-12-30 线上核验：`Page.getInstallabilityErrors` 为空、SW `sw.js?v=3` 已激活并接管页面、按钮在 `beforeinstallprompt` 后出现、点击调用 `prompt()` 并消费事件（按钮随即隐藏）、购物车浮层打开时按钮仍在最上层（z-55，elementFromPoint 命中按钮本体）。
+
+**⑧ 音乐墙（MusicWallPage）**：三个 tab——音乐发现（今日音乐精选 6 项 = 4 发现 + 1 特别企划 + 1 专题）/ 特别企划（分类 + 主题筛选）/ 音乐墙档案（全量去重、类型与分类筛选、搜索、分页）。数据 `public/api/music-wall.json`（每日管道）+ Admin KV 覆盖层；详情页（`MusicWallDetailView`）含 Apple 30 秒试听、Bandcamp / Apple Music / 网易云直达（按访客区域选本地专辑直链，未上架则回落该区域搜索页）、来源记录、想看/想听与喜欢按钮。中文化：`music-wall.json` 的 `zhMap`（614 条 DeepSeek 译文，2026-12-25 起随管道跨运行保留）+ 标题含中文判定；平台按钮与信息源和详情同源（见 6.6）。
+
+**⑨ 分享与卡片图片导出（2026-12-19 起，2026-12-25 / 12-29 扩展）**：`ShareButton` 的分享目标随当前上下文变化——详情页分享当前作品（`getActiveDetailShare()` 读带 `data-share-*` 的节点），购物车/我的收藏浮层分享购物车内容（标题 `我的收藏（N 张）`），其余页面分享当前 URL。平台：微信（内置浏览器引导右上角三点）、QQ、QQ 空间、微博、X、Telegram、复制链接、系统原生分享（手机，`navigator.share`，支持文件分享时直接发图）、**卡片图片**。卡片图片由 `src/utils/captureDetailImage.js` 生成：克隆节点 → 去 `max-*:` 类并把 ≤768px 的 min-width 规则内联 → 定宽 760px 渲染（**手机上导出的是电脑版排版**）→ 图片全部转 CSS background 的内联 data URL（避免 dom-to-image 二次抓取）→ `dom-to-image-more.toSvg`（首轮 20s / 重试 30s 超时）→ 画布按 `min(scale, 16000/高, √(12_000_000/(宽×高)))` 自动降采样绘制 → 追加底部二维码信息栏 → `toBlob`。弹窗内提供「保存图片」与「复制图片」（复制成功给 toast + 按钮 1.8s「已复制 ✓」态）。带 `data-capture-hide` 的交互节点（视图切换条、卡片删除/切换按钮）在克隆阶段剔除，不会出现在图里。
 
 ### 4.3 设计风格
 
@@ -216,9 +233,9 @@ JSON-LD（WebSite + SearchAction + 详情页）、OG 标签、hreflang（zh/en/x
 - **链接 / 试听解析（`scripts/music-wall-resolver.mjs`，2026-12-23）**：每日在离线管道为作品解析并缓存：
   - Apple Music：直链专辑（源 URL 优先，否则 iTunes Search 严格匹配艺人+标题）；30 秒试听 `previewUrl` 经 iTunes Lookup 取曲目（CN storefront 不返回曲目时自动用 TW/HK/JP/US 等价专辑取试听）；结果写入 `work.links.apple`。2026-12-24 起另用批量 iTunes Lookup 为 `cn/tw/hk/jp/us` 五个区域补齐本地专辑直链 `storefronts`（同一全局 albumId；当前 119 部 Apple 作品中可用：cn 90 / tw 110 / hk 110 / jp 106 / us 114）；前端按访客时区/语言选对应区域直链，所在区域未上架时回落该区域 Apple Music 搜索页，避免跨区专辑链接被 Apple 重定向回首页。
   - Bandcamp（2026-12-24）：`links.bandcamp` 离线解析专辑/曲目直链——Bandcamp HTML 搜索页带 JS 挑战、Node fetch 也常被挑战，改用 Bandcamp 公开搜索 JSON `POST /api/bcsearch_public_api/1/autocomplete_elastic`（`search_filter=a` 专辑优先，`single` 回退 `t` 曲目；Node fetch 失败自动 curl 回退），严格艺人+标题匹配，拒绝 remix/chopped/screwed 等改版及未通过 `item_url_root` 同源确认的外域链接；Bandcamp Daily 来源搜索未中时再抓文章内嵌直链（curl 回退）兜底；当前 136 部作品命中 68 部并记录 `bandcampCheckedAt`。详情页 Bandcamp 按钮有直链时直达作品页，已检查无匹配时置灰并提示，不再跳到 Bandcamp 搜索挑战页。
-  - Bandcamp（2026-12-24）：`links.bandcamp` 离线解析专辑/曲目直链——Bandcamp HTML 搜索页带 JS 挑战、Node fetch 也常被挑战，改用 Bandcamp 公开搜索 JSON `POST /api/bcsearch_public_api/1/autocomplete_elastic`（`search_filter=a` 专辑优先，`single` 回退 `t` 曲目；Node fetch 失败自动 curl 回退），严格艺人+标题匹配，拒绝 remix/chopped/screwed 等改版及未通过 `item_url_root` 同源确认的外域链接；Bandcamp Daily 来源搜索未中时再抓文章内嵌直链（curl 回退）兜底；当前 136 部作品命中 68 部并记录 `bandcampCheckedAt`。详情页 Bandcamp 按钮有直链时直达作品页，已检查无匹配时置灰并提示，不再跳到 Bandcamp 搜索挑战页。2026-12-24 起另用批量 iTunes Lookup 为 `cn/tw/hk/jp/us` 五个区域补齐本地专辑直链 `storefronts`（同一全局 albumId；当前 119 部 Apple 作品中可用：cn 90 / tw 110 / hk 110 / jp 106 / us 114）；前端按访客时区/语言选对应区域直链，所在区域未上架时回落该区域 Apple Music 搜索页，避免跨区专辑链接被 Apple 重定向回首页。
   - 网易云音乐：公开搜索端点只用于解析专辑/单曲实体（`work.links.netease`），按钮跳转实体页 / `orpheus://{album|song}/{id}`；手机端搜索链接会跳下载页，因此不再作为可点击兜底。
   - 结果缓存 14 天；网络失败不写 checkedAt 以便下次重试；解析不到的艺人/作品明确标记不可用（不显示必然失效的跳转）。旧 Last.fm / MusicBrainz / ListenBrainz 音乐精选管线（`music-pipeline.js`、`music.json`、`candidate*.json`、`music-picks` 源）已彻底移除。
+- **中文化（2026-12-25）**：`music-wall.json` 内置 `zhMap`（614 条艺人/专辑 DeepSeek 译文），管道跨运行保留（新作品只补译新增项）；界面展示时查表替换。
 - **展示**：音乐墙 `public/api/music-wall.json`（今日音乐精选 6 项 + 四分类周循环/每日累加 + 特别企划 + 全量档案）；详情页提供 Apple 30 秒试听、直达平台跳转、未匹配置灰提示与内置浏览器提示。
 
 ### 6.7 影评 / 剧评 RSS 推荐（2026-12-23）
@@ -248,12 +265,21 @@ JSON-LD（WebSite + SearchAction + 详情页）、OG 标签、hreflang（zh/en/x
 
 所有外链带 `utm_source=digest&utm_medium=email&utm_campaign=daily`；海报一律 poster-proxy（w185）；Header 显示发送日期（数据非当日时附"数据截至 X"）。**Subject = 当日头条**：`🎬 {headline} · Kim's Video {date}`。digest 端点 DeepSeek 调用含 1 次重试。
 
-### 6.8 影视墙构建（buildWall，流水线内）
+### 6.9 影视墙构建（buildWall，流水线内）
 
 - 每日从 movies.json（releasedToday/releasedThisWeek/upcoming/nowPlaying）+ coming.json（next7Days/next30Days 的电影）合并进累积墙；
 - tmdbId 去重；已有条目若后到快照有中文标题则升级标题（保留 firstSeen）；`/wall/recs` 用户推荐并入（source:"rec"）；
 - 产出 `wall.json`（含 count/updated）+ **`wall-delta.json`（当日新增，供邮件"影视墙今日新增"板块，此板块当前已从邮件移除但文件仍生成）**；
 - 再经 `/intelligence/translate-overview` 批量补译英文简介（DeepSeek，每日限量批）。
+
+### 6.10 精选单元 / 电影节影片库（buildFestivalFilms，流水线内，2026-12-29 起补齐）
+
+- 输入：`data/festivals/editions/*.json` 里**各电影节值得重点关注的单元**（`FESTIVAL_NOTABLE_SECTIONS` 白名单，如戛纳主竞赛、威尼斯主竞赛/地平线等），不是全量排片。
+- 对齐：逐片调 Worker `GET /intelligence/festival-resolve?title=&year=&director=`（TMDB 精确匹配 + 官方译名），结果缓存在 `public/api/festival-tmdb-map.json`，再次运行只解析新片。单次预算：新解析 ≤200（`FESTIVAL_RESOLVE_BUDGET`）、补译 ≤60（`FESTIVAL_TRANSLATE_BUDGET`）、中文名重查 ≤40（`FESTIVAL_REFRESH_BUDGET`）。
+- **中文名周频重查**：缓存里仍是外语名的条目，每 7 天（`ZH_RECHECK_DAYS`）重查一次 TMDB；拿到官方中文名就替换并打 `zhChecked` 标记。新名字随后进入 `festival-films.json` / `movies.json` / `wall.json`；用户已保存的收藏卡片由前端 `favoriteSync` 同步改名（见 4.2）。上游 TMDB 没补别名之前，卡片只能显示原文名（实际抽查多数条目无别名）。
+- 简介：缺中文简介的逐条调 `/intelligence/translate-overview`（DeepSeek）。
+- 产出 `public/api/festival-films.json`：`{ updated, count, films[] }`，每部含 `tmdbId / title / titleEn / summary / festival / section / poster / rating / year`。当前 266 部：伦敦 BFI 67 / 威尼斯 54 / 釜山 49 / 戛纳 45 / 阿姆斯特丹 IDFA 26 / 鹿特丹 IFFR 24 / 香港 HKIFF 1。
+- 消费方：影视墙「精选单元」筛选（按 tmdbId 全集过滤 + 按电影节二级分组）与周情报「电影节精选」tab——两者同源，`movies.json` / `wall.json` 只是补评分与海报的旁路。
 
 ---
 
@@ -285,7 +311,9 @@ tasks 顺序（刻意设计）：**movies → tv → coming → weekly → hidde
 
 ---
 
-## 9. 社区精选（Discover）
+## 9. 社区精选（Discover，2026-12-22 起前台下架，接口保留）
+
+前台 `/discover*` 已重定向到音乐墙；下列数据结构与端点仍在运行（Admin 可管理历史数据，`/wall/collect` 的社区推荐仍会并入影视墙 `source:"rec"`）：
 
 数据结构（KV `result:{id}`）：`{ id, createdAt, contributorName(≤30字,默认匿名用户), sourceMovies(1-2部), recommendations(≤5部, 含 director/type/reason/matchedTags), genre, thumbnail, likes }`。创建时可自动把 sourceMovies+recommendations 全部写入 wallRec（ctx.waitUntil）。分类页按 genre 过滤、sort=newest|popular。
 
@@ -308,7 +336,12 @@ tasks 顺序（刻意设计）：**movies → tv → coming → weekly → hidde
 - **音乐墙链接解析**：2026-12-23 起离线管道为作品解析 Apple Music 专辑直链与 30 秒试听（iTunes Lookup/Search）及网易云专辑/单曲实体链接；已覆盖 Apple 116/133、网易云 114/133、试听 116/133（其余标注暂无匹配）；旧 Last.fm 相关音乐管线已彻底删除（见 §6.6）。
 - 影视墙卡片复用首页 TMDB 详情视图（README 已标注）。
 - 电影节日历已接入 11 站（BIFF / BFI / Cannes / HKIFF / IDFA / IFFR / Venice / SIFF / JCC / Les Arcs / WFFT）。新增四站要点（2026-12-19）：SIFF 走 `/page/paipian` 内联 `paipiandataUrl` → 官方 JSON feed（从 URL 动态取，日期无年份按届次补全；备用 Excel `/schedule/paipianexportcn`）；JCC 单页 `/en/page/projections` 340 张 `.projection-card`（data-* 属性）；Les Arcs 无公开 JSON，走 `/en/guide` 121 个影片页的 Screenings 区块（约 122 请求/次，需浏览器 UA + ≥0.8s 间隔 + 429/5xx 退避，站点对非浏览器 UA 会 429）；WFFT 单页静态排期（12 天 / 89 场 + 35 活动）。新增站点需在 `data/festivals/registry.json` 登记并在 `scripts/festivals/adapters/` 补 adapter + 在 `run.mjs` 的 `ADAPTERS` 注册。
-- 文档基线：本手册更新于 2026-12-19（同步 `poster-proxy` 30 天缓存、Secrets 实际同步关系、PWA、剧集墙、音乐容错）。
+- **我的收藏体系（2026-12-29）**：6 组细分（想看/想听、喜欢 × 电影、剧集、音乐）、空分类不显示、右侧悬浮购物车（大图/小图 + 浮层分享 + 手势返回）、详情页「想看/想听 · 喜欢」按钮并入操作行、收藏标题随信息源中文名同步（`favoriteSync` + 流水线周频重查）。
+- **卡片图片导出健壮性（2026-12-29）**：画布按 12M 像素 / 16000 单边自动降采样、SVG 渲染超时 20s/30s、桌面规则 class 预筛、`data-capture-hide` 隐藏交互节点；150 项收藏 6.3s 出图（1075×11313），空收藏也能导出。
+- **精选单元 / 电影节精选同源（2026-12-29）**：`festival-films.json` 266 部同时驱动影视墙「精选单元」（+ 按电影节二级分组 + 角标）与周情报「电影节精选」tab（见 6.10）。此前两者数量不一致（177 vs 266）已修正。
+- **音乐墙（2026-12-22 上线，12-23 / 12-24 / 12-25 迭代）**：`/music-wall` 三 tab、七来源、链接与试听解析、`zhMap` 中文化、每日 6 项精选与特别企划。旧 `/discover` 与 `/intelligence/music` 均重定向到音乐墙。
+- **PWA 复验（2026-12-30）**：线上 installability 无报错、SW 已接管、安装按钮可点（详见 4.2 ⑦）；本地已安装过时按钮按设计不渲染。
+- 文档基线：本手册更新于 2026-12-30（同步精选单元/电影节精选同源、音乐墙、我的收藏 6 组细分与购物车、卡片图片导出、PWA 复验；修正 6.6 重复段落与 6.8 重复编号）。
 
 ---
 
@@ -321,3 +354,9 @@ tasks 顺序（刻意设计）：**movies → tv → coming → weekly → hidde
 5. **filterChineseContent 的坑**：只过滤带 title/name 且**有 summary/overview** 的内容数组；标签类数组（如 topTrends）必须显式跳过，否则永远为空。
 6. **域名图片**：邮件/中国用户图片一律走 `poster-proxy`（TMDB 域名在 CN 网络不可达）。
 7. **CNAME 域名**：Pages 用自定义域名 bloodyrex.xyz（CNAME 文件 + DNS），GitHub 仓库名与 Pages 默认域不同。
+8. **画布导出有尺寸上限**：手机 Safari 约 16.7M 像素 / 单边 16384，Chrome 单边 32767。长图按固定 `scale=2` 一超就 `toBlob` 返回 null（表现为「生成图片失败」）。一律按 `min(scale, 16000/高, √(12_000_000/(宽×高)))` 降采样。
+9. **不要把 SVG data URL 转 blob URL 再喂给 Image**：Chrome 会把 blob 里的 SVG 当跨源图，`drawImage` 后画布被标脏，`toBlob` 抛 `Tainted canvases may not be exported`（空收藏购物车实测必现）。直接 `img.src = svgDataUrl`。
+10. **浮层里还要显示的控件必须抬层级**：详情浮层是 `z-50`，右侧悬浮按钮组默认 `z-40` → 购物车打开时把整组抬到 `z-[55]`；toast 要压过 z-[90] 的图片弹窗 → `z-[100]`。改层级后同步检查 4 个按钮的 hover/active 与可点性（`elementFromPoint` 命中按钮本体）。
+11. **收藏卡片是快照**：信息源补上中文名不会自动改用户已存的收藏，必须有前端同步（`favoriteSync`，只做「非中文 → 中文」升级）+ 来源侧周频重查（`ZH_RECHECK_DAYS`），两边缺一个都不同步。
+12. **同一份数据多个消费方必须对齐口径**：影视墙「精选单元」曾只看 `wall.json` 的 `source:"festival"`（177 部），周情报「电影节精选」看 `festival-films.json`（266 部），数字对不上。现统一以 `festival-films.json` 为准。
+13. **列表 UI 改一处要查三处**：收藏分组在 `FavoritesCart`（购物车）、`MyDataPanel`（首页内嵌）、`MyDataPage`（独立页）都有实现；空分组过滤、`data-capture-hide` 标记等必须三处同步。

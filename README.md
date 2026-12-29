@@ -2,7 +2,7 @@
 
 **线上：** [bloodyrex.xyz](https://bloodyrex.xyz) · **API：** `https://api.bloodyrex.xyz`
 
-> 📘 完整系统逻辑（算法公式、KV 结构、端点、运维）见 [docs/SYSTEM-MANUAL.md](docs/SYSTEM-MANUAL.md) · 面向使用者的操作说明见 [使用手册.md](使用手册.md)
+> 📘 完整系统逻辑（算法公式、KV 结构、端点、运维、经验教训）见 [docs/SYSTEM-MANUAL.md](docs/SYSTEM-MANUAL.md)（2026-12-30 基线）。
 
 ![Tech Stack](https://img.shields.io/badge/React-18-61DAFB?logo=react)
 ![Tech Stack](https://img.shields.io/badge/Vite-6-646CFF?logo=vite)
@@ -31,7 +31,7 @@
   </tr>
 </table>
 
-> 截图取自线上 [bloodyrex.xyz](https://bloodyrex.xyz)（2026-12-22），已含最新版：音乐墙（七来源采集 + 简要链接/试听解析 + 今日音乐精选 + 每周循环 / 每日累加 + 特别企划）、折叠卡片收藏、影视墙今日精选、电影节今日折叠分组、周情报电影节精选、移动端适配与 PWA 安装。
+> 截图取自线上 [bloodyrex.xyz](https://bloodyrex.xyz)（2026-12-22），已含：音乐墙（七来源采集 + 简要链接/试听解析 + 今日音乐精选 + 每周循环 / 每日累加 + 特别企划）、折叠卡片收藏、影视墙今日精选、电影节今日折叠分组、周情报电影节精选、移动端适配与 PWA 安装。2026-12-29 新增的**右侧悬浮购物车（我的收藏）**、**详情页「想看 / 想听 · 喜欢」按钮**与**卡片图片导出**见下方「我的收藏体系」一节。
 
 ---
 
@@ -57,9 +57,21 @@
 | **周情报 Intelligence** | `/intelligence` | 每日摘要 / 今日精选 / 即将上映，总览 / 电影 / 剧集 / 电影节精选 / 搜索 | `public/api/*.json`（每日流水线生成） |
 | **影视墙 Wall** | `/wall` | 电影墙 / 剧集墙 / 社区墙（`?type=tv` / `?type=community`），今日电影 / 剧集精选、搜索与筛选、分页 | `public/api/wall.json` / `tvwall.json` + 社区 KV |
 | **电影节 Festivals** | `/festivals` | 11 个国际电影节排片：今天 / 本周 / 月历 / 电影节库 / 变更记录 + 单届详情 | `public/api/festivals*.json`（Worker Cron 每 30 分钟触发抓取） |
-| **我的数据 My Data** | `/my-data` | 收藏（想看 ★ / 喜欢 ♥ 两态）、搜索与推荐历史、加密导出 / 导入、跨设备迁移码 | 浏览器本地存储 + discover worker |
+| **我的数据 My Data** | `/my-data` | 收藏（想看 ★ / 喜欢 ♥ 两态 × 电影 / 剧集 / 音乐 三类 = 6 组）、搜索与推荐历史、加密导出 / 导入、跨设备迁移码 | 浏览器本地存储 + discover worker |
 
-另有 `/admin`（管理后台，口令登录）与 `/entry`（开屏四图入口）。
+另有 `/admin`（管理后台，口令登录）与 `/entry`（开屏四图入口）。旧 `/discover`、`/intelligence/music` 均重定向到 `/music-wall`。
+
+---
+
+## ⭐ 我的收藏体系 / Favorites
+
+- **6 组细分**：想看 / 想听、喜欢 × 电影、剧集、音乐（`src/utils/favoriteGroups.js`，顺序固定）；**空分类不显示**——没有收藏的那组直接不占位。想看的图标是黄星、想听是音符、喜欢是粉心。
+- **右侧悬浮按钮组（4 个）**：安装应用（仅可安装时出现）→ **我的收藏（购物车）** → 语言切换 → 分享，全站常驻，统一 hover 变色 + 按下位移。
+- **购物车浮层**：复用详情页外框（黑底 + 品红粗边 + 像素标题），六组折叠卡片，**大图 / 小图**两种视图（大图与首页「我收藏的卡片」同排版），手机端返回手势 / ESC / 点遮罩 / ✕ 均可关闭；浮层内分享的是**购物车内容本身**。开门时四个悬浮按钮抬到浮层之上，保持可见可点。
+- **详情页「想看 / 想听 · 喜欢」**：影视剧详情按钮是「想看 / 喜欢」，音乐作品是「想听 / 喜欢」；并入操作按钮行右侧（不单开区块、不改卡片尺寸），8-bit 硬阴影 + 轻微倾斜。覆盖影视墙详情、情报卡片详情、音乐墙详情、AI 推荐详情、每日精选、推荐对详情。
+- **卡片图片分享**：分享面板新增「卡片图片」——按电脑版排版渲染（手机上导出也是电脑版），底部附二维码信息栏，可保存或复制；画布按 12M 像素 / 16000 单边自动降采样，收藏再多也能出图；截图里自动隐藏视图切换、删除等交互按钮。
+- **收藏标题随信息源更新**：信息源补上官方中文名后，流水线周频重查 TMDB 别名，前端启动时把已保存收藏卡片里的非中文标题升级为中文（`src/utils/favoriteSync.js`，每人每天一次，只做「非中文 → 中文」）。
+- **首页折叠区**：「我收藏的卡片 / 我的推荐历史 / 像素游戏 / 存储概览」统一可折叠，默认折叠；首页点收藏卡片进详情再关闭会回到首页。
 
 ---
 
@@ -120,11 +132,16 @@ src/
 │   ├── AdminPage.jsx             # 管理后台（卡片审核 / 参数配置 / 电影节授权 / 音乐墙覆盖层）
 │   ├── FavGroup.jsx / SafeCover.jsx / PlatformLink.jsx  # 折叠收藏卡 / 封面降级 / 平台 App 深链
 │   ├── PixelAvatar.jsx           # 像素分身（仅桌面端显示，内嵌 public/pixel-avatar-v16.html）
+│   ├── FavoritesCart.jsx         # 右侧悬浮购物车浮层（6 组折叠 + 大图/小图 + 浮层分享）
+│   ├── DetailFavButtons.jsx      # 详情页「想看 / 想听 · 喜欢」8-bit 按钮
+│   ├── ShareButton.jsx           # 悬浮分享面板（详情 / 购物车 / 页面三级上下文 + 卡片图片）
+│   ├── InstallAppButton.jsx      # PWA 安装按钮（beforeinstallprompt 单例捕获）
+│   ├── CartImageModal.jsx        # 卡片图片预览 / 保存 / 复制弹窗
 │   └── Cards.jsx / IntelCards.jsx / DetailModals.jsx / SiteFooter.jsx ...
 ├── hooks/                        # useMovieDetail / useJsonData / useMusicWallData / usePeopleSearch / useActiveTabScroll / useOverlayLock
 ├── logic/useMovieEngine.js       # 推荐引擎
 ├── services/                     # api / adminApi / discoverApi / migrationApi / prompts / seo / aiConfig
-└── utils/                        # personalStore / musicWall / appLinks / poster / cache / stylePreference / url
+└── utils/                        # personalStore / favoriteGroups / favoriteSync / captureDetailImage / detailShare / pwaInstall / musicWall / appLinks / poster / cache / stylePreference / url
 
 workers/                          # 6 个 Worker 源码：router + discover / intel / digest / admin / wall
 wrangler.toml                     # router（[[services]] 绑定 5 个子 worker）
@@ -160,6 +177,18 @@ npm install
 npm run dev          # http://localhost:5173
 npm run build        # prebuild 生成 sitemap，postbuild 生成类型页/详情页
 ```
+
+---
+
+## 🆕 近期更新 / Recent Updates（2026-12）
+
+- **收藏体系**：6 组分类 + 空分类不显示 + 右侧悬浮购物车（大图 / 小图、手势返回、浮层分享）+ 详情页「想看 / 想听 · 喜欢」按钮 + 卡片图片导出（自动降采样，手机也导出电脑版排版）+ 收藏标题随信息源中文名同步。
+- **精选单元与周情报电影节精选同源**：两者都读 `public/api/festival-films.json`（266 部，按 7 个电影节分组），影视墙精选单元支持按电影节二级筛选与卡片角标。
+- **音乐墙**（`/music-wall`）：七来源采集 + 每日 6 项精选 + 特别企划 + 全量档案；Apple Music 区域直链、Bandcamp 直链、网易云实体链接与 30 秒试听；614 条 DeepSeek 译名（`zhMap`）。
+- **周情报**：影评 / 剧评 RSS 推荐（多来源累积、TMDB 对齐、来源记录展示）、自然周切分、预告片预览、详情页想看 / 喜欢。
+- **影视墙**：电影墙 / 剧集墙 / 社区墙三墙合一，精选单元 266 部。
+- **PWA**：安装按钮位于右侧悬浮组首位（安装 → 收藏 → 语言 → 分享）；线上核验 installability 无报错、Service Worker 接管、点击可唤起安装弹窗。
+- 全站细节请以 [docs/SYSTEM-MANUAL.md](docs/SYSTEM-MANUAL.md)（2026-12-30 基线）为准。
 
 ---
 
