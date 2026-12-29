@@ -1,6 +1,7 @@
 import React from "react";
 import { Icons } from "../Icons";
-import { StarRating, TrailerButtons } from "../Cards";
+import { StarRating, TrailerButtons, makeEntry } from "../Cards";
+import DetailFavButtons from "../DetailFavButtons";
 import { posterUrl } from "../../utils/poster";
 import { useOverlayLock } from "../../hooks/useOverlayLock";
 import SourceRecords from "../SourceRecords";
@@ -71,6 +72,10 @@ export function PairDetailOverlay({ pair, posterMap, metaMap, locale, onClose })
               <div className="mt-3"><SourceRecords sources={pair.recommend.rssSources} locale={locale} /></div>
             )}
           </div>
+        </div>
+        {/* 想看 / 喜欢 —— 独立空白面板 */}
+        <div className="p-4 max-sm:p-3 pt-0">
+          <DetailFavButtons entry={makeEntry(pair.recommend, "movie")} locale={locale} />
         </div>
       </div>
     </div>

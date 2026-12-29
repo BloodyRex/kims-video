@@ -3,7 +3,8 @@ import { Icons } from "./Icons";
 import { useLocale } from "../i18n";
 import { WORK_TYPE_LABEL } from "../../config/music-wall.config.js";
 import { scoreWork, assignWorkCategories, categoryLabel, isSpecialWork, musicText, reasonLabel } from "../utils/musicWall";
-import { GENRE_ZH } from "./IntelCards";
+import { GENRE_ZH, makeEntry } from "./IntelCards";
+import DetailFavButtons from "./DetailFavButtons";
 import MusicPlatformActions from "./MusicPlatformActions";
 import SafeCover from "./SafeCover";
 import useBackClose from "../hooks/useBackClose";
@@ -154,6 +155,13 @@ export function MusicWorkDetailView({ work, preferences, locale, onClose, zhMap 
           ))}
         </div>
       </div>
+
+      {/* 想听 / 喜欢 —— 独立空白面板（音乐作品「想看」改「想听」） */}
+      <DetailFavButtons
+        entry={makeEntry(work, "album")}
+        isMusic
+        locale={locale}
+      />
 
       <div className="flex justify-center gap-4 pt-6 pb-8 pb-safe">
         <button

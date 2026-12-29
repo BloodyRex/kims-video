@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { Icons } from "./Icons";
 import { useLocale } from "../i18n";
-import { StarRating, TrailerButtons, GENRE_ZH } from "./IntelCards";
+import { StarRating, TrailerButtons, GENRE_ZH, makeEntry } from "./IntelCards";
+import DetailFavButtons from "./DetailFavButtons";
 import { posterUrl } from "../utils/poster";
 import { pickSummary, matchesDetailType } from "./IntelCards";
 import { fetchMovieByTmdbId } from "../services/api";
@@ -235,6 +236,13 @@ export function IntelDetailModal({ item, type, locale, onClose }) {
           </div>
         )}
       </div>
+
+      {/* 想看 / 喜欢（音乐为「想听 / 喜欢」）—— 独立空白面板 */}
+      <DetailFavButtons
+        entry={makeEntry(item, isMusic ? "album" : isTV ? "tv" : "movie")}
+        isMusic={isMusic}
+        locale={locale}
+      />
 
       {/* Back button — 返回情报 kept per Rex */}
       <div className="flex justify-center gap-4 pt-6 pb-8 pb-safe">

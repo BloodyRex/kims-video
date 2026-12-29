@@ -5,6 +5,8 @@ import { useLocale } from "../i18n";
 import { posterAlt } from "../utils/posterAlt";
 import { posterUrl } from "../utils/poster";
 import { useMovieDetail } from "../hooks/useMovieDetail";
+import { makeEntry } from "./Cards";
+import DetailFavButtons from "./DetailFavButtons";
 
 const MovieDetail = ({
   detailData,
@@ -177,6 +179,22 @@ const MovieDetail = ({
           </a>
         </div>
       </div>
+
+      {/* 想看 / 喜欢 —— 独立空白面板（不与正文同一行，正文再长也不挤压按钮） */}
+      <DetailFavButtons
+        entry={makeEntry(
+          {
+            tmdbId: detailMovieId || data.tmdbId,
+            title: data.title,
+            titleEn: data.originalTitle,
+            year: data.year,
+            poster: data.poster,
+            summary: data.overview,
+          },
+          detailKind
+        )}
+        locale={locale}
+      />
 
       {/* 底部操作栏 */}
             <div className="flex justify-center gap-4 pt-4 pb-safe flex-wrap">

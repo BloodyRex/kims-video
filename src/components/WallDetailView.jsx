@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { Icons } from "./Icons";
 import { useLocale } from "../i18n";
-import { StarRating, TrailerButtons, GENRE_ZH } from "./Cards";
+import { StarRating, TrailerButtons, GENRE_ZH, makeEntry } from "./Cards";
+import DetailFavButtons from "./DetailFavButtons";
 import { posterUrl } from "../utils/poster";
 import { useMovieDetail } from "../hooks/useMovieDetail";
 import SourceRecords from "./SourceRecords";
@@ -178,6 +179,12 @@ export default function WallDetailView({ item, locale, onClose }) {
           <SourceRecords sources={item.rssSources} locale={locale} />
         </div>
       </div>
+
+      {/* 想看 / 喜欢 —— 独立空白面板（不与正文同一行，正文再长也不挤压按钮） */}
+      <DetailFavButtons
+        entry={makeEntry(item, isTV ? "tv" : "movie")}
+        locale={locale}
+      />
 
       {/* Back button */}
             <div className="flex justify-center gap-4 pt-6 pb-8 pb-safe">
