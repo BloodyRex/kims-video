@@ -60,7 +60,7 @@ function buildPages(current, total) {
 }
 
 // ── Wall Card ──
-function WallCard({ movie, locale, todayStr, todayTs, onOpen }) {
+function WallCard({ movie, locale, todayStr, todayTs, onOpen, festivalBadge }) {
   const released = !movie.releaseDate || movie.releaseDate <= todayStr;
   const days = movie.releaseDate
     ? Math.ceil((Date.parse(movie.releaseDate + "T00:00:00Z") - todayTs) / 86400000)
@@ -95,6 +95,15 @@ function WallCard({ movie, locale, todayStr, todayTs, onOpen }) {
         </span>
         {/* Rating badge */}
         <RatingBadge score={movie.rating} />
+        {/* 电影节归属角标——只在「精选单元」筛选下出现（Rex 2026-12-29） */}
+        {festivalBadge && (
+          <span
+            className="absolute top-1.5 right-1.5 px-1 py-0.5 text-[8px] font-black border border-black leading-none bg-[#ff00ff] text-white max-w-[70%] truncate"
+            title={festivalBadge}
+          >
+            {festivalBadge}
+          </span>
+        )}
         {/* Favorite — bottom-LEFT so it never covers the rating badge */}
         <div className="absolute bottom-1.5 left-1.5 z-20">
           <FavoriteButton entry={makeEntry(movie, "movie")} size="w-4 h-4" />
@@ -217,6 +226,11 @@ const WallPage = () => {
   const [statusFilter, setStatusFilter] = useState("all"); // all | released | upcoming
   // Hidden source filter (no UI yet — see filtered() comment). Kept for future "用户推荐" section.
   const [sourceFilter, setSourceFilter] = useState("all"); // all | rec | pipeline
+  // 精选单元（电影节）二级筛选 + 电影节归属映射（2026-12-29：改为按 festival-films 的
+  // tmdbId 集匹配，补齐先前因 source 被记成 rec 而漏掉的 89 部；同批数据带电影节归属，
+  // 可再按电影节分组并在卡片上标出电影节名）。
+  const [festivalFilter, setFestivalFilter] = useState("all"); // all | festivalId
+  const [festivalInfo, setFestivalInfo] = useState(null); // { byTmdb: {tmdbId: festivalId}, names: {id:{zh,en}} }
   const [genreFilter, setGenreFilter] = useState("all"); // all | <genre> | other
   const [searchQuery, setSearchQuery] = useState(""); // title / director / cast search
   const people = usePeopleSearch(searchQuery);
@@ -231,6 +245,7 @@ const WallPage = () => {
     setStatusFilter("all");
     setGenreFilter("all");
     setSourceFilter("all");
+    setFestivalFilter("all");
     setSearchQuery("");
     setPage(1);
     setDetailItem(null);
@@ -245,6 +260,7 @@ const WallPage = () => {
     setStatusFilter("all");
     setGenreFilter("all");
     setSourceFilter("all");
+    setFestivalFilter("all");
     setSearchQuery("");
     setPage(1);
     setDetailItem(null);
@@ -268,6 +284,30 @@ const WallPage = () => {
       });
     return () => { cancelled = true; };
   }, []);
+
+  // 精选单元：按需拉 festival-films.json（266 部）与 festivals.json（电影节名称），
+  // 懒加载——只有用户点开「精选单元」才请求。
+  useEffect(() => {
+    if (sourceFilter !== "festival" || festivalInfo) return;
+    let cancelled = false;
+    Promise.all([
+      fetch("/api/festival-films.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch("/api/festivals.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ]).then(([ff, fs]) => {
+      if (cancelled) return;
+      const byTmdb = {};
+      for (const f of ff?.films || []) {
+        if (f && f.tmdbId != null && f.festival) byTmdb[String(f.tmdbId)] = f.festival;
+      }
+      const names = {};
+      for (const f of fs?.festivals || []) {
+        const id = f.festivalId || String(f.slug || "").replace(/-\d{4}$/, "");
+        names[id] = { zh: f.name?.zh || f.zh || id, en: f.name?.en || f.en || id };
+      }
+      setFestivalInfo({ byTmdb, names });
+    });
+    return () => { cancelled = true; };
+  }, [sourceFilter, festivalInfo]);
 
   useEffect(() => {
     let cancelled = false;
@@ -392,10 +432,18 @@ const WallPage = () => {
         const fz = normGenre(genreFilter);
         if (!m.genre.some((g) => normGenre(g) === fz)) return false;
       }
-      // Hidden source filter — capability kept for future UI (Rex 2026-08-08).
-      // wall.json items may carry source: "rec" (user recommendation collection) or "pipeline" (default).
-      // To expose the filter later: add a control that calls setSourceFilter("rec"/"pipeline"/"all").
-      if (sourceFilter !== "all" && (m.source || "pipeline") !== sourceFilter) return false;
+      // 来源筛选：rec = 社区渠道收录；festival = 精选单元（电影节）。
+      // 精选单元按 festival-films.json 的 tmdbId 集匹配（266 部全量），而不是只看
+      // item.source —— 有 89 部早前已由社区渠道进墙、source 保留为 rec，只看 source
+      // 会漏掉它们（Rex 2026-12-29 修复）。
+      if (sourceFilter === "rec") {
+        if ((m.source || "pipeline") !== "rec") return false;
+      } else if (sourceFilter === "festival") {
+        const fid = festivalInfo?.byTmdb?.[String(m.tmdbId)] || m.festival || null;
+        const isFest = !!fid || m.source === "festival";
+        if (!isFest) return false;
+        if (festivalFilter !== "all" && fid !== festivalFilter) return false;
+      }
       // Search: case-insensitive substring match on zh title + en title.
       // React's default IME behavior drives onChange directly; strip zero-width
       // chars (ZWSP/ZWNJ/ZWJ/BOM) defensively so invisible IME residue can't
@@ -408,7 +456,41 @@ const WallPage = () => {
       }
       return true;
     });
-  }, [data, statusFilter, genreFilter, sourceFilter, searchQuery, todayStr, people.hasMatch]);
+  }, [data, statusFilter, genreFilter, sourceFilter, festivalFilter, festivalInfo, searchQuery, todayStr, people.hasMatch]);
+
+  // 精选单元 → 各电影节条数（按固定顺序：戛纳 / 威尼斯 / 釜山 / 伦敦 / 阿姆斯特丹 / 鹿特丹 / 香港）
+  const festivalChips = useMemo(() => {
+    if (!data || !festivalInfo) return [];
+    const ORDER = ["cannes", "venice", "biff", "bfi", "idfa", "iffr", "hkiff"];
+    const counts = {};
+    for (const m of data.movies) {
+      const fid = festivalInfo.byTmdb[String(m.tmdbId)] || m.festival;
+      if (fid) counts[fid] = (counts[fid] || 0) + 1;
+    }
+    return Object.keys(counts)
+      .sort((a, b) => {
+        const ia = ORDER.indexOf(a), ib = ORDER.indexOf(b);
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || counts[b] - counts[a];
+      })
+      .map((id) => ({
+        id,
+        n: counts[id],
+        label: (locale === "zh" ? festivalInfo.names[id]?.zh : festivalInfo.names[id]?.en)
+          || festivalInfo.names[id]?.zh || festivalInfo.names[id]?.en || id,
+      }));
+  }, [data, festivalInfo, locale]);
+
+  const festivalNameOf = (m) => {
+    if (sourceFilter !== "festival" || !festivalInfo) return null;
+    const fid = festivalInfo.byTmdb[String(m.tmdbId)] || m.festival;
+    if (!fid) return null;
+    const n = festivalInfo.names[fid];
+    const full = (locale === "zh" ? n?.zh : n?.en) || n?.zh || n?.en || fid;
+    // 卡片角标用短名（去掉「国际(纪录片)电影节」「Cine Fan」等后缀），避免角标被截断
+    return locale === "zh"
+      ? String(full).replace(/国际纪录片电影节|国际电影节|电影节|\s*Cine Fan|（[^）]*）/g, "").trim() || fid
+      : String(full);
+  };
 
   // Community wall results: user-submitted AI recommendation picks (merged from
   // the retired Discover page). Search supports title / director / actor via
@@ -442,7 +524,7 @@ const WallPage = () => {
   }, [userResults, genreFilter, searchQuery, people.matchesAnyType]);
 
   // Reset to page 1 whenever filters change
-  useEffect(() => { setPage(1); }, [statusFilter, genreFilter, sourceFilter, searchQuery, wallType]);
+  useEffect(() => { setPage(1); }, [statusFilter, genreFilter, sourceFilter, festivalFilter, searchQuery, wallType]);
 
   const activeList = wallType === "tv" ? tvFiltered : wallType === "community" ? communityFiltered : filtered;
   const totalPages = Math.max(1, Math.ceil(activeList.length / PAGE_SIZE));
@@ -801,6 +883,34 @@ const WallPage = () => {
               >
                 {zh ? "精选单元" : "CURATED UNITS"}
               </button>
+              {/* 精选单元：二级按电影节分组（数据来自 festival-films.json，只在该筛选下加载） */}
+              {sourceFilter === "festival" && festivalChips.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5 mt-2">
+                  <span className="text-[10px] text-gray-400 font-bold pixel-font mr-1">
+                    {zh ? "电影节" : "FESTIVAL"}
+                  </span>
+                  <button
+                    onClick={() => setFestivalFilter("all")}
+                    className={`px-2 py-1 text-[10px] font-black pixel-font uppercase border-2 border-black transition-all ${
+                      festivalFilter === "all" ? "bg-[#ffff00] text-black" : "bg-white text-black hover:bg-gray-100"
+                    }`}
+                  >
+                    {zh ? "全部" : "ALL"}
+                  </button>
+                  {festivalChips.map((f) => (
+                    <button
+                      key={f.id}
+                      onClick={() => setFestivalFilter(festivalFilter === f.id ? "all" : f.id)}
+                      className={`px-2 py-1 text-[10px] font-black pixel-font uppercase border-2 border-black transition-all ${
+                        festivalFilter === f.id ? "bg-[#ffff00] text-black" : "bg-white text-black hover:bg-gray-100"
+                      }`}
+                    >
+                      {f.label}
+                      <span className="ml-1 opacity-60">({f.n})</span>
+                    </button>
+                  ))}
+                </div>
+              )}
               {genreBtn("all", zh ? "全部类型" : "ALL GENRES")}
               {COMMON_GENRES.map((g) => genreBtn(g, genreLabel(g, locale)))}
               {genreBtn("other", zh ? "其他" : "OTHER")}
@@ -817,7 +927,7 @@ const WallPage = () => {
             ) : (
               <div key="movie-grid" className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 max-sm:gap-2">
                 {pageItems.map((m) => (
-                  <WallCard key={m.tmdbId} movie={m} locale={locale} todayStr={todayStr} todayTs={todayTs} onOpen={setDetailItem} />
+                  <WallCard key={m.tmdbId} movie={m} locale={locale} todayStr={todayStr} todayTs={todayTs} onOpen={setDetailItem} festivalBadge={festivalNameOf(m)} />
                 ))}
               </div>
             )}

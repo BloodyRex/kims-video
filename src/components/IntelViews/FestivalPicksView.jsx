@@ -87,6 +87,15 @@ function FestivalPicksView({ locale, onViewDetail }) {
     }
   }, [festivals, counts, festivalId]);
 
+  // 没有收录到精选影片的电影节（未配置 notable sections，计数恒为 0）排到最后并置灰，
+  // 避免用户先点到空页（Rex 2026-12-29）。
+  const orderedFestivals = useMemo(() => {
+    const withFilms = [];
+    const empty = [];
+    for (const f of festivals) ((counts[f.id] || 0) > 0 ? withFilms : empty).push(f);
+    return [...withFilms, ...empty];
+  }, [festivals, counts]);
+
   const loading = fLoading || ffLoading || mvLoading;
   const error = fError && ffError && mvError;
   if (loading && !festivalsData) return <LoadingSpinner locale={locale} />;
@@ -115,19 +124,21 @@ function FestivalPicksView({ locale, onViewDetail }) {
       {/* One button per festival recorded on the /festivals page — single
           horizontally scrollable row on mobile, wrapped grid on desktop */}
       <div className="nav-scroll-x flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-2 overflow-x-auto sm:overflow-visible pr-4 sm:pr-0 pb-1 sm:pb-0">
-        {festivals.map((f) => {
+        {orderedFestivals.map((f) => {
           const active = activeFestival && activeFestival.id === f.id;
           const n = counts[f.id] || 0;
+          const none = n === 0;
           return (
             <button
               key={`${f.id}-${f.slug}`}
               onClick={() => setFestivalId(f.id)}
               className={`flex-shrink-0 whitespace-nowrap px-3 py-1.5 text-[10px] font-black pixel-font uppercase border-2 border-black transition-colors ${
-                active ? "bg-black text-white" : "bg-white text-black hover:bg-gray-100"
+                active ? "bg-black text-white" : none ? "bg-gray-100 text-gray-400 hover:bg-gray-100" : "bg-white text-black hover:bg-gray-100"
               }`}
+              title={none ? (zh ? "该电影节片单暂未收录精选影片（未做 TMDB 匹配）" : "No picks collected for this festival yet") : undefined}
             >
               {zh ? f.zh : f.en}
-              {n > 0 && <span className="ml-1 opacity-60">({n})</span>}
+              <span className="ml-1 opacity-60">({n})</span>
             </button>
           );
         })}

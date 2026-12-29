@@ -116,7 +116,16 @@ export function MusicWorkDetailView({ work, preferences, locale, onClose, zhMap 
             </div>
 
             {/* Action buttons — preview + resolved platform links (shared component) */}
-            <MusicPlatformActions work={work} query={searchQuery} locale={locale} />
+            <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
+              <MusicPlatformActions work={work} query={searchQuery} locale={locale} />
+              {/* 想听 / 喜欢 —— 并入平台按钮行右侧空白处，不新增面板 */}
+              <DetailFavButtons
+                entry={makeEntry(work, "album")}
+                isMusic
+                locale={locale}
+                className="ml-auto mt-0.5"
+              />
+            </div>
           </div>
         </div>
 
@@ -155,13 +164,6 @@ export function MusicWorkDetailView({ work, preferences, locale, onClose, zhMap 
           ))}
         </div>
       </div>
-
-      {/* 想听 / 喜欢 —— 独立空白面板（音乐作品「想看」改「想听」） */}
-      <DetailFavButtons
-        entry={makeEntry(work, "album")}
-        isMusic
-        locale={locale}
-      />
 
       <div className="flex justify-center gap-4 pt-6 pb-8 pb-safe">
         <button

@@ -61,15 +61,13 @@ export function DailyPickDetailOverlay({ pick, locale, onClose }) {
                   <Icons.Tmdb className="w-full h-full p-1" />
                 </a>
               )}
+              {/* 想看 / 喜欢 —— 并入同一行右侧空白处 */}
+              <DetailFavButtons entry={makeEntry(pick, "movie")} locale={locale} className="ml-auto" />
             </div>
             {Array.isArray(pick.rssSources) && pick.rssSources.length > 0 && (
               <div className="mt-3"><SourceRecords sources={pick.rssSources} locale={locale} /></div>
             )}
           </div>
-        </div>
-        {/* 想看 / 喜欢 —— 独立空白面板 */}
-        <div className="p-4 max-sm:p-3 pt-0">
-          <DetailFavButtons entry={makeEntry(pick, "movie")} locale={locale} />
         </div>
       </div>
     </div>

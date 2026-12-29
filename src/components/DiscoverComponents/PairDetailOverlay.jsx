@@ -67,15 +67,13 @@ export function PairDetailOverlay({ pair, posterMap, metaMap, locale, onClose })
                 className="flex items-center justify-center w-10 h-10 bg-[#0d253f] border-4 border-black hover:bg-[#163a5f] transition-colors flex-shrink-0 overflow-hidden shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none" title={zh ? "在 TMDB 查看" : "View on TMDB"}>
                 <Icons.Tmdb className="w-full h-full p-1" />
               </a>
+              {/* 想看 / 喜欢 —— 并入同一行右侧空白处 */}
+              <DetailFavButtons entry={makeEntry(pair.recommend, "movie")} locale={locale} className="ml-auto" />
             </div>
             {Array.isArray(pair.recommend.rssSources) && pair.recommend.rssSources.length > 0 && (
               <div className="mt-3"><SourceRecords sources={pair.recommend.rssSources} locale={locale} /></div>
             )}
           </div>
-        </div>
-        {/* 想看 / 喜欢 —— 独立空白面板 */}
-        <div className="p-4 max-sm:p-3 pt-0">
-          <DetailFavButtons entry={makeEntry(pair.recommend, "movie")} locale={locale} />
         </div>
       </div>
     </div>

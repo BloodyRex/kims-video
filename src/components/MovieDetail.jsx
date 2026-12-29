@@ -169,32 +169,34 @@ const MovieDetail = ({
                     )}
 
           {/* TMDB 外部链接 */}
-          <a
-            href={`https://www.themoviedb.org/${detailKind}/${detailMovieId || ""}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block px-4 py-2 bg-[#00dd00] hover:bg-[#00ff00] text-black border-4 border-black text-xs font-black uppercase transition-colors shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none pixel-font"
-          >
-            {t('detail.view_tmdb')}
-          </a>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a
+                        href={`https://www.themoviedb.org/${detailKind}/${detailMovieId || ""}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block px-4 py-2 bg-[#00dd00] hover:bg-[#00ff00] text-black border-4 border-black text-xs font-black uppercase transition-colors shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none pixel-font"
+                      >
+                        {t('detail.view_tmdb')}
+                      </a>
+                      {/* 想看 / 喜欢 —— 并入同一行右侧空白处 */}
+                      <DetailFavButtons
+                        entry={makeEntry(
+                          {
+                            tmdbId: detailMovieId || data.tmdbId,
+                            title: data.title,
+                            titleEn: data.originalTitle,
+                            year: data.year,
+                            poster: data.poster,
+                            summary: data.overview,
+                          },
+                          detailKind
+                        )}
+                        locale={locale}
+                        className="ml-auto"
+                      />
+                    </div>
         </div>
       </div>
-
-      {/* 想看 / 喜欢 —— 独立空白面板（不与正文同一行，正文再长也不挤压按钮） */}
-      <DetailFavButtons
-        entry={makeEntry(
-          {
-            tmdbId: detailMovieId || data.tmdbId,
-            title: data.title,
-            titleEn: data.originalTitle,
-            year: data.year,
-            poster: data.poster,
-            summary: data.overview,
-          },
-          detailKind
-        )}
-        locale={locale}
-      />
 
       {/* 底部操作栏 */}
             <div className="flex justify-center gap-4 pt-4 pb-safe flex-wrap">

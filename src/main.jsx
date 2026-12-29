@@ -10,6 +10,7 @@ initInstallPrompt();
 // 持久化存储默认对所有用户开启：启动时静默请求一次，页面上不再出现开关。
 // 浏览器可能拒绝（未满足参与度启发式），失败静默降级，数据仍照常写入 IndexedDB。
 import { requestPersistence } from "./utils/personalStore";
+import { syncFavoritesFromFeeds } from "./utils/favoriteSync";
 
 if ("storage" in navigator && navigator.storage && navigator.storage.persist) {
   try {
@@ -34,7 +35,11 @@ function render() {
 Promise.race([
   personalStore.warmUp().catch(() => null),
   new Promise((resolve) => setTimeout(resolve, 1500)),
-]).finally(render);
+]).finally(() => {
+  render();
+  // 收藏卡片标题与信息源对齐（每天一次，后台静默执行；见 utils/favoriteSync.js）
+  Promise.resolve().then(() => syncFavoritesFromFeeds()).catch(() => {});
+});
 
 // Service Worker：让站点可安装（桌面/手机主屏、独立窗口）并缓存应用外壳。
 // 仅在生产且浏览器支持 SW 时注册；失败静默降级，不影响页面。

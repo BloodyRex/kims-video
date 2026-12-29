@@ -169,7 +169,13 @@ async function buildFestivalFilms() {
   try { map = JSON.parse(readFileSync(FESTIVAL_MAP_PATH, "utf8")); } catch {}
   const resolveBudget = Number(process.env.FESTIVAL_RESOLVE_BUDGET) || 200;
   const translateBudget = Number(process.env.FESTIVAL_TRANSLATE_BUDGET) || 60;
-  let resolvedNew = 0, translateNew = 0;
+  // 已缓存条目里还没中文名的，每天重查一批（TMDB 以后补上官方中文译名时要跟上，
+  // 见 Rex 2026-12-29）。隔 ZH_RECHECK_DAYS 天才再查一次，避免同一批天天重跑。
+  const refreshBudget = Number(process.env.FESTIVAL_REFRESH_BUDGET) || 40;
+  const ZH_RECHECK_DAYS = 7;
+  const today = beijingDate();
+  const daysSince = (d) => (d ? Math.floor((Date.parse(today) - Date.parse(d)) / 86400000) : 999);
+  let resolvedNew = 0, translateNew = 0, refreshedZh = 0;
   const byId = new Map(); // dedup across festivals by TMDB id
   for (const f of readdirSync(editionsDir)) {
     if (!f.endsWith(".json")) continue;
@@ -195,6 +201,34 @@ async function buildFestivalFilms() {
           }
         } catch {}
         if (entry) { map[key] = entry; if (!entry.notFound) resolvedNew++; }
+      } else if (
+        entry && !entry.notFound && entry.tmdbId &&
+        !hasChineseText(entry.title) &&
+        daysSince(entry.zhChecked) >= ZH_RECHECK_DAYS &&
+        refreshedZh < refreshBudget
+      ) {
+        // 缓存里还是外语名：重查一次 TMDB（周频），拿到官方中文名就替换并打标记，
+        // 后续流水线会把新名字带进 festival-films.json / movies.json / wall.json，
+        // 前端启动时的 favoriteSync 再把用户已保存的收藏卡片一起改名。
+        const q = new URLSearchParams({ title: film.title, year: String(year) });
+        if (film.director) q.set("director", film.director);
+        refreshedZh++;
+        try {
+          const r = await fetch(`${WORKER_BASE}/intelligence/festival-resolve?${q}`);
+          if (r.ok) {
+            const d = await r.json();
+            if (d && typeof d.found === "boolean") {
+              if (d.found && d.tmdbId && hasChineseText(d.title)) {
+                entry = { ...d, zhChecked: today };
+                map[key] = entry;
+                console.log(`festival zh title: ${film.title} → ${d.title}`);
+              } else {
+                entry = { ...entry, zhChecked: today };
+                map[key] = entry;
+              }
+            }
+          }
+        } catch {}
       }
       if (!entry || entry.notFound || !entry.tmdbId) continue;
       if (byId.has(entry.tmdbId)) continue;
@@ -217,7 +251,7 @@ async function buildFestivalFilms() {
   mkdirSync(dirname(FESTIVAL_FILMS_PATH), { recursive: true });
   writeFileSync(FESTIVAL_MAP_PATH, JSON.stringify(map), "utf8");
   writeFileSync(FESTIVAL_FILMS_PATH, JSON.stringify({ updated: beijingDate(), count: films.length, films }, null, 2), "utf8");
-  console.log(`OK festival-films — ${films.length} resolved (+${resolvedNew} new), ${translateNew} translated`);
+  console.log(`OK festival-films — ${films.length} resolved (+${resolvedNew} new, ${refreshedZh} zh rechecked), ${translateNew} translated`);
   return films;
 }
 
@@ -807,11 +841,30 @@ async function main() {
     // (they're injected into movies.json.nowPlaying for the Intelligence page).
     try {
       const ff = JSON.parse(readFileSync(FESTIVAL_FILMS_PATH, "utf8")).films || [];
+      const wallById = new Map(wall.map((x) => [String(x.tmdbId), x]));
       let fAdded = 0;
+      let fPatched = 0;
       for (const m of ff) {
         if (!m || m.tmdbId == null) continue;
         const id = String(m.tmdbId);
-        if (seen.has(id)) continue;
+        if (seen.has(id)) {
+          // 已在墙内（早前由社区渠道等收录，source 保留原值）：回填电影节归属，
+          // 并在信息源补上中文名后升级标题 / 简介（Rex 2026-12-29）。
+          const cur = wallById.get(id);
+          if (cur) {
+            let dirty = false;
+            if (m.festival && cur.festival !== m.festival) { cur.festival = m.festival; dirty = true; }
+            if (m.section && cur.section !== m.section) { cur.section = m.section; dirty = true; }
+            if (hasChineseText(m.title) && !hasChineseText(cur.title || "")) {
+              cur.title = m.title;
+              if (m.titleEn) cur.titleEn = m.titleEn;
+              dirty = true;
+            }
+            if (m.summary && !cur.summary) { cur.summary = m.summary; dirty = true; }
+            if (dirty) fPatched++;
+          }
+          continue;
+        }
         seen.add(id);
         const entry = {
           tmdbId: m.tmdbId,
@@ -825,14 +878,17 @@ async function main() {
           genre: Array.isArray(m.genre) ? m.genre : [],
           summary: m.summary || "",
           source: "festival",
+          festival: m.festival || "",
+          section: m.section || "",
           firstSeen: today,
         };
         wall.push(entry);
+        wallById.set(id, entry);
         delta.push(entry);
         added++;
         fAdded++;
       }
-      if (fAdded) console.log(`OK wall.json — +${fAdded} festival films`);
+      if (fAdded || fPatched) console.log(`OK wall.json — +${fAdded} festival films, ${fPatched} festival fields patched`);
     } catch {}
 
     for (const file of ["movies.json", "coming.json"]) {

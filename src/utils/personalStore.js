@@ -495,6 +495,39 @@ export async function removeFavorite(id) {
   }
 }
 
+/**
+ * 批量更新已收藏条目的元数据（2026-12-29）：上游信息源补上中文名后，
+ * 把用户之前保存的收藏卡片标题同步过来。pairs = [[id, { title, titleEn?, ... }]]。
+ * 只覆盖传入字段，保留 status / addedAt / 用户其它数据。永不抛错，返回更新条数。
+ */
+export async function patchFavorites(pairs) {
+  try {
+    if (!Array.isArray(pairs) || !pairs.length) return 0;
+    const rows = await getAll(STORE_FAVS);
+    const byId = new Map(rows.map((r) => [r.id, r]));
+    const jobs = [];
+    for (const [id, patch] of pairs) {
+      const prev = byId.get(id);
+      if (!prev || !patch) continue;
+      const next = { ...prev };
+      let changed = false;
+      for (const [k, v] of Object.entries(patch)) {
+        if (v === undefined || v === null || v === "") continue;
+        if (next[k] !== v) { next[k] = v; changed = true; }
+      }
+      if (changed) { next.updatedAt = Date.now(); jobs.push(next); }
+    }
+    if (!jobs.length) return 0;
+    await withStore(STORE_FAVS, "readwrite", (s) => {
+      for (const rec of jobs) s.put(rec);
+    });
+    emit();
+    return jobs.length;
+  } catch (_) {
+    return 0;
+  }
+}
+
 export async function clearFavorites() {
   try {
     await withStore(STORE_FAVS, "readwrite", (s) => s.clear());
@@ -898,6 +931,7 @@ export const personalStore = {
   toggleFavorite,
   setFavoriteStatus,
   removeFavorite,
+  patchFavorites,
   clearFavorites,
   getMeta,
   setMeta,

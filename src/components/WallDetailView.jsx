@@ -173,18 +173,18 @@ export default function WallDetailView({ item, locale, onClose }) {
             title={zh ? "在 TMDB 查看完整资料" : "View on TMDB"}>
             <Icons.Tmdb className="w-full h-full p-1" />
           </a>
+          {/* 想看 / 喜欢 —— 放在同一行操作按钮右侧的空白处，尺寸对齐 40px 图标按钮 */}
+          <DetailFavButtons
+            entry={makeEntry(item, isTV ? "tv" : "movie")}
+            locale={locale}
+            className="ml-auto"
+          />
         </div>
 
         <div className="mt-4">
           <SourceRecords sources={item.rssSources} locale={locale} />
         </div>
       </div>
-
-      {/* 想看 / 喜欢 —— 独立空白面板（不与正文同一行，正文再长也不挤压按钮） */}
-      <DetailFavButtons
-        entry={makeEntry(item, isTV ? "tv" : "movie")}
-        locale={locale}
-      />
 
       {/* Back button */}
             <div className="flex justify-center gap-4 pt-6 pb-8 pb-safe">

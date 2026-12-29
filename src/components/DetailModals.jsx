@@ -228,6 +228,13 @@ export function IntelDetailModal({ item, type, locale, onClose }) {
               )}
             </>
           )}
+          {/* 想看 / 喜欢 —— 放在同一行操作按钮右侧的空白处，尺寸对齐 40px 图标按钮 */}
+          <DetailFavButtons
+            entry={makeEntry(item, isMusic ? "album" : isTV ? "tv" : "movie")}
+            isMusic={isMusic}
+            locale={locale}
+            className="ml-auto"
+          />
         </div>
 
         {!isMusic && (
@@ -236,13 +243,6 @@ export function IntelDetailModal({ item, type, locale, onClose }) {
           </div>
         )}
       </div>
-
-      {/* 想看 / 喜欢（音乐为「想听 / 喜欢」）—— 独立空白面板 */}
-      <DetailFavButtons
-        entry={makeEntry(item, isMusic ? "album" : isTV ? "tv" : "movie")}
-        isMusic={isMusic}
-        locale={locale}
-      />
 
       {/* Back button — 返回情报 kept per Rex */}
       <div className="flex justify-center gap-4 pt-6 pb-8 pb-safe">
