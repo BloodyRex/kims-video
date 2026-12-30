@@ -7,7 +7,7 @@
 ![Tech Stack](https://img.shields.io/badge/React-18-61DAFB?logo=react)
 ![Tech Stack](https://img.shields.io/badge/Vite-6-646CFF?logo=vite)
 ![Tech Stack](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss)
-![Tech Stack](https://img.shields.io/badge/Cloudflare_Workers_×6-F38020?logo=cloudflare)
+![Tech Stack](https://img.shields.io/badge/Cloudflare_Workers_×7-F38020?logo=cloudflare)
 ![Tech Stack](https://img.shields.io/badge/DeepSeek-4F46E5)
 ![Tech Stack](https://img.shields.io/badge/TMDB-01D277?logo=themoviedatabase)
 ![Tech Stack](https://img.shields.io/badge/Resend-000000?logo=resend)
@@ -88,13 +88,14 @@ API 层：api.bloodyrex.xyz → Router Worker「kims-video」(workers/router.js)
   ├── /api/wall/*                       → kims-video-wall
   ├── /intelligence/{digest,subscribe,send-digest,send-test,unsubscribe} → kims-video-digest
   ├── /intelligence/*（其余）            → kims-video-intel
+  ├── /resources/*                      → kims-video-resources（影视资源检索：TMDB 标题 → Cue 公开网关 → 匹配排序 → KV 缓存）
   └── POST /*（AI 推荐 / AI 搜索）        → kims-video-intel（通用 AI 代理）
 
 存储：Cloudflare KV（DISCOVER_KV / SUBSCRIBE_KV）+ 边缘缓存 + 仓库内静态 JSON（public/api/、data/festivals/）
-外部：DeepSeek（AI）、TMDB v4（影视）、影评/剧评 RSS（IndieWire Movies / IndieWire Shows / The Film Stage / MUBI Notebook / The Playlist / TVLine / Collider TV；Letterboxd Journal 与 The A.V. Club TV 因 Cloudflare 403 预置停用；Rotten Tomatoes 无可用的官方 RSS 未接入）、Bandcamp Daily / Pitchfork / The Quietus / Stereogum / Blow 吹音乐（音乐墙 RSS）、Modern Jazz Today（WP REST 专辑）、Apple Music 热门专辑榜（Apple Marketing Tools RSS JSON）、Apple iTunes Search/Lookup API 与网易云音乐公开搜索（仅离线解析直达链接与 30 秒试听，不抓取音频流）、Resend（邮件）、电影节官方站点
+外部：DeepSeek（AI）、TMDB v4（影视）、Cue 公开检索网关（cue-api.nyork.cn / cue.mukicheung.com，仅 /v1/search + /v1/resolve）、影评/剧评 RSS（IndieWire Movies / IndieWire Shows / The Film Stage / MUBI Notebook / The Playlist / TVLine / Collider TV；Letterboxd Journal 与 The A.V. Club TV 因 Cloudflare 403 预置停用；Rotten Tomatoes 无可用的官方 RSS 未接入）、Bandcamp Daily / Pitchfork / The Quietus / Stereogum / Blow 吹音乐（音乐墙 RSS）、Modern Jazz Today（WP REST 专辑）、Apple Music 热门专辑榜（Apple Marketing Tools RSS JSON）、Apple iTunes Search/Lookup API 与网易云音乐公开搜索（仅离线解析直达链接与 30 秒试听，不抓取音频流）、Resend（邮件）、电影节官方站点
 ```
 
-6 个 Worker 均为**自包含机械切片**（不互相 import，避免 KV 前缀漂移）。部署顺序固定：5 个子 worker（`workers_dev=false`，无公网路由）→ router（保住 `api.bloodyrex.xyz` 自定义域名）。
+7 个 Worker 均为**自包含机械切片**（互不 import，避免 KV 前缀漂移）。部署顺序固定：6 个子 worker（`workers_dev=false`，无公网路由）→ router（保住 `api.bloodyrex.xyz` 自定义域名）。`kims-video-resources` 是唯一会 import 共享纯函数模块（`scripts/resource-match.mjs`）的 worker。
 
 ---
 
@@ -108,7 +109,7 @@ API 层：api.bloodyrex.xyz → Router Worker「kims-video」(workers/router.js)
 | 每日邮件摘要（主） | 06:28 | `digest-backup.yml` 调 Worker `/intelligence/send-digest`（音乐板块取音乐墙今日精选） |
 | 每日邮件摘要（备） | 06:35 | digest worker Cron `35 22 * * *`，KV 幂等标记防重发 |
 | 前端部署 | push 后 | `deploy-frontend.yml`：`verify.mjs` 门禁 → build → Cloudflare Pages |
-| Worker 部署 | push 后 | `deploy-worker.yml`（Node 24）：5 子 worker + router |
+| Worker 部署 | push 后 | `deploy-worker.yml`（Node 24）：6 子 worker + router |
 
 数据流水线结果直接 commit 回仓库（`[data]` 提交），前端消费静态 JSON——站点无需人工维护。
 
@@ -137,17 +138,18 @@ src/
 │   ├── ShareButton.jsx           # 悬浮分享面板（详情 / 购物车 / 页面三级上下文 + 卡片图片）
 │   ├── InstallAppButton.jsx      # PWA 安装按钮（beforeinstallprompt 单例捕获）
 │   ├── CartImageModal.jsx        # 卡片图片预览 / 保存 / 复制弹窗
+│   ├── ResourceSection.jsx       # 详情页「下载资源」区块（默认 1 条 + 折叠其余；data-capture-hide 不进分享图）
 │   └── Cards.jsx / IntelCards.jsx / DetailModals.jsx / SiteFooter.jsx ...
 ├── hooks/                        # useMovieDetail / useJsonData / useMusicWallData / usePeopleSearch / useActiveTabScroll / useOverlayLock
 ├── logic/useMovieEngine.js       # 推荐引擎
-├── services/                     # api / adminApi / discoverApi / migrationApi / prompts / seo / aiConfig
-└── utils/                        # personalStore / favoriteGroups / favoriteSync / captureDetailImage / detailShare / pwaInstall / musicWall / appLinks / poster / cache / stylePreference / url
+├── services/                     # api / adminApi / discoverApi / resourcesApi / migrationApi / prompts / seo / aiConfig
+└── utils/                        # personalStore / favoriteGroups / favoriteSync / captureDetailImage / detailShare / favFly / resourceTags / pwaInstall / musicWall / appLinks / poster / cache / stylePreference / url
 
-workers/                          # 6 个 Worker 源码：router + discover / intel / digest / admin / wall
-wrangler.toml                     # router（[[services]] 绑定 5 个子 worker）
-wrangler.{discover,intel,digest,admin,wall}.toml
+workers/                          # 7 个 Worker 源码：router + discover / intel / digest / admin / wall / resources
+wrangler.toml                     # router（[[services]] 绑定 6 个子 worker）
+wrangler.{discover,intel,digest,admin,wall,resources}.toml
 config/                           # music-wall.config.js、intel-rss.config.js、intelligence.config.js、壁纸主题/尺寸
-scripts/                          # fetch-intelligence-data.js、intel-rss-pipeline.mjs / intel-rss-lib.mjs、music-wall-pipeline.mjs、music-wall-resolver.mjs、festivals/*（11 站 adapter）
+scripts/                          # fetch-intelligence-data.js、intel-rss-pipeline.mjs / intel-rss-lib.mjs、music-wall-pipeline.mjs、music-wall-resolver.mjs、resource-match.mjs（资源名解析/匹配/排序纯函数）、festivals/*（11 站 adapter）
 data/festivals/                   # registry / snapshots / changes / raw 快照
 public/api/                       # 线上消费的静态 JSON 快照（含 rss-intel.json 累积状态、rss-intel-sources.json 采集状态）
 public/entry/                     # 开屏四图（横/竖屏）
@@ -165,7 +167,7 @@ push `main`（`src/**`、`public/**`、`index.html`、`vite.config.*`、`package
 GitHub Pages 步骤为 `continue-on-error` 的旁路，不影响线上。
 
 ### Worker
-push `workers/**` / `wrangler*.toml` / 壁纸配置 → `deploy-worker.yml`：先 5 个子 worker，最后 router。
+push `workers/**` / `wrangler*.toml` / 壁纸配置 → `deploy-worker.yml`：先 6 个子 worker，最后 router（`kims-video-resources` 与 discover/intel/digest 共用 `TMDB_API_READ_ACCESS_TOKEN` secret）。
 
 ### Actions Secrets
 `CLOUDFLARE_API_TOKEN` · `CLOUDFLARE_ACCOUNT_ID` · `TMDB_API_READ_ACCESS_TOKEN` · `DEEPSEEK_API_KEY` · `RESEND_API_KEY` · `DIGEST_SECRET`
@@ -182,6 +184,10 @@ npm run build        # prebuild 生成 sitemap，postbuild 生成类型页/详�
 
 ## 🆕 近期更新 / Recent Updates（2026-12）
 
+- **下载资源（2026-12-30，Phase 1）**：详情页卡片最后一块新增「下载资源」——主动点「搜索资源」才请求 Cue 公开网关（`/resources/search`，TMDB 标题/原名/别名 → 主备镜像 → 匹配+画质排序 → KV `res:v1:*` 7 天缓存，空结果 2 天）；默认只展示 1 条推荐，其余折叠；整块 `data-capture-hide`，**不会出现在任何卡片图片里**；未上映/刚上映有专门提示；音乐作品无入口（网关索引不含音乐）。
+- **收藏按钮飞入动画**：卡片/详情页点收藏后，8-bit 像素块从收藏按钮阶梯跳进右侧「我的收藏」购物车按钮并触发落点脉冲（`src/utils/favFly.js`）。
+- **推荐结果「完整资料」修复**：之前一律按 movie 取详情，剧集条目会解析成同 tmdbId 的另一部电影（如 无敌少侠 → The Music Box Kid）；现按条目类型取 tv/movie，并把 `&type=tv` 写进 URL；进入详情页强制回到页面顶部。
+- **购物车收藏详情浮层层级**：`FavoriteDetailModal` 在购物车内由 `z-[60]` 改为 `z-[53]`（高于购物车 50、低于右侧悬浮按钮 55），手机端右侧分享/收藏/语言按钮不再被遮挡。
 - **收藏体系**：6 组分类 + 空分类不显示 + 右侧悬浮购物车（大图 / 小图、手势返回、浮层分享）+ 详情页「想看 / 想听 · 喜欢」按钮 + 卡片图片导出（自动降采样，手机也导出电脑版排版）+ 收藏标题随信息源中文名同步。
 - **精选单元与周情报电影节精选同源**：两者都读 `public/api/festival-films.json`（266 部，按 7 个电影节分组），影视墙精选单元支持按电影节二级筛选与卡片角标。
 - **音乐墙**（`/music-wall`）：七来源采集 + 每日 6 项精选 + 特别企划 + 全量档案；Apple Music 区域直链、Bandcamp 直链、网易云实体链接与 30 秒试听；614 条 DeepSeek 译名（`zhMap`）。
@@ -198,7 +204,7 @@ npm run build        # prebuild 生成 sitemap，postbuild 生成类型页/详�
 |---|---|
 | 构建 | Vite 6（CI Node 24） |
 | 前端 | React 18.3 + React Router 7 + Tailwind CSS 4 |
-| 后端 | Cloudflare Workers ×6（ESM + Service Bindings） |
+| 后端 | Cloudflare Workers ×7（ESM + Service Bindings） |
 | 存储 | Cloudflare KV + 边缘缓存 + 仓库静态 JSON |
 | AI | DeepSeek Chat（推荐问答 / 摘要 / 翻译） |
 | 数据 | TMDB v4 · Bandcamp Daily / Pitchfork / The Quietus / Stereogum / Blow / Modern Jazz Today / Apple Music 榜单 · iTunes Search API · 网易云公开搜索（链接解析）· 电影节官方站点（BIFF 釜山、BFI、Cannes、HKIFF、IDFA、IFFR、Venice、SIFF 上海、JCC 迦太基、Les Arcs、WFFT 东京） |

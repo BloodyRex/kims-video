@@ -32,9 +32,11 @@
           ├─ kims-video-intel：/intelligence/*（数据端点 + 通用 AI 代理）
           ├─ kims-video-digest：/intelligence/{digest,subscribe,send-digest,send-test,unsubscribe}
           ├─ kims-video-admin：/admin/*
-          └─ kims-video-wall：/api/wall/*（主题壁纸生图）
+          ├─ kims-video-wall：/api/wall/*（主题壁纸生图）
+          └─ kims-video-resources：/resources/*（影视资源检索：TMDB → Cue 公开网关 → 匹配排序 → KV 缓存）
           │
           ├─ TMDB API（电影/剧集数据，zh-CN + en-US 双语）
+          ├─ Cue 公开检索网关（cue-api.nyork.cn 主 / cue.mukicheung.com 备：POST /v1/search、POST /v1/resolve）
           ├─ 音乐墙七来源（Bandcamp / Pitchfork / Quietus / Stereogum / Blow / Modern Jazz Today / Apple Music 榜单）
           ├─ Apple iTunes Search/Lookup API + 网易云公开搜索（离线解析直达链接与 30 秒试听，不抓音频流）
           ├─ DeepSeek API（AI 推荐、问答、摘要、精选、翻译）
@@ -147,9 +149,9 @@ JSON-LD（WebSite + SearchAction + 详情页）、OG 标签、hreflang（zh/en/x
 
 ---
 
-## 5. 后端（Cloudflare Workers ×6，`workers/` 目录）
+## 5. 后端（Cloudflare Workers ×7，`workers/` 目录）
 
-> 旧版单文件 `workers-1.4.js` 已归档删除（git 历史仍可找回）。现为 router + 5 个自包含子 worker 的机械切片，逻辑逐字节保留；KV key 前缀（`result:` / `wallRec:` 等）不得改动，否则数据丢失。
+> 旧版单文件 `workers-1.4.js` 已归档删除（git 历史仍可找回）。现为 router + 6 个自包含子 worker 的机械切片，逻辑逐字节保留；KV key 前缀（`result:` / `wallRec:` / `res:` 等）不得改动，否则数据丢失。
 
 | Worker | 文件 | 部署配置 | 职责 |
 |---|---|---|---|
@@ -159,6 +161,7 @@ JSON-LD（WebSite + SearchAction + 详情页）、OG 标签、hreflang（zh/en/x
 | `kims-video-digest` | `workers/digest.js` | `wrangler.digest.toml` | 邮件渲染与发送 + Cron `35 22 * * *` |
 | `kims-video-admin` | `workers/admin.js` | `wrangler.admin.toml` | `/admin/*` |
 | `kims-video-wall` | `workers/wall.js` | `wrangler.wall.toml` | `/api/wall/*` 主题壁纸生图 |
+| `kims-video-resources` | `workers/resources.js` | `wrangler.resources.toml` | `/resources/*` 影视资源检索（Cue 公开网关；共享纯函数 `scripts/resource-match.mjs`；复用 `DISCOVER_KV`） |
 
 ### 5.1 端点清单
 
@@ -183,11 +186,14 @@ JSON-LD（WebSite + SearchAction + 详情页）、OG 标签、hreflang（zh/en/x
 | `/discover/results/{id}/like`、`/upload` | POST | 点赞 / 缩略图上传（R2） |
 | `/discover/thumbnail/{id}` | GET | R2 缩略图读取（CDN 缓存 1 天） |
 | `/admin/login`、`/admin/results(/{id})` | POST / GET / DELETE / PATCH | 后台管理（Bearer token） |
+| `/resources/cache?type=&tmdbId=&season=` | GET | 详情页 peek：只读 KV（不触达网关），无缓存时 `{ok:true,cached:false,items:[]}` |
+| `/resources/search` | POST | 主动检索 `{type:"movie"\|"tv", tmdbId, season?, refresh?}`：TMDB 标题/原名/别名 → Cue 网关主备 → 匹配+排序 → KV 写入；`refresh=true` 有 60s 节流；关键词由服务端生成（不开放任意 query） |
+| `/resources/health` | GET | 两个 Cue 网关镜像连通性探针（各 6s 超时，返回 ok/ms/count） |
 
 ### 5.2 存储结构（Cloudflare KV ×2 + R2 ×1）
 
 - `SUBSCRIBE_KV`：`sub:{email}`（订阅者）、`digest:{date}`（当日邮件 HTML 缓存 24h）、`digestStatus:{date}`（发送去重标记）
-- `DISCOVER_KV`：`result:{id}`（社区精选文档，含 likes）、`wallRec:{tmdbId}`（用户推荐片）、`wallrl:{ip}`（限流计数）、`__warmup`
+- `DISCOVER_KV`：`result:{id}`（社区精选文档，含 likes）、`wallRec:{tmdbId}`（用户推荐片）、`wallrl:{ip}`（限流计数）、`__warmup`、`res:v1:{type}:{tmdbId}` / `res:v1:tv:{tmdbId}:s{N}` / `res:v1:{type}:{tmdbId}:latest`（资源检索缓存，见 6.11）
 - `DISCOVER_R2`：`thumbnails/{id}.png`
 
 ### 5.3 关键约束：Cloudflare 免费版 50 子请求上限
@@ -295,6 +301,17 @@ JSON-LD（WebSite + SearchAction + 详情页）、OG 标签、hreflang（zh/en/x
 - 产出 `public/api/festival-films.json`：`{ updated, count, films[] }`，每部含 `tmdbId / title / titleEn / summary / festival / section / poster / rating / year`。当前 266 部：伦敦 BFI 67 / 威尼斯 54 / 釜山 49 / 戛纳 45 / 阿姆斯特丹 IDFA 26 / 鹿特丹 IFFR 24 / 香港 HKIFF 1。
 - 消费方：影视墙「精选单元」筛选（按 tmdbId 全集过滤 + 按电影节二级分组）与周情报「电影节精选」tab——两者同源，`movies.json` / `wall.json` 只是补评分与海报的旁路。
 
+### 6.11 下载资源检索（`/resources/*`，2026-12-30 起）
+
+- **来源**：Cue 公开检索网关（`cue-api.nyork.cn` 主 → `cue.mukicheung.com` 备）。已对照 Cue 源码 `cinebridge/connectors.py:626 GatewaySource`：协议只有 `POST /v1/search {query}` 与 `POST /v1/resolve {ref}`（`/health` 探针），网关会拒绝额外字段（`limit/page/type/year` 一律 400 `invalid_query`），**没有分页**；Cue 的 AList/OpenList/JSON/豆瓣源都是用户本地私有源，公开网关未暴露 → 我们已用满其公开能力。
+- **索引特征（实测）**：只有影视资源（4K 蓝光 / WEB-DL / 剧集整季包，来源含 4ksj / LelveTV / DreamHD / BlackTV / ParkTV 等），**没有音乐**（周杰伦 / Taylor Swift / 伍佰 均 0 条）；`size` 字段恒为 0（体积只能从名字解析）；`year` 常为 null；同一查询结果数会波动（多上游超时合并）；零结果查询可能慢到 4–5 s。
+- **查询**：只接受 `type + tmdbId`（不开放任意关键词代理）。服务端从 TMDB 取 `zh-CN` 标题 + 原名 + `alternative_titles`（按 `iso_3166_1` 只留 CN/TW/HK/SG/US/GB/AU/CA，避免立陶宛语之类无用别名），首轮并行发「中文名 + 原名」2 条；首轮 0 命中才发第二轮（别名 / 冒号前半 / 去空格紧凑写法 / 剧集「第N季」，≤4 条，4s 上限）。单次 6s 超时、总预算 12s；镜像按顺序切换。
+- **匹配闸门**（`scripts/resource-match.mjs`，纯函数）：标题 `titlesCompatible`（完全相同；或前缀包含且长度比 ≥0.75；或长度比 ≥0.5 且短串 ≥4 字——覆盖索引站省略副标题的「利刃出鞘2 ↔ 利刃出鞘2：抽丝剥茧」）；中文名冲突闸门（双方都有中文名且不兼容 → 拒，拦「快乐老友记 Friends.S02」）；年份（电影 ±1；**剧集允许候选年份晚于首播年**，早于首播年才拒——索引里的年份通常是该季播出年）；剧集：拒单集散集、需整季/合集形态、季号必须命中（否则进 `otherSeason`）；电影：拒整季包形态；弱标题（前缀/别名）必须靠年份坐实。
+- **排序**：`tier*100 + quality`。tier 5=精确标题+精确年份，4=精确标题（年份未知/接近/剧集晚于首播），3=弱标题+年份命中。quality = 分辨率（2160=40 / 1080=24 / 720=12）+ 版本（REMUX 24 / BluRay 18 / WEB-DL 14 / WEBRip 8 / HDTV 4）+ HDR（DV 12 / HDR10+ 10 / HDR 8）+ 音频（Atmos 10 / TrueHD 6 / DTS-HD 4 / DTS 2）+ 字幕（中字 +12 / 仅英文字 −6）+ 原盘镜像 −10 + 整季包 +6 / 分段包（第01-04集）−6 + 体积合理性（4K 8–80G +3、>150G −3）。按 info_hash 去重（base32 转 hex）。
+- **缓存**：KV `res:v1:{type}:{tmdbId}`（电影）/ `res:v1:tv:{tmdbId}:s{N}` + `:latest`（剧集；只有未指定季号的调用才读 latest，指定季号不回退）；有结果 TTL 7 天，空结果 2 天；`refresh=true` 绕过读并有 60s 节流；未上映（release_date > 今天，北京时区）直接返回 `note:"unreleased"` 不打网关；上映 ≤21 天标 `note:"recent"`。结果只写 KV，不写 `public/api/*.json`、不碰收藏库。
+- **前端**：`src/components/ResourceSection.jsx`（`WallDetailView` + `IntelDetailModal` 卡片**最后一块**，在「推荐来源记录」下方）；打开详情只发一次 `/resources/cache` peek；默认只显示 1 条 + 「展开其余 N 条」；整块 `data-capture-hide` → `captureDetailImage` 克隆时整块删除，**不进任何卡片图片**；音乐/无 tmdbId 不渲染。
+- **覆盖率（2026-12-30 实测，40 部按年份抽样的 wall.json 影片）**：16/40 有匹配；2026 年新片 0/26（`raw=0`，索引尚未收录）；无结果里绝大多数是网关本身 0 条，不是匹配拒绝。
+
 ---
 
 ## 7. 数据流水线（GitHub Actions）
@@ -335,7 +352,7 @@ tasks 顺序（刻意设计）：**movies → tv → coming → weekly → hidde
 
 ## 10. 部署与运维
 
-**Secrets**：`deploy-worker.yml` 每次部署自动同步到对应 Worker：`TMDB_API_READ_ACCESS_TOKEN`（discover / intel / digest）、`DEEPSEEK_API_KEY`（intel / digest）、`FESTIVAL_DISPATCH_TOKEN`（discover，Worker cron 触发电影节 workflow 用）、`RESEND_API_KEY`（digest）、`DIGEST_SECRET`（digest）。**需在 Cloudflare 后台/本地写入维护**（非 GitHub secret）：`ADMIN_PASSWORD`（kims-video-admin，2026-12-19 已重设并验证 `/admin/login` 200）、`GITHUB_TOKEN`（admin，`/admin/set-authorization` 用，2026-12-19 已写入）、`ARK_API_KEY`（wall，壁纸生图暂停中，未设时 `/api/wall/gen` 返回 501）。GitHub Secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`、`TMDB_API_READ_ACCESS_TOKEN`、`DEEPSEEK_API_KEY`、`RESEND_API_KEY`、`DIGEST_SECRET`、`FESTIVAL_DISPATCH_TOKEN`。本地 wrangler 运维需另外 `wrangler login` 或配置带 Workers Scripts / Pages / KV（/R2）权限的 `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`；KV 命令加 `--remote`。**边缘缓存**：`/api/*.json` 目前只靠浏览器 `max-age=300`（`cf-cache-status: DYNAMIC`），可在 Cloudflare 后台 Caching → Cache Rules 加规则「URI Path starts with `/api/` 且 ends with `.json` → Eligible for cache，Edge TTL 5 分钟，Browser TTL 5 分钟」获得边缘缓存（2026-12-19 待加：当前 API Token 缺 Zone Cache Rules 权限）。
+**Secrets**：`deploy-worker.yml` 每次部署自动同步到对应 Worker：`TMDB_API_READ_ACCESS_TOKEN`（discover / intel / digest / resources）、`DEEPSEEK_API_KEY`（intel / digest）、`FESTIVAL_DISPATCH_TOKEN`（discover，Worker cron 触发电影节 workflow 用）、`RESEND_API_KEY`（digest）、`DIGEST_SECRET`（digest）。**需在 Cloudflare 后台/本地写入维护**（非 GitHub secret）：`ADMIN_PASSWORD`（kims-video-admin，2026-12-19 已重设并验证 `/admin/login` 200）、`GITHUB_TOKEN`（admin，`/admin/set-authorization` 用，2026-12-19 已写入）、`ARK_API_KEY`（wall，壁纸生图暂停中，未设时 `/api/wall/gen` 返回 501）。GitHub Secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`、`TMDB_API_READ_ACCESS_TOKEN`、`DEEPSEEK_API_KEY`、`RESEND_API_KEY`、`DIGEST_SECRET`、`FESTIVAL_DISPATCH_TOKEN`。本地 wrangler 运维需另外 `wrangler login` 或配置带 Workers Scripts / Pages / KV（/R2）权限的 `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`；KV 命令加 `--remote`。**边缘缓存**：`/api/*.json` 目前只靠浏览器 `max-age=300`（`cf-cache-status: DYNAMIC`），可在 Cloudflare 后台 Caching → Cache Rules 加规则「URI Path starts with `/api/` 且 ends with `.json` → Eligible for cache，Edge TTL 5 分钟，Browser TTL 5 分钟」获得边缘缓存（2026-12-19 待加：当前 API Token 缺 Zone Cache Rules 权限）。
 
 **本地开发**：`npm run dev`（vite proxy 转发 /api 到 api.bloodyrex.xyz，*.json 直读本地）。**构建**：`npm run build`（prebuild 生成 sitemap，postbuild 生成类型页/详情页）。**验证套路**：`for f in workers/*.js; do node --check "$f" || exit 1; done && node --check scripts/fetch-intelligence-data.js && npx vite build`（Windows 下 `hermes verify` 需 `--skip-start`，start 阶段会挂起）。
 
@@ -357,6 +374,8 @@ tasks 顺序（刻意设计）：**movies → tv → coming → weekly → hidde
 - **PWA 复验（2026-12-30）**：线上 installability 无报错、SW 已接管、安装按钮可点（详见 4.2 ⑦）；本地已安装过时按钮按设计不渲染。
 - **中国大陆访问优化（2026-12-30）**：路由懒加载 + 首屏 JS 794KB→484KB、preconnect/字体预加载、SW v5 接管 `/api/*.json`（SWR）与海报（cache-first，上限 400），二次读取 `wall.json` 7–9ms（网络 458–1800ms）；详见 4.6。同日修复 SW 把 SPA 回退的 index.html 当 `/assets/*.js` 缓存导致的白屏事故（§12.14）。
 - 文档基线：本手册更新于 2026-12-30（同步精选单元/电影节精选同源、音乐墙、我的收藏 6 组细分与购物车、卡片图片导出、PWA 复验、性能/弱网优化与 SW v5；修正 6.6 重复段落与 6.8 重复编号）。
+- **下载资源检索（2026-12-30，Phase 1）**：新增第 7 个 Worker `kims-video-resources`（`wrangler.resources.toml`，复用 `DISCOVER_KV`，路由 `/resources/*`），详情页卡片最后一块新增「下载资源」（默认 1 条 + 折叠，`data-capture-hide` 不进分享图；音乐无入口；未上映/刚上映有专门提示）。见 6.11。同日：收藏按钮 8-bit 飞入购物车动画（`utils/favFly.js`）、购物车收藏详情浮层 `z-[53]` 不再遮挡右侧按钮、AI 推荐「完整资料」按条目类型取 tv/movie 且进入详情回到顶部。
+- **豆瓣片单同步（Phase 2）**：未开始（需求见项目任务说明；待 Phase 1 验收后启动）。
 
 ---
 
@@ -378,3 +397,7 @@ tasks 顺序（刻意设计）：**movies → tv → coming → weekly → hidde
 14. **SPA 回退页会污染 Service Worker 缓存**（2026-12-30 线上白屏事故）：Cloudflare Pages 的 `_redirects` 是 `/* /index.html 200`，所以一个「边缘还没同步到的 `/assets/index-xxx.js`」会返回 **200 + text/html 的 index.html**。旧 SW 只要 `resp.ok` 就把 `/assets/*` 写进 cache-first 缓存 → 之后永远拿到 HTML 当 JS → 白屏、且 `immutable` 让它自愈不了（本地实测 `caches.match()` 拿到 `text/html` 7171 字节，真文件 267KB）。修法：SW 所有缓存读写都校验 `Content-Type`（js 必须 javascript、css 必须 css、json 必须 json、任何 `text/html` 一律不缓存且命中当未命中），并 bump 缓存名清掉中毒条目。改 SW 一定同时 `?v=N`，否则旧缓存要等 4 小时 HTTP 缓存过期。
 15. **改 Vite manualChunks 后要实测首屏**：把 `dom-to-image-more` 拆成独立块前它在 `vendor` 块里，被首页静态依赖带着进首屏；`manualChunks` 里给它单开 `vendor-capture` 并只经 `import()` 引用，首屏才真正减掉 26KB。判断标准看 `dist/index.html` 的 `modulepreload` 列表，而不是 chunk 大小。
 16. **懒加载页面记得包 `Suspense`**：`React.lazy` 在 `<Routes>` 里必须在 `Suspense` 内（否则 Suspense boundary 缺失直接报错）；`dom-to-image-more` 是 CJS 默认导出，动态 `import()` 后要取 `{ default }`。改完后逐路由点一遍确认渲染。
+17. **新增子 Worker 要同步 4 处**：`workers/x.js` + `wrangler.x.toml`（`workers_dev = false`）+ `workers/router.js` 路由 + `wrangler.toml` `[[services]]` 绑定 + `deploy-worker.yml` 部署步骤/secret，并且 `tests/unit/repo-consistency.test.mjs` 里写死了「worker 数量 / [[services]] 数量 / CORS 白名单 / KV 前缀」，不改会挂 Checks。
+18. **TMDB 的 movie 与 tv 是两套 id 空间**：同一数字 id 在两边可能都存在（`无敌少侠` tv 95557 → movie 95557 = The Music Box Kid）。按 tmdbId 取详情必须同时带类型；AI 推荐条目要按 `rec.type`（电影/剧集）决定 movie/tv，深链要把 `&type=tv` 写进 URL。
+19. **Cue 网关的脾气**：搜索结果非确定（同 query 时而 30 条时而 2 条，多上游超时合并）；零结果查询可能 4–5 s；`size` 恒为 0（体积从名字解析）；`year` 常为 null（剧集资源尤其）；搜音乐必为 0；额外字段（limit/page/year）会 400。因此必须缓存 + 并行发查询 + 剧集年份只做下界闸门 + 零结果也缓存（2 天）。
+20. **浮层叠层**：根级固定浮层（`FavoritesCart` 的收藏详情 `z-[53]`）要放在右侧悬浮按钮组（购物车打开时 `z-[55]`）之下、购物车 `DetailOverlay`（`z-50`）之上；页面内部的详情浮层（DetailOverlay z-50）因 `.graffiti-bg` 的 `isolation:isolate` 不参与根层竞争，不受影响。改层级先量 `elementFromPoint` 是否命中按钮。
