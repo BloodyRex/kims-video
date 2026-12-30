@@ -364,7 +364,7 @@ const ResultsPage = ({
 
                 <div className="flex flex-row gap-2 mt-4">
                   <button
-                    onClick={() => onViewDetail(rec.tmdbId)}
+                    onClick={() => onViewDetail(rec.tmdbId, rec.type)}
                     disabled={!rec.tmdbId}
                     className={`flex-1 px-3 py-3 max-sm:py-2 bg-[#00dd00] hover:bg-[#00ff00] text-black border-4 border-black text-xs font-black uppercase transition-colors flex items-center justify-center shadow-[4px_4px_0_0_#000] active:translate-y-1 active:shadow-none pixel-font ${
                       !rec.tmdbId ? "opacity-40 pointer-events-none" : ""

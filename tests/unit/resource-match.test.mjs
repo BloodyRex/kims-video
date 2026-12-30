@@ -314,7 +314,28 @@ test("alternateQueries: 别名（区名/台名）+ 其它英文别名，去重�
   assert.deepEqual(alternateQueries(t, ["沙丘2", "Dune: Part Two"]), ["沙丘：第二部", "Dune Part Two"]);
 });
 
-test("fallbackQueries: 冒号前半 + 剧集第N季", () => {
-  assert.deepEqual(fallbackQueries(tvTarget("蜘蛛侠：纵横宇宙", "Spider-Man: Across the Spider-Verse", 2023, 0), ["蜘蛛侠：纵横宇宙"]), ["蜘蛛侠"]);
-  assert.deepEqual(fallbackQueries(tvTarget("三体", "3 Body Problem", 2024, 1), ["三体"]), ["三体 第一季"]);
+test("fallbackQueries: 冒号前半 + 去空格写法 + 剧集第N季", () => {
+  const q1 = fallbackQueries(tvTarget("蜘蛛侠：纵横宇宙", "Spider-Man: Across the Spider-Verse", 2023, 0), ["蜘蛛侠：纵横宇宙", "Spider-Man: Across the Spider-Verse"]);
+  assert.ok(q1.includes("蜘蛛侠"), JSON.stringify(q1));
+  assert.ok(q1.includes("Spider-Man"), JSON.stringify(q1));
+  assert.ok(q1.length <= 4);
+  const q2 = fallbackQueries(tvTarget("三体", "3 Body Problem", 2024, 1), ["三体", "3 Body Problem"]);
+  assert.ok(q2.includes("三体 第一季"), JSON.stringify(q2));
+  // "沙丘 2" → "沙丘2"（网关按空格分词，中文+数字带空格会丢主片源）
+  const q3 = fallbackQueries(movieTarget("沙丘 2", "", 2024), ["沙丘 2"]);
+  assert.ok(q3.includes("沙丘2"), JSON.stringify(q3));
+});
+
+test("match: 省略副标题的片源可匹配（利刃出鞘2：抽丝剥茧 → 索引写 利刃出鞘2）", () => {
+  const t = movieTarget("利刃出鞘2：抽丝剥茧", "Glass Onion: A Knives Out Mystery", 2022);
+  const c = parseRelease(item("利刃出鞘2[杜比视界版本][简繁英字幕].Glass.Onion.A.Knives.Out.Mystery.2022.2160p.NF.WEB-DL.DDP.5.1.Atmos.DV.H.265-GRP 20GB"));
+  const m = matchCandidate(t, c);
+  assert.equal(m.ok, true);
+  assert.equal(m.tier, 3); // 弱标题匹配，靠年份坐实
+});
+
+test("match: 短前缀不误配（沙丘 → 沙丘2 需要年份，年份不符仍拒）", () => {
+  const t = movieTarget("沙丘2", "Dune: Part Two", 2024);
+  const c = parseRelease(item("1017.沙丘4k Dune.1984.2160p.BluRay.HEVC.DTS-HD.MA.5.1-TASTED[4ksj.com]"));
+  assert.equal(matchCandidate(t, c).ok, false);
 });

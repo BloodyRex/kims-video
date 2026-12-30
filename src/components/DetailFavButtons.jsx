@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Icons } from "./Icons";
 import { useLocale } from "../i18n";
 import { listFavorites, setFavoriteStatus, removeFavorite } from "../utils/personalStore";
+import { flyToCart } from "../utils/favFly";
 
 /**
  * 详情页「想看 / 喜欢」按钮组（Rex 2026-12-29 改版）。
@@ -18,6 +19,8 @@ import { listFavorites, setFavoriteStatus, removeFavorite } from "../utils/perso
 export default function DetailFavButtons({ entry, isMusic = false, locale, className = "" }) {
   const zh = locale === "zh";
   const [status, setStatus] = useState(null); // null | "want" | "like"
+  const wantRef = useRef(null);
+  const likeRef = useRef(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -40,6 +43,7 @@ export default function DetailFavButtons({ entry, isMusic = false, locale, class
     }
     const res = await setFavoriteStatus(entry, next);
     setStatus(res || null);
+    if (res) flyToCart(next === "want" ? wantRef.current : likeRef.current, { kind: next });
   };
 
   const wantLabel = isMusic ? (zh ? "想听" : "WANT TO LISTEN") : (zh ? "想看" : "WANT TO WATCH");
@@ -68,6 +72,7 @@ export default function DetailFavButtons({ entry, isMusic = false, locale, class
   return (
     <div className={`inline-flex items-center gap-2 sm:gap-3 ${className}`}>
       <button
+        ref={wantRef}
         type="button"
         onClick={() => choose("want")}
         aria-pressed={status === "want" ? "true" : "false"}
@@ -84,6 +89,7 @@ export default function DetailFavButtons({ entry, isMusic = false, locale, class
       </button>
 
       <button
+        ref={likeRef}
         type="button"
         onClick={() => choose("like")}
         aria-pressed={status === "like" ? "true" : "false"}

@@ -29,6 +29,7 @@ export function FavoritesCartButton({ locale, onClick, open = false }) {
       aria-label={label}
       aria-expanded={open ? "true" : "false"}
       title={label}
+      data-fav-cart-button="true"
       className="w-7 h-7 sm:w-8 sm:h-8 bg-[#ff00ff] border-2 border-black text-black flex items-center justify-center hover:bg-black hover:text-[#ff00ff] transition-colors shadow-[2px_2px_0_0_#000] active:translate-y-0.5 active:shadow-none"
     >
       <Icons.ShoppingCart className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
@@ -267,7 +268,7 @@ export default function FavoritesCartOverlay({ locale, onClose }) {
             fav={detailFav}
             locale={locale}
             onClose={() => setDetailFav(null)}
-            zClass="z-[60]"
+            zClass="z-[53]"
           />
         </Suspense>
       )}

@@ -400,17 +400,38 @@ export function useMovieEngine() {
     setIsCapturing(true);
   };
 
-  const handleViewDetail = (recTmdbId) => {
+  const handleViewDetail = (recTmdbId, recType) => {
     if (!recTmdbId) return;
+    // 推荐条目的类型来自 AI 文本（"电影" / "剧集"）。以前一律按 movie 取详情，
+    // 剧集条目会解析成同 tmdbId 的另一部电影（如 无敌少侠 95557 → The Music Box Kid）。
+    const s = String(recType || "");
+    const isTv = /剧集|电视剧|连续剧|剧集版|迷你剧|动画剧/i.test(s)
+      ? true
+      : /电影|短片|Movie|Film/i.test(s)
+      ? false
+      : /tv\s*series|\btv\b|series/i.test(s);
+    const kind = isTv ? "tv" : "movie";
+    setDetailMediaType(kind);
     setDetailMovieId(String(recTmdbId));
     setDetailData(null);
     const sourceTmdbIds = [
       sourceTmdbId ? Number(sourceTmdbId) : null,
       secondaryMovie?.tmdbId ? Number(secondaryMovie.tmdbId) : null,
     ].filter(Boolean);
-    updateUrl(sourceTmdbIds, recTmdbId);
+    updateUrl(sourceTmdbIds, recTmdbId, kind);
     setStep("detail");
   };
+
+  // 进入详情页时回到页面顶部：推荐结果页很长，手机上点靠下的「完整资料」，
+  // 换页后浏览器保留原滚动位置 → 详情页停在最底部。深链打开详情也走这里。
+  useEffect(() => {
+    if (step !== "detail") return;
+    try {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    } catch (_) {}
+  }, [step, detailMovieId]);
 
   const handleShare = async () => {
     const currentUrl = window.location.href;

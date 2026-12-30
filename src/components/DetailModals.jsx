@@ -241,15 +241,15 @@ export function IntelDetailModal({ item, type, locale, onClose }) {
         {!isMusic && (
           <>
             <div className="mt-4">
+              <SourceRecords sources={item.rssSources} locale={locale} />
+            </div>
+            <div className="mt-4">
               <ResourceSection
                 tmdbId={item.tmdbId}
                 mediaType={isTV ? "tv" : "movie"}
                 season={isTV ? item.season || 0 : 0}
                 locale={locale}
               />
-            </div>
-            <div className="mt-4">
-              <SourceRecords sources={item.rssSources} locale={locale} />
             </div>
           </>
         )}

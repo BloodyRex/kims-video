@@ -212,7 +212,17 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
         ? `未找到${seasonNo ? `第 ${seasonNo} 季` : "当前季"}的资源；索引里只有${list || "其它季"}`
         : `No sources for the requested season — the index only has ${otherSeasons.map((n) => `S${n}`).join(", ") || "other seasons"}`;
     }
-    return zh ? "未找到匹配的下载资源" : "No matching sources found";
+    if (data?.note === "unreleased") {
+      return zh ? "该片尚未上映，索引里暂无资源" : "Not released yet — no sources indexed";
+    }
+    if (data?.note === "recent") {
+      return zh
+        ? "该片刚上映，资源可能还没被收录（索引以 4K 蓝光 / WEB-DL 片源为主，收录通常有延迟），可稍后再点「刷新」"
+        : "Recently released — sources may not be indexed yet (the index is 4K/Blu-ray focused and lags). Try Refresh later.";
+    }
+    return zh
+      ? "未找到匹配的下载资源（索引以 4K 蓝光 / WEB-DL 片源为主，新片与冷门片收录有延迟；可稍后再点「刷新」）"
+      : "No matching sources found (the index is 4K/Blu-ray focused and lags on new or niche titles — try Refresh later)";
   })();
 
   return (

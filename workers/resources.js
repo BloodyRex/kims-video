@@ -156,10 +156,10 @@ async function kvGet(env, key) {
   }
 }
 
-async function kvPut(env, key, value) {
+async function kvPut(env, key, value, ttl = KV_TTL_SECONDS) {
   if (!env.DISCOVER_KV) return;
   try {
-    await env.DISCOVER_KV.put(key, JSON.stringify(value), { expirationTtl: KV_TTL_SECONDS });
+    await env.DISCOVER_KV.put(key, JSON.stringify(value), { expirationTtl: ttl });
   } catch (_) {}
 }
 
@@ -218,6 +218,7 @@ async function buildTarget(type, tmdbId, token, seasonParam) {
     originalTitle: String(original || "").trim(),
     titles: titles.slice(0, 12),
     year: year >= 1900 && year <= 2100 ? year : 0,
+    releaseDate: date ? String(date).slice(0, 10) : "",
     season,
     seasonsAvailable: (det.seasons || [])
       .map((s) => Number(s?.season_number))
@@ -240,6 +241,36 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
   const cacheKey = seasonKey(type, tmdbId, target.season);
   const nowIso = new Date().toISOString();
   const deadline = Date.now() + GW_TOTAL_BUDGET_MS;
+
+  // 上映日期预判（北京时区）：还没上映 → 索引里不可能有资源，直接给提示，不打网关；
+  // 刚上映（≤21 天）→ 打上 "recent" 提示（索引收录有延迟）。
+  const todayCN = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+  const relDate = target.releaseDate || "";
+  const emptyPayload = (note) => ({
+    v: CACHE_VERSION,
+    type,
+    tmdbId,
+    season: target.season,
+    title: target.title,
+    titleEn: target.originalTitle,
+    year: target.year || null,
+    fetchedAt: nowIso,
+    gateway: null,
+    queries: [],
+    stats: { raw: 0, matched: 0, otherSeason: 0, queries: 0 },
+    items: [],
+    otherSeason: [],
+    seasonsAvailable: target.seasonsAvailable,
+    note,
+  });
+  if (relDate && relDate > todayCN) {
+    const payload = emptyPayload("unreleased");
+    await kvPut(env, cacheKey, payload, 86400);
+    await kvPut(env, latestKey(type, tmdbId), payload, 86400);
+    return { ok: true, payload };
+  }
+  const daysSinceRelease = relDate ? Math.floor((Date.parse(todayCN) - Date.parse(relDate)) / 86400000) : null;
+  const note = daysSinceRelease != null && daysSinceRelease <= 21 ? "recent" : null;
 
   const queries = buildQueryVariants(target);
   const merged = new Map(); // name -> { raw, base }
@@ -275,7 +306,7 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
 
   // 首轮命中不足 → 补查询（别名 / 冒号前半 / 剧集"第N季"），并行 + 较短超时上限
   if (ranked.items.length < MIN_ACCEPTED_FOR_NO_EXTRA && Date.now() < deadline) {
-    const extra = [...alternateQueries(target, usedQueries), ...fallbackQueries(target, usedQueries)].slice(0, 3);
+    const extra = [...alternateQueries(target, usedQueries), ...fallbackQueries(target, usedQueries)].slice(0, 4);
     if (extra.length) {
       const round2Deadline = Math.min(deadline, Date.now() + GW_ROUND2_TIMEOUT_MS);
       await Promise.all(extra.map((q) => runQuery(q, round2Deadline, GW_ROUND2_TIMEOUT_MS)));
@@ -317,10 +348,13 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
     items: items.map(({ ...rest }) => rest),
     otherSeason,
     seasonsAvailable: target.seasonsAvailable,
+    note,
   };
 
-  await kvPut(env, cacheKey, payload);
-  await kvPut(env, latestKey(type, tmdbId), payload);
+  // 空结果只缓存 2 天（新片随时可能被索引收录），有结果缓存 7 天
+  const ttl = items.length || otherSeason.length ? KV_TTL_SECONDS : 2 * 86400;
+  await kvPut(env, cacheKey, payload, ttl);
+  await kvPut(env, latestKey(type, tmdbId), payload, ttl);
   return { ok: true, payload };
 }
 

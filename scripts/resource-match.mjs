@@ -296,6 +296,23 @@ export function parseRelease(item) {
 /* ── 匹配闸门 ─────────────────────────────────────────────────────── */
 
 /**
+ * 两个规范化片名是否"可视为同一部"：完全相同，或前缀包含且
+ *   - 长度比 ≥ 0.75，或
+ *   - 长度比 ≥ 0.5 且短串 ≥ 4 个字符（索引站省略副标题：利刃出鞘2 ↔ 利刃出鞘2：抽丝剥茧）。
+ * 短串 < 4 的前缀不算（"沙丘"↔"沙丘2"、"繁花"↔"一路繁花2"、"老友记"↔"快乐老友记"）。
+ */
+function titlesCompatible(a, b) {
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const shorter = a.length <= b.length ? a : b;
+  const longer = a.length <= b.length ? b : a;
+  if (shorter.length < 2 || !longer.startsWith(shorter)) return false;
+  const ratio = shorter.length / longer.length;
+  if (ratio >= 0.75) return true;
+  return ratio >= 0.5 && shorter.length >= 4;
+}
+
+/**
  * @param {{mediaType:"movie"|"tv", titles:string[], year?:number, season?:number}} target
  * @param cand parseRelease() 结果
  * @returns {{ok:true, tier:number, titleHit:number, yearState:string, seasonMatched:boolean} | {ok:false, reason:string, otherSeason?:boolean}}
@@ -312,10 +329,7 @@ export function matchCandidate(target, cand) {
   if (!titleHit) {
     for (const c of cs) {
       for (const t of ts) {
-        if (c.length >= 2 && (c.startsWith(t) || t.startsWith(c))) {
-          const ratio = Math.min(c.length, t.length) / Math.max(c.length, t.length);
-          if (ratio >= 0.75) titleHit = Math.max(titleHit, 2);
-        }
+        if (c.length >= 2 && titlesCompatible(c, t)) titleHit = Math.max(titleHit, 2);
         // 数字片名（1917 / 2046）在开头 token 里命中
         if (/^\d{3,4}$/.test(t) && (cand.normTokens || []).slice(0, 3).includes(t)) {
           titleHit = 3;
@@ -329,15 +343,7 @@ export function matchCandidate(target, cand) {
   const tCjk = ts.filter((t) => CJK_TITLE_RE.test(t));
   const cCjk = cand.cjkTitles || [];
   if (tCjk.length && cCjk.length) {
-    const cjkOk = cCjk.some((c) =>
-      tCjk.some((t) => {
-        if (c === t) return true;
-        if (c.length >= 2 && (c.startsWith(t) || t.startsWith(c))) {
-          return Math.min(c.length, t.length) / Math.max(c.length, t.length) >= 0.75;
-        }
-        return false;
-      })
-    );
+    const cjkOk = cCjk.some((c) => tCjk.some((t) => titlesCompatible(c, t)));
     if (!cjkOk) return { ok: false, reason: "cjk-mismatch" };
   }
 
@@ -525,7 +531,7 @@ export function alternateQueries(target, used = []) {
   return out.slice(0, 2);
 }
 
-/** 首轮 0 命中时的补查询（冒号前半 / 剧集加"第N季"） */
+/** 补查询（首轮 0 命中时才发）：冒号前半 / 去空格的紧凑写法 / 剧集"第N季"，中英文名各覆盖 */
 export function fallbackQueries(target, firstRound) {
   const out = [];
   const push = (q) => {
@@ -533,13 +539,22 @@ export function fallbackQueries(target, firstRound) {
     if (s.length >= 2 && s.length <= 60 && !firstRound?.includes(s) && !out.includes(s)) out.push(s);
   };
   const primary = String(target?.title || target?.titles?.[0] || "").trim();
-  const colon = primary.split(/[：:]| - /)[0];
-  if (colon && colon !== primary) push(colon);
+  const original = String(target?.originalTitle || "").trim();
+  for (const base of [primary, original]) {
+    if (!base) continue;
+    const colon = base.split(/[：:]| - /)[0];
+    if (colon && colon !== base) push(colon);
+    // "沙丘 2" → "沙丘2"：网关按空格分词，中文+数字带空格会丢主片源（Cue 同款处理）
+    const compact = base.replace(/([\u4e00-\u9fff])\s+([\d]+)/g, "$1$2");
+    if (compact !== base) push(compact);
+    const noSpace = base.replace(/\s+/g, "");
+    if (noSpace !== base && noSpace.length >= 2) push(noSpace);
+  }
   const seasonNum = Number(target?.season) || 0;
   if (target?.mediaType === "tv" && primary) {
     const zhNums = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
     if (seasonNum >= 1 && seasonNum <= 10) push(`${primary} 第${zhNums[seasonNum]}季`);
     else if (seasonNum > 10) push(`${primary} 第${seasonNum}季`);
   }
-  return out.slice(0, 2);
+  return out.slice(0, 4);
 }

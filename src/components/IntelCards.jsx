@@ -8,6 +8,7 @@ import { posterUrl } from "../utils/poster";
 import { useMovieDetail } from "../hooks/useMovieDetail";
 import PlatformLink from "./PlatformLink";
 import { useTrailerInfo } from "../hooks/useTrailer";
+import { flyToCart } from "../utils/favFly";
 
 // ── Shared helpers ──
 
@@ -230,6 +231,7 @@ export function FavoriteButton({ entry, size = "w-5 h-5" }) {
     }
     const res = await setFavoriteStatus(entry, next);
     setStatus(res || null);
+    if (res) flyToCart(btnRef.current, { kind: next });
   };
 
   if (!mounted) return null;
