@@ -20,7 +20,7 @@ const GATEWAYS = ["https://cue-api.nyork.cn", "https://cue.mukicheung.com"];
 const GW_TIMEOUT_MS = 6000; // 首轮单次网关请求上限
 const GW_ROUND2_TIMEOUT_MS = 4000; // 补查询轮：宁可不等也不能让首轮结果等太久
 const GW_TOTAL_BUDGET_MS = 12000; // 一次检索里所有网关请求的总预算
-const MIN_ACCEPTED_FOR_NO_EXTRA = 3; // 首轮命中达到这个数就不再发补查询
+const MIN_ACCEPTED_FOR_NO_EXTRA = 1; // 首轮已有命中就不再发补查询（0 命中才补，避免无谓的长尾延迟）
 const KV_TTL_SECONDS = 7 * 24 * 3600; // 结果缓存 7 天
 const REFRESH_MIN_INTERVAL_MS = 60 * 1000; // 手动刷新节流
 const MAX_ITEMS = 30;
@@ -189,11 +189,16 @@ async function buildTarget(type, tmdbId, token, seasonParam) {
   push(primary);
   push(original);
   const altList = type === "movie" ? alt?.titles : alt?.results;
-  if (Array.isArray(altList)) {
-    // 先收中文别名（区名/台名常被索引站使用），再收英文别名，最多 12 个
-    for (const a of altList) if (/[\u4e00-\u9fff]/.test(String(a?.title || ""))) push(a.title);
-    for (const a of altList) push(a?.title);
-  }
+  // 只保留中文区 / 英文区别名：TMDB 别名里有大量小语种译名（实测立陶宛语、西班牙语…），
+  // 拿去查索引必是 0 结果而且单次能慢 4~5 秒。按 iso_3166_1 过滤。
+  const PREFERRED_REGIONS = new Set(["CN", "TW", "HK", "SG", "US", "GB", "AU", "CA", ""]);
+  const usableAlt = (Array.isArray(altList) ? altList : []).filter((a) => {
+    const region = String(a?.iso_3166_1 || "").toUpperCase();
+    return PREFERRED_REGIONS.has(region);
+  });
+  // 先收中文别名（区名/台名常被索引站使用），再收英文别名，最多 12 个
+  for (const a of usableAlt) if (/[\u4e00-\u9fff]/.test(String(a?.title || ""))) push(a.title);
+  for (const a of usableAlt) push(a?.title);
 
   const date = type === "movie" ? det.release_date : det.first_air_date;
   const year = date ? Number(String(date).slice(0, 4)) : 0;
