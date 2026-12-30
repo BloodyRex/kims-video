@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { generateAIContent, verifyMovieTmdbId, repairRecommendationFields, fetchMovieSuggestions } from "../services/api";
 import { getAiConfig } from "../services/aiConfig";
 import { parseJSON } from "../utils/parseJSON";
