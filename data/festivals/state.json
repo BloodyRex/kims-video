@@ -35,11 +35,11 @@
     "films": 260,
     "screenings": 261
    },
-   "failCount": 596,
+   "failCount": 597,
    "lastError": "schedule covers only 5/11 days",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-30T18:07:55Z"
+   "lastAttemptAt": "2026-12-30T18:38:02Z"
   },
   "bfi-2026": {
    "lastFetchedAt": "2026-12-30T14:38:11Z",
@@ -96,11 +96,11 @@
     "films": 347,
     "screenings": 350
    },
-   "failCount": 553,
+   "failCount": 554,
    "lastError": "schedule covers only 0/11 days | regression: entries 0 vs previous 350 (<50%)",
    "changesLastRun": 132,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-30T18:07:55Z"
+   "lastAttemptAt": "2026-12-30T18:38:02Z"
   },
   "iffr-2026": {
    "lastFetchedAt": "2026-12-30T14:38:36Z",
@@ -117,11 +117,11 @@
     "films": 496,
     "screenings": 0
    },
-   "failCount": 1,
+   "failCount": 2,
    "lastError": "iffr feed yielded 0 films (parse warnings: feed fetch failed: HTTP 403; feed parse failed: Unexpected end of JSON input)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-30T18:07:55Z"
+   "lastAttemptAt": "2026-12-30T18:38:02Z"
   },
   "cannes-2026": {
    "lastFetchedAt": "2026-12-18T23:34:20Z",
@@ -138,11 +138,11 @@
     "films": 150,
     "screenings": 0
    },
-   "failCount": 541,
+   "failCount": 542,
    "lastError": "cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-30T18:07:55Z"
+   "lastAttemptAt": "2026-12-30T18:38:02Z"
   },
   "siff-2026": {
    "lastFetchedAt": "2026-12-30T12:38:30Z",
@@ -225,5 +225,5 @@
    "collapsed": 0
   }
  },
- "updated": "2026-12-30T18:07:55Z"
+ "updated": "2026-12-30T18:38:02Z"
 }
