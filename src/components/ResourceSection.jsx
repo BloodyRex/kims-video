@@ -360,12 +360,6 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
           )}
         </div>
       )}
-
-      <p className="text-[10px] text-gray-500 font-bold leading-relaxed mt-2">
-        {zh
-          ? "资源信息来自第三方索引，仅供参考；本站不提供在线播放、下载或转存。"
-          : "Resource info comes from a third-party index, for reference only. This site provides no playback, download or transfer."}
-      </p>
     </section>
   );
 }

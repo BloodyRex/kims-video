@@ -2,11 +2,12 @@
  * favFly.js — 8-bit 收藏飞入动画（Rex 2026-12-30）
  *
  * 用户点卡片上的收藏按钮（想看/喜欢）后，从按钮位置"跳"进右侧悬浮的「我的收藏」
- * （购物车）按钮：像素栅格对齐的阶梯式运动（8 段跳）+ 硬阴影方块 + 落点脉冲。
+ * （购物车）按钮：抛物线跳跃 + 硬阴影像素方块 + 落点脉冲。
  *
- * 用 Web Animations API 生成 8 个关键帧 + `steps(1, end)`（保持到下一帧 = 一格格跳，
- * 不是连续位移）；无头/后台标签页 rAF 被节流也不会卡住（另有超时兜底移除）。
- * 任何异常静默忽略，不影响收藏本身。
+ * 流畅度（2026-12-30 调整）：关键帧从 8 段加密到 28 段，且不再逐帧 `steps(1,end)` 停留
+ * —— 现在帧间线性插值，WAAPI 在合成器上按刷新率跑，肉眼是顺滑的跳跃弧线；总时长
+ * 仍保持 640ms（运动速度不变）。坐标取整到 1px，避免半像素抖动；整体用 WAAPI，
+ * 后台/无头标签页 rAF 被节流也不会卡住（另有超时兜底移除）。任何异常静默忽略。
  */
 
 const CART_SELECTOR = 'button[data-fav-cart-button="true"], button[aria-label="我的收藏"], button[aria-label="My Favorites"]';
@@ -41,7 +42,7 @@ export function flyToCart(fromEl, { kind = "want" } = {}) {
       "font-size:14px",
       "line-height:1",
       "font-family:'Press Start 2P','Courier New',monospace",
-      "will-change:transform",
+      "will-change:transform,opacity",
       "image-rendering:pixelated",
     ].join(";");
     el.textContent = kind === "like" ? "♥" : "★";
@@ -52,24 +53,24 @@ export function flyToCart(fromEl, { kind = "want" } = {}) {
     const ex = b.left + b.width / 2 - SIZE / 2;
     const ey = b.top + b.height / 2 - SIZE / 2;
 
-    // 8-bit 像素栅格：每一步的落点对齐到 4px
-    const snap = (v) => Math.round(v / 4) * 4;
     const DURATION = 640;
-    const HOPS = 8;
+    const HOPS = 28;
+    const px = (v) => Math.round(v);
 
     const frames = [];
     for (let i = 0; i <= HOPS; i++) {
       const p = i / HOPS;
-      const e = p * p; // 缓入：越接近购物车跳得越快
-      const arc = Math.sin(Math.PI * e) * 24; // 抛物线拱起
-      const x = snap(sx + (ex - sx) * e);
-      const y = snap(sy + (ey - sy) * e - arc);
-      const s = 1 - 0.42 * e;
+      const e = p * p; // 缓入：越接近购物车越快
+      const arc = Math.sin(Math.PI * e) * 26; // 抛物线拱起
+      const x = px(sx + (ex - sx) * e);
+      const y = px(sy + (ey - sy) * e - arc);
+      const s = 1 - 0.4 * e;
+      const rot = -6 * Math.sin(Math.PI * p);
       frames.push({
-        transform: `translate(${x}px, ${y}px) scale(${s})`,
+        transform: `translate3d(${x}px, ${y}px, 0) scale(${s.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`,
         offset: p,
-        // 每一帧保持到下一帧（阶梯式），最后一帧正常收尾
-        easing: i < HOPS ? "steps(1, end)" : "linear",
+        // 帧间线性插值 → 顺滑弧线（早期版本用 steps(1,end) 逐帧停留，看起来像掉帧）
+        easing: "linear",
       });
     }
 
@@ -79,14 +80,15 @@ export function flyToCart(fromEl, { kind = "want" } = {}) {
       done = true;
       el.remove();
       try {
+        // 落点脉冲：平滑的弹性缩放（不再按步进跳）
         cart.animate(
           [
             { transform: "scale(1)" },
-            { transform: "scale(1.35) rotate(-6deg)" },
-            { transform: "scale(0.92) rotate(3deg)" },
+            { transform: "scale(1.32) rotate(-5deg)", offset: 0.35 },
+            { transform: "scale(0.94) rotate(2deg)", offset: 0.7 },
             { transform: "scale(1) rotate(0deg)" },
           ],
-          { duration: 340, easing: "steps(5, end)" }
+          { duration: 320, easing: "ease-out" }
         );
       } catch (_) {}
     };

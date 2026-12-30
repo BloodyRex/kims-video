@@ -17,18 +17,14 @@ const KIND_LABEL = {
 export default function SourceRecords({ sources = [], locale = "zh" }) {
   const zh = locale === "zh";
   const list = Array.isArray(sources) ? sources.filter(Boolean) : [];
+  // 没有推荐来源记录就整块不显示（Rex 2026-12-30）
+  if (list.length === 0) return null;
   return (
     <div className="space-y-3 pt-2 border-t-4 border-black">
       <h3 className="text-sm font-black uppercase bg-black text-[#00ffff] inline-block px-3 py-1 border-2 border-black">
         {zh ? `推荐来源记录（${list.length}）` : `SOURCE RECORDS (${list.length})`}
       </h3>
-      {list.length === 0 ? (
-        <p className="text-[11px] text-gray-500 font-bold leading-relaxed">
-          {zh
-            ? "本作品来自 TMDB 推荐片单，暂无外部编辑来源记录。"
-            : "From TMDB editorial lists — no external editorial source records yet."}
-        </p>
-      ) : list.map((s, i) => {
+      {list.map((s, i) => {
         const kind = KIND_LABEL[String(s.kind || "").toLowerCase()];
         const category = s.sourceCategory || (kind ? kind[locale === "zh" ? "zh" : "en"] : (s.kind || "—"));
         const date = s.publishedAt ? String(s.publishedAt).slice(0, 10) : "";

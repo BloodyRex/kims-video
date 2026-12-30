@@ -240,9 +240,11 @@ export function IntelDetailModal({ item, type, locale, onClose }) {
 
         {!isMusic && (
           <>
-            <div className="mt-4">
-              <SourceRecords sources={item.rssSources} locale={locale} />
-            </div>
+            {Array.isArray(item.rssSources) && item.rssSources.length > 0 && (
+              <div className="mt-4">
+                <SourceRecords sources={item.rssSources} locale={locale} />
+              </div>
+            )}
             <div className="mt-4">
               <ResourceSection
                 tmdbId={item.tmdbId}

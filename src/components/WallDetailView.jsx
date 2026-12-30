@@ -182,9 +182,11 @@ export default function WallDetailView({ item, locale, onClose }) {
           />
         </div>
 
-        <div className="mt-4">
-          <SourceRecords sources={item.rssSources} locale={locale} />
-        </div>
+        {Array.isArray(item.rssSources) && item.rssSources.length > 0 && (
+          <div className="mt-4">
+            <SourceRecords sources={item.rssSources} locale={locale} />
+          </div>
+        )}
 
         <div className="mt-4">
           <ResourceSection
