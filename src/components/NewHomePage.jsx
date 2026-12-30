@@ -12,7 +12,7 @@ import SplashPage from "./SplashPage";
 import SubscribeSection from "./SubscribeSection";
 import SiteFooter from "./SiteFooter";
 import CardImageModal from "./CardImageModal";
-import { fetchMovieByTmdbId } from "../services/api";
+import { fetchMovieByTmdbId, fetchMovieByTmdbIdSmart } from "../services/api";
 import { loadResultsFromCache } from "../utils/cache";
 import { updateUrl } from "../utils/url";
 import { updateSeo, updateStructuredData, resetSeo } from "../services/seo";
@@ -277,16 +277,19 @@ const NewHomePage = () => {
     setDetailLoading(true);
     let cancelled = false;
     (async () => {
-      const data = await fetchMovieByTmdbId(detailMovieId, locale, detailMediaType);
+      // 类型纠错：推荐条目的"电影/剧集"标签可能标错（TMDB movie/tv 是两套 id 空间）
+      const expected = (recommendations || []).find((r) => String(r.tmdbId) === String(detailMovieId));
+      const { data, kind } = await fetchMovieByTmdbIdSmart(detailMovieId, locale, detailMediaType, expected?.title || "");
       if (cancelled) return;
       setDetailData(data || null);
       setDetailLoading(false);
+      if (kind !== detailMediaType) setDetailMediaType(kind);
       if (data?.title) {
         gtag?.("event", "view_movie_detail", { movie_title: data.title, movie_id: detailMovieId });
       }
     })();
     return () => { cancelled = true; };
-  }, [step, detailMovieId, detailMediaType, setDetailLoading, setDetailData, locale]);
+  }, [step, detailMovieId, detailMediaType, setDetailLoading, setDetailData, locale, recommendations]);
 
   const navigate = useNavigate();
   const goToSplash = () => { navigate("/"); setStep("splash"); };

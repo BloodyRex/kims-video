@@ -1,5 +1,6 @@
 import { API_BASE_URL } from "./config";
 import { parseJSON } from "../utils/parseJSON";
+import { titlesLikelySame } from "../utils/mediaType";
 
 export const generateAIContent = async (
   prompt,
@@ -60,6 +61,29 @@ export const fetchMovieByTmdbId = async (tmdbId, locale = "zh", type = null) => 
   } catch (e) {
     return null;
   }
+};
+
+/**
+ * 带类型纠错的详情读取：AI 推荐条目的类型标签（"电影"/"剧集"）偶尔标错，而 TMDB 的
+ * movie / tv 是两套 id 空间（同数字 id 可能是另一部作品）。先用 preferredKind 取；
+ * 标题对不上（或根本没数据）时再试另一种类型，取对得上的那个。
+ * @returns {Promise<{data: object|null, kind: "movie"|"tv"}>}
+ */
+export const fetchMovieByTmdbIdSmart = async (tmdbId, locale = "zh", preferredKind = "movie", expectedTitle = "") => {
+  const firstKind = preferredKind === "tv" ? "tv" : "movie";
+  const otherKind = firstKind === "tv" ? "movie" : "tv";
+  const first = await fetchMovieByTmdbId(tmdbId, locale, firstKind);
+  const matches = (d) => d && (!expectedTitle || titlesLikelySame(d.title, expectedTitle) || titlesLikelySame(d.originalTitle, expectedTitle));
+  if (matches(first)) return { data: first, kind: firstKind };
+  if (!first) {
+    const second = await fetchMovieByTmdbId(tmdbId, locale, otherKind);
+    if (second) return { data: second, kind: otherKind };
+    return { data: null, kind: firstKind };
+  }
+  // 有数据但标题对不上：试另一种类型，对得上就换
+  const second = await fetchMovieByTmdbId(tmdbId, locale, otherKind);
+  if (second && matches(second)) return { data: second, kind: otherKind };
+  return { data: first, kind: firstKind };
 };
 
 export const fetchMovieSuggestions = async (query, locale = "zh") => {

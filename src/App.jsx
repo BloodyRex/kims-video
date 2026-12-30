@@ -22,7 +22,7 @@ const MyDataPage = lazy(() => import("./components/MyDataPage"));
 const FestivalCalendarPage = lazy(() => import("./components/FestivalCalendarPage"));
 
 import CardImageModal from "./components/CardImageModal";
-import { fetchMovieByTmdbId } from "./services/api";
+import { fetchMovieByTmdbId, fetchMovieByTmdbIdSmart } from "./services/api";
 import { loadResultsFromCache } from "./utils/cache";
 import { updateUrl } from "./utils/url";
 import { updateSeo, updateStructuredData, resetSeo, injectStructuredData } from "./services/seo";
@@ -436,10 +436,12 @@ function AppContent() {
     setDetailLoading(true);
     let cancelled = false;
     (async () => {
-      const data = await fetchMovieByTmdbId(detailMovieId, locale, detailMediaType);
+      const expected = (recommendations || []).find((r) => String(r.tmdbId) === String(detailMovieId));
+      const { data, kind } = await fetchMovieByTmdbIdSmart(detailMovieId, locale, detailMediaType, expected?.title || "");
       if (cancelled) return;
       setDetailData(data || null);
       setDetailLoading(false);
+      if (kind !== detailMediaType) setDetailMediaType(kind);
       if (data?.title) {
         gtag?.("event", "view_movie_detail", {
           movie_title: data.title,
@@ -448,7 +450,7 @@ function AppContent() {
       }
     })();
     return () => { cancelled = true; };
-  }, [step, detailMovieId, detailMediaType, setDetailLoading, setDetailData]);
+  }, [step, detailMovieId, detailMediaType, setDetailLoading, setDetailData, locale, recommendations]);
 
   // Sub-page SEO update
   useEffect(() => {
