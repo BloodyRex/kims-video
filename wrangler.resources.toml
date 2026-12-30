@@ -8,3 +8,11 @@ workers_dev = false
 [[kv_namespaces]]
 binding = "DISCOVER_KV"
 id = "76a4dab6048441cea229055a262bff8f"
+
+[vars]
+# PanSou 网盘搜索 API（主搜索来源；逗号分隔可配主备多个地址，留空则只用 Cue）
+# 生产建议自部署一个实例（docker run -d -p 8888:8888 ghcr.io/fish2018/pansou:latest），
+# 把地址换成自己的；当前先用社区公共实例做兜底，详见 docs/SYSTEM-MANUAL.md §6.11。
+PANSOU_API_BASE = "https://pan.ailinux.de"
+# 实例开启 AUTH_ENABLED 时：用 `wrangler secret put PANSOU_TOKEN -c wrangler.resources.toml`
+# 或在 GitHub Secrets 配 PANSOU_USER / PANSOU_PASS（worker 会自动调 /api/auth/login 换 JWT 并缓存）。

@@ -23,6 +23,7 @@ import PixelAvatar from "./PixelAvatar";
 import { siteLevelFromUser, SITE_LEVEL_XP, gameStartForSiteLevel } from "../utils/stylePreference";
 import { classifyGenre, categoryToStyle } from "../utils/discoverGenre";
 import { FAV_GROUPS, groupFavorites, groupIcon } from "../utils/favoriteGroups";
+import { loadFavGroupOpen, saveFavGroupOpen } from "../utils/favPrefs";
 import useBackClose from "../hooks/useBackClose";
 
 /**
@@ -393,11 +394,14 @@ const MyDataPanel = () => {
   // 收藏两态（Rex 2026-12-17）：想看 / 喜欢（旧数据无 status 时按「喜欢」处理，listFavorites 已兜底）
   // 细分（Rex 2026-12-29）：两态 × 电影/剧集/音乐 = 6 组（音乐状态名用「想听」）
   const favByGroup = useMemo(() => groupFavorites(favs), [favs]);
-  const [openFavGroups, setOpenFavGroups] = useState(() => {
-    const init = {};
-    for (const g of FAV_GROUPS) init[g.key] = true;
-    return init;
-  });
+  // 6 个细分分类的折叠状态与购物车共用同一份偏好（Rex 2026-12-30：记住用户的选择）
+  const [openFavGroups, setOpenFavGroupsState] = useState(() => loadFavGroupOpen());
+  const toggleFavGroup = (key) =>
+    setOpenFavGroupsState((prev) => {
+      const next = { ...prev, [key]: !prev[key] };
+      saveFavGroupOpen(next);
+      return next;
+    });
   // 折叠面板：我收藏的卡片默认展开，其余三个默认折叠（Rex 2026-12-29）
   const [openSections, setOpenSections] = useState({ favs: true, recos: false, game: false, stats: false });
   const toggleSection = (key) => setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -490,7 +494,7 @@ const MyDataPanel = () => {
                           <button
                             type="button"
                             aria-expanded={open ? "true" : "false"}
-                            onClick={() => setOpenFavGroups((prev) => ({ ...prev, [g.key]: !prev[g.key] }))}
+                            onClick={() => toggleFavGroup(g.key)}
                             className="w-full flex items-center justify-between gap-2 border-2 border-[#ffff00]/70 bg-black text-white px-2 py-1.5 mb-2 hover:bg-[#ffff00]/10 transition-colors"
                           >
                             <span className="flex items-center gap-2 text-xs sm:text-sm font-black tracking-wider pixel-font">

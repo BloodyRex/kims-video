@@ -21,8 +21,32 @@ const SOURCE_LABEL = {
   hdtv: "HDTV",
 };
 
+/** 网盘 / 链接类型显示名（PanSou 返回的 disk 字段；未识别 → 空串不显示） */
+const DISK_LABEL = {
+  quark: ["夸克网盘", "Quark"],
+  baidu: ["百度网盘", "Baidu"],
+  aliyun: ["阿里云盘", "Aliyun"],
+  "115": ["115 网盘", "115"],
+  uc: ["UC 网盘", "UC"],
+  xunlei: ["迅雷网盘", "Xunlei"],
+  tianyi: ["天翼云盘", "Tianyi"],
+  mobile: ["移动云盘", "Mobile"],
+  "123": ["123 云盘", "123"],
+  pikpak: ["PikPak", "PikPak"],
+  guangya: ["光鸭云盘", "Guangya"],
+  magnet: ["磁力链接", "Magnet"],
+  ed2k: ["电驴链接", "eD2k"],
+};
+
+export function diskLabel(disk, zh = true) {
+  const hit = DISK_LABEL[String(disk || "").toLowerCase()];
+  return hit ? hit[zh ? 0 : 1] : "";
+}
+
 export function resourceTagList(item, zh = true) {
   const out = [];
+  const diskText = diskLabel(item?.disk, zh);
+  if (diskText) out.push({ key: "disk", label: diskText, tone: "disk" });
   const res = Number(item?.res) || 0;
   if (res > 0) {
     out.push({ key: "res", label: res >= 2160 ? "4K" : `${res}P`, tone: "res" });
@@ -53,10 +77,15 @@ export function resourceTagList(item, zh = true) {
   if (seasonLabel) out.push({ key: "season", label: seasonLabel, tone: "season" });
   else if (seasons.length === 1) out.push({ key: "season", label: `S${seasons[0]}`, tone: "season" });
 
+  // 来源标识（第三方索引来源，透明标注）
+  if (item?.provider === "pansou") out.push({ key: "provider", label: "PanSou", tone: "provider" });
+  else if (item?.provider === "cue") out.push({ key: "provider", label: "Cue", tone: "provider" });
+
   return out;
 }
 
 export const TAG_TONE_CLASS = {
+  disk: "bg-[#00ffff] text-black border-black",
   res: "bg-[#ff00ff] text-white border-white",
   source: "bg-black text-white border-gray-600",
   hdr: "bg-black text-[#00ffff] border-[#00ffff]",
@@ -65,4 +94,5 @@ export const TAG_TONE_CLASS = {
   "subs-dim": "bg-black text-gray-300 border-gray-600",
   warn: "bg-[#ff8800] text-black border-black",
   season: "bg-white text-black border-black",
+  provider: "bg-[#111] text-gray-300 border-gray-500",
 };

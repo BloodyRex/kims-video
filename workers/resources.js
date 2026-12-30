@@ -1,10 +1,12 @@
 // ═══════════════════════════════════════════════════════════════════
 // Kim's Video — Resources Worker（影视资源检索）
 // Routes: GET  /resources/cache   （只读 KV，详情页打开时 peek，不触达网关）
-//         POST /resources/search  （主动检索：TMDB 标题 → Cue 网关 → 匹配/排序 → KV 缓存）
-//         GET  /resources/health  （两个网关镜像连通性探针）
+//         POST /resources/search  （主动检索：TMDB 标题 → PanSou + Cue 并发 → 匹配/排序 → KV 缓存）
+//         GET  /resources/health  （Cue 网关镜像 + PanSou 健康探针）
 //
-// 数据来源：Cue 公开检索网关（POST /v1/search、POST /v1/resolve）。
+// 数据来源（双引擎，统一匹配/排序/去重/缓存）：
+//   · PanSou（主）：自部署 Go 服务，POST {PANSOU_API_BASE}/api/search（网盘分享链接 + 磁力）
+//   · Cue（补充）：公开检索网关 POST /v1/search、/v1/resolve（磁力）
 // 只接受 tmdbId + 媒体类型（关键词由服务端从 TMDB 取），不开放任意关键词代理。
 // 资源结果只写入 KV（res: 前缀），不写 public/api/*.json，不碰收藏库。
 // ═══════════════════════════════════════════════════════════════════
@@ -14,18 +16,26 @@ import {
   alternateQueries,
   fallbackQueries,
   rankCandidates,
+  normalizeLink,
 } from "../scripts/resource-match.mjs";
 
 const GATEWAYS = ["https://cue-api.nyork.cn", "https://cue.mukicheung.com"];
 const GW_TIMEOUT_MS = 6000; // 首轮单次网关请求上限
 const GW_ROUND2_TIMEOUT_MS = 4000; // 补查询轮：宁可不等也不能让首轮结果等太久
-const GW_TOTAL_BUDGET_MS = 12000; // 一次检索里所有网关请求的总预算
+const GW_TOTAL_BUDGET_MS = 12000; // 一次检索里所有外部请求的总预算
 const MIN_ACCEPTED_FOR_NO_EXTRA = 1; // 首轮已有命中就不再发补查询（0 命中才补，避免无谓的长尾延迟）
 const KV_TTL_SECONDS = 7 * 24 * 3600; // 结果缓存 7 天
 const REFRESH_MIN_INTERVAL_MS = 60 * 1000; // 手动刷新节流
 const MAX_ITEMS = 30;
 const MAX_RESOLVES = 10;
-const CACHE_VERSION = 1;
+const CACHE_VERSION = 2; // v2：双来源（provider/link/pwd/disk 字段）；读缓存时回退兼容 v1
+// PanSou：Go 服务首次查未命中缓存时要等插件/频道聚合（实测 ~4.5s），给足 9s；
+// 若首次空返回（异步插件"先响应再回填"），稍等后重查一次（此时命中 PanSou 自己的缓存，~0.4s）。
+const PANSOU_TIMEOUT_MS = 9000;
+const PANSOU_RETRY_AFTER_MS = 1200;
+const PANSOU_RETRY_TIMEOUT_MS = 4000;
+const PANSOU_HEALTH_TIMEOUT_MS = 5000;
+const PANSOU_STATUS_KEY = "res:pansou:status";
 
 const ALLOWED_ORIGINS = [
   "https://bloodyrex.xyz",
@@ -137,6 +147,106 @@ async function gwResolve(ref, base, deadline) {
   }
 }
 
+/* ── PanSou 网盘搜索（自部署 Go 服务，HTTP API；主搜索来源） ────────── */
+
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, Math.max(0, ms)));
+}
+
+/** PANSOU_API_BASE 支持逗号分隔多个地址（主备切换，最多 3 个）；未配置 → 该来源关闭 */
+function pansouBases(env) {
+  const raw = String(env.PANSOU_API_BASE || "").trim();
+  if (!raw) return [];
+  return raw
+    .split(",")
+    .map((s) => s.trim().replace(/\/+$/, ""))
+    .filter((s) => /^https?:\/\//i.test(s))
+    .slice(0, 3);
+}
+
+/** PanSou 认证（可选）：静态 token（PANSOU_TOKEN）优先；否则用 PANSOU_USER/PANSOU_PASS
+ *  调 /api/auth/login 换 JWT 并缓存在 KV（过期前续期）。都没配 → 空 token（实例未开认证）。 */
+async function pansouToken(env) {
+  const direct = String(env.PANSOU_TOKEN || "").trim();
+  if (direct) return direct;
+  const user = String(env.PANSOU_USER || "").trim();
+  const pass = String(env.PANSOU_PASS || "").trim();
+  if (!user || !pass) return "";
+  const cached = await kvGet(env, "res:pansou:token");
+  if (cached && cached.token && Number(cached.exp || 0) > Date.now() + 60000) return String(cached.token);
+  for (const base of pansouBases(env)) {
+    try {
+      const res = await fetchWithTimeout(
+        `${base}/api/auth/login`,
+        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: user, password: pass }) },
+        6000
+      );
+      if (!res.ok) continue;
+      const d = await res.json();
+      const token = String(d?.token || "");
+      if (!token) continue;
+      const rawExp = Number(d?.expires_at) || 0;
+      const expMs = rawExp ? (rawExp < 1e12 ? rawExp * 1000 : rawExp) : Date.now() + 3600 * 1000;
+      const ttl = Math.max(300, Math.min(86400, Math.floor((expMs - Date.now()) / 1000) - 60));
+      await kvPut(env, "res:pansou:token", { token, exp: expMs }, ttl);
+      return token;
+    } catch (_) {}
+  }
+  return "";
+}
+
+/** 把 PanSou merged_by_type 摊平成统一候选：{name, link, magnet, disk, pwd, datetime, source, provider} */
+function pansouItems(data) {
+  const out = [];
+  const seen = new Set();
+  const mb = data && data.merged_by_type && typeof data.merged_by_type === "object" ? data.merged_by_type : {};
+  for (const [disk, arr] of Object.entries(mb)) {
+    if (!Array.isArray(arr)) continue;
+    for (const x of arr) {
+      const url = String(x?.url || "").trim();
+      if (!url || url.length > 600) continue;
+      // 丢弃 PanSou 的 others 分类（实测是 1lou.me 这类论坛附件页，不是可直接打开的网盘分享链接）
+      if (!/^magnet:/i.test(url) && !/^ed2k:/i.test(url) && String(disk || "").toLowerCase() === "others") continue;
+      const k = url.toLowerCase();
+      if (seen.has(k)) continue;
+      seen.add(k);
+      const isMag = /^magnet:/i.test(url);
+      out.push({
+        name: String(x?.note || x?.title || "").trim().slice(0, 300) || url,
+        link: url,
+        magnet: isMag ? url : "",
+        disk: isMag ? "magnet" : String(disk || "").toLowerCase(),
+        pwd: String(x?.password || "").trim().slice(0, 24),
+        datetime: typeof x?.datetime === "string" ? x.datetime : "",
+        source: String(x?.source || "").slice(0, 60),
+        provider: "pansou",
+      });
+    }
+  }
+  return out;
+}
+
+/** 单次 PanSou 搜索。响应同时兼容 {code,message,data:{...}} 信封 与 顶层 {total,merged_by_type} */
+async function pansouSearch(base, kw, token, timeoutMs) {
+  try {
+    const headers = { "Content-Type": "application/json", Accept: "application/json" };
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const res = await fetchWithTimeout(
+      `${base}/api/search`,
+      { method: "POST", headers, body: JSON.stringify({ kw, res: "merge", src: "all" }) },
+      timeoutMs
+    );
+    if (!res.ok) return { ok: false, items: [], error: `http_${res.status}`, status: res.status };
+    const raw = await res.json();
+    if (!raw || typeof raw !== "object") return { ok: false, items: [], error: "bad_payload" };
+    const data = raw.data && typeof raw.data === "object" ? raw.data : raw;
+    if (!data.merged_by_type && !Array.isArray(data.results)) return { ok: false, items: [], error: "bad_payload" };
+    return { ok: true, items: pansouItems(data) };
+  } catch (e) {
+    return { ok: false, items: [], error: e && e.name === "AbortError" ? "timeout" : "fetch_failed" };
+  }
+}
+
 /* ── KV 缓存 ─────────────────────────────────────────────────────── */
 
 function seasonKey(type, tmdbId, season) {
@@ -164,13 +274,27 @@ async function kvPut(env, key, value, ttl = KV_TTL_SECONDS) {
 }
 
 /** peek：剧集只有在"没指定季号"（收藏条目往往没有季号）时才退回 latest；
- *  明确指定了季号就只认这一季的缓存 —— 否则 S1 的详情页会显示 S5 的结果。 */
+ *  明确指定了季号就只认这一季的缓存 —— 否则 S1 的详情页会显示 S5 的结果。
+ *  新旧缓存结构兼容：v2 没有时回退读一次 v1（旧结构只有磁力字段，前端能照常渲染）。 */
 async function peekCache(env, type, tmdbId, season) {
+  const keys = [];
   if (type === "tv") {
-    if (season) return await kvGet(env, seasonKey(type, tmdbId, season));
-    return await kvGet(env, latestKey(type, tmdbId));
+    keys.push(season ? seasonKey(type, tmdbId, season) : latestKey(type, tmdbId));
+  } else {
+    keys.push(latestKey(type, tmdbId));
   }
-  return await kvGet(env, latestKey(type, tmdbId));
+  keys.push(
+    type === "tv"
+      ? season
+        ? `res:v1:tv:${tmdbId}:s${season}`
+        : `res:v1:tv:${tmdbId}:latest`
+      : `res:v1:movie:${tmdbId}:latest`
+  );
+  for (const k of keys) {
+    const hit = await kvGet(env, k);
+    if (hit) return hit;
+  }
+  return null;
 }
 
 /* ── TMDB 目标构建 ───────────────────────────────────────────────── */
@@ -273,11 +397,13 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
   const note = daysSinceRelease != null && daysSinceRelease <= 21 ? "recent" : null;
 
   const queries = buildQueryVariants(target);
-  const merged = new Map(); // name -> { raw, base }
   const usedQueries = [];
   const errors = [];
-  let gatewayBase = "";
+  const psBases = pansouBases(env);
 
+  /* ── Cue（补充来源：磁力） ── */
+  const cueMerged = new Map(); // name -> { raw, base }
+  let gatewayBase = "";
   const runQuery = async (q, roundDeadline, perTryMs) => {
     const res = await gwSearch(q, roundDeadline, perTryMs);
     usedQueries.push(q);
@@ -290,41 +416,96 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
     for (const raw of res.items) {
       if (!raw || typeof raw !== "object") continue;
       const key = String(raw.name || raw.title || "");
-      if (!key || merged.has(key)) continue;
-      merged.set(key, { raw, base: res.base });
+      if (!key || cueMerged.has(key)) continue;
+      cueMerged.set(key, { raw: { ...raw, provider: "cue" }, base: res.base });
       added++;
     }
     return added;
   };
 
-  // 首轮：主查询（中文名 + 原名）并行发出；单次网关查询有时会慢到 4~5s（实测零结果的别名查询），
-  // 所以不能串行累加，并行取最大值。
-  await Promise.all(queries.map((q) => runQuery(q, deadline, GW_TIMEOUT_MS)));
+  /* ── PanSou（主搜索来源：网盘分享链接 + 磁力） ── */
+  const psItems = [];
+  const psSeen = new Set();
+  const psUsedQueries = [];
+  const psErrors = [];
+  let psOk = false;
+  let psBase = "";
+  let psRaw = 0;
+  const runPansou = async (q, timeoutMs) => {
+    if (!psBases.length) return 0;
+    const tok = await pansouToken(env);
+    let added = 0;
+    for (const base of psBases) {
+      const remaining = deadline - Date.now();
+      if (remaining < 500) {
+        psErrors.push("budget_exhausted");
+        break;
+      }
+      let r = await pansouSearch(base, q, tok, Math.min(timeoutMs, remaining));
+      if (r.ok && r.items.length === 0) {
+        // 异步插件"先响应再回填"：首次可能空返回，稍等后重查一次（命中服务端缓存）
+        const wait = Math.min(PANSOU_RETRY_AFTER_MS, Math.max(0, deadline - Date.now() - 800));
+        if (wait > 0) {
+          await sleep(wait);
+          r = await pansouSearch(base, q, tok, Math.min(PANSOU_RETRY_TIMEOUT_MS, Math.max(800, deadline - Date.now())));
+        }
+      }
+      if (!r.ok) {
+        psErrors.push(`${base}:${r.error}`);
+        continue; // 换下一个镜像
+      }
+      psOk = true;
+      psBase = psBase || base;
+      psUsedQueries.push(q);
+      psRaw += r.items.length;
+      for (const it of r.items) {
+        const key = normalizeLink(it.link) || it.name;
+        if (!key || psSeen.has(key)) continue;
+        psSeen.add(key);
+        psItems.push(it);
+        added++;
+      }
+      break;
+    }
+    return added;
+  };
 
-  const rankNow = () => rankCandidates(target, [...merged.values()].map((x) => x.raw), { limit: MAX_ITEMS });
+  // 首轮：PanSou 与 Cue 并发（互不等待；单家超时/失败不影响另一家结果）
+  await Promise.all([
+    ...queries.map((q) => runQuery(q, deadline, GW_TIMEOUT_MS)),
+    ...queries.map((q) => runPansou(q, PANSOU_TIMEOUT_MS)),
+  ]);
+
+  const rankNow = () =>
+    rankCandidates(target, [...[...cueMerged.values()].map((x) => x.raw), ...psItems], { limit: MAX_ITEMS });
   let ranked = rankNow();
 
-  // 首轮命中不足 → 补查询（别名 / 冒号前半 / 剧集"第N季"），并行 + 较短超时上限
+  // 首轮 0 命中 → 补查询（别名 / 冒号前半 / 剧集"第N季"）；两家并行 + 较短超时上限
   if (ranked.items.length < MIN_ACCEPTED_FOR_NO_EXTRA && Date.now() < deadline) {
-    const extra = [...alternateQueries(target, usedQueries), ...fallbackQueries(target, usedQueries)].slice(0, 4);
+    const seenQ = [...usedQueries, ...psUsedQueries];
+    const extra = [...alternateQueries(target, seenQ), ...fallbackQueries(target, seenQ)].slice(0, 4);
     if (extra.length) {
       const round2Deadline = Math.min(deadline, Date.now() + GW_ROUND2_TIMEOUT_MS);
-      await Promise.all(extra.map((q) => runQuery(q, round2Deadline, GW_ROUND2_TIMEOUT_MS)));
+      await Promise.all([
+        ...extra.map((q) => runQuery(q, round2Deadline, GW_ROUND2_TIMEOUT_MS)),
+        ...extra.slice(0, 2).map((q) => runPansou(q, Math.max(2000, round2Deadline - Date.now() + 1500))),
+      ]);
       ranked = rankNow();
     }
   }
 
-  // 网关一个都没成功 + 没有任何候选 → 明确报不可用（由前端显示"来源暂不可用"）
-  const anyOk = usedQueries.length > errors.length;
-  if (!anyOk && !merged.size) {
+  // 两个来源都失败 + 没有任何候选 → 明确报不可用（由前端显示"来源暂不可用"）
+  const cueOk = usedQueries.length > errors.length;
+  const anyOk = cueOk || psOk;
+  if (!anyOk && !cueMerged.size && !psItems.length) {
     return { ok: false, status: 502, error: "gateway_unavailable" };
   }
 
   // 补齐缺失的 magnet（搜索响应通常已带；缺了才 resolve，最多 MAX_RESOLVES 条，并行）
   let resolves = 0;
   const fillMagnet = async (item) => {
-    if (item.magnet || resolves >= MAX_RESOLVES) return item;
-    const hit = merged.get(item.name);
+    if (item.magnet || item.link || item.provider === "pansou" || resolves >= MAX_RESOLVES) return item;
+    const hit = cueMerged.get(item.name);
     if (!hit?.raw?.ref || !hit.base) return item;
     resolves++;
     const magnet = await gwResolve(hit.raw.ref, hit.base, Date.now() + GW_TIMEOUT_MS);
@@ -333,6 +514,8 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
   const items = await Promise.all(ranked.items.map(fillMagnet));
   const otherSeason = await Promise.all(ranked.otherSeason.map(fillMagnet));
 
+  const psError = psOk ? "" : psErrors[0] || (psBases.length ? "empty" : "not_configured");
+  const countBy = (list, p) => list.filter((x) => (x.provider || "cue") === p).length;
   const payload = {
     v: CACHE_VERSION,
     type,
@@ -344,12 +527,52 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
     fetchedAt: nowIso,
     gateway: gatewayBase || null,
     queries: usedQueries,
-    stats: { ...ranked.stats, queries: usedQueries.length },
+    // 来源标识：每个 item 自带 provider，这里再给一份按来源汇总
+    providers: {
+      pansou: {
+        configured: psBases.length > 0,
+        ok: psOk,
+        base: psBase || null,
+        raw: psRaw,
+        matched: countBy(items, "pansou") + countBy(otherSeason, "pansou"),
+        queries: psUsedQueries,
+        error: psError,
+      },
+      cue: {
+        ok: cueOk,
+        gateway: gatewayBase || null,
+        raw: cueMerged.size,
+        matched: countBy(items, "cue") + countBy(otherSeason, "cue"),
+        error: cueOk ? "" : errors[0] || "",
+      },
+    },
+    stats: { ...ranked.stats, queries: usedQueries.length, pansouRaw: psRaw },
     items: items.map(({ ...rest }) => rest),
     otherSeason,
     seasonsAvailable: target.seasonsAvailable,
     note,
   };
+
+  // PanSou 最近一次检索状态（健康检查 / 排障用；即使 ok 也记录成功时间）
+  if (psBases.length) {
+    const prev = await kvGet(env, PANSOU_STATUS_KEY);
+    const status = {
+      ...(prev && typeof prev === "object" ? prev : {}),
+      lastRunAt: nowIso,
+      lastOk: psOk,
+      base: psBase || null,
+      error: psError,
+      ms: Date.now() - (deadline - GW_TOTAL_BUDGET_MS),
+    };
+    if (psOk) status.lastOkAt = nowIso;
+    else {
+      status.lastErrorAt = nowIso;
+      status.lastError = psError;
+      status.consecFails = (Number(prev?.consecFails) || 0) + 1;
+    }
+    if (psOk) status.consecFails = 0;
+    await kvPut(env, PANSOU_STATUS_KEY, status, 7 * 86400);
+  }
 
   // 空结果只缓存 2 天（新片随时可能被索引收录），有结果缓存 7 天
   const ttl = items.length || otherSeason.length ? KV_TTL_SECONDS : 2 * 86400;
@@ -408,7 +631,44 @@ export default {
         }
         results.push(row);
       }
-      return json({ ok: results.some((r) => r.ok), worker: "resources", gateways: results });
+      // PanSou 健康探针（/api/health 是公开接口，不走认证）
+      const psBases = pansouBases(env);
+      const pansouHealth = [];
+      for (const base of psBases) {
+        const t0 = Date.now();
+        const row = { base, ok: false, ms: 0, status: 0, plugins: 0, channels: 0, auth: false, error: "" };
+        try {
+          const res = await fetchWithTimeout(
+            `${base}/api/health`,
+            { headers: { Accept: "application/json" } },
+            PANSOU_HEALTH_TIMEOUT_MS
+          );
+          row.ms = Date.now() - t0;
+          row.status = res.status;
+          if (res.ok) {
+            const d = await res.json();
+            const body = d && typeof d === "object" ? (d.data && typeof d.data === "object" ? d.data : d) : null;
+            row.ok = body?.status === "ok";
+            row.plugins = Number(body?.plugin_count) || 0;
+            row.channels = Number(body?.channels_count) || 0;
+            row.auth = !!body?.auth_enabled;
+            if (!row.ok) row.error = "unhealthy";
+          } else {
+            row.error = `http_${res.status}`;
+          }
+        } catch (e) {
+          row.ms = Date.now() - t0;
+          row.error = e && e.name === "AbortError" ? "timeout" : "fetch_failed";
+        }
+        pansouHealth.push(row);
+      }
+      const psStatus = await kvGet(env, PANSOU_STATUS_KEY);
+      return json({
+        ok: results.some((r) => r.ok) || pansouHealth.some((r) => r.ok),
+        worker: "resources",
+        gateways: results,
+        pansou: { configured: psBases.length > 0, bases: pansouHealth, lastStatus: psStatus || null },
+      });
     }
 
     // 详情页 peek：只读 KV，不触达网关

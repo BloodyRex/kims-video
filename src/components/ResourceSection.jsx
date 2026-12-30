@@ -48,9 +48,16 @@ function formatWhen(iso, zh) {
   }
 }
 
-function ResourceCard({ item, zh, copied, onCopy }) {
+function ResourceCard({ item, zh, copiedKey, onCopy }) {
   const tags = resourceTagList(item, zh);
   const size = formatSize(item.sizeBytes);
+  const key = item.id || item.name;
+  const magnet = typeof item.magnet === "string" ? item.magnet : "";
+  const link = typeof item.link === "string" ? item.link : "";
+  const httpLink = /^https?:\/\//i.test(link) ? link : "";
+  const pwd = typeof item.pwd === "string" ? item.pwd : "";
+  const copied = (what) => copiedKey === `${key}:${what}`;
+  const btn = "px-2.5 py-1.5 border-2 border-black font-black text-[11px] pixel-font transition-colors active:translate-y-0.5";
   return (
     <div className="border-2 border-black bg-[#f7f7f7] p-3 shadow-[3px_3px_0_0_#000]">
       {tags.length > 0 && (
@@ -67,17 +74,47 @@ function ResourceCard({ item, zh, copied, onCopy }) {
       )}
       <div className="text-[11px] sm:text-xs font-bold text-black leading-snug break-all">{item.name}</div>
       <div className="flex flex-wrap items-center gap-2 mt-2">
-        {item.magnet ? (
+        {magnet ? (
           <button
             type="button"
-            onClick={() => onCopy(item)}
-            className="px-2.5 py-1.5 bg-black text-[#00ff00] border-2 border-black font-black text-[11px] pixel-font hover:bg-[#00ff00] hover:text-black transition-colors active:translate-y-0.5"
+            onClick={() => onCopy(magnet, `${key}:magnet`)}
+            className={`${btn} bg-black text-[#00ff00] hover:bg-[#00ff00] hover:text-black`}
           >
-            {copied ? (zh ? "已复制 ✓" : "Copied ✓") : (zh ? "复制磁力" : "Copy magnet")}
+            {copied("magnet") ? (zh ? "已复制 ✓" : "Copied ✓") : (zh ? "复制磁力" : "Copy magnet")}
           </button>
+        ) : link ? (
+          <>
+            {httpLink && (
+              <a
+                href={httpLink}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className={`${btn} inline-block bg-black text-[#ffff00] hover:bg-[#ffff00] hover:text-black no-underline`}
+              >
+                {zh ? "打开链接 ↗" : "Open ↗"}
+              </a>
+            )}
+            <button
+              type="button"
+              onClick={() => onCopy(link, `${key}:link`)}
+              className={`${btn} bg-black text-[#00ff00] hover:bg-[#00ff00] hover:text-black`}
+            >
+              {copied("link") ? (zh ? "已复制 ✓" : "Copied ✓") : (zh ? "复制链接" : "Copy link")}
+            </button>
+            {pwd && (
+              <button
+                type="button"
+                onClick={() => onCopy(pwd, `${key}:pwd`)}
+                className={`${btn} bg-black text-[#00ffff] hover:bg-[#00ffff] hover:text-black`}
+              >
+                {copied("pwd") ? (zh ? "已复制 ✓" : "Copied ✓") : zh ? `复制提取码 ${pwd}` : `Copy code ${pwd}`}
+              </button>
+            )}
+          </>
         ) : (
-          <span className="text-[10px] text-gray-500 font-bold">{zh ? "该条资源未提供磁力链接" : "No magnet link for this item"}</span>
+          <span className="text-[10px] text-gray-500 font-bold">{zh ? "该条资源未提供可用链接" : "No usable link for this item"}</span>
         )}
+        {pwd && magnet && <span className="text-[11px] text-gray-600 font-black pixel-font">{zh ? `提取码 ${pwd}` : `code ${pwd}`}</span>}
         {size && <span className="text-[11px] text-gray-600 font-black pixel-font">{size}</span>}
       </div>
     </div>
@@ -92,7 +129,7 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
   const [errorCode, setErrorCode] = useState("");
   const [expanded, setExpanded] = useState(false);
   const [expandedOther, setExpandedOther] = useState(false);
-  const [copiedId, setCopiedId] = useState("");
+  const [copiedKey, setCopiedKey] = useState("");
   const copiedTimer = useRef(null);
   const aliveRef = useRef(true);
 
@@ -146,8 +183,7 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
     [mediaType, tmdbId, season, phase]
   );
 
-  const copyMagnet = useCallback(async (item) => {
-    const text = item?.magnet || "";
+  const copyText = useCallback(async (text, key) => {
     if (!text) return;
     let ok = false;
     try {
@@ -168,9 +204,9 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
       }
     }
     if (!ok) return;
-    setCopiedId(item.id || item.name);
+    setCopiedKey(key);
     if (copiedTimer.current) clearTimeout(copiedTimer.current);
-    copiedTimer.current = setTimeout(() => setCopiedId(""), 1800);
+    copiedTimer.current = setTimeout(() => setCopiedKey(""), 1800);
   }, []);
 
   if (!enabled) return null;
@@ -202,9 +238,12 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
     }
     if (items.length) {
       const when = formatWhen(data.fetchedAt, zh);
+      const psN = items.filter((x) => x.provider === "pansou").length;
+      const cueN = items.length - psN;
+      const badge = psN || cueN ? (zh ? `（PanSou ${psN} · Cue ${cueN}）` : ` (PanSou ${psN} · Cue ${cueN})`) : "";
       return zh
-        ? `找到 ${items.length} 条匹配资源${when ? ` · 检索于 ${when}` : ""}`
-        : `${items.length} matched source(s)${when ? ` · searched ${when}` : ""}`;
+        ? `找到 ${items.length} 条匹配资源${badge}${when ? ` · 检索于 ${when}` : ""}`
+        : `${items.length} matched source(s)${badge}${when ? ` · searched ${when}` : ""}`;
     }
     if (otherSeason.length) {
       const list = (otherSeasons.length ? otherSeasons : seasonsAvailable).map((n) => `第${n}季`).join("、");
@@ -258,8 +297,8 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
           <ResourceCard
             item={items[0]}
             zh={zh}
-            copied={copiedId === (items[0].id || items[0].name)}
-            onCopy={copyMagnet}
+            copiedKey={copiedKey}
+            onCopy={copyText}
           />
           {rest.length > 0 && (
             <>
@@ -279,8 +318,8 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
                       key={item.id || item.name}
                       item={item}
                       zh={zh}
-                      copied={copiedId === (item.id || item.name)}
-                      onCopy={copyMagnet}
+                      copiedKey={copiedKey}
+                      onCopy={copyText}
                     />
                   ))}
                 </div>
@@ -312,8 +351,8 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
                     key={item.id || item.name}
                     item={{ ...item, seasonLabel: label }}
                     zh={zh}
-                    copied={copiedId === (item.id || item.name)}
-                    onCopy={copyMagnet}
+                    copiedKey={copiedKey}
+                    onCopy={copyText}
                   />
                 );
               })}

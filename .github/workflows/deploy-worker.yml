@@ -93,6 +93,10 @@ jobs:
           echo "${{ secrets.TMDB_API_READ_ACCESS_TOKEN }}" | npx wrangler secret put TMDB_API_READ_ACCESS_TOKEN --name kims-video-intel
           echo "${{ secrets.TMDB_API_READ_ACCESS_TOKEN }}" | npx wrangler secret put TMDB_API_READ_ACCESS_TOKEN --name kims-video-digest
           echo "${{ secrets.TMDB_API_READ_ACCESS_TOKEN }}" | npx wrangler secret put TMDB_API_READ_ACCESS_TOKEN --name kims-video-resources
+          # PanSou 认证（可选）：配置了 GitHub Secrets 才写入，未配置则跳过（实例未开认证时无需）
+          if [ -n "${{ secrets.PANSOU_TOKEN }}" ]; then echo "${{ secrets.PANSOU_TOKEN }}" | npx wrangler secret put PANSOU_TOKEN --name kims-video-resources; fi
+          if [ -n "${{ secrets.PANSOU_USER }}" ]; then echo "${{ secrets.PANSOU_USER }}" | npx wrangler secret put PANSOU_USER --name kims-video-resources; fi
+          if [ -n "${{ secrets.PANSOU_PASS }}" ]; then echo "${{ secrets.PANSOU_PASS }}" | npx wrangler secret put PANSOU_PASS --name kims-video-resources; fi
           echo "${{ secrets.DEEPSEEK_API_KEY }}" | npx wrangler secret put DEEPSEEK_API_KEY --name kims-video-intel
           echo "${{ secrets.DEEPSEEK_API_KEY }}" | npx wrangler secret put DEEPSEEK_API_KEY --name kims-video-digest
           echo "${{ secrets.RESEND_API_KEY }}" | npx wrangler secret put RESEND_API_KEY --name kims-video-digest

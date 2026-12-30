@@ -13,6 +13,9 @@ import {
   alternateQueries,
   fallbackQueries,
   normalizeMatchText,
+  diskOfUrl,
+  normalizeDisk,
+  normalizeLink,
 } from "../../scripts/resource-match.mjs";
 
 const GB = 1024 ** 3;
@@ -338,4 +341,98 @@ test("match: 短前缀不误配（沙丘 → 沙丘2 需要年份，年份不符
   const t = movieTarget("沙丘2", "Dune: Part Two", 2024);
   const c = parseRelease(item("1017.沙丘4k Dune.1984.2160p.BluRay.HEVC.DTS-HD.MA.5.1-TASTED[4ksj.com]"));
   assert.equal(matchCandidate(t, c).ok, false);
+});
+
+/* ── PanSou（网盘链接）候选：link / pwd / disk / provider ───────────── */
+
+test("parseRelease: PanSou note（emoji 开头 + 网盘链接 + 提取码）标签与链路字段", () => {
+  const c = parseRelease({
+    name: "🍿🎬肖申克的救赎The Shawshank Redemption 1994 4K.UHD.BluRay.REMUX.DoVi.P8.HDR.DTS-HD.MA.5.1 54.33GB",
+    link: "https://pan.quark.cn/s/a6c298d95541",
+    disk: "quark",
+    pwd: "ss88",
+    provider: "pansou",
+    datetime: "2026-12-28T09:36:59Z",
+    source: "tg:leoziyuan",
+  });
+  assert.equal(c.provider, "pansou");
+  assert.equal(c.disk, "quark");
+  assert.equal(c.pwd, "ss88");
+  assert.equal(c.link, "https://pan.quark.cn/s/a6c298d95541");
+  assert.equal(c.magnet, "");
+  assert.equal(c.res, 2160);
+  assert.equal(c.source, "remux");
+  assert.equal(c.hdr, "dv");
+  assert.ok(Math.abs(c.sizeBytes / 1024 ** 3 - 54.33) < 0.05);
+  const m = matchCandidate({ mediaType: "movie", titles: ["肖申克的救赎"], year: 1994 }, c);
+  assert.equal(m.ok, true);
+  assert.equal(m.tier, 5);
+});
+
+test("parseRelease: PanSou note 以 emoji 开头的中文片名也能切出（领衔 emoji 剥离）", () => {
+  const c = parseRelease({
+    name: "🎬 肖申克的救赎 (1994) ✨4K 💎REMUX 🔶HDR10 60.92 GB",
+    link: "https://115cdn.com/s/swfptyp3zrk?password=t58d",
+    disk: "115",
+    pwd: "t58d",
+    provider: "pansou",
+  });
+  assert.equal(c.disk, "115");
+  assert.equal(c.res, 2160);
+  assert.ok(c.titles.includes("肖申克的救赎"), `titles=${JSON.stringify(c.titles)}`);
+  const m = matchCandidate({ mediaType: "movie", titles: ["肖申克的救赎"], year: 1994 }, c);
+  assert.equal(m.ok, true);
+});
+
+test("diskOfUrl / normalizeDisk / normalizeLink", () => {
+  assert.equal(diskOfUrl("https://pan.quark.cn/s/abc"), "quark");
+  assert.equal(diskOfUrl("https://pan.baidu.com/s/1abc?pwd=1234"), "baidu");
+  assert.equal(diskOfUrl("https://www.alipan.com/s/xyz"), "aliyun");
+  assert.equal(diskOfUrl("https://115cdn.com/s/swf"), "115");
+  assert.equal(diskOfUrl("magnet:?xt=urn:btih:" + "a".repeat(40)), "magnet");
+  assert.equal(diskOfUrl("ed2k://|file|a.mkv|100|" + "B".repeat(32) + "|/"), "ed2k");
+  assert.equal(diskOfUrl("https://example.com/page"), "others");
+  assert.equal(normalizeDisk("others", "https://pan.quark.cn/s/abc"), "quark");
+  assert.equal(normalizeLink("https://pan.quark.cn/s/abc?pwd=1234"), normalizeLink("https://pan.quark.cn/s/abc"));
+  assert.ok(normalizeLink("magnet:?xt=urn:btih:" + "a".repeat(40)).startsWith("ih:"));
+  assert.equal(normalizeLink("ed2k://|file|a.mkv|100|" + "B".repeat(32) + "|/"), "ed2k:" + "b".repeat(32));
+});
+
+test("rankCandidates: 双来源合并去重（同磁力 / 同网盘链接只留一条）并带 provider 标识", () => {
+  const target = { mediaType: "movie", titles: ["沙丘2", "Dune: Part Two"], year: 2024 };
+  const ih = "a".repeat(40);
+  const shared = {
+    name: "沙丘2.Dune.Part.Two.2024.2160p.BluRay.REMUX.DoVi.Atmos.TrueHD7.1-DreamHD 64.36GB",
+    magnet: `magnet:?xt=urn:btih:${ih}`,
+  };
+  const out = rankCandidates(target, [
+    { ...shared, provider: "cue" },
+    { ...shared, provider: "pansou", link: `magnet:?xt=urn:btih:${ih}`, disk: "magnet" },
+    {
+      name: "沙丘2 (2024) 4K UHD REMUX 中字",
+      link: "https://pan.quark.cn/s/abc?pwd=1111",
+      pwd: "1111",
+      disk: "quark",
+      provider: "pansou",
+    },
+    {
+      name: "沙丘2 (2024) 4K UHD REMUX 中字（换个提取码）",
+      link: "https://pan.quark.cn/s/abc?pwd=2222",
+      pwd: "2222",
+      disk: "quark",
+      provider: "pansou",
+    },
+  ]);
+  const all = out.items;
+  // 同磁力合并成 1 条，同网盘链接（不同提取码）合并成 1 条
+  assert.equal(all.filter((x) => x.magnet).length, 1);
+  assert.equal(all.filter((x) => x.link && !x.magnet).length, 1);
+  const cloud = all.find((x) => x.link && !x.magnet);
+  assert.equal(cloud.disk, "quark");
+  assert.ok(cloud.pwd === "1111" || cloud.pwd === "2222");
+  assert.equal(cloud.provider, "pansou");
+  // 同磁力同一 info_hash 合并后只剩一条（谁留下由并列规则决定：同分同体积时 PanSou 优先）
+  assert.ok(["cue", "pansou"].includes(all.find((x) => x.magnet).provider));
+  // id 必须唯一
+  assert.equal(new Set(all.map((x) => x.id)).size, all.length);
 });

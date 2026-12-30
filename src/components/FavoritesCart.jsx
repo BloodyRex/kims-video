@@ -8,6 +8,7 @@ import { FavoriteCard } from "./MyDataPanel";
 import { posterProxy } from "../utils/url";
 import { detailShareAttrs } from "../utils/detailShare";
 import { FAV_GROUPS, groupFavorites, groupIcon } from "../utils/favoriteGroups";
+import { loadFavCartView, saveFavCartView, loadFavGroupOpen, saveFavGroupOpen } from "../utils/favPrefs";
 import useBackClose from "../hooks/useBackClose";
 import {
   listFavorites,
@@ -97,12 +98,19 @@ export default function FavoritesCartOverlay({ locale, onClose }) {
   const zh = locale === "zh";
   const [favs, setFavs] = useState([]);
   const [ready, setReady] = useState(false);
-  const [view, setView] = useState("large"); // large | small
-  const [openGroups, setOpenGroups] = useState(() => {
-    const init = {};
-    for (const g of FAV_GROUPS) init[g.key] = true;
-    return init;
-  });
+  const [view, setViewState] = useState(() => loadFavCartView()); // 默认小图模式，记住用户选择
+  const setView = useCallback((v) => {
+    setViewState(v);
+    saveFavCartView(v);
+  }, []);
+  const [openGroups, setOpenGroupsState] = useState(() => loadFavGroupOpen());
+  const toggleGroup = useCallback((key) => {
+    setOpenGroupsState((prev) => {
+      const next = { ...prev, [key]: !prev[key] };
+      saveFavGroupOpen(next);
+      return next;
+    });
+  }, []);
   const [detailFav, setDetailFav] = useState(null);
   useBackClose(!!detailFav, () => setDetailFav(null));
 
@@ -207,10 +215,10 @@ export default function FavoritesCartOverlay({ locale, onClose }) {
                   const open = !!openGroups[g.key];
                   const gi = groupIcon(g);
                   return (
-                    <div key={g.key}>
+                    <div key={g.key} data-capture-hide={open ? undefined : "true"}>
                       <GroupBar
                         open={open}
-                        onToggle={() => setOpenGroups((prev) => ({ ...prev, [g.key]: !prev[g.key] }))}
+                        onToggle={() => toggleGroup(g.key)}
                         icon={gi === "heart"
                           ? <Icons.Heart className="w-4 h-4" style={{ fill: "#ff00ff", stroke: "#ff00ff", strokeWidth: 2 }} />
                           : gi === "music"

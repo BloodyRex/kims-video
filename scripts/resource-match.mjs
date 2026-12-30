@@ -95,6 +95,74 @@ export function infoHashOf(magnet) {
   return out;
 }
 
+/* ── 链接类型 / 提取码 / 来源（Cue 磁力 + PanSou 网盘链接） ───────── */
+
+const DISK_RULES = [
+  [/pan\.quark\.cn|quark\.cn/i, "quark"],
+  [/pan\.baidu\.com|yun\.baidu\.com/i, "baidu"],
+  [/aliyundrive\.com|alipan\.com/i, "aliyun"],
+  [/115cdn\.com|115\.com|anxia\.com/i, "115"],
+  [/pan\.uc\.cn|drive\.uc\.cn/i, "uc"],
+  [/pan\.xunlei\.com|xunlei\.com/i, "xunlei"],
+  [/cloud\.189\.cn/i, "tianyi"],
+  [/123pan\.com|123pan\.cn|123684\.com|123865\.com|123912\.com/i, "123"],
+  [/caiyun\.139\.com|yun\.139\.com/i, "mobile"],
+  [/mypikpak\.com|pikpak/i, "pikpak"],
+];
+const KNOWN_DISKS = new Set([
+  "baidu", "aliyun", "quark", "guangya", "tianyi", "uc", "mobile", "115",
+  "pikpak", "xunlei", "123", "magnet", "ed2k", "others",
+]);
+
+/** 从链接推断网盘类型（magnet / ed2k / 各家网盘 / others） */
+export function diskOfUrl(url) {
+  const s = String(url || "").trim();
+  if (/^magnet:/i.test(s)) return "magnet";
+  if (/^ed2k:/i.test(s)) return "ed2k";
+  for (const [re, disk] of DISK_RULES) if (re.test(s)) return disk;
+  return "others";
+}
+
+export function normalizeDisk(disk, url = "") {
+  const d = String(disk || "").trim().toLowerCase();
+  if (KNOWN_DISKS.has(d)) return d === "others" ? diskOfUrl(url) : d;
+  return diskOfUrl(url);
+}
+
+/** 链接去重键：磁力用 info_hash；网盘链接去掉 pwd/password 参数后比 host+path（同链接不同提取码视为同资源） */
+export function normalizeLink(url) {
+  const s = String(url || "").trim();
+  if (!s) return "";
+  if (/^magnet:/i.test(s)) return `ih:${infoHashOf(s) || s.toLowerCase()}`;
+  if (/^ed2k:/i.test(s)) {
+    const parts = s.split("|");
+    if (parts.length >= 5 && parts[4]) return `ed2k:${String(parts[4]).toLowerCase()}`;
+    return s.toLowerCase();
+  }
+  try {
+    const u = new URL(s);
+    for (const k of ["pwd", "password", "passcode", "code", "extract_code", "p"]) u.searchParams.delete(k);
+    u.hash = "";
+    let out = `${u.protocol}//${u.host.toLowerCase()}${u.pathname.replace(/\/+$/, "")}`;
+    const q = u.searchParams.toString();
+    if (q) out += `?${q}`;
+    return out.toLowerCase();
+  } catch (_) {
+    return s.toLowerCase();
+  }
+}
+
+/** 稳定短哈希（FNV-1a 32bit → base36），给没有 info_hash 的资源生成 id */
+export function shortHash(s) {
+  let h = 0x811c9dc5;
+  const str = String(s || "");
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+  }
+  return h.toString(36);
+}
+
 /** 从资源名里抽候选标题（多种切法，提高召回，降低误配靠年份/季数把门） */
 export function extractCandidateTitles(item) {
   const out = [];
@@ -103,7 +171,10 @@ export function extractCandidateTitles(item) {
     if (s && s.length <= 90 && !out.includes(s)) out.push(s);
   };
   for (const field of [item?.title, item?.name]) {
-    const base = String(field || "").replace(/\.torrent$/i, "").trim();
+    const raw = String(field || "").replace(/\.torrent$/i, "").trim();
+    if (!raw) continue;
+    // 去掉开头的 emoji / 符号（PanSou 的 note 常以 "🍿🎬"、"🗄" 开头），否则中文片名段切不出来
+    const base = raw.replace(/^[^\p{L}\p{N}]+/u, "").trim();
     if (!base) continue;
     const stripped = base.replace(LEADING_INDEX_RE, "");
     const variants = stripped !== base ? [stripped, base] : [base];
@@ -147,7 +218,7 @@ export function extractCandidateTitles(item) {
 /** 规范化 token（用于数字片名 "1917"/"2046" 这种切法） */
 function extractTitleTokens(item) {
   const base = String(item?.name || item?.title || "").replace(/\.torrent$/i, "").trim();
-  const stripped = base.replace(LEADING_INDEX_RE, "");
+  const stripped = base.replace(LEADING_INDEX_RE, "").replace(/^[^\p{L}\p{N}]+/u, "");
   let t = stripped.replace(BRACKET_MEDIA_RE, " ").replace(/[\[【][^\]】]*[\]】]/g, " ");
   const techIdx = t.search(TECH_TOKEN_RE);
   if (techIdx > 0) t = t.slice(0, techIdx);
@@ -256,7 +327,16 @@ export function parseRelease(item) {
   const totalEpMatch = name.match(/全\s*([一二三四五六七八九十\d]{1,4})\s*集/);
   const episodes = totalEpMatch ? cnNum(totalEpMatch[1]) || null : null;
 
-  const magnet = typeof item?.magnet === "string" && /^magnet:\?/i.test(item.magnet) ? item.magnet : "";
+  const magnetField = typeof item?.magnet === "string" && /^magnet:\?/i.test(item.magnet) ? item.magnet : "";
+  const rawLink = typeof item?.link === "string" ? item.link.trim() : "";
+  const magnet = magnetField || (/^magnet:\?/i.test(rawLink) ? rawLink : "");
+  const link = magnet || (/^(https?:|ed2k:)/i.test(rawLink) ? rawLink : "");
+  const pwd = String(item?.pwd || item?.password || "").trim().slice(0, 24);
+  const disk = magnet ? "magnet" : normalizeDisk(item?.disk, link);
+  const provider = item?.provider === "pansou" ? "pansou" : "cue";
+  const origin = String(item?.source || "").slice(0, 60);
+  const datetime = typeof item?.datetime === "string" ? item.datetime.slice(0, 40) : "";
+  const linkKey = link ? normalizeLink(link) : "";
   const titles = extractCandidateTitles(item);
   // 候选的中文片名（去掉"国语配音/中文字幕/高码版"这类非片名噪词），用于"中文名对不上就不是同一部"的冲突闸门
   const cjkTitles = [];
@@ -284,6 +364,13 @@ export function parseRelease(item) {
     singleEpisode,
     seriesShape,
     magnet,
+    link,
+    pwd,
+    disk,
+    provider,
+    origin,
+    datetime,
+    linkKey,
     ref: typeof item?.ref === "string" ? item.ref : "",
     infoHash: infoHashOf(magnet),
     titles,
@@ -414,10 +501,11 @@ export function qualityScore(c) {
   return q;
 }
 
-/** 输出给前端的精简结构（不含网关 ref，磁力由调用方补齐） */
+/** 输出给前端的精简结构（不含网关 ref；磁力由调用方补齐） */
 export function shapeItem(c) {
+  const id = c.infoHash || (c.linkKey ? `l${shortHash(c.linkKey)}` : `n${shortHash(normalizeMatchText(c.name))}`);
   return {
-    id: c.infoHash || normalizeMatchText(c.name).slice(0, 40),
+    id,
     name: c.name,
     res: c.res,
     source: c.source,
@@ -430,7 +518,20 @@ export function shapeItem(c) {
     seasons: c.seasons,
     episodes: c.episodes,
     magnet: c.magnet || "",
+    link: c.link || "",
+    pwd: c.pwd || "",
+    disk: c.disk || "",
+    provider: c.provider || "cue",
+    origin: c.origin || "",
+    datetime: c.datetime || "",
   };
+}
+
+/** 去重键：磁力求 info_hash；网盘链接按规范化 URL；都没有时退回规范化资源名 */
+export function dedupeKeyOf(c) {
+  if (c.infoHash) return c.infoHash;
+  if (c.linkKey) return `l:${c.linkKey}`;
+  return `n:${normalizeMatchText(c.name)}`;
 }
 
 /**
@@ -459,12 +560,14 @@ export function rankCandidates(target, items, { limit = 30, otherSeasonLimit = 1
     (a, b) =>
       b.score - a.score ||
       Number(b.cand.sizeBytes) - Number(a.cand.sizeBytes) ||
+      // 同分同体积时 PanSou（主来源，带网盘直链）优先于 Cue（磁力补充源）
+      (b.cand.provider === "pansou") - (a.cand.provider === "pansou") ||
       a.cand.name.localeCompare(b.cand.name)
   );
   const seen = new Set();
   const unique = [];
   for (const row of accepted) {
-    const key = row.cand.infoHash || `n:${normalizeMatchText(row.cand.name)}`;
+    const key = dedupeKeyOf(row.cand);
     if (seen.has(key)) continue;
     seen.add(key);
     unique.push(row);
@@ -474,7 +577,7 @@ export function rankCandidates(target, items, { limit = 30, otherSeasonLimit = 1
   const seenOther = new Set();
   const otherItems = [];
   for (const c of otherSeasonCands) {
-    const key = c.infoHash || `n:${normalizeMatchText(c.name)}`;
+    const key = dedupeKeyOf(c);
     if (seenOther.has(key) || seen.has(key)) continue;
     seenOther.add(key);
     otherItems.push(shapeItem(c));
