@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "weekStart": "2026-12-28",
   "cap": 25,
   "sections": {
@@ -8,8 +8,10 @@
       "1492198",
       "1437981",
       "1372443",
+      "1591675",
       "1154730",
       "1145110",
+      "1260649",
       "940009",
       "1003596",
       "1629064",
@@ -28,11 +30,10 @@
       "1165369",
       "1424330",
       "1887601",
-      "1690780",
       "1666330",
+      "1690780",
       "1620334",
       "1579433",
-      "1260649",
       "1880651"
     ],
     "tv.json.premieresThisWeek": [
@@ -62,8 +63,9 @@
       "105009"
     ],
     "coming.json.next30Days": [
-      "movie:1736335",
       "movie:1440769",
+      "movie:1736335",
+      "movie:1384758",
       "tv:321956",
       "tv:307819",
       "tv:248334",
@@ -78,23 +80,23 @@
   },
   "failures": {},
   "delta": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "bySection": {
       "movies.json.nowPlaying": 1,
-      "tv.json.premieresThisWeek": 2,
-      "tv.json.ongoing": 2,
-      "coming.json.next30Days": 4
+      "tv.json.premieresThisWeek": 0,
+      "tv.json.ongoing": 0,
+      "coming.json.next30Days": 1
     },
-    "total": 9
+    "total": 2
   },
   "prevCounts": {
     "weekStart": "2026-12-28",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "totals": {
-      "movies.json.nowPlaying": 30,
+      "movies.json.nowPlaying": 31,
       "tv.json.premieresThisWeek": 3,
       "tv.json.ongoing": 19,
-      "coming.json.next30Days": 12
+      "coming.json.next30Days": 13
     }
   }
 }

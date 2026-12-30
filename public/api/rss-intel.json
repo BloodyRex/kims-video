@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "weekStart": "2026-12-28",
   "activeSourceIds": [
     "indiewire_movies",
@@ -11,20 +11,84 @@
     "collider_tv"
   ],
   "stats": {
-    "works": 39,
-    "movie": 25,
+    "works": 41,
+    "movie": 27,
     "tv": 14,
     "buckets": {
-      "nowPlaying": 21,
+      "nowPlaying": 22,
+      "upcoming": 6,
       "premieresThisWeek": 1,
-      "upcoming": 5,
       "ongoing": 12
     },
     "droppedThisRun": 0,
-    "newWorksThisRun": 1,
-    "resolvedCallsThisRun": 2
+    "newWorksThisRun": 2,
+    "resolvedCallsThisRun": 3
   },
   "resolved": {
+    "movie|backroomsbackrooms|2026": {
+      "checkedAt": "2026-12-30",
+      "query": "Backrooms Backrooms",
+      "hint": "movie",
+      "found": false,
+      "mediaType": null,
+      "item": null,
+      "reason": "no-exact-tmdb-match"
+    },
+    "any|thebeekeeper2|": {
+      "checkedAt": "2026-12-30",
+      "query": "The Beekeeper 2",
+      "hint": "any",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1440769,
+        "title": "养蜂人2",
+        "titleEn": "The Beekeeper 2",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US",
+          "GB"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/kjMXq11Ng4VoUthyPL6OJufRSra.jpg",
+        "rating": 0,
+        "genre": [
+          "Action",
+          "Crime",
+          "Thriller"
+        ],
+        "summary": "“养蜂人”秘密组织背弃初衷、企图夺取国家政府控制权，克莱被迫再度投身战局，迎战造就了自己的这一组织。",
+        "summaryEn": "Pulled back into the fight when the Beekeeper organization goes rogue and sets its sights on controlling the government, Clay must take on the very group that made him.",
+        "releaseDate": "2027-01-13",
+        "year": "2027"
+      },
+      "reason": ""
+    },
+    "movie|lookback|": {
+      "checkedAt": "2026-12-30",
+      "query": "Look Back",
+      "hint": "movie",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1591675,
+        "title": "蓦然回首",
+        "titleEn": "ルックバック",
+        "originalLanguage": "ja",
+        "originCountry": [
+          "JP"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/nASevhZpvFhPKm9wyteoIOWoYqf.jpg",
+        "rating": 8.5,
+        "genre": [
+          "Drama"
+        ],
+        "summary": "电影将细腻描绘藤野与京本从小学一路走过的13年，更以藤本树的家乡——秋田县仁贺保市为中心拍摄，让作品浸润在最纯粹的光影里，饱览陪伴主角成长的四季风景。",
+        "summaryEn": "Popular, outgoing Fujino is celebrated by her classmates for her funny comics in the class newspaper. One day, her teacher asks her to share the space with Kyomoto, a truant recluse whose beautiful artwork sparks a competitive fervor in Fujino. What starts as ",
+        "releaseDate": "2026-09-11",
+        "year": "2026"
+      },
+      "reason": ""
+    },
     "tv|therockfordfiles|": {
       "checkedAt": "2026-12-29",
       "query": "The Rockford Files",
@@ -1135,15 +1199,6 @@
       },
       "reason": ""
     },
-    "tv|thehungergamessunriseonthereaping|": {
-      "checkedAt": "2026-12-23",
-      "query": "The Hunger Games: Sunrise on the Reaping",
-      "hint": "tv",
-      "found": false,
-      "mediaType": null,
-      "item": null,
-      "reason": "no-exact-tmdb-match"
-    },
     "tv|prideandprejudice|": {
       "checkedAt": "2026-12-23",
       "query": "Pride and Prejudice",
@@ -1232,15 +1287,6 @@
         "episode": 1
       },
       "reason": ""
-    },
-    "any|oneplusone|": {
-      "checkedAt": "2026-12-23",
-      "query": "One Plus One",
-      "hint": "any",
-      "found": false,
-      "mediaType": null,
-      "item": null,
-      "reason": "no-exact-tmdb-match"
     },
     "tv|121212|": {
       "checkedAt": "2026-12-23",
@@ -1460,7 +1506,7 @@
       "mediaType": "movie",
       "key": "movie:1421903",
       "firstSeen": "2026-12-24",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "theplaylist",
@@ -1494,7 +1540,7 @@
         }
       ],
       "rssMentions": 3,
-      "rssScore": 73.5,
+      "rssScore": 72.2,
       "rssIndependent": 3,
       "bucket": "nowPlaying"
     },
@@ -1519,7 +1565,7 @@
       "mediaType": "movie",
       "key": "movie:1492198",
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1543,7 +1589,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 71.8,
+      "rssScore": 70.1,
       "rssIndependent": 2,
       "bucket": "nowPlaying"
     },
@@ -1569,7 +1615,7 @@
       "mediaType": "movie",
       "key": "movie:1437981",
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1593,7 +1639,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 71.5,
+      "rssScore": 69.9,
       "rssIndependent": 2,
       "bucket": "nowPlaying"
     },
@@ -1617,7 +1663,7 @@
       "mediaType": "movie",
       "key": "movie:1372443",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1641,8 +1687,46 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 66.1,
+      "rssScore": 64.8,
       "rssIndependent": 2,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1591675,
+      "title": "蓦然回首",
+      "titleEn": "ルックバック",
+      "originalLanguage": "ja",
+      "originCountry": [
+        "JP"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/nASevhZpvFhPKm9wyteoIOWoYqf.jpg",
+      "rating": 8.5,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "电影将细腻描绘藤野与京本从小学一路走过的13年，更以藤本树的家乡——秋田县仁贺保市为中心拍摄，让作品浸润在最纯粹的光影里，饱览陪伴主角成长的四季风景。",
+      "summaryEn": "Popular, outgoing Fujino is celebrated by her classmates for her funny comics in the class newspaper. One day, her teacher asks her to share the space with Kyomoto, a truant recluse whose beautiful artwork sparks a competitive fervor in Fujino. What starts as ",
+      "releaseDate": "2026-09-11",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1591675",
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "rssSources": [
+        {
+          "sourceId": "filmstage",
+          "sourceName": "The Film Stage",
+          "quality": 9,
+          "kind": "review",
+          "articleTitle": "Look Back Review: Hirokazu Koreeda Delivers One of His Best Films",
+          "url": "https://thefilmstage.com/venice-review-hirokazu-koreeda-delivers-one-of-his-best-films-with-look-back/",
+          "publishedAt": "2026-12-29T18:52:50.000Z",
+          "firstSeen": "2026-12-30"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 63.5,
+      "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
     {
@@ -1665,7 +1749,7 @@
       "mediaType": "movie",
       "key": "movie:1154730",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1689,53 +1773,9 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 62.3,
+      "rssScore": 61.6,
       "rssIndependent": 2,
       "bucket": "nowPlaying"
-    },
-    {
-      "tmdbId": 321956,
-      "title": "The Rockford Files",
-      "titleEn": "The Rockford Files",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/65aJu6Su1qIqcDc204suFPsrEBQ.jpg",
-      "rating": 0,
-      "genre": [
-        "Crime",
-        "Mystery"
-      ],
-      "summary": "Newly paroled after doing time for a crime he didn’t commit, James Rockford returns to his life as a private investigator using his charm and wit to solve cases around Los Angeles. It doesn't take long for his quest for legitimacy to land him squarely in the c",
-      "summaryEn": "Newly paroled after doing time for a crime he didn’t commit, James Rockford returns to his life as a private investigator using his charm and wit to solve cases around Los Angeles. It doesn't take long for his quest for legitimacy to land him squarely in the c",
-      "releaseDate": "2027-01-02",
-      "year": "2027",
-      "latestAirDate": "",
-      "nextAirDate": "2027-01-02",
-      "season": 1,
-      "episode": 1,
-      "mediaType": "tv",
-      "key": "tv:321956",
-      "firstSeen": "2026-12-29",
-      "lastSeen": "2026-12-29",
-      "rssSources": [
-        {
-          "sourceId": "tvline",
-          "sourceName": "TVLine",
-          "quality": 8.5,
-          "kind": "review",
-          "articleTitle": "The Rockford Files Review: David Boreanaz Leads NBC's Proudly Old-Fashioned Reboot",
-          "url": "https://www.tvline.com/2356052/the-rockford-files-review-nbc-reboot-david-boreanaz/",
-          "publishedAt": "2026-12-28T17:00:00.000Z",
-          "firstSeen": "2026-12-29"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 61.8,
-      "rssIndependent": 1,
-      "bucket": "premieresThisWeek",
-      "oldSeries": false
     },
     {
       "tmdbId": 1540936,
@@ -1782,9 +1822,53 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 61.2,
+      "rssScore": 59.9,
       "rssIndependent": 2,
       "bucket": "upcoming"
+    },
+    {
+      "tmdbId": 321956,
+      "title": "The Rockford Files",
+      "titleEn": "The Rockford Files",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/65aJu6Su1qIqcDc204suFPsrEBQ.jpg",
+      "rating": 0,
+      "genre": [
+        "Crime",
+        "Mystery"
+      ],
+      "summary": "Newly paroled after doing time for a crime he didn’t commit, James Rockford returns to his life as a private investigator using his charm and wit to solve cases around Los Angeles. It doesn't take long for his quest for legitimacy to land him squarely in the c",
+      "summaryEn": "Newly paroled after doing time for a crime he didn’t commit, James Rockford returns to his life as a private investigator using his charm and wit to solve cases around Los Angeles. It doesn't take long for his quest for legitimacy to land him squarely in the c",
+      "releaseDate": "2027-01-02",
+      "year": "2027",
+      "latestAirDate": "",
+      "nextAirDate": "2027-01-02",
+      "season": 1,
+      "episode": 1,
+      "mediaType": "tv",
+      "key": "tv:321956",
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29",
+      "rssSources": [
+        {
+          "sourceId": "tvline",
+          "sourceName": "TVLine",
+          "quality": 8.5,
+          "kind": "review",
+          "articleTitle": "The Rockford Files Review: David Boreanaz Leads NBC's Proudly Old-Fashioned Reboot",
+          "url": "https://www.tvline.com/2356052/the-rockford-files-review-nbc-reboot-david-boreanaz/",
+          "publishedAt": "2026-12-28T17:00:00.000Z",
+          "firstSeen": "2026-12-29"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 59.6,
+      "rssIndependent": 1,
+      "bucket": "premieresThisWeek",
+      "oldSeries": false
     },
     {
       "tmdbId": 1145110,
@@ -1807,7 +1891,7 @@
       "mediaType": "movie",
       "key": "movie:1145110",
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1821,7 +1905,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 60.6,
+      "rssScore": 58.9,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1847,7 +1931,7 @@
       "mediaType": "tv",
       "key": "tv:224377",
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -1861,10 +1945,51 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 60.5,
+      "rssScore": 58.8,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
+    },
+    {
+      "tmdbId": 1440769,
+      "title": "养蜂人2",
+      "titleEn": "The Beekeeper 2",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US",
+        "GB"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/kjMXq11Ng4VoUthyPL6OJufRSra.jpg",
+      "rating": 0,
+      "genre": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "summary": "“养蜂人”秘密组织背弃初衷、企图夺取国家政府控制权，克莱被迫再度投身战局，迎战造就了自己的这一组织。",
+      "summaryEn": "Pulled back into the fight when the Beekeeper organization goes rogue and sets its sights on controlling the government, Clay must take on the very group that made him.",
+      "releaseDate": "2027-01-13",
+      "year": "2027",
+      "mediaType": "movie",
+      "key": "movie:1440769",
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "rssSources": [
+        {
+          "sourceId": "theplaylist",
+          "sourceName": "The Playlist",
+          "quality": 7.5,
+          "kind": "trailer",
+          "articleTitle": "'Beekeeper 2' Featurette Introduces Us To The Other Beekeepers Jason Statham Will Face In Sequel Arriving January 15",
+          "url": "https://theplaylist.net/beekeeper-2-featurette-jason-statham-january-15-20261229/",
+          "publishedAt": "2026-12-29T19:15:40.000Z",
+          "firstSeen": "2026-12-30"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 56,
+      "rssIndependent": 1,
+      "bucket": "upcoming"
     },
     {
       "tmdbId": 1260649,
@@ -1889,7 +2014,7 @@
       "mediaType": "movie",
       "key": "movie:1260649",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1903,7 +2028,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 55.6,
+      "rssScore": 54.4,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1930,7 +2055,7 @@
       "mediaType": "movie",
       "key": "movie:940009",
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -1944,7 +2069,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 54.1,
+      "rssScore": 52.6,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1974,7 +2099,7 @@
       "mediaType": "tv",
       "key": "tv:296244",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -1988,7 +2113,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 51.4,
+      "rssScore": 50.6,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2017,7 +2142,7 @@
       "mediaType": "tv",
       "key": "tv:283220",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2031,7 +2156,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 50.8,
+      "rssScore": 50,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2060,7 +2185,7 @@
       "mediaType": "tv",
       "key": "tv:289729",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2074,10 +2199,50 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 50.6,
+      "rssScore": 49.9,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
+    },
+    {
+      "tmdbId": 1003596,
+      "title": "复仇者联盟5",
+      "titleEn": "Avengers: Doomsday",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/8vLatLOSrVS5nyljHw6lBWA5aBu.jpg",
+      "rating": 6.608,
+      "genre": [
+        "Sci-Fi",
+        "Action",
+        "Adventure"
+      ],
+      "summary": "来自三个截然不同宇宙、深受喜爱的英雄们，被命运推向一场生死对决，并共同面对前所未见、足以威胁万物存亡的终极危机。漫威电影宇宙的多重宇宙传奇将由此翻开全新篇章。",
+      "summaryEn": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+      "releaseDate": "2026-12-16",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1003596",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-30",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Avengers: Doomsday' Review: Robert Downey Jr. Tries to Destroy the Marvel Cinematic Universe in a Movie So Bad You'll Wish the Superheroes Let Him",
+          "url": "https://www.indiewire.com/criticism/movies/avengers-doomsday-movie-review-1235236613/",
+          "publishedAt": "2026-12-15T23:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 48.9,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 343253,
@@ -2117,50 +2282,10 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 49.7,
+      "rssScore": 48.4,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
-    },
-    {
-      "tmdbId": 1003596,
-      "title": "复仇者联盟5",
-      "titleEn": "Avengers: Doomsday",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/8vLatLOSrVS5nyljHw6lBWA5aBu.jpg",
-      "rating": 6.608,
-      "genre": [
-        "Sci-Fi",
-        "Action",
-        "Adventure"
-      ],
-      "summary": "来自三个截然不同宇宙、深受喜爱的英雄们，被命运推向一场生死对决，并共同面对前所未见、足以威胁万物存亡的终极危机。漫威电影宇宙的多重宇宙传奇将由此翻开全新篇章。",
-      "summaryEn": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
-      "releaseDate": "2026-12-16",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1003596",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Avengers: Doomsday' Review: Robert Downey Jr. Tries to Destroy the Marvel Cinematic Universe in a Movie So Bad You'll Wish the Superheroes Let Him",
-          "url": "https://www.indiewire.com/criticism/movies/avengers-doomsday-movie-review-1235236613/",
-          "publishedAt": "2026-12-15T23:00:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 49.5,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 1629064,
@@ -2197,7 +2322,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48.8,
+      "rssScore": 47.7,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2235,7 +2360,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48.7,
+      "rssScore": 47.6,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2273,7 +2398,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48.6,
+      "rssScore": 47.5,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2298,7 +2423,7 @@
       "mediaType": "movie",
       "key": "movie:1473784",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2312,7 +2437,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 47.2,
+      "rssScore": 46.8,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2337,7 +2462,7 @@
       "mediaType": "movie",
       "key": "movie:1532610",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2351,7 +2476,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 47.2,
+      "rssScore": 46.8,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2375,7 +2500,7 @@
       "mediaType": "movie",
       "key": "movie:1176962",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2389,7 +2514,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46.8,
+      "rssScore": 46.5,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2415,7 +2540,7 @@
       "mediaType": "movie",
       "key": "movie:1736335",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2429,7 +2554,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46.8,
+      "rssScore": 46.5,
       "rssIndependent": 1,
       "bucket": "upcoming"
     },
@@ -2458,7 +2583,7 @@
       "mediaType": "tv",
       "key": "tv:270596",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2472,7 +2597,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46.7,
+      "rssScore": 46.4,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2513,7 +2638,46 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46.6,
+      "rssScore": 46.2,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1412795,
+      "title": "不速之母",
+      "titleEn": "L'estranea",
+      "originalLanguage": "it",
+      "originCountry": [
+        "IT"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/6GisyPsQBvnpgMKXqtPuwJqpZzl.jpg",
+      "rating": 7.5,
+      "genre": [
+        "Drama",
+        "Thriller"
+      ],
+      "summary": "一场暴雨中，安娜突然来到女儿爱丽丝的住处，坦白家族往事源于一个隐瞒多年的谎言：20年前，为挽救女儿，她曾与神秘陌生人达成契约。",
+      "summaryEn": "A mother arrives at her daughter's apartment during a storm to confess a lie that undermines their family's foundation, leading to an unraveling relationship between them.",
+      "releaseDate": "2026-10-08",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1412795",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'The Spiral' Review: Italy's Most Stylish New Horror Director Circles the Drain in a Faustian Morality Play",
+          "url": "https://www.indiewire.com/criticism/movies/the-spiral-italian-horror-movie-review-1235234776/",
+          "publishedAt": "2026-12-09T20:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 46.2,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2552,48 +2716,52 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46.6,
+      "rssScore": 46.2,
       "rssIndependent": 1,
       "bucket": "upcoming"
     },
     {
-      "tmdbId": 1412795,
-      "title": "不速之母",
-      "titleEn": "L'estranea",
-      "originalLanguage": "it",
+      "tmdbId": 288672,
+      "title": "Pride and Prejudice",
+      "titleEn": "Pride and Prejudice",
+      "originalLanguage": "en",
       "originCountry": [
-        "IT"
+        "GB"
       ],
-      "poster": "https://image.tmdb.org/t/p/w500/6GisyPsQBvnpgMKXqtPuwJqpZzl.jpg",
-      "rating": 7.5,
+      "poster": "https://image.tmdb.org/t/p/w500/aiUV408gBo2yuKhLg5YoVs3Z6TU.jpg",
+      "rating": 6.204,
       "genre": [
-        "Drama",
-        "Thriller"
+        "Drama"
       ],
-      "summary": "一场暴雨中，安娜突然来到女儿爱丽丝的住处，坦白家族往事源于一个隐瞒多年的谎言：20年前，为挽救女儿，她曾与神秘陌生人达成契约。",
-      "summaryEn": "A mother arrives at her daughter's apartment during a storm to confess a lie that undermines their family's foundation, leading to an unraveling relationship between them.",
-      "releaseDate": "2026-10-08",
+      "summary": "富有的宾利先生来到庄园，贝内特家的五姐妹必须在爱情与世俗期待中抉择。简与宾利渐生好感，伊丽莎白则和傲慢的达西先生冲突不断。接连的变故，让伊丽莎白重新认清心意，读懂爱情。改编自简·奥斯汀的同名小说。",
+      "summaryEn": "When wealthy bachelors arrive in their neighbourhood, the five Bennet sisters must navigate love, family, and society's expectations to secure their futures. Jane falls for the charming Mr Bingley, while Elizabeth clashes with Bingley's proud friend, Mr Darcy.",
+      "releaseDate": "2026-12-03",
       "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1412795",
+      "latestAirDate": "2026-12-03",
+      "nextAirDate": "",
+      "season": 1,
+      "episode": 6,
+      "mediaType": "tv",
+      "key": "tv:288672",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
           "quality": 10,
           "kind": "review",
-          "articleTitle": "'The Spiral' Review: Italy's Most Stylish New Horror Director Circles the Drain in a Faustian Morality Play",
-          "url": "https://www.indiewire.com/criticism/movies/the-spiral-italian-horror-movie-review-1235234776/",
-          "publishedAt": "2026-12-09T20:00:00.000Z",
+          "articleTitle": "'Pride and Prejudice' Review: Netflix's Smooth but Superficial Adaptation Struggles to Make a Great Match",
+          "url": "https://www.indiewire.com/criticism/shows/pride-and-prejudice-2026-review-netflix-series-fine-1235231969/",
+          "publishedAt": "2026-12-03T13:00:00.000Z",
           "firstSeen": "2026-12-23"
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46.5,
+      "rssScore": 44.7,
       "rssIndependent": 1,
-      "bucket": "nowPlaying"
+      "bucket": "ongoing",
+      "oldSeries": false
     },
     {
       "tmdbId": 307819,
@@ -2635,7 +2803,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 45.5,
+      "rssScore": 44.2,
       "rssIndependent": 1,
       "bucket": "upcoming",
       "oldSeries": false
@@ -2676,52 +2844,9 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 45.1,
+      "rssScore": 43.9,
       "rssIndependent": 1,
       "bucket": "upcoming"
-    },
-    {
-      "tmdbId": 288672,
-      "title": "Pride and Prejudice",
-      "titleEn": "Pride and Prejudice",
-      "originalLanguage": "en",
-      "originCountry": [
-        "GB"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/aiUV408gBo2yuKhLg5YoVs3Z6TU.jpg",
-      "rating": 6.204,
-      "genre": [
-        "Drama"
-      ],
-      "summary": "富有的宾利先生来到庄园，贝内特家的五姐妹必须在爱情与世俗期待中抉择。简与宾利渐生好感，伊丽莎白则和傲慢的达西先生冲突不断。接连的变故，让伊丽莎白重新认清心意，读懂爱情。改编自简·奥斯汀的同名小说。",
-      "summaryEn": "When wealthy bachelors arrive in their neighbourhood, the five Bennet sisters must navigate love, family, and society's expectations to secure their futures. Jane falls for the charming Mr Bingley, while Elizabeth clashes with Bingley's proud friend, Mr Darcy.",
-      "releaseDate": "2026-12-03",
-      "year": "2026",
-      "latestAirDate": "2026-12-03",
-      "nextAirDate": "",
-      "season": 1,
-      "episode": 6,
-      "mediaType": "tv",
-      "key": "tv:288672",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_shows",
-          "sourceName": "IndieWire Shows",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Pride and Prejudice' Review: Netflix's Smooth but Superficial Adaptation Struggles to Make a Great Match",
-          "url": "https://www.indiewire.com/criticism/shows/pride-and-prejudice-2026-review-netflix-series-fine-1235231969/",
-          "publishedAt": "2026-12-03T13:00:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 44.9,
-      "rssIndependent": 1,
-      "bucket": "ongoing",
-      "oldSeries": false
     },
     {
       "tmdbId": 244447,
@@ -2749,7 +2874,7 @@
       "mediaType": "tv",
       "key": "tv:244447",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2763,7 +2888,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 44,
+      "rssScore": 43.9,
       "rssIndependent": 1,
       "bucket": "ongoing"
     },
@@ -2791,7 +2916,7 @@
       "mediaType": "tv",
       "key": "tv:171802",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2805,7 +2930,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.7,
+      "rssScore": 43.6,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2834,7 +2959,7 @@
       "mediaType": "tv",
       "key": "tv:290826",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2848,7 +2973,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.5,
+      "rssScore": 43.4,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2878,7 +3003,7 @@
       "mediaType": "tv",
       "key": "tv:308007",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2892,7 +3017,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.5,
+      "rssScore": 43.4,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2936,7 +3061,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.3,
+      "rssScore": 43.2,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2962,7 +3087,7 @@
       "mediaType": "movie",
       "key": "movie:1736478",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -2976,7 +3101,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 42.7,
+      "rssScore": 42.4,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -3002,7 +3127,7 @@
       "mediaType": "movie",
       "key": "movie:1381071",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -3016,7 +3141,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 42,
+      "rssScore": 41.7,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -3042,7 +3167,7 @@
       "mediaType": "movie",
       "key": "movie:1381273",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -3056,7 +3181,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 41.7,
+      "rssScore": 41.5,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -3081,7 +3206,7 @@
       "mediaType": "movie",
       "key": "movie:1370191",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -3095,7 +3220,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 40.8,
+      "rssScore": 40.7,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     }
