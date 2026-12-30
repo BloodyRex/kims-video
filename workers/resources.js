@@ -163,11 +163,12 @@ async function kvPut(env, key, value) {
   } catch (_) {}
 }
 
-/** peek：先读指定季，读不到再退回 latest（收藏条目往往没有季号） */
+/** peek：剧集只有在"没指定季号"（收藏条目往往没有季号）时才退回 latest；
+ *  明确指定了季号就只认这一季的缓存 —— 否则 S1 的详情页会显示 S5 的结果。 */
 async function peekCache(env, type, tmdbId, season) {
-  if (type === "tv" && season) {
-    const exact = await kvGet(env, seasonKey(type, tmdbId, season));
-    if (exact) return exact;
+  if (type === "tv") {
+    if (season) return await kvGet(env, seasonKey(type, tmdbId, season));
+    return await kvGet(env, latestKey(type, tmdbId));
   }
   return await kvGet(env, latestKey(type, tmdbId));
 }
