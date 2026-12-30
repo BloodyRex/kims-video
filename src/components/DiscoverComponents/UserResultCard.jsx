@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Icons } from "../Icons";
 import { posterUrl } from "../../utils/poster";
+import { detailKindOfTypeLabel, typeQuerySuffix } from "../../utils/mediaType";
 
 export function UserResultCard({ result, posterMap, locale, onLike, onOpenPoster }) {
   const zh = locale === "zh";
@@ -36,7 +37,8 @@ export function UserResultCard({ result, posterMap, locale, onLike, onOpenPoster
       <div className="flex p-2 gap-2 overflow-x-auto">
         {result.recommendations.map((rec, i) => {
           const poster = posterMap[rec.tmdbId];
-          const detailUrl = `/?from=${src.tmdbId || ""}&r=${rec.tmdbId}&discover=1`;
+          // 剧集条目要带 &type=tv，否则详情会按 movie 取到同 tmdbId 的另一部电影
+          const detailUrl = `/?from=${src.tmdbId || ""}&r=${rec.tmdbId}&discover=1${typeQuerySuffix(detailKindOfTypeLabel(rec.type))}`;
           const badge = i < 2 ? (zh ? "热门" : "HOT") : i < 4 ? (zh ? "冷门" : "NICHE") : (zh ? "争议" : "WILD");
           const bc = i < 2 ? "bg-[#ff00ff]" : i < 4 ? "bg-[#00ffff]" : "bg-[#ffff00]";
           return (

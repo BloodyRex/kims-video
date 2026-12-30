@@ -5,6 +5,7 @@ import { parseJSON } from "../utils/parseJSON";
 import { saveResultsToCache, loadResultsFromCache } from "../utils/cache";
 import { addSearch } from "../utils/personalStore";
 import { updateUrl } from "../utils/url";
+import { detailKindOfTypeLabel } from "../utils/mediaType";
 import { injectStructuredData, resetSeo } from "../services/seo";
 import {
   buildSearchPrompt,
@@ -404,13 +405,7 @@ export function useMovieEngine() {
     if (!recTmdbId) return;
     // 推荐条目的类型来自 AI 文本（"电影" / "剧集"）。以前一律按 movie 取详情，
     // 剧集条目会解析成同 tmdbId 的另一部电影（如 无敌少侠 95557 → The Music Box Kid）。
-    const s = String(recType || "");
-    const isTv = /剧集|电视剧|连续剧|剧集版|迷你剧|动画剧/i.test(s)
-      ? true
-      : /电影|短片|Movie|Film/i.test(s)
-      ? false
-      : /tv\s*series|\btv\b|series/i.test(s);
-    const kind = isTv ? "tv" : "movie";
+    const kind = detailKindOfTypeLabel(recType);
     setDetailMediaType(kind);
     setDetailMovieId(String(recTmdbId));
     setDetailData(null);
