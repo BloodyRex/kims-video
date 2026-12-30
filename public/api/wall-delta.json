@@ -1,5 +1,182 @@
 {
-  "updated": "2026-12-30",
-  "count": 0,
-  "movies": []
+  "updated": "2026-12-31",
+  "count": 11,
+  "movies": [
+    {
+      "tmdbId": 1436168,
+      "mediaType": "movie",
+      "title": "奇妙萌可之鲸鱼宝石传说",
+      "titleEn": "Teenieping: Legend of the Whale Heartstone",
+      "year": "2027",
+      "releaseDate": "2027-01-01",
+      "poster": "https://image.tmdb.org/t/p/w500/c9p7tngr37QJkzoAOaSjvpL94CY.jpg",
+      "rating": 9.75,
+      "genre": [
+        "Animation",
+        "Family",
+        "Adventure",
+        "Fantasy"
+      ],
+      "firstSeen": "2026-12-31"
+    },
+    {
+      "tmdbId": 1866931,
+      "mediaType": "movie",
+      "title": "见春天",
+      "titleEn": "见春天",
+      "year": "2026",
+      "releaseDate": "2026-12-31",
+      "poster": "https://image.tmdb.org/t/p/w500/eTs3yPgNuD5wkjVuQhO4G1KngLM.jpg",
+      "rating": 0,
+      "genre": [
+        "Drama",
+        "Romance"
+      ],
+      "firstSeen": "2026-12-31"
+    },
+    {
+      "tmdbId": 1858633,
+      "mediaType": "movie",
+      "title": "五月天5525大电影：昨日重现",
+      "titleEn": "MAYDAYLAND: Encore of Yesterday",
+      "year": "2026",
+      "releaseDate": "2026-12-31",
+      "poster": "https://image.tmdb.org/t/p/w500/lntfx7gLGb4pU6BZT7lEhdPxpFc.jpg",
+      "rating": 0,
+      "genre": [
+        "Documentary",
+        "Music"
+      ],
+      "firstSeen": "2026-12-31"
+    },
+    {
+      "tmdbId": 1710414,
+      "mediaType": "movie",
+      "title": "活久久",
+      "titleEn": "活久久",
+      "year": "2026",
+      "releaseDate": "2026-12-31",
+      "poster": "https://image.tmdb.org/t/p/w500/3apeYCnkOcYabQZlygwPzP2MO26.jpg",
+      "rating": 0,
+      "genre": [
+        "Drama",
+        "Romance"
+      ],
+      "firstSeen": "2026-12-31"
+    },
+    {
+      "tmdbId": 1357301,
+      "mediaType": "movie",
+      "title": "无名之辈：意义非凡",
+      "titleEn": "A Cool Fish 3",
+      "year": "2026",
+      "releaseDate": "2026-12-31",
+      "poster": "https://image.tmdb.org/t/p/w500/rJ7ERHJldGvTyXd4YpwBiQrQemn.jpg",
+      "rating": 0,
+      "genre": [
+        "Comedy",
+        "Crime"
+      ],
+      "firstSeen": "2026-12-31"
+    },
+    {
+      "tmdbId": 10488,
+      "mediaType": "movie",
+      "title": "尼姆岛",
+      "titleEn": "Nim's Island",
+      "year": "2008",
+      "releaseDate": "2008-04-03",
+      "poster": "https://image.tmdb.org/t/p/w342/vhNoXDpc7T5OdmAuu8DMHLB39uo.jpg",
+      "rating": 5.931,
+      "genre": [
+        "冒险",
+        "喜剧",
+        "家庭",
+        "奇幻"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-30"
+    },
+    {
+      "tmdbId": 15907,
+      "mediaType": "movie",
+      "title": "小豹杜玛",
+      "titleEn": "Duma",
+      "year": "2005",
+      "releaseDate": "2005-04-22",
+      "poster": "https://image.tmdb.org/t/p/w342/opoDxQW9S6SaiP8rY7urw16QVTL.jpg",
+      "rating": 7.34,
+      "genre": [
+        "冒险",
+        "剧情",
+        "家庭"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-30"
+    },
+    {
+      "tmdbId": 2270,
+      "mediaType": "movie",
+      "title": "星尘",
+      "titleEn": "Stardust",
+      "year": "2007",
+      "releaseDate": "2007-08-10",
+      "poster": "https://image.tmdb.org/t/p/w342/le1gPiqeWrCj5FkjBtcF9clFmdX.jpg",
+      "rating": 7.299,
+      "genre": [
+        "冒险",
+        "奇幻",
+        "爱情",
+        "家庭"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-30"
+    },
+    {
+      "tmdbId": 762433,
+      "mediaType": "movie",
+      "title": "零和一",
+      "titleEn": "Zeros and Ones",
+      "year": "2021",
+      "releaseDate": "2021-11-18",
+      "poster": "https://image.tmdb.org/t/p/w342/a6balsDWCFMHPaPT6rFoBpNjR6z.jpg",
+      "rating": 4.809,
+      "genre": [
+        "战争",
+        "惊悚"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-30"
+    },
+    {
+      "tmdbId": 832386,
+      "mediaType": "movie",
+      "title": "《007：大破量子危机》幕后取景特辑",
+      "titleEn": "Bond on Location",
+      "year": "2012",
+      "releaseDate": "2012-10-01",
+      "poster": "https://image.tmdb.org/t/p/w342/nE1JETGWiR9gNvkx8XpOct20Zv8.jpg",
+      "rating": 6,
+      "genre": [
+        "纪录"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-30"
+    },
+    {
+      "tmdbId": 90812,
+      "mediaType": "movie",
+      "title": "Il venditore di morte",
+      "titleEn": "Il venditore di morte",
+      "year": "1971",
+      "releaseDate": "1971-09-17",
+      "poster": "https://image.tmdb.org/t/p/w342/i2Mw15QkyFTeH79iXvDBbL0RmXn.jpg",
+      "rating": 6,
+      "genre": [
+        "西部"
+      ],
+      "source": "rec",
+      "firstSeen": "2026-12-30"
+    }
+  ]
 }

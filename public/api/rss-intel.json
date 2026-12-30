@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "weekStart": "2026-12-28",
   "activeSourceIds": [
     "indiewire_movies",
@@ -11,20 +11,50 @@
     "collider_tv"
   ],
   "stats": {
-    "works": 41,
+    "works": 42,
     "movie": 27,
-    "tv": 14,
+    "tv": 15,
     "buckets": {
       "nowPlaying": 22,
+      "premieresThisWeek": 2,
       "upcoming": 6,
-      "premieresThisWeek": 1,
       "ongoing": 12
     },
     "droppedThisRun": 0,
-    "newWorksThisRun": 2,
-    "resolvedCallsThisRun": 3
+    "newWorksThisRun": 1,
+    "resolvedCallsThisRun": 1
   },
   "resolved": {
+    "tv|baywatch|": {
+      "checkedAt": "2026-12-31",
+      "query": "Baywatch",
+      "hint": "tv",
+      "found": true,
+      "mediaType": "tv",
+      "item": {
+        "tmdbId": 248172,
+        "title": "新海滩救护队",
+        "titleEn": "Baywatch",
+        "originalLanguage": "en",
+        "originCountry": [
+          "US"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/hUI8AmPxJL7k4f2reMBfENWMyS7.jpg",
+        "rating": 0,
+        "genre": [
+          "Drama"
+        ],
+        "summary": "新版剧集将围绕已经成为海滩救护队队长的霍比·布坎南（前作中男主角米奇的儿子，斯蒂芬·阿梅尔饰演）、以及他的小队成员们展开，除了追随父亲米奇的脚步，霍比还将面对自己素未谋面的女儿查莉，而查莉的心愿也是成为一名海滩救生员，与父亲霍比并肩作战，继承布坎南家族的荣耀。",
+        "summaryEn": "Following in the footsteps of his legendary father, Hobie Buchannon serves as a Baywatch Captain, leading new generation of lifeguards to the Southern California coast, where high-stakes rescues collide with attraction, friendship, family and responsibility. B",
+        "releaseDate": "2027-01-03",
+        "year": "2027",
+        "latestAirDate": "",
+        "nextAirDate": "2027-01-03",
+        "season": 1,
+        "episode": 1
+      },
+      "reason": ""
+    },
     "movie|backroomsbackrooms|2026": {
       "checkedAt": "2026-12-30",
       "query": "Backrooms Backrooms",
@@ -343,15 +373,6 @@
         "year": "2026"
       },
       "reason": ""
-    },
-    "any|3bodyproblemseason2|": {
-      "checkedAt": "2026-12-24",
-      "query": "3 Body Problem' Season 2",
-      "hint": "any",
-      "found": false,
-      "mediaType": null,
-      "item": null,
-      "reason": "no-exact-tmdb-match"
     },
     "movie|werwulf|": {
       "checkedAt": "2026-12-24",
@@ -1506,7 +1527,7 @@
       "mediaType": "movie",
       "key": "movie:1421903",
       "firstSeen": "2026-12-24",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "theplaylist",
@@ -1540,7 +1561,7 @@
         }
       ],
       "rssMentions": 3,
-      "rssScore": 72.2,
+      "rssScore": 71,
       "rssIndependent": 3,
       "bucket": "nowPlaying"
     },
@@ -1565,7 +1586,7 @@
       "mediaType": "movie",
       "key": "movie:1492198",
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1589,7 +1610,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 70.1,
+      "rssScore": 68.6,
       "rssIndependent": 2,
       "bucket": "nowPlaying"
     },
@@ -1615,7 +1636,7 @@
       "mediaType": "movie",
       "key": "movie:1437981",
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1639,7 +1660,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 69.9,
+      "rssScore": 68.4,
       "rssIndependent": 2,
       "bucket": "nowPlaying"
     },
@@ -1663,7 +1684,7 @@
       "mediaType": "movie",
       "key": "movie:1372443",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1687,9 +1708,52 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 64.8,
+      "rssScore": 63.7,
       "rssIndependent": 2,
       "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 248172,
+      "title": "新海滩救护队",
+      "titleEn": "Baywatch",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/hUI8AmPxJL7k4f2reMBfENWMyS7.jpg",
+      "rating": 0,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "新版剧集将围绕已经成为海滩救护队队长的霍比·布坎南（前作中男主角米奇的儿子，斯蒂芬·阿梅尔饰演）、以及他的小队成员们展开，除了追随父亲米奇的脚步，霍比还将面对自己素未谋面的女儿查莉，而查莉的心愿也是成为一名海滩救生员，与父亲霍比并肩作战，继承布坎南家族的荣耀。",
+      "summaryEn": "Following in the footsteps of his legendary father, Hobie Buchannon serves as a Baywatch Captain, leading new generation of lifeguards to the Southern California coast, where high-stakes rescues collide with attraction, friendship, family and responsibility. B",
+      "releaseDate": "2027-01-03",
+      "year": "2027",
+      "latestAirDate": "",
+      "nextAirDate": "2027-01-03",
+      "season": 1,
+      "episode": 1,
+      "mediaType": "tv",
+      "key": "tv:248172",
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31",
+      "rssSources": [
+        {
+          "sourceId": "tvline",
+          "sourceName": "TVLine",
+          "quality": 8.5,
+          "kind": "review",
+          "articleTitle": "Baywatch Review: Fox's Sunny, Sudsy Reboot Knows Its Job Is Beach, And Does It Well",
+          "url": "https://www.tvline.com/2359651/baywatch-review-fox-reboot-stephen-amell/",
+          "publishedAt": "2026-12-30T15:00:00.000Z",
+          "firstSeen": "2026-12-31"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 61.6,
+      "rssIndependent": 1,
+      "bucket": "premieresThisWeek",
+      "oldSeries": false
     },
     {
       "tmdbId": 1591675,
@@ -1711,7 +1775,7 @@
       "mediaType": "movie",
       "key": "movie:1591675",
       "firstSeen": "2026-12-30",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "filmstage",
@@ -1725,7 +1789,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 63.5,
+      "rssScore": 61.3,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1749,7 +1813,7 @@
       "mediaType": "movie",
       "key": "movie:1154730",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1773,7 +1837,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 61.6,
+      "rssScore": 60.9,
       "rssIndependent": 2,
       "bucket": "nowPlaying"
     },
@@ -1822,7 +1886,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 59.9,
+      "rssScore": 58.7,
       "rssIndependent": 2,
       "bucket": "upcoming"
     },
@@ -1865,7 +1929,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 59.6,
+      "rssScore": 57.6,
       "rssIndependent": 1,
       "bucket": "premieresThisWeek",
       "oldSeries": false
@@ -1891,7 +1955,7 @@
       "mediaType": "movie",
       "key": "movie:1145110",
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1905,7 +1969,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 58.9,
+      "rssScore": 57.4,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -1931,7 +1995,7 @@
       "mediaType": "tv",
       "key": "tv:224377",
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -1945,7 +2009,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 58.8,
+      "rssScore": 57.3,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -1973,7 +2037,7 @@
       "mediaType": "movie",
       "key": "movie:1440769",
       "firstSeen": "2026-12-30",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "theplaylist",
@@ -1987,7 +2051,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 56,
+      "rssScore": 53.8,
       "rssIndependent": 1,
       "bucket": "upcoming"
     },
@@ -2014,7 +2078,7 @@
       "mediaType": "movie",
       "key": "movie:1260649",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2028,7 +2092,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 54.4,
+      "rssScore": 53.3,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2055,7 +2119,7 @@
       "mediaType": "movie",
       "key": "movie:940009",
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -2069,7 +2133,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 52.6,
+      "rssScore": 51.3,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2099,7 +2163,7 @@
       "mediaType": "tv",
       "key": "tv:296244",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2113,7 +2177,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 50.6,
+      "rssScore": 49.9,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2142,7 +2206,7 @@
       "mediaType": "tv",
       "key": "tv:283220",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2156,7 +2220,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 50,
+      "rssScore": 49.4,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2185,7 +2249,7 @@
       "mediaType": "tv",
       "key": "tv:289729",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2199,7 +2263,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 49.9,
+      "rssScore": 49.2,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2226,7 +2290,7 @@
       "mediaType": "movie",
       "key": "movie:1003596",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2240,7 +2304,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48.9,
+      "rssScore": 48.3,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2282,7 +2346,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48.4,
+      "rssScore": 47.2,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2322,7 +2386,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 47.7,
+      "rssScore": 46.6,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2360,7 +2424,85 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 47.6,
+      "rssScore": 46.6,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1473784,
+      "title": "地堡",
+      "titleEn": "Bunker",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/gPo96q7vKzoCiZlLH4T78FYStk0.jpg",
+      "rating": 7.5,
+      "genre": [
+        "Drama",
+        "Thriller"
+      ],
+      "summary": "一位建筑师在为一位科技界亿万富翁建造求生地堡时，他的妻子开始质疑他们17年的婚姻。",
+      "summaryEn": "When an architect accepts a morally ambiguous project — building a survivalist bunker for a tech billionaire — his wife of 17 years begins to question their relationship.",
+      "releaseDate": "2026-12-11",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1473784",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-31",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Bunker' Review: A Tech Billionaire Asks Javier Bardem to Build a Doomsday Ark in Florian Zeller's Heavy-Handed Social Thriller",
+          "url": "https://www.indiewire.com/criticism/movies/bunker-review-javier-bardem-penelope-cruz-1235215377/",
+          "publishedAt": "2026-12-11T16:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 46.5,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1532610,
+      "title": "墨",
+      "titleEn": "INK",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/aZECpoGsveEXtxogaz0GMiyVB6n.jpg",
+      "rating": 6.1,
+      "genre": [
+        "History",
+        "Drama"
+      ],
+      "summary": "改编自詹姆斯·格雷厄姆创作的同名舞台剧。一群充满远见的异想者萌生了创办新型报纸的想法，希望迎合大众需求，改变世界新闻格局。",
+      "summaryEn": "In 1969, after buying a struggling British tabloid, mogul Rupert Murdoch and editor Larry Lamb band together a group of misfits and visionaries to reshape the image of the news industry as we know it.",
+      "releaseDate": "2026-12-10",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1532610",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-31",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Ink' Review: Danny Boyle's Rupert Murdoch Pressure Cooker Is a Journalism Thriller Tabloid-Ready for Our Political Apocalypse",
+          "url": "https://www.indiewire.com/criticism/movies/ink-movie-review-danny-boyle-rupert-murdoch-1235213549/",
+          "publishedAt": "2026-12-11T15:25:08.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 46.5,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2398,85 +2540,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 47.5,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
-    },
-    {
-      "tmdbId": 1473784,
-      "title": "地堡",
-      "titleEn": "Bunker",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/gPo96q7vKzoCiZlLH4T78FYStk0.jpg",
-      "rating": 7.5,
-      "genre": [
-        "Drama",
-        "Thriller"
-      ],
-      "summary": "一位建筑师在为一位科技界亿万富翁建造求生地堡时，他的妻子开始质疑他们17年的婚姻。",
-      "summaryEn": "When an architect accepts a morally ambiguous project — building a survivalist bunker for a tech billionaire — his wife of 17 years begins to question their relationship.",
-      "releaseDate": "2026-12-11",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1473784",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Bunker' Review: A Tech Billionaire Asks Javier Bardem to Build a Doomsday Ark in Florian Zeller's Heavy-Handed Social Thriller",
-          "url": "https://www.indiewire.com/criticism/movies/bunker-review-javier-bardem-penelope-cruz-1235215377/",
-          "publishedAt": "2026-12-11T16:00:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 46.8,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
-    },
-    {
-      "tmdbId": 1532610,
-      "title": "墨",
-      "titleEn": "INK",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/aZECpoGsveEXtxogaz0GMiyVB6n.jpg",
-      "rating": 6.1,
-      "genre": [
-        "History",
-        "Drama"
-      ],
-      "summary": "改编自詹姆斯·格雷厄姆创作的同名舞台剧。一群充满远见的异想者萌生了创办新型报纸的想法，希望迎合大众需求，改变世界新闻格局。",
-      "summaryEn": "In 1969, after buying a struggling British tabloid, mogul Rupert Murdoch and editor Larry Lamb band together a group of misfits and visionaries to reshape the image of the news industry as we know it.",
-      "releaseDate": "2026-12-10",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1532610",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Ink' Review: Danny Boyle's Rupert Murdoch Pressure Cooker Is a Journalism Thriller Tabloid-Ready for Our Political Apocalypse",
-          "url": "https://www.indiewire.com/criticism/movies/ink-movie-review-danny-boyle-rupert-murdoch-1235213549/",
-          "publishedAt": "2026-12-11T15:25:08.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 46.8,
+      "rssScore": 46.5,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2500,7 +2564,7 @@
       "mediaType": "movie",
       "key": "movie:1176962",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2514,7 +2578,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46.5,
+      "rssScore": 46.1,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2540,7 +2604,7 @@
       "mediaType": "movie",
       "key": "movie:1736335",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2554,7 +2618,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46.5,
+      "rssScore": 46.1,
       "rssIndependent": 1,
       "bucket": "upcoming"
     },
@@ -2583,7 +2647,7 @@
       "mediaType": "tv",
       "key": "tv:270596",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2597,7 +2661,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46.4,
+      "rssScore": 46,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2638,7 +2702,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46.2,
+      "rssScore": 45.9,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2677,7 +2741,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46.2,
+      "rssScore": 45.9,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2716,7 +2780,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46.2,
+      "rssScore": 45.9,
       "rssIndependent": 1,
       "bucket": "upcoming"
     },
@@ -2744,7 +2808,7 @@
       "mediaType": "tv",
       "key": "tv:288672",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2758,95 +2822,10 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 44.7,
+      "rssScore": 44.5,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
-    },
-    {
-      "tmdbId": 307819,
-      "title": "The Screener",
-      "titleEn": "The Screener",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/ujed0FUQiAf2ai5ItZiJiyAGbAe.jpg",
-      "rating": 0,
-      "genre": [
-        "Comedy",
-        "Crime",
-        "Drama"
-      ],
-      "summary": "Wary of sending out digital links, an independent filmmaker presents her latest film to a talent agency in their private screening room. When it inevitably leaks, a frantic cover-up begins, until the district attorney decides to prosecute the agency as a white",
-      "summaryEn": "Wary of sending out digital links, an independent filmmaker presents her latest film to a talent agency in their private screening room. When it inevitably leaks, a frantic cover-up begins, until the district attorney decides to prosecute the agency as a white",
-      "releaseDate": "2027-01-04",
-      "year": "2027",
-      "latestAirDate": "",
-      "nextAirDate": "2027-01-04",
-      "season": 1,
-      "episode": 1,
-      "mediaType": "tv",
-      "key": "tv:307819",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-26",
-      "rssSources": [
-        {
-          "sourceId": "theplaylist",
-          "sourceName": "The Playlist",
-          "quality": 7.5,
-          "kind": "trailer",
-          "articleTitle": "'The Screener' Trailer: Hollywood Film Industry Satire Series From Jim Cummings & PJ McCabe Arrives January 4",
-          "url": "https://theplaylist.net/the-screener-trailer-hollywood-film-industry-satire-20261222/",
-          "publishedAt": "2026-12-22T20:07:43.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 44.2,
-      "rssIndependent": 1,
-      "bucket": "upcoming",
-      "oldSeries": false
-    },
-    {
-      "tmdbId": 1177369,
-      "title": "塞尔达传说",
-      "titleEn": "The Legend of Zelda",
-      "originalLanguage": "en",
-      "originCountry": [
-        "JP"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/zRHgzzAZrMGq8kSoeSSRtkwHyNM.jpg",
-      "rating": 0,
-      "genre": [
-        "Action",
-        "Adventure",
-        "Fantasy"
-      ],
-      "summary": "海拉鲁王国面临黑暗势力的威胁，年轻勇者林克肩负守护王国的使命，踏上充满危险的冒险旅程，在命运的指引下探寻勇气与未知。改编自任天堂同名电子游戏系列。",
-      "summaryEn": "A live-action adaptation of Nintendo's Legend of Zelda video game series.",
-      "releaseDate": "2027-04-28",
-      "year": "2027",
-      "mediaType": "movie",
-      "key": "movie:1177369",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
-      "rssSources": [
-        {
-          "sourceId": "theplaylist",
-          "sourceName": "The Playlist",
-          "quality": 7.5,
-          "kind": "trailer",
-          "articleTitle": "'The Legend Of Zelda' Trailer: Wes Ball Brings Nintendo's Beloved Fantasy Adventure To The Big Screen In April",
-          "url": "https://theplaylist.net/the-legend-of-zelda-trailer-wes-ball-nintendo-20261222/",
-          "publishedAt": "2026-12-22T14:11:22.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 43.9,
-      "rssIndependent": 1,
-      "bucket": "upcoming"
     },
     {
       "tmdbId": 244447,
@@ -2874,7 +2853,7 @@
       "mediaType": "tv",
       "key": "tv:244447",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2888,7 +2867,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.9,
+      "rssScore": 43.8,
       "rssIndependent": 1,
       "bucket": "ongoing"
     },
@@ -2916,7 +2895,7 @@
       "mediaType": "tv",
       "key": "tv:171802",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2959,7 +2938,7 @@
       "mediaType": "tv",
       "key": "tv:290826",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -3003,7 +2982,7 @@
       "mediaType": "tv",
       "key": "tv:308007",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -3067,6 +3046,91 @@
       "oldSeries": false
     },
     {
+      "tmdbId": 307819,
+      "title": "The Screener",
+      "titleEn": "The Screener",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/ujed0FUQiAf2ai5ItZiJiyAGbAe.jpg",
+      "rating": 0,
+      "genre": [
+        "Comedy",
+        "Crime",
+        "Drama"
+      ],
+      "summary": "Wary of sending out digital links, an independent filmmaker presents her latest film to a talent agency in their private screening room. When it inevitably leaks, a frantic cover-up begins, until the district attorney decides to prosecute the agency as a white",
+      "summaryEn": "Wary of sending out digital links, an independent filmmaker presents her latest film to a talent agency in their private screening room. When it inevitably leaks, a frantic cover-up begins, until the district attorney decides to prosecute the agency as a white",
+      "releaseDate": "2027-01-04",
+      "year": "2027",
+      "latestAirDate": "",
+      "nextAirDate": "2027-01-04",
+      "season": 1,
+      "episode": 1,
+      "mediaType": "tv",
+      "key": "tv:307819",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-26",
+      "rssSources": [
+        {
+          "sourceId": "theplaylist",
+          "sourceName": "The Playlist",
+          "quality": 7.5,
+          "kind": "trailer",
+          "articleTitle": "'The Screener' Trailer: Hollywood Film Industry Satire Series From Jim Cummings & PJ McCabe Arrives January 4",
+          "url": "https://theplaylist.net/the-screener-trailer-hollywood-film-industry-satire-20261222/",
+          "publishedAt": "2026-12-22T20:07:43.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 43.1,
+      "rssIndependent": 1,
+      "bucket": "upcoming",
+      "oldSeries": false
+    },
+    {
+      "tmdbId": 1177369,
+      "title": "塞尔达传说",
+      "titleEn": "The Legend of Zelda",
+      "originalLanguage": "en",
+      "originCountry": [
+        "JP"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/zRHgzzAZrMGq8kSoeSSRtkwHyNM.jpg",
+      "rating": 0,
+      "genre": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "summary": "海拉鲁王国面临黑暗势力的威胁，年轻勇者林克肩负守护王国的使命，踏上充满危险的冒险旅程，在命运的指引下探寻勇气与未知。改编自任天堂同名电子游戏系列。",
+      "summaryEn": "A live-action adaptation of Nintendo's Legend of Zelda video game series.",
+      "releaseDate": "2027-04-28",
+      "year": "2027",
+      "mediaType": "movie",
+      "key": "movie:1177369",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
+      "rssSources": [
+        {
+          "sourceId": "theplaylist",
+          "sourceName": "The Playlist",
+          "quality": 7.5,
+          "kind": "trailer",
+          "articleTitle": "'The Legend Of Zelda' Trailer: Wes Ball Brings Nintendo's Beloved Fantasy Adventure To The Big Screen In April",
+          "url": "https://theplaylist.net/the-legend-of-zelda-trailer-wes-ball-nintendo-20261222/",
+          "publishedAt": "2026-12-22T14:11:22.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 42.9,
+      "rssIndependent": 1,
+      "bucket": "upcoming"
+    },
+    {
       "tmdbId": 1736478,
       "title": "先祖，借过一下",
       "titleEn": "Makikiraan po",
@@ -3087,7 +3151,7 @@
       "mediaType": "movie",
       "key": "movie:1736478",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -3101,7 +3165,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 42.4,
+      "rssScore": 42,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -3127,7 +3191,7 @@
       "mediaType": "movie",
       "key": "movie:1381071",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -3141,7 +3205,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 41.7,
+      "rssScore": 41.5,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -3167,7 +3231,7 @@
       "mediaType": "movie",
       "key": "movie:1381273",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -3181,7 +3245,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 41.5,
+      "rssScore": 41.3,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -3206,7 +3270,7 @@
       "mediaType": "movie",
       "key": "movie:1370191",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2026-12-31",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -3220,7 +3284,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 40.7,
+      "rssScore": 40.5,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     }
