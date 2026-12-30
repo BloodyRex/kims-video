@@ -6,6 +6,7 @@ import DetailFavButtons from "./DetailFavButtons";
 import { posterUrl } from "../utils/poster";
 import { useMovieDetail } from "../hooks/useMovieDetail";
 import SourceRecords from "./SourceRecords";
+import ResourceSection from "./ResourceSection";
 import TrailerPreviewButton from "./TrailerPreview";
 import { detailShareAttrs } from "../utils/detailShare";
 
@@ -178,6 +179,15 @@ export default function WallDetailView({ item, locale, onClose }) {
             entry={makeEntry(item, isTV ? "tv" : "movie")}
             locale={locale}
             className="ml-auto"
+          />
+        </div>
+
+        <div className="mt-4">
+          <ResourceSection
+            tmdbId={item.tmdbId}
+            mediaType={isTV ? "tv" : "movie"}
+            season={isTV ? item.season || 0 : 0}
+            locale={locale}
           />
         </div>
 

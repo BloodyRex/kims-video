@@ -1,0 +1,322 @@
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { peekResources, searchResources } from "../services/resourcesApi";
+import { formatSize, resourceTagList, TAG_TONE_CLASS } from "../utils/resourceTags";
+
+/**
+ * ResourceSection — 详情页里的"下载资源"区块（Phase 1）。
+ *
+ * 设计要点
+ *  - 主动检索：默认只显示按钮；打开详情页只发一次 KV peek（不打外部网关）。
+ *  - 默认只显示 1 条推荐资源，其余折叠（「展开其余 N 条」）。
+ *  - 分享卡片图片隔离：整块加 `data-capture-hide`，captureDetailImage 会整块删除；
+ *    分享文案来自 detailShareAttrs 的显式 props，不含资源信息。
+ *  - 音乐/没有 tmdbId 的条目直接不渲染。
+ */
+
+const ERROR_TEXT = {
+  gateway_unavailable: ["资源来源暂不可用，请稍后再试", "Resource source is unavailable — try again later"],
+  budget_exhausted: ["资源来源响应慢，请稍后再试", "Resource source is slow — try again later"],
+  timeout: ["资源来源响应慢，请稍后再试", "Resource source is slow — try again later"],
+  fetch_failed: ["资源来源暂不可用，请稍后再试", "Resource source is unavailable — try again later"],
+  tmdb_unavailable: ["暂时读不到作品资料，请稍后再试", "Could not load title data — try again later"],
+  tmdb_not_configured: ["资源服务尚未配置完成", "Resource service is not configured yet"],
+};
+
+function errorText(code, zh) {
+  const hit = ERROR_TEXT[code];
+  if (hit) return zh ? hit[0] : hit[1];
+  if (String(code || "").startsWith("http_")) {
+    return zh ? "资源来源暂不可用，请稍后再试" : "Resource source is unavailable — try again later";
+  }
+  return zh ? "检索失败，请稍后再试" : "Search failed — try again later";
+}
+
+function formatWhen(iso, zh) {
+  const t = Date.parse(iso || "");
+  if (!Number.isFinite(t)) return "";
+  try {
+    return new Date(t).toLocaleString(zh ? "zh-CN" : "en-US", {
+      timeZone: "Asia/Shanghai",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  } catch (_) {
+    return "";
+  }
+}
+
+function ResourceCard({ item, zh, copied, onCopy }) {
+  const tags = resourceTagList(item, zh);
+  const size = formatSize(item.sizeBytes);
+  return (
+    <div className="border-2 border-black bg-[#f7f7f7] p-3 shadow-[3px_3px_0_0_#000]">
+      {tags.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5 mb-2">
+          {tags.map((t) => (
+            <span
+              key={t.key}
+              className={`text-[10px] font-black px-1.5 py-0.5 border-2 pixel-font leading-none ${TAG_TONE_CLASS[t.tone] || "bg-black text-white border-black"}`}
+            >
+              {t.label}
+            </span>
+          ))}
+        </div>
+      )}
+      <div className="text-[11px] sm:text-xs font-bold text-black leading-snug break-all">{item.name}</div>
+      <div className="flex flex-wrap items-center gap-2 mt-2">
+        {item.magnet ? (
+          <button
+            type="button"
+            onClick={() => onCopy(item)}
+            className="px-2.5 py-1.5 bg-black text-[#00ff00] border-2 border-black font-black text-[11px] pixel-font hover:bg-[#00ff00] hover:text-black transition-colors active:translate-y-0.5"
+          >
+            {copied ? (zh ? "已复制 ✓" : "Copied ✓") : (zh ? "复制磁力" : "Copy magnet")}
+          </button>
+        ) : (
+          <span className="text-[10px] text-gray-500 font-bold">{zh ? "该条资源未提供磁力链接" : "No magnet link for this item"}</span>
+        )}
+        {size && <span className="text-[11px] text-gray-600 font-black pixel-font">{size}</span>}
+      </div>
+    </div>
+  );
+}
+
+export default function ResourceSection({ tmdbId, mediaType, season = 0, locale = "zh", className = "" }) {
+  const zh = locale !== "en";
+  const enabled = !!tmdbId && (mediaType === "movie" || mediaType === "tv");
+  const [phase, setPhase] = useState("idle"); // idle | searching | done | error
+  const [data, setData] = useState(null);
+  const [errorCode, setErrorCode] = useState("");
+  const [expanded, setExpanded] = useState(false);
+  const [expandedOther, setExpandedOther] = useState(false);
+  const [copiedId, setCopiedId] = useState("");
+  const copiedTimer = useRef(null);
+  const aliveRef = useRef(true);
+
+  useEffect(() => {
+    aliveRef.current = true;
+    return () => {
+      aliveRef.current = false;
+      if (copiedTimer.current) clearTimeout(copiedTimer.current);
+    };
+  }, []);
+
+  // 打开详情页 → 只读 KV peek（不触达外部网关）
+  useEffect(() => {
+    if (!enabled) return;
+    let cancelled = false;
+    setPhase("idle");
+    setData(null);
+    setErrorCode("");
+    setExpanded(false);
+    setExpandedOther(false);
+    peekResources({ type: mediaType, tmdbId, season })
+      .then((res) => {
+        if (cancelled || !res || !res.cached) return;
+        setData(res);
+        setPhase("done");
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [enabled, mediaType, tmdbId, season]);
+
+  const run = useCallback(
+    async (refresh) => {
+      if (phase === "searching") return;
+      setPhase("searching");
+      setErrorCode("");
+      try {
+        const res = await searchResources({ type: mediaType, tmdbId, season, refresh });
+        if (!aliveRef.current) return;
+        setData(res);
+        setPhase("done");
+        setExpanded(false);
+        setExpandedOther(false);
+      } catch (e) {
+        if (!aliveRef.current) return;
+        setErrorCode(e?.code || "failed");
+        setPhase("error");
+      }
+    },
+    [mediaType, tmdbId, season, phase]
+  );
+
+  const copyMagnet = useCallback(async (item) => {
+    const text = item?.magnet || "";
+    if (!text) return;
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch (_) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (_) {
+        ok = false;
+      }
+    }
+    if (!ok) return;
+    setCopiedId(item.id || item.name);
+    if (copiedTimer.current) clearTimeout(copiedTimer.current);
+    copiedTimer.current = setTimeout(() => setCopiedId(""), 1800);
+  }, []);
+
+  if (!enabled) return null;
+
+  const items = Array.isArray(data?.items) ? data.items : [];
+  const otherSeason = Array.isArray(data?.otherSeason) ? data.otherSeason : [];
+  const rest = items.slice(1);
+  const searching = phase === "searching";
+  const hasResult = phase === "done" && !!data;
+  const seasonNo = Number(season) || Number(data?.season) || 0;
+  const otherSeasons = [...new Set(otherSeason.flatMap((it) => (Array.isArray(it.seasons) ? it.seasons : [])))].sort((a, b) => a - b);
+  const seasonsAvailable = Array.isArray(data?.seasonsAvailable) ? data.seasonsAvailable.filter((n) => Number.isFinite(n)) : [];
+
+  const buttonLabel = searching
+    ? zh ? "检索中…" : "Searching…"
+    : phase === "done"
+    ? zh ? "⟳ 刷新" : "⟳ Refresh"
+    : phase === "error"
+    ? zh ? "重试" : "Retry"
+    : zh ? "🔍 搜索资源" : "🔍 Find sources";
+
+  const statusLine = (() => {
+    if (searching) return zh ? "正在检索下载资源…" : "Searching for sources…";
+    if (phase === "error") return errorText(errorCode, zh);
+    if (!hasResult) {
+      return zh
+        ? "点击右侧按钮检索这部作品的下载资源；结果会被缓存，稍后再看无需重复检索。"
+        : "Tap the button to look up download sources for this title. Results are cached for later.";
+    }
+    if (items.length) {
+      const when = formatWhen(data.fetchedAt, zh);
+      return zh
+        ? `找到 ${items.length} 条匹配资源${when ? ` · 检索于 ${when}` : ""}`
+        : `${items.length} matched source(s)${when ? ` · searched ${when}` : ""}`;
+    }
+    if (otherSeason.length) {
+      const list = (otherSeasons.length ? otherSeasons : seasonsAvailable).map((n) => `第${n}季`).join("、");
+      return zh
+        ? `未找到${seasonNo ? `第 ${seasonNo} 季` : "当前季"}的资源；索引里只有${list || "其它季"}`
+        : `No sources for the requested season — the index only has ${otherSeasons.map((n) => `S${n}`).join(", ") || "other seasons"}`;
+    }
+    return zh ? "未找到匹配的下载资源" : "No matching sources found";
+  })();
+
+  return (
+    <section
+      data-capture-hide="true"
+      className={`pt-3 border-t-4 border-black ${className}`}
+    >
+      <div className="flex flex-wrap items-center gap-2 mb-2">
+        <h3 className="text-sm font-black uppercase bg-black text-[#ffff00] inline-block px-3 py-1 border-2 border-black">
+          {zh ? "下载资源" : "RESOURCES"}
+        </h3>
+        <button
+          type="button"
+          onClick={() => run(phase === "done" || phase === "error")}
+          disabled={searching}
+          title={zh ? "资源信息来自第三方索引" : "Resource info from a third-party index"}
+          className="ml-auto inline-flex items-center px-3 py-1.5 bg-black text-[#ffff00] border-2 border-black font-black text-[11px] pixel-font shadow-[3px_3px_0_0_#000] hover:bg-[#ffff00] hover:text-black transition-colors active:translate-y-0.5 active:shadow-none disabled:opacity-60 disabled:cursor-wait"
+        >
+          {buttonLabel}
+        </button>
+      </div>
+
+      <p
+        className={`text-[11px] font-bold leading-relaxed ${
+          phase === "error" ? "text-[#d10000]" : "text-gray-500"
+        }`}
+      >
+        {statusLine}
+      </p>
+
+      {hasResult && items.length > 0 && (
+        <div className="mt-2 flex flex-col gap-2">
+          <ResourceCard
+            item={items[0]}
+            zh={zh}
+            copied={copiedId === (items[0].id || items[0].name)}
+            onCopy={copyMagnet}
+          />
+          {rest.length > 0 && (
+            <>
+              <button
+                type="button"
+                onClick={() => setExpanded((v) => !v)}
+                className="self-start px-2.5 py-1.5 bg-white text-black border-2 border-black font-black text-[11px] pixel-font hover:bg-[#00ffff] transition-colors active:translate-y-0.5"
+              >
+                {expanded
+                  ? zh ? "收起 ▴" : "Collapse ▴"
+                  : zh ? `展开其余 ${rest.length} 条 ▾` : `Show ${rest.length} more ▾`}
+              </button>
+              {expanded && (
+                <div className="flex flex-col gap-2">
+                  {rest.map((item) => (
+                    <ResourceCard
+                      key={item.id || item.name}
+                      item={item}
+                      zh={zh}
+                      copied={copiedId === (item.id || item.name)}
+                      onCopy={copyMagnet}
+                    />
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      )}
+
+      {hasResult && items.length === 0 && otherSeason.length > 0 && (
+        <div className="mt-2">
+          <button
+            type="button"
+            onClick={() => setExpandedOther((v) => !v)}
+            className="px-2.5 py-1.5 bg-white text-black border-2 border-black font-black text-[11px] pixel-font hover:bg-[#00ffff] transition-colors active:translate-y-0.5"
+          >
+            {expandedOther
+              ? zh ? "收起其它季 ▴" : "Collapse other seasons ▴"
+              : zh ? `查看其它季资源 ${otherSeason.length} 条 ▾` : `Show ${otherSeason.length} other-season item(s) ▾`}
+          </button>
+          {expandedOther && (
+            <div className="mt-2 flex flex-col gap-2">
+              {otherSeason.map((item) => {
+                const label = Array.isArray(item.seasons) && item.seasons.length
+                  ? `S${item.seasons.join("/")}`
+                  : "";
+                return (
+                  <ResourceCard
+                    key={item.id || item.name}
+                    item={{ ...item, seasonLabel: label }}
+                    zh={zh}
+                    copied={copiedId === (item.id || item.name)}
+                    onCopy={copyMagnet}
+                  />
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
+      <p className="text-[10px] text-gray-500 font-bold leading-relaxed mt-2">
+        {zh
+          ? "资源信息来自第三方索引，仅供参考；本站不提供在线播放、下载或转存。"
+          : "Resource info comes from a third-party index, for reference only. This site provides no playback, download or transfer."}
+      </p>
+    </section>
+  );
+}

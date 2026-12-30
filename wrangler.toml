@@ -23,3 +23,7 @@ service = "kims-video-admin"
 [[services]]
 binding = "WALL_WORKER"
 service = "kims-video-wall"
+
+[[services]]
+binding = "RESOURCES_WORKER"
+service = "kims-video-resources"

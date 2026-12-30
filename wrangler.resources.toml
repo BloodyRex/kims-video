@@ -1,0 +1,10 @@
+# Resources Worker — /resources/*（影视资源检索，数据源 = Cue 公开检索网关）
+# TMDB_API_READ_ACCESS_TOKEN 由 deploy-worker.yml 自动写入（与 discover/intel 同一个 GitHub secret）
+name = "kims-video-resources"
+main = "workers/resources.js"
+compatibility_date = "2024-12-01"
+workers_dev = false
+
+[[kv_namespaces]]
+binding = "DISCOVER_KV"
+id = "76a4dab6048441cea229055a262bff8f"

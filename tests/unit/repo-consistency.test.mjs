@@ -7,16 +7,21 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
 
-test("all six workers exist and router binds five sub-workers", () => {
-  for (const w of ["router.js", "discover.js", "intel.js", "digest.js", "admin.js", "wall.js"]) {
+test("all seven workers exist and router binds six sub-workers", () => {
+  for (const w of ["router.js", "discover.js", "intel.js", "digest.js", "admin.js", "wall.js", "resources.js"]) {
     assert.ok(existsSync(join(root, "workers", w)), `missing workers/${w}`);
   }
   const routerToml = read("wrangler.toml");
   const bindings = routerToml.match(/\[\[services\]\]/g) || [];
-  assert.equal(bindings.length, 5, "router must bind exactly 5 sub-workers");
-  for (const b of ["DISCOVER_WORKER", "INTEL_WORKER", "DIGEST_WORKER", "ADMIN_WORKER", "WALL_WORKER"]) {
+  assert.equal(bindings.length, 6, "router must bind exactly 6 sub-workers");
+  for (const b of ["DISCOVER_WORKER", "INTEL_WORKER", "DIGEST_WORKER", "ADMIN_WORKER", "WALL_WORKER", "RESOURCES_WORKER"]) {
     assert.ok(routerToml.includes(`binding = "${b}"`), `missing binding ${b}`);
   }
+  const router = read("workers/router.js");
+  assert.ok(router.includes('path.startsWith("/resources/")'), "router must route /resources/*");
+  const resToml = read("wrangler.resources.toml");
+  assert.ok(resToml.includes('binding = "DISCOVER_KV"'), "resources worker reuses DISCOVER_KV");
+  assert.ok(resToml.includes("workers_dev = false"), "sub-worker must keep workers_dev = false");
 });
 
 test("discover worker keeps R2 binding and its crons declared", () => {
@@ -27,7 +32,7 @@ test("discover worker keeps R2 binding and its crons declared", () => {
 });
 
 test("every worker CORS allowlist contains production origins", () => {
-  for (const w of ["discover.js", "intel.js", "digest.js", "admin.js", "wall.js"]) {
+  for (const w of ["discover.js", "intel.js", "digest.js", "admin.js", "wall.js", "resources.js"]) {
     const src = read(`workers/${w}`);
     assert.ok(src.includes('"https://bloodyrex.xyz"'), `${w}: missing https://bloodyrex.xyz in ALLOWED_ORIGINS`);
     assert.ok(src.includes('"https://www.bloodyrex.xyz"'), `${w}: missing www origin`);
@@ -41,6 +46,9 @@ test("KV key prefixes used by workers stay intact", () => {
   const digest = read("workers/digest.js");
   assert.ok(digest.includes("sub:"), "sub: prefix");
   assert.ok(digest.includes("digestStatus:"), "digestStatus: prefix");
+  const resources = read("workers/resources.js");
+  assert.ok(resources.includes("res:v${CACHE_VERSION}"), "resource cache prefix");
+  assert.ok(resources.includes("cue-api.nyork.cn") && resources.includes("cue.mukicheung.com"), "both Cue gateway mirrors");
 });
 
 test("festival-daily workflow is dispatch-only (no throttled GitHub schedule)", () => {

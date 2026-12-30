@@ -1,0 +1,320 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  parseRelease,
+  matchCandidate,
+  rankCandidates,
+  qualityScore,
+  infoHashOf,
+  extractSeasons,
+  extractReleaseYear,
+  extractCandidateTitles,
+  buildQueryVariants,
+  alternateQueries,
+  fallbackQueries,
+  normalizeMatchText,
+} from "../../scripts/resource-match.mjs";
+
+const GB = 1024 ** 3;
+
+/* 真实网关返回样本（2026-12-30 实测，原样保留） */
+const NAME_DUNE_REMUX =
+  "沙丘2[HDR+杜比视界双版本][国英多音轨+简繁英双语特效字幕].Dune.Part.Two.2024.V2.BluRay.Remux.UHD.2160p.Atmos.TrueHD7.1-DreamHD 64.42GB";
+const NAME_DUNE_RAW =
+  "2200.沙丘2.Dune.Part.Two.2024.UHD.BluRay.2160p.HEVC.Atmos.TrueHD7.1-4KSJ-【DIY简繁双语字幕+BDJ菜单修改】【杜比视界】【蓝光原盘BDMV 78.68 GB 】";
+const NAME_BB_S01 =
+  "绝命毒师 第一季[全7集][简繁英字幕].Breaking.Bad.S01.2008.NF.WEB-DL.2160p.HEVC.DDP-Xiaomi 35.52GB";
+const NAME_GOT_S01_NOYEAR =
+  "0356.权力的游戏 第一季4k Game.of.Thrones.S01.2160p.BluRay.HEVC.TrueHD.7.1.[4ksj.com]";
+const NAME_GOOD_FRIENDS =
+  "快乐老友记 第二季[全16集][国语配音中文字幕].Friends.S02.2023.2160p.WEB-DL.H265.AAC-LelveTV 100.71GB";
+const NAME_BLOOMING2 =
+  "一路繁花2[第01-03集][国语配音中文字幕].The.Blooming.Journey.S02.2025.2160p.WEB-DL.H265.AAC-ColorTV 4.41GB";
+const NAME_GRAN_TURISMO =
+  "1908.GT赛车：极速狂飙.Gran.Turismo.2023.UHD.Blu-ray.2160p.HEVC.Atmos.TrueHD.7.1-[DIY双语字幕][BDJ菜单修改]-4K世界[4ksj.com]";
+const NAME_FRIENDS_S07 =
+  "[老友记.第七季.全24集]Friends.S07.2000.BluRay.720p.x264.AC3-CMCT[中英字幕16.40G]-18036";
+const NAME_1917 = "1917.1917.2019.2160p.BluRay.HEVC.DTS-HD.MA.5.1-XXX";
+const NAME_SHOGUN_SINGLE_EP =
+  "幕府将军.第一季[HDR杜比视界双版本][第01集][简繁英字幕].2024.2160p.DSNP.WEB-DL.DDP5.1.H265.HDR.DV-ParkTV 7.06GB";
+const NAME_SHOGUN_FULL =
+  "幕府将军.第一季[全10集][简繁英字幕].Shogun.S01.2024.2160p.DSNP.WEB-DL.DDP5.1.H265.HDR-ParkTV 60.36GB";
+const NAME_LONG_SEASON =
+  "漫长的季节[全12集][中文字幕].The.Long.Season.2023.WEB-DL.2160p.H265.AAC-Xiaomi 6.27GB";
+const NAME_THREE_BODY_DV =
+  "三体 第一季[HDR+杜比视界双版本][全8集][国英多音轨+简繁英字幕].2024.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-LelveTV 34.36GB";
+const NAME_ENSUBBED = "流浪地球2.The.Wandering.Earth.II.2023.CHINESE.ENSUBBED.2160p.WEBRip.AAC2.0.x265-HHWEB 6.84GB";
+
+const item = (name, extra = {}) => ({ name, title: extra.title || name, year: extra.year ?? null, resolution: extra.resolution ?? 0, size: 0, magnet: extra.magnet || "", ref: "ref", ...extra });
+
+const movieTarget = (title, titleEn, year) => ({ mediaType: "movie", title, originalTitle: titleEn, titles: [title, titleEn].filter(Boolean), year });
+const tvTarget = (title, titleEn, year, season) => ({ mediaType: "tv", title, originalTitle: titleEn, titles: [title, titleEn].filter(Boolean), year, season });
+
+/* ── 解析 ─────────────────────────────────────────────────────────── */
+
+test("parseRelease: 4K REMUX + 杜比视界 + 全景声 + 简繁字幕 + 体积", () => {
+  const c = parseRelease(item(NAME_DUNE_REMUX));
+  assert.equal(c.res, 2160);
+  assert.equal(c.source, "remux");
+  assert.equal(c.hdr, "dv");
+  assert.equal(c.audio.atmos, true);
+  assert.equal(c.audio.truehd, true);
+  assert.equal(c.subs, "zh");
+  assert.equal(c.rawDisc, false);
+  assert.equal(c.year, 2024);
+  assert.equal(Math.round(c.sizeBytes / GB), 64);
+});
+
+test("parseRelease: 蓝光原盘 BDMV 标记 + 体积写在括号内", () => {
+  const c = parseRelease(item(NAME_DUNE_RAW));
+  assert.equal(c.rawDisc, true);
+  assert.equal(c.source, "bluray");
+  assert.equal(c.hdr, "dv");
+  assert.equal(c.res, 2160);
+  assert.ok(c.sizeBytes / GB > 78 && c.sizeBytes / GB < 79);
+  assert.ok(c.titles.some((t) => normalizeMatchText(t) === "沙丘2"));
+});
+
+test("parseRelease: 剧集整季包（S01 + 全7集 + 中文字幕）", () => {
+  const c = parseRelease(item(NAME_BB_S01));
+  assert.equal(c.res, 2160);
+  assert.equal(c.source, "webdl");
+  assert.equal(c.hdr, null);
+  assert.deepEqual(c.seasons, [1]);
+  assert.equal(c.fullPack, true);
+  assert.equal(c.singleEpisode, false);
+  assert.equal(c.seriesShape, true);
+  assert.equal(c.episodes, 7);
+  assert.equal(c.subs, "zh");
+  assert.equal(c.year, 2008);
+});
+
+test("parseRelease: 名字里没有年份的 4ksj 资源 → year=null, 季数仍可识别", () => {
+  const c = parseRelease(item(NAME_GOT_S01_NOYEAR, { year: null }));
+  assert.equal(c.year, null);
+  assert.deepEqual(c.seasons, [1]);
+  assert.equal(c.res, 2160);
+  assert.equal(c.audio.truehd, true);
+  assert.equal(c.audio.atmos, false);
+});
+
+test("parseRelease: ENSUBBED 只算英文字幕（不算中字）", () => {
+  const c = parseRelease(item(NAME_ENSUBBED));
+  assert.equal(c.subs, "en");
+  assert.equal(c.source, "webrip");
+  assert.equal(c.res, 2160);
+});
+
+test("extractReleaseYear: 片名里的年份数字不当年份（1917 / Blade Runner 2049）", () => {
+  assert.equal(extractReleaseYear(item(NAME_1917, { year: null })), 2019);
+  assert.equal(extractReleaseYear(item("Blade.Runner.2049.2017.2160p.BluRay.x265-GRP", { year: null })), 2017);
+  assert.equal(extractReleaseYear(item("2001太空漫游.1968.2160p.BluRay.x265-GRP", { year: null })), 1968);
+});
+
+test("extractSeasons: S01 / 第一季 / 全3季", () => {
+  assert.deepEqual(extractSeasons("Show.S02.2020.2160p.WEB-DL"), [2]);
+  assert.deepEqual(extractSeasons("某剧 第三季[全10集]"), [3]);
+  assert.deepEqual(extractSeasons("某某 全3季合集"), [1, 2, 3]);
+  assert.deepEqual(extractSeasons("沙丘2[国英多音轨].Dune.Part.Two.2024.2160p"), []);
+});
+
+test("infoHashOf: hex40 与 base32 都能转成 hex", () => {
+  assert.equal(infoHashOf("magnet:?xt=urn:btih:A75B82AD8477187109F80E7D3FEE845923B78D7C"), "a75b82ad8477187109f80e7d3fee845923b78d7c");
+  const b32 = "MFRGGZDFMZTWQ2LKNNWG23TPOBYXE43U";
+  const hex = infoHashOf(`magnet:?xt=urn:btih:${b32}`);
+  assert.match(hex, /^[0-9a-f]{40}$/);
+  assert.equal(infoHashOf("not-a-magnet"), "");
+});
+
+test("extractCandidateTitles: 括号/编号/技术标记清理", () => {
+  const ts = extractCandidateTitles({ name: NAME_DUNE_RAW, title: "2200 沙丘2 Dune Part Two" });
+  assert.ok(ts.some((t) => normalizeMatchText(t) === "沙丘2"));
+  assert.ok(ts.every((t) => !/(2160p|BDMV|4ksj)/i.test(t)));
+});
+
+/* ── 匹配闸门 ─────────────────────────────────────────────────────── */
+
+test("match: 电影 沙丘2 2024 命中（精确标题 + 精确年份，tier 5）", () => {
+  const t = movieTarget("沙丘2", "Dune: Part Two", 2024);
+  const c = parseRelease(item(NAME_DUNE_REMUX));
+  const m = matchCandidate(t, c);
+  assert.equal(m.ok, true);
+  assert.equal(m.tier, 5);
+});
+
+test("match: 电影 沙丘2 拒绝 1984 版（标题/年份闸门）", () => {
+  const t = movieTarget("沙丘2", "Dune: Part Two", 2024);
+  const c = parseRelease(item("1017.沙丘4k Dune.1984.2160p.BluRay.HEVC.DTS-HD.MA.5.1-TASTED[4ksj.com]"));
+  const m = matchCandidate(t, c);
+  assert.equal(m.ok, false);
+  assert.ok(["title", "year"].includes(m.reason), `unexpected reason ${m.reason}`);
+});
+
+test("match: 拒绝「快乐老友记」冒充 Friends（老友记 1994 S1）", () => {
+  const t = tvTarget("老友记", "Friends", 1994, 1);
+  const c = parseRelease(item(NAME_GOOD_FRIENDS, { year: 2023 }));
+  assert.equal(matchCandidate(t, c).ok, false);
+});
+
+test("match: 拒绝「一路繁花2」冒充《繁花》", () => {
+  const t = tvTarget("繁花", "Blossoms Shanghai", 2023, 1);
+  const c = parseRelease(item(NAME_BLOOMING2, { year: 2025 }));
+  assert.equal(matchCandidate(t, c).ok, false);
+});
+
+test("match: 拒绝「GT赛车：极速狂飙」冒充《狂飙》", () => {
+  const t = tvTarget("狂飙", "The Knockout", 2023, 1);
+  const c = parseRelease(item(NAME_GRAN_TURISMO, { year: 2023 }));
+  assert.equal(matchCandidate(t, c).ok, false);
+  const m2 = movieTarget("狂飙", "The Knockout", 2023);
+  assert.equal(matchCandidate(m2, c).ok, false);
+});
+
+test("match: 老友记 S07 2000 命中 S7（剧集允许候选年份晚于首播年）", () => {
+  const t = tvTarget("老友记", "Friends", 1994, 7);
+  const c = parseRelease(item(NAME_FRIENDS_S07, { year: 2000 }));
+  const m = matchCandidate(t, c);
+  assert.equal(m.ok, true);
+  assert.equal(m.seasonMatched, true);
+  assert.equal(m.tier, 4);
+});
+
+test("match: 剧集候选年份早于首播年 → 淘汰", () => {
+  const t = tvTarget("老友记", "Friends", 1994, 1);
+  const c = parseRelease(item("老友记 第一季[全24集][中文字幕].Friends.1988.1080p.WEB-DL", { year: 1988 }));
+  assert.equal(matchCandidate(t, c).ok, false);
+  assert.equal(matchCandidate(t, c).reason, "year");
+});
+
+test("match: 中文名冲突闸门（英文名对上但中文名是另一部 → 拒）", () => {
+  const t = tvTarget("老友记", "Friends", 1994, 2);
+  const c = parseRelease(item(NAME_GOOD_FRIENDS, { year: 2023 }));
+  const m = matchCandidate(t, c);
+  assert.equal(m.ok, false);
+  assert.ok(["cjk-mismatch", "title", "season"].includes(m.reason));
+});
+
+test("match: 中文名带噪词不误杀（某片 国语中字 仍算同一部）", () => {
+  const t = movieTarget("流浪地球2", "The Wandering Earth II", 2023);
+  const c = parseRelease(item("流浪地球2 国语中字.The.Wandering.Earth.II.2023.2160p.WEB-DL.x265-GRP"));
+  assert.equal(matchCandidate(t, c).ok, true);
+});
+
+test("match: 当前季没有资源时，其它季候选标记 otherSeason", () => {
+  const t = tvTarget("怪奇物语", "Stranger Things", 2016, 5);
+  const c = parseRelease(item("怪奇物语 第一季[全8集][简繁英字幕].Stranger.Things.S01.2016.NF.WEB-DL.2160p.HEVC.HDR.DDP-Xiaomi 54.39GB"));
+  const m = matchCandidate(t, c);
+  assert.equal(m.ok, false);
+  assert.equal(m.reason, "season");
+  assert.equal(m.otherSeason, true);
+});
+
+test("match: 剧集单集散集被拒（幕府将军 第01集）", () => {
+  const t = tvTarget("幕府将军", "Shogun", 2024, 1);
+  assert.equal(matchCandidate(t, parseRelease(item(NAME_SHOGUN_SINGLE_EP))).ok, false);
+});
+
+test("match: 剧集整季包通过（幕府将军 全10集）", () => {
+  const t = tvTarget("幕府将军", "Shogun", 2024, 1);
+  const m = matchCandidate(t, parseRelease(item(NAME_SHOGUN_FULL)));
+  assert.equal(m.ok, true);
+  assert.equal(m.tier, 5);
+});
+
+test("match: 没有 Sxx 标记但有「全12集」的国产剧可通过（漫长的季节）", () => {
+  const t = tvTarget("漫长的季节", "The Long Season", 2023, 1);
+  const m = matchCandidate(t, parseRelease(item(NAME_LONG_SEASON)));
+  assert.equal(m.ok, true);
+});
+
+test("match: 电影目标拒绝整季包名字", () => {
+  const t = movieTarget("权力的游戏", "Game of Thrones", 2011);
+  assert.equal(matchCandidate(t, parseRelease(item(NAME_GOT_S01_NOYEAR))).reason, "series-name");
+});
+
+test("match: 三体 第一季 2024（NF 版）命中", () => {
+  const t = tvTarget("三体", "3 Body Problem", 2024, 1);
+  const m = matchCandidate(t, parseRelease(item(NAME_THREE_BODY_DV)));
+  assert.equal(m.ok, true);
+  assert.equal(m.tier, 5);
+});
+
+test("match: 数字片名 1917 (2019) 命中", () => {
+  const t = movieTarget("1917", "1917", 2019);
+  const m = matchCandidate(t, parseRelease(item(NAME_1917, { year: null })));
+  assert.equal(m.ok, true);
+});
+
+/* ── 排序 ─────────────────────────────────────────────────────────── */
+
+test("rankCandidates: 匹配档位主导，同档内按画质排序，同 info_hash 去重", () => {
+  const t = movieTarget("沙丘2", "Dune: Part Two", 2024);
+  const items = [
+    item(NAME_DUNE_RAW, { magnet: "magnet:?xt=urn:btih:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" }),
+    item(NAME_DUNE_REMUX, { magnet: "magnet:?xt=urn:btih:BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB" }),
+    item(NAME_DUNE_REMUX, { magnet: "magnet:?xt=urn:btih:BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB" }), // 重复
+    item("1017.沙丘4k Dune.1984.2160p.BluRay.HEVC.DTS-HD.MA.5.1-TASTED[4ksj.com]", { magnet: "magnet:?xt=urn:btih:CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC" }),
+  ];
+  const r = rankCandidates(t, items);
+  assert.equal(r.items.length, 2, "重复 info_hash 应合并、1984 版应被拒");
+  assert.ok(r.items[0].name.includes("Remux"), "REMUX + 杜比视界 + 全景声 + 中字应排第一");
+  assert.equal(r.items[0].source, "remux");
+  assert.equal(r.items[1].rawDisc, true);
+  assert.equal(r.stats.raw, 4);
+  assert.equal(r.stats.matched, 2);
+});
+
+test("qualityScore: RAW 原盘扣分、中文字幕加分、仅英文字幕扣分", () => {
+  const base = item("某片 Some.Movie.2024.2160p.BluRay.x265.DTS-HD.MA.5.1-GRP", {});
+  const withZh = parseRelease(item("某片[中文字幕].Some.Movie.2024.2160p.BluRay.x265.DTS-HD.MA.5.1-GRP"));
+  const enOnly = parseRelease(item("Some.Movie.2024.2160p.WEBRip.AAC2.0.x265 ENSUBBED"));
+  const raw = parseRelease(item("某片 Some.Movie.2024.2160p.BluRay.BDMV 原盘"));
+  assert.ok(qualityScore(withZh) > qualityScore(parseRelease(base)));
+  assert.ok(qualityScore(enOnly) < qualityScore(parseRelease(base)));
+  assert.ok(qualityScore(raw) < qualityScore(parseRelease(item("某片 Some.Movie.2024.2160p.BluRay.x265-GRP"))));
+});
+
+test("rankCandidates: 其它季候选单列，不与本季混在一起", () => {
+  const t = tvTarget("怪奇物语", "Stranger Things", 2016, 5);
+  const items = [
+    item("怪奇物语 第一季[全8集][简繁英字幕].Stranger.Things.S01.2016.NF.WEB-DL.2160p.HEVC.HDR.DDP-Xiaomi 54.39GB"),
+    item("0179.怪奇物语 第一季.4K.Stranger.Things.S01.2160p.BluRay.HEVC.DD5.1-SUPER[4ksj.com]"),
+  ];
+  const r = rankCandidates(t, items);
+  assert.equal(r.items.length, 0);
+  assert.equal(r.otherSeason.length, 2);
+  assert.deepEqual(r.otherSeason[0].seasons, [1]);
+});
+
+test("rankCandidates: 整季包（全8集）排在分段包（第01-04集）前面", () => {
+  const t = tvTarget("怪奇物语", "Stranger Things", 2016, 5);
+  const items = [
+    item("怪奇物语.第五季[第01-04集][简繁英字幕].Stranger.Things.S05.2016.2160p.NF.WEB-DL.DDP5.1.Atmos.HDR.H.265-ColorTV 30GB", { magnet: "magnet:?xt=urn:btih:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" }),
+    item("怪奇物语.第五季[全8集][简繁英字幕].Stranger.Things.S05.2016.2160p.NF.WEB-DL.DDP5.1.Atmos.HDR.H.265-ColorTV 60GB", { magnet: "magnet:?xt=urn:btih:BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB" }),
+  ];
+  const r = rankCandidates(t, items);
+  assert.equal(r.items.length, 2);
+  assert.ok(r.items[0].name.includes("[全8集]"), "整季包应排第一");
+  const partial = parseRelease(item("怪奇物语.第五季[第01-04集][简繁英字幕].Stranger.Things.S05.2016.2160p.NF.WEB-DL.DDP5.1.Atmos.HDR.H.265-ColorTV 30GB"));
+  assert.equal(partial.partialPack, true);
+  assert.equal(partial.singleEpisode, false);
+});
+
+/* ── 查询词 ───────────────────────────────────────────────────────── */
+
+test("buildQueryVariants: 中文名 + 原名（最多 2 个）", () => {
+  const t = movieTarget("沙丘2", "Dune: Part Two", 2024);
+  t.titles = ["沙丘2", "Dune: Part Two", "沙丘：第二部", "Dune Part Two"];
+  assert.deepEqual(buildQueryVariants(t), ["沙丘2", "Dune: Part Two"]);
+});
+
+test("alternateQueries: 别名（区名/台名）+ 其它英文别名，去重已用查询", () => {
+  const t = movieTarget("沙丘2", "Dune: Part Two", 2024);
+  t.titles = ["沙丘2", "Dune: Part Two", "沙丘：第二部", "Dune Part Two"];
+  assert.deepEqual(alternateQueries(t, ["沙丘2", "Dune: Part Two"]), ["沙丘：第二部", "Dune Part Two"]);
+});
+
+test("fallbackQueries: 冒号前半 + 剧集第N季", () => {
+  assert.deepEqual(fallbackQueries(tvTarget("蜘蛛侠：纵横宇宙", "Spider-Man: Across the Spider-Verse", 2023, 0), ["蜘蛛侠：纵横宇宙"]), ["蜘蛛侠"]);
+  assert.deepEqual(fallbackQueries(tvTarget("三体", "3 Body Problem", 2024, 1), ["三体"]), ["三体 第一季"]);
+});

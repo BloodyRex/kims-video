@@ -1,8 +1,8 @@
 // ═══════════════════════════════════════════════════════════════════
 // Kim's Video — Router Worker（路由层）
-// 内置 poster-proxy；按路径经 Service Bindings 分发到 5 个子 worker。
+// 内置 poster-proxy；按路径经 Service Bindings 分发到 6 个子 worker。
 // 依赖 wrangler.toml 的 [[services]] 绑定：DISCOVER_WORKER / INTEL_WORKER /
-// DIGEST_WORKER / ADMIN_WORKER / WALL_WORKER（Phase 4 接线时配置）。
+// DIGEST_WORKER / ADMIN_WORKER / WALL_WORKER / RESOURCES_WORKER。
 // ═══════════════════════════════════════════════════════════════════
 
 
@@ -46,6 +46,11 @@ export default {
     // ── wall-worker: /api/wall/* ──
     if (path.startsWith("/api/wall/")) {
       return env.WALL_WORKER.fetch(request);
+    }
+
+    // ── resources-worker: /resources/*（影视资源检索，Cue 网关）──
+    if (path.startsWith("/resources/")) {
+      return env.RESOURCES_WORKER.fetch(request);
     }
 
     // ── /intelligence/* 拆分：digest 邮件端点 → digest，其余 → intel ──

@@ -10,6 +10,7 @@ import { toggleFavorite, listFavorites } from "../utils/personalStore";
 import { useMovieDetail } from "../hooks/useMovieDetail";
 import MusicPlatformActions from "./MusicPlatformActions";
 import SourceRecords from "./SourceRecords";
+import ResourceSection from "./ResourceSection";
 import TrailerPreviewButton from "./TrailerPreview";
 import { detailShareAttrs } from "../utils/detailShare";
 
@@ -238,9 +239,19 @@ export function IntelDetailModal({ item, type, locale, onClose }) {
         </div>
 
         {!isMusic && (
-          <div className="mt-4">
-            <SourceRecords sources={item.rssSources} locale={locale} />
-          </div>
+          <>
+            <div className="mt-4">
+              <ResourceSection
+                tmdbId={item.tmdbId}
+                mediaType={isTV ? "tv" : "movie"}
+                season={isTV ? item.season || 0 : 0}
+                locale={locale}
+              />
+            </div>
+            <div className="mt-4">
+              <SourceRecords sources={item.rssSources} locale={locale} />
+            </div>
+          </>
         )}
       </div>
 

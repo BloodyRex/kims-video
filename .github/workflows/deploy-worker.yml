@@ -70,6 +70,12 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
+      - name: Deploy resources worker
+        run: npx wrangler deploy --config wrangler.resources.toml
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
       # ── 最后部署 router（公网入口，依赖上面的 [[services]] 绑定）──
       - name: Deploy router worker
         run: npx wrangler deploy --config wrangler.toml
@@ -86,6 +92,7 @@ jobs:
           echo "${{ secrets.FESTIVAL_DISPATCH_TOKEN }}" | npx wrangler secret put FESTIVAL_DISPATCH_TOKEN --name kims-video-discover
           echo "${{ secrets.TMDB_API_READ_ACCESS_TOKEN }}" | npx wrangler secret put TMDB_API_READ_ACCESS_TOKEN --name kims-video-intel
           echo "${{ secrets.TMDB_API_READ_ACCESS_TOKEN }}" | npx wrangler secret put TMDB_API_READ_ACCESS_TOKEN --name kims-video-digest
+          echo "${{ secrets.TMDB_API_READ_ACCESS_TOKEN }}" | npx wrangler secret put TMDB_API_READ_ACCESS_TOKEN --name kims-video-resources
           echo "${{ secrets.DEEPSEEK_API_KEY }}" | npx wrangler secret put DEEPSEEK_API_KEY --name kims-video-intel
           echo "${{ secrets.DEEPSEEK_API_KEY }}" | npx wrangler secret put DEEPSEEK_API_KEY --name kims-video-digest
           echo "${{ secrets.RESEND_API_KEY }}" | npx wrangler secret put RESEND_API_KEY --name kims-video-digest
