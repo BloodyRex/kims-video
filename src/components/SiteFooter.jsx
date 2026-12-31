@@ -2,9 +2,11 @@ import { Fragment } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { useLocale } from "../i18n";
 
-/* 站点统一页脚：固定 5 个入口，顺序与首页板块一致（AI 推荐 → 周情报 → 影视墙 → 音乐墙 → 电影节）；
-   当前页 aria-current="page" + cyan 高亮 */
+/* 站点统一页脚：固定 6 个入口，首页置首（2026-12-31），其余顺序与首页板块一致
+   （AI 推荐 → 周情报 → 影视墙 → 音乐墙 → 电影节）；当前页 aria-current="page" + cyan 高亮。
+   移动端：链接两端对齐（justify-between）且隐藏竖线分隔；桌面端：居中 + 竖线分隔。 */
 const FOOTER_LINKS = [
+  { id: "index", key: "footer.index", to: "/" },
   { id: "home", key: "footer.home", to: "/search" },
   { id: "intel", key: "footer.intel", to: "/intelligence" },
   { id: "wall", key: "footer.wall", to: "/wall" },
@@ -14,7 +16,10 @@ const FOOTER_LINKS = [
 
 function isActive(link, pathname, searchParams, activeId) {
   if (activeId) return link.id === activeId;
-  // 「AI 推荐」指向独立路由 /search；首页 splash 为 /
+  // 首页 = 开屏四宫格 "/"；「AI 推荐」指向独立路由 /search
+  if (link.id === "index") {
+    return pathname === "/";
+  }
   if (link.id === "home") {
     return pathname === "/search";
   }
@@ -32,7 +37,7 @@ export default function SiteFooter({ locale, activeId } = {}) {
     <footer
       className={`fixed bottom-0 left-0 w-full z-20 flex flex-nowrap items-center px-1.5 sm:px-4 py-2 sm:py-3 border-t-4 border-[#ffff00] bg-black overflow-x-auto ${zh ? "text-xs sm:text-sm" : "pixel-font text-[9px] sm:text-[10px] uppercase tracking-normal sm:tracking-widest"}`}
     >
-      <div className="flex flex-nowrap items-center justify-center gap-0.5 sm:gap-3 mx-auto min-w-max">
+      <div className="flex w-full sm:w-auto flex-nowrap items-center justify-between sm:justify-center gap-0.5 sm:gap-3 sm:mx-auto sm:min-w-max">
         {FOOTER_LINKS.map((link, i) => {
           const active = isActive(link, pathname, searchParams, activeId);
           return (
@@ -45,7 +50,7 @@ export default function SiteFooter({ locale, activeId } = {}) {
                 {t(link.key)}
               </Link>
               {i < FOOTER_LINKS.length - 1 && (
-                <span className="text-gray-600 mx-0 sm:mx-2 leading-none font-black">|</span>
+                <span className="hidden sm:inline text-gray-600 mx-2 leading-none font-black">|</span>
               )}
             </Fragment>
           );

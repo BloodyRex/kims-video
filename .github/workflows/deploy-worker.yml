@@ -18,6 +18,9 @@ on:
       - "scripts/intel-rss-lib.mjs"
       # Worker 直接 import 的壁纸辅助函数会被打包进 wall-worker bundle
       - "scripts/wall-worker-helpers.mjs"
+      # Resources Worker 直接 import 的共享纯函数（资源匹配 / 豆瓣片单解析）
+      - "scripts/resource-match.mjs"
+      - "scripts/douban-wish.mjs"
     branches: [main]
   workflow_dispatch:
 

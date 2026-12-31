@@ -102,7 +102,7 @@ SPA 路由修复：`public/_redirects` = `/* /index.html 200` + index.html 内 s
 
 **⑤ 电影节日历（Festivals）**：5 个 tab——今天 / 本周 / 月历 / 电影节库 / 变更记录，另有 `/:slug` 电影节详情页。数据来自 `public/api/festivals.json` + `public/api/festivals/<slug>.json` + `festival-changes.json`，由 `scripts/festivals/*` 抓取 11 个官方来源（BIFF 釜山、BFI 伦敦、Cannes、HKIFF、IDFA、IFFR、Venice，2026-12-19 新增上海国际电影节 SIFF、迦太基电影节 JCC、莱萨尔克电影节 Les Arcs、东京世界电影节 WFFT）后生成；状态机（SCREENING_LIVE / SCHEDULE_LIVE / PROGRAM_RELEASED / CONFIRMED / SCHEDULE_PENDING / CHANGED / CANCELLED）+ 授权门禁（`FESTIVALS_AUTHORIZATION_GATE`，CI 强开）控制详情文件能否上线。
 
-**⑥ 我的数据（My Data）**：收藏（**两态：想看 ★ 金 `#ffd700` / 喜欢 ♥ 品红 `#ff00ff`**，`personalStore.setFavoriteStatus(entry,'want'|'like')`，旧记录无 status 兜底为 `like`）、AI 搜索历史、推荐记录全部存浏览器本地（`src/utils/personalStore.js`）；支持口令加密导出 JSON / 导入合并、生成跨设备迁移码（走 discover worker 的 `/migrate/*`，R2 `migrate/` 前缀，定时 purge）。首页内嵌 `MyDataPanel` 与独立页 `MyDataPage` 共享同一套逻辑，改一处必须同步另一处。收藏两态**不参与推荐**（不碰 prompt / 排除列表）。
+**⑥ 我的数据（My Data）**：收藏（**两态：想看 ★ 金 `#ffd700` / 喜欢 ♥ 品红 `#ff00ff`**，`personalStore.setFavoriteStatus(entry,'want'|'like')`，旧记录无 status 兜底为 `like`）、AI 搜索历史、推荐记录全部存浏览器本地（`src/utils/personalStore.js`）；支持口令加密导出 JSON / 导入合并、生成跨设备迁移码（走 discover worker 的 `/migrate/*`，R2 `migrate/` 前缀，定时 purge）。首页内嵌 `MyDataPanel` 与独立页 `MyDataPage` 共享同一套逻辑，改一处必须同步另一处。收藏两态**不参与推荐**（不碰 prompt / 排除列表）。首页 `MyDataPanel` 的「转移数据」弹框（2026-12-31）：传送 / 汇入迁移码（生成框与粘贴框共用 `migrateCodeFontClass`：短码验证码风格大号宽字距居中、长码紧凑等宽）+「豆瓣想看导入」（`DoubanWishImport`：链接或片名文本 → `parseWishInput` → `GET /resources/douban/wish` 或文字解析 → TMDB 匹配 `pickBestSuggestion` → 预览勾选 → `setFavoriteStatus(entry,'want')`，已收藏跳过，上限 60）+ 右上角 ? 按钮（`DoubanWishHelp` 步骤指引弹框，样式同 AI 推荐页问号按钮）。
 
 **收藏细分 6 组（2026-12-29）**：`src/utils/favoriteGroups.js` 把收藏按「状态（想看/想听、喜欢）× 类型（电影、剧集、音乐）」分成 6 组，顺序固定 `want-movie → want-tv → want-music → like-movie → like-tv → like-music`；类型判定看条目保存时写入的 `type`（`movie` / `tv` / `album`|`music`），没有 `type` 的旧记录按电影处理。分组图标：想看=黄星、想听=音符、喜欢=粉心。**空分组不渲染**（没收藏的分类直接不出现），购物车与首页「我收藏的卡片」、独立页 `/my-data` 三处行为一致。
 
@@ -126,7 +126,7 @@ SPA 路由修复：`public/_redirects` = `/* /index.html 200` + index.html 内 s
 
 ### 4.4 隐藏设计
 
-- **Footer 登录入口**：footer 右下角一个几乎不可见的 `·`（`text-[8px] opacity-20 hover:opacity-100`），点击进入 `/admin`。
+- **Footer 登录入口**：footer 右下角一个几乎不可见的 `·`（`text-[8px] opacity-20 hover:opacity-100`），点击进入 `/admin`。页脚链接（2026-12-31）：首页(`/`) → AI 推荐(`/search`) → 周情报 → 影视墙 → 音乐墙 → 电影节；移动端两端对齐（`justify-between`，隐藏竖线），桌面端居中 + 竖线分隔。
 - **Admin 后台**（AdminPage.jsx + adminApi.js）：管理社区精选（列表/删除/改分类），需 `POST /admin/login` 验证 `ADMIN_PASSWORD`，签发 token 后调 `/admin/results` 等。
 
 ### 4.5 SEO
@@ -190,6 +190,7 @@ JSON-LD（WebSite + SearchAction + 详情页）、OG 标签、hreflang（zh/en/x
 | `/resources/search` | POST | 主动检索 `{type:"movie"\|"tv", tmdbId, season?, refresh?}`：TMDB 标题/原名/别名 → PanSou（主）+ Cue 网关（补充）**并发** → 统一匹配+排序+去重 → **链接有效性校验**（头部 `RESOURCE_CHECK_TOP_N` 条网盘链接）→ KV 写入；响应含 `providers.{pansou,cue}` 来源汇总（`ok/ms/checkMs/raw/matched/stale/error/queries`）、`linkCheck {checked,ok,bad,unknown,dropped,ms,topN}` 与 `linkCheckedAt`；每个 item 带 `provider/link/pwd/disk/origin/datetime/linkState/linkSummary/linkCheckedAt`（`bad` 已剔除；单家失败时继承旧缓存的条目标 `stale:true`）；`refresh=true` 有 60s 节流并强制重检链接；命中缓存且 `linkCheckedAt` 超过 6h 时顺带重检并写回；关键词由服务端生成（不开放任意 query） |
 | `/resources/check` | POST | 懒校验 `{type:"movie"\|"tv", tmdbId, season?, ids:[…]}`（最多 10 个 id）：按缓存结果里的条目 id 校验链接可用性，写 `res:link:*` 但不改主缓存条目；返回 `{ok:true,results:[{id,linkState,linkSummary}],checked}` |
 | `/resources/diagnostics?type=&tmdbId=&season=` | GET | 诊断（A/B）：只读 KV，不触达外部来源；返回 `{ok,cached,v,title,queries,providers,linkCheck,stats,items,dropped,originInfo,blockedOrigins,events}`。`dropped` 为被剔除的失效链接（磁盘/来源/`linkSummary`），`originInfo` 为涉及来源的质量（`ok/bad/total/okRate/penalty/blocked`），`events` 为该作品相关失败事件（最多 12 条）；未缓存时 `{cached:false,events}` |
+| `/resources/douban/wish?uid=&status=&pages=` | GET | 豆瓣公开片单读取（首页「转移数据 → 豆瓣想看导入」）：`uid` 为 `movie.douban.com/people/<uid>/wish` 里的 ID（`[A-Za-z0-9_.-]{1,64}`），`status` = `wish`/`do`/`collect`，`pages` 1–4（默认 3，每页 15 条，单次最多 60 部）。抓取公开页（不带 Cookie，grid 模式，超时 6s/总预算 14s），`scripts/douban-wish.mjs` 解析 `{doubanId,title,year,cover}`；成功 `{ok:true,uid,status,total,items,pages,totalPages}` 并用 Cache API 缓存 10 分钟；失败 `{ok:false,error}`：`bad_uid`/`bad_status`(400)、`blocked`(502，403/418/429 或安全验证页)、`not_public`(404，跳转登录)、`not_found`(404)、`fetch_failed`(502) |
 | `/resources/health` | GET | Cue 两个镜像连通性探针 + PanSou `/api/health` 探针（`plugins/channels/auth`）+ `res:pansou:status` 最近检索状态 + `searchStats.{pansou,cue}`（累计成功/失败/成功率/最近成败时间）+ `linkCheck {configured,lastCheckAt,okRate,checked24h,states24h,totals}`（最近 24h 链接校验统计）+ `origins {tracked,blocked,top[10]}`（来源质量表：`ok/bad/unknown/total/okRate/penalty/blocked`） |
 
 ### 5.2 存储结构（Cloudflare KV ×2 + R2 ×1）
@@ -410,6 +411,7 @@ tasks 顺序（刻意设计）：**movies → tv → coming → weekly → hidde
 - **下载资源检索（2026-12-30，Phase 1）**：新增第 7 个 Worker `kims-video-resources`（`wrangler.resources.toml`，复用 `DISCOVER_KV`，路由 `/resources/*`），详情页卡片最后一块新增「下载资源」（默认 1 条 + 折叠，`data-capture-hide` 不进分享图；音乐无入口；未上映/刚上映有专门提示）。见 6.11。同日：收藏按钮 8-bit 飞入购物车动画（`utils/favFly.js`）、购物车收藏详情浮层 `z-[53]` 不再遮挡右侧按钮、AI 推荐「完整资料」按条目类型取 tv/movie 且进入详情回到顶部。
 - **Phase E 链接有效性校验上线（2026-12-31）**：`workers/resources.js` 增 `checkLinks`/`checkableLink`/`normalizeCheckState`/`summarizeLinkStats`，检索时校验头部 N 条网盘链接（并发 ≤6、单条 4s、总预算 16s），`bad` 剔除、`unknown` 降级保留、`res:link:*` 缓存 6h/30min、`refresh=true` 强制重检、命中缓存超 6h 顺带重检并写回；新增 `POST /resources/check` 懒校验；响应 v3（`linkState/linkSummary/linkCheckedAt` + `linkCheck` + `providers.pansou.checkMs`），读缓存回退 v2/v1；`/resources/health` 增 `linkCheck`；`ResourceSection` 增「已验证/未确认」标签、状态行校验计数、展开懒校验；worker 集成测试扩至 29 项（全量 133 项），`RESOURCE_CHECK_TOP_N` 进 `wrangler.resources.toml`。
 - **来源质量反馈闭环 + 作品诊断（A/B，2026-12-31）**：`res:linkstats:v1.origins` 按 origin 累计 ok/bad/unknown；`originPenalty` / `isBlockedOrigin` 进 `rankCandidates({ originStats })`（<3 样本不降权、失效率 >25% 扣分上限 45、≥10 样本且 ≥8 坏且 ≥85% 失效率屏蔽）；`res:events:v1` 事件环；payload 增 `dropped` 与 `stats.blocked`；新增 `GET /resources/diagnostics` 与前端诊断开关/面板；`/resources/health` 增 `origins`；测试新增 match 4 项 + worker 7 项（全量 144 项）。
+- **豆瓣「想看」导入 + 转移数据弹框改版 + Footer（2026-12-31）**：`scripts/douban-wish.mjs`（`parseDoubanWishHtml` / `isValidDoubanUid` / `doubanWishUrl`）+ `GET /resources/douban/wish`；前端 `src/utils/doubanWish.js`（链接/文本解析、TMDB 匹配打分、收藏条目组装、`mapLimit`）、`src/services/doubanApi.js`、`src/components/DoubanWishImport.jsx`（粘贴链接或片名 → 解析 → 预览勾选 → `setFavoriteStatus(...,'want')`，已收藏跳过，上限 60）、`src/components/DoubanWishHelp.jsx`（步骤指引弹框）；`MyDataPanel` 转移数据弹框：移除顶部说明、精简左右文案、右上角 ? 按钮（AI 推荐页同款样式）、生成/粘贴迁移码共用 `migrateCodeFontClass`（短码验证码风格大号宽字距居中，长码紧凑等宽）；`SiteFooter` 首位新增「首页」(`/`)，移动端 `justify-between` 两端对齐并隐藏竖线分隔；新增测试 `tests/unit/douban-wish.test.mjs` 16 项（全量 160 项）。
 - **豆瓣片单同步（Phase 2）**：未开始（需求见项目任务说明；待 Phase 1 验收后启动）。
 
 ---

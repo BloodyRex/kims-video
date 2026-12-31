@@ -5,6 +5,7 @@
 //         POST /resources/check   （懒校验：展开其余条目时按 id 校验链接可用性）
 //         GET  /resources/diagnostics （诊断：查询词 / 各来源耗时 / 被剔除失效链接 / 来源质量 / 最近事件）
 //         GET  /resources/health  （Cue 网关镜像 + PanSou 健康探针 + 链接校验统计 + 来源质量）
+//         GET  /resources/douban/wish （豆瓣公开「想看/在看/看过」片单读取：首页「转移数据 → 豆瓣想看导入」用）
 //
 // 数据来源（双引擎，统一匹配/排序/去重/缓存）：
 //   · PanSou（主）：自部署 Go 服务，POST {PANSOU_API_BASE}/api/search（网盘分享链接 + 磁力）
@@ -23,6 +24,15 @@ import {
   originPenalty,
   isBlockedOrigin,
 } from "../scripts/resource-match.mjs";
+import {
+  DOUBAN_STATUSES,
+  DOUBAN_MAX_PAGES,
+  DOUBAN_MAX_ITEMS,
+  DOUBAN_PAGE_SIZE,
+  isValidDoubanUid,
+  doubanWishUrl,
+  parseDoubanWishHtml,
+} from "../scripts/douban-wish.mjs";
 
 const GATEWAYS = ["https://cue-api.nyork.cn", "https://cue.mukicheung.com"];
 const GW_TIMEOUT_MS = 6000; // 首轮单次网关请求上限
@@ -1106,6 +1116,95 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
   return { ok: true, payload };
 }
 
+/* ── 豆瓣公开片单读取（首页「转移数据 → 豆瓣想看导入」）────────────
+   只抓公开页面（movie.douban.com/people/<uid>/<status>），不带 Cookie、不登录。
+   豆瓣对机房 IP 可能返回 403 / 安全验证 / 跳转登录：分别返回 blocked / not_public，
+   前端据此提示「打开链接复制片名，改用文字导入」。成功结果缓存 10 分钟（Cache API，不占 KV 写额度）。 */
+const DOUBAN_TIMEOUT_MS = 6000;
+const DOUBAN_TOTAL_BUDGET_MS = 14000;
+const DOUBAN_UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
+
+async function fetchDoubanWish(uid, status, maxPages, ctx) {
+  const pages = Math.max(1, Math.min(DOUBAN_MAX_PAGES, maxPages || 3));
+  const cacheKey = new Request(
+    `https://douban-wish-cache.bloodyrex.xyz/${encodeURIComponent(uid)}/${status}/${pages}`
+  );
+  try {
+    const hit = await caches.default.match(cacheKey);
+    if (hit) return { status: hit.status, body: await hit.json() };
+  } catch (_) {}
+
+  const deadline = Date.now() + DOUBAN_TOTAL_BUDGET_MS;
+  const items = [];
+  const seen = new Set();
+  let total = null;
+  let totalPages = 1;
+  let pagesFetched = 0;
+
+  for (let page = 0; page < pages; page += 1) {
+    if (Date.now() >= deadline) break;
+    const start = page * DOUBAN_PAGE_SIZE;
+    let res;
+    try {
+      res = await fetch(doubanWishUrl(uid, status, start), {
+        headers: {
+          "User-Agent": DOUBAN_UA,
+          Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+          "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+        },
+        redirect: "manual",
+        signal: AbortSignal.timeout(Math.max(1500, Math.min(DOUBAN_TIMEOUT_MS, deadline - Date.now()))),
+      });
+    } catch (_) {
+      if (page === 0) return { status: 502, body: { ok: false, error: "fetch_failed" } };
+      break;
+    }
+    if (res.status >= 300 && res.status < 400) {
+      const loc = String(res.headers.get("location") || "").toLowerCase();
+      if (/sec\.douban\.com|captcha|sorry/.test(loc)) return { status: 502, body: { ok: false, error: "blocked" } };
+      if (/accounts\.douban\.com|passport|\/login/.test(loc)) return { status: 404, body: { ok: false, error: "not_public" } };
+      return { status: 502, body: { ok: false, error: "fetch_failed" } };
+    }
+    if (res.status === 403 || res.status === 418 || res.status === 429) {
+      return { status: 502, body: { ok: false, error: "blocked" } };
+    }
+    if (res.status === 404) return { status: 404, body: { ok: false, error: "not_found" } };
+    if (!res.ok) {
+      if (page === 0) return { status: 502, body: { ok: false, error: "fetch_failed" } };
+      break;
+    }
+    const html = await res.text();
+    const parsed = parseDoubanWishHtml(html);
+    if (parsed.blocked) return { status: 502, body: { ok: false, error: "blocked" } };
+    if (page === 0) {
+      total = parsed.total;
+      totalPages = parsed.totalPages;
+      if (parsed.empty) break;
+    }
+    pagesFetched += 1;
+    for (const it of parsed.items) {
+      const key = it.doubanId ? `d:${it.doubanId}` : `t:${it.title}|${it.year || ""}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      items.push(it);
+      if (items.length >= DOUBAN_MAX_ITEMS) break;
+    }
+    if (items.length >= DOUBAN_MAX_ITEMS) break;
+    if (page + 1 >= Math.min(pages, totalPages)) break;
+    if (!parsed.items.length) break;
+  }
+
+  const body = { ok: true, uid, status, total, items: items.slice(0, DOUBAN_MAX_ITEMS), pages: pagesFetched, totalPages };
+  try {
+    const resp = new Response(JSON.stringify(body), {
+      headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=600" },
+    });
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(caches.default.put(cacheKey, resp.clone()));
+  } catch (_) {}
+  return { status: 200, body };
+}
+
 /* ── HTTP 入口 ──────────────────────────────────────────────────── */
 
 export default {
@@ -1415,6 +1514,16 @@ export default {
         };
       });
       return json({ ok: true, results, checked: results.filter((r) => r.linkState !== "unchecked").length });
+    }
+
+    if (request.method === "GET" && path === "/resources/douban/wish") {
+      const uid = String(url.searchParams.get("uid") || "").trim();
+      const status = String(url.searchParams.get("status") || "wish").toLowerCase();
+      const pages = clampInt(url.searchParams.get("pages"), 1, DOUBAN_MAX_PAGES, 3);
+      if (!isValidDoubanUid(uid)) return json({ ok: false, error: "bad_uid" }, 400);
+      if (!DOUBAN_STATUSES.includes(status)) return json({ ok: false, error: "bad_status" }, 400);
+      const out = await fetchDoubanWish(uid, status, pages, ctx);
+      return json(out.body, out.status);
     }
 
     if (request.method === "GET") {

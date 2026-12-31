@@ -1,0 +1,317 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  DOUBAN_MAX_ITEMS,
+  isValidDoubanUid,
+  doubanWishUrl,
+  parseDoubanWishHtml,
+} from "../../scripts/douban-wish.mjs";
+import {
+  parseDoubanLink,
+  parseWishText,
+  parseWishInput,
+  normalizeTitleKey,
+  pickBestSuggestion,
+  buildFavoriteEntry,
+  mapLimit,
+  MAX_WISH_ITEMS,
+} from "../../src/utils/doubanWish.js";
+import worker from "../../workers/resources.js";
+
+const WISH_HTML = `<!DOCTYPE html><html><head><title>阿北想看的影视</title></head><body>
+<h1>阿北想看的影视(23)</h1>
+<div class="grid-view">
+  <div class="item comment-item" data-cid="1">
+    <div class="pic"><a title="暴裂无声" href="https://movie.douban.com/subject/26647117/" class="nbg"><img alt="暴裂无声" src="https://img2.doubanio.com/a.jpg"></a></div>
+    <div class="info"><ul>
+      <li class="title"><a href="https://movie.douban.com/subject/26647117/"><em>暴裂无声</em> / 恶人 / 寻山</a></li>
+      <li class="intro">2017-07-27(FIRST青年影展) / 2018-04-04(中国大陆) / 宋洋</li>
+    </ul></div>
+  </div>
+  <div class="item comment-item" data-cid="2">
+    <div class="pic"><a title="Ready Player One" href="https://movie.douban.com/subject/4920389/" class="nbg"><img alt="Ready Player One" src="https://img3.doubanio.com/b.jpg"></a></div>
+    <div class="info"><ul>
+      <li class="title"><a href="https://movie.douban.com/subject/4920389/"><em>头号玩家 / Ready Player One</em> / 玩家一号</a></li>
+      <li class="intro">2018-03-30(中国大陆) / 泰伊·谢里丹</li>
+    </ul></div>
+  </div>
+  <div class="item comment-item" data-cid="3">
+    <div class="pic"><a title="相对宇宙 第一季" href="https://movie.douban.com/subject/26474254/" class="nbg"><img alt="相对宇宙 第一季" src="https://img2.doubanio.com/c.jpg"></a></div>
+    <div class="info"><ul>
+      <li class="title"><a href="https://movie.douban.com/subject/26474254/"><em>相对宇宙 第一季 / Counterpart Season 1</em></a></li>
+      <li class="intro">2017-12-10(美国) / J·K·西蒙斯</li>
+    </ul></div>
+  </div>
+</div>
+<div class="paginator"><span class="thispage" data-total-page="2">1</span></div>
+</body></html>`;
+
+const BASE = "https://api.bloodyrex.xyz";
+
+/* ── 豆瓣 HTML 解析 ─────────────────────────────────────────────── */
+
+test("parseDoubanWishHtml extracts titles, years, covers, total and page count", () => {
+  const r = parseDoubanWishHtml(WISH_HTML);
+  assert.equal(r.blocked, false);
+  assert.equal(r.total, 23);
+  assert.equal(r.totalPages, 2);
+  assert.equal(r.items.length, 3);
+  assert.deepEqual(r.items[0], {
+    doubanId: "26647117",
+    title: "暴裂无声",
+    year: 2017,
+    cover: "https://img2.doubanio.com/a.jpg",
+  });
+  assert.equal(r.items[1].title, "头号玩家");
+  assert.equal(r.items[1].year, 2018);
+  assert.equal(r.items[2].title, "相对宇宙 第一季");
+});
+
+test("parseDoubanWishHtml dedupes repeated subject blocks", () => {
+  const dupBlock = `<div class="item comment-item" data-cid="4">
+    <div class="pic"><a title="暴裂无声" href="https://movie.douban.com/subject/26647117/" class="nbg"><img alt="暴裂无声" src="https://img2.doubanio.com/a.jpg"></a></div>
+    <div class="info"><ul><li class="title"><a href="https://movie.douban.com/subject/26647117/"><em>暴裂无声</em></a></li></ul></div>
+  </div>`;
+  const doubled = WISH_HTML.replace('<div class="paginator">', `${dupBlock}<div class="paginator">`);
+  const r = parseDoubanWishHtml(doubled);
+  assert.equal(r.items.length, 3);
+  assert.equal(r.items.filter((x) => x.doubanId === "26647117").length, 1);
+});
+
+test("parseDoubanWishHtml flags captcha / blocked pages", () => {
+  const r = parseDoubanWishHtml("<html><body><h1>检测到有异常请求</h1><p>请完成安全验证 captcha</p></body></html>");
+  assert.equal(r.blocked, true);
+  assert.equal(r.items.length, 0);
+});
+
+test("parseDoubanWishHtml treats an empty wishlist as empty, not blocked", () => {
+  const r = parseDoubanWishHtml("<html><body><h1>某人想看的影视(0)</h1><div class='grid-view'></div><p>还没有想看</p></body></html>");
+  assert.equal(r.empty, true);
+  assert.equal(r.total, 0);
+  assert.equal(r.items.length, 0);
+  assert.equal(r.blocked, false);
+});
+
+test("isValidDoubanUid / doubanWishUrl validate and encode inputs", () => {
+  assert.equal(isValidDoubanUid("ahbei"), true);
+  assert.equal(isValidDoubanUid("1234567"), true);
+  assert.equal(isValidDoubanUid("a_b-c.d"), true);
+  assert.equal(isValidDoubanUid(""), false);
+  assert.equal(isValidDoubanUid("../evil"), false);
+  assert.equal(isValidDoubanUid("a b"), false);
+  assert.equal(isValidDoubanUid("x".repeat(65)), false);
+  const u = doubanWishUrl("ahbei", "wish", 30);
+  assert.ok(u.startsWith("https://movie.douban.com/people/ahbei/wish?"));
+  assert.ok(u.includes("start=30"));
+  assert.ok(u.includes("mode=grid"));
+  assert.ok(doubanWishUrl("ahbei", "collect", 0).includes("/collect?"));
+  assert.ok(doubanWishUrl("ahbei", "bogus", 0).includes("/wish?"));
+});
+
+/* ── 前端输入识别 ───────────────────────────────────────────────── */
+
+test("parseDoubanLink recognises web / mobile / scheme-less wish links", () => {
+  assert.deepEqual(parseDoubanLink("https://movie.douban.com/people/ahbei/wish"), { uid: "ahbei", status: "wish" });
+  assert.deepEqual(parseDoubanLink("movie.douban.com/people/1234567/collect?start=15"), { uid: "1234567", status: "collect" });
+  assert.deepEqual(parseDoubanLink("https://m.douban.com/movie/people/abc_1/do"), { uid: "abc_1", status: "do" });
+  assert.deepEqual(parseDoubanLink("分享给你：https://movie.douban.com/people/ahbei/wish?sort=time 快看"), { uid: "ahbei", status: "wish" });
+  assert.deepEqual(parseDoubanLink("https://movie.douban.com/people/ahbei/"), { uid: "ahbei", status: "wish" });
+  assert.equal(parseDoubanLink("沙丘 2021"), null);
+});
+
+test("parseWishText parses one-per-line lists with years, bullets and duplicates", () => {
+  const rows = parseWishText(
+    [
+      "1. 沙丘 (2021)",
+      "- 头号玩家 2018",
+      "《暴裂无声》",
+      "银翼杀手2049",
+      "1917 (2019)",
+      "沙丘 2021",
+      "  ",
+      "https://movie.douban.com/people/x/wish",
+      "相对宇宙 第一季 / Counterpart Season 1",
+    ].join("\n")
+  );
+  assert.deepEqual(rows, [
+    { title: "沙丘", year: 2021 },
+    { title: "头号玩家", year: 2018 },
+    { title: "暴裂无声", year: null },
+    { title: "银翼杀手2049", year: null },
+    { title: "1917", year: 2019 },
+    { title: "相对宇宙 第一季", year: null },
+  ]);
+});
+
+test("parseWishText caps at MAX_WISH_ITEMS", () => {
+  const many = Array.from({ length: MAX_WISH_ITEMS + 20 }, (_, i) => `片名${i}`).join("\n");
+  assert.equal(parseWishText(many).length, MAX_WISH_ITEMS);
+  assert.equal(MAX_WISH_ITEMS, DOUBAN_MAX_ITEMS);
+});
+
+test("parseWishInput prefers links, falls back to text, returns null when empty", () => {
+  assert.equal(parseWishInput("https://movie.douban.com/people/ahbei/wish").kind, "link");
+  assert.equal(parseWishInput("沙丘 2021\n头号玩家").kind, "text");
+  assert.equal(parseWishInput("   "), null);
+  assert.equal(parseWishInput("https://example.com/foo"), null);
+});
+
+/* ── TMDB 匹配与收藏条目 ────────────────────────────────────────── */
+
+const SUGGESTIONS = [
+  { title: "沙丘3", year: "2026", tmdbId: 1170608, originalTitle: "Dune: Part Three", type: "电影" },
+  { title: "沙丘", year: "2021", tmdbId: 438631, originalTitle: "Dune", type: "电影" },
+  { title: "沙丘", year: "1984", tmdbId: 841, originalTitle: "Dune", type: "电影" },
+  { title: "甄嬛传", year: "2011", tmdbId: 50878, originalTitle: "甄嬛传", type: "剧集" },
+];
+
+test("pickBestSuggestion prefers exact title + matching year", () => {
+  assert.equal(pickBestSuggestion({ title: "沙丘", year: 2021 }, SUGGESTIONS).tmdbId, 438631);
+  assert.equal(pickBestSuggestion({ title: "沙丘", year: 1984 }, SUGGESTIONS).tmdbId, 841);
+  assert.equal(pickBestSuggestion({ title: "甄嬛传", year: 2011 }, SUGGESTIONS).tmdbId, 50878);
+  // 英文原名也能命中
+  assert.equal(pickBestSuggestion({ title: "Dune", year: 2021 }, SUGGESTIONS).tmdbId, 438631);
+});
+
+test("pickBestSuggestion rejects unrelated or badly mismatched titles", () => {
+  assert.equal(pickBestSuggestion({ title: "完全无关的片子", year: 2021 }, SUGGESTIONS), null);
+  assert.equal(pickBestSuggestion({ title: "沙丘", year: 2001 }, SUGGESTIONS), null);
+  assert.equal(pickBestSuggestion({ title: "沙丘", year: 2021 }, []), null);
+  assert.equal(normalizeTitleKey("沙丘：第二部"), normalizeTitleKey("沙丘 第二部"));
+});
+
+test("buildFavoriteEntry builds a personalStore-compatible favorite", () => {
+  const suggestion = SUGGESTIONS[3];
+  const entry = buildFavoriteEntry({
+    suggestion,
+    detail: { title: "甄嬛传", originalTitle: "甄嬛传", year: "2011", poster: "https://image.tmdb.org/t/p/w342/x.jpg", type: "剧集" },
+    entry: { title: "甄嬛传", year: 2011 },
+  });
+  assert.deepEqual(entry, {
+    id: "tmdb:50878",
+    type: "tv",
+    title: "甄嬛传",
+    year: "2011",
+    poster: "https://image.tmdb.org/t/p/w342/x.jpg",
+    source: "kims-video",
+    tmdbId: 50878,
+  });
+  const noDetail = buildFavoriteEntry({ suggestion: SUGGESTIONS[1], detail: null, entry: { title: "沙丘", year: 2021 } });
+  assert.equal(noDetail.id, "tmdb:438631");
+  assert.equal(noDetail.type, "movie");
+  assert.equal(noDetail.title, "沙丘");
+  assert.equal(noDetail.poster, undefined);
+  assert.equal(buildFavoriteEntry({ suggestion: null, detail: null, entry: { title: "x" } }), null);
+});
+
+test("mapLimit keeps order and respects the concurrency limit", async () => {
+  let active = 0;
+  let peak = 0;
+  const out = await mapLimit([1, 2, 3, 4, 5, 6, 7], 3, async (n) => {
+    active += 1;
+    peak = Math.max(peak, active);
+    await new Promise((r) => setTimeout(r, 5 + (n % 3)));
+    active -= 1;
+    if (n === 4) throw new Error("boom");
+    return n * 10;
+  });
+  assert.deepEqual(out, [10, 20, 30, null, 50, 60, 70]);
+  assert.ok(peak <= 3, `peak concurrency ${peak}`);
+});
+
+/* ── Worker 端点 /resources/douban/wish ─────────────────────────── */
+
+function installDoubanFetch(reply) {
+  const calls = [];
+  globalThis.fetch = async (url, options = {}) => {
+    calls.push({ url: String(url), options });
+    return reply(String(url), options);
+  };
+  return calls;
+}
+
+function freshCache() {
+  const store = new Map();
+  globalThis.caches = {
+    default: {
+      async match(req) {
+        const v = store.get(req.url);
+        return v ? new Response(JSON.stringify(v), { status: 200, headers: { "Content-Type": "application/json" } }) : undefined;
+      },
+      async put(req, res) {
+        try {
+          store.set(req.url, await res.json());
+        } catch (_) {}
+      },
+    },
+  };
+}
+
+function makeCtx() {
+  const pending = [];
+  return { pending, waitUntil(p) { pending.push(Promise.resolve(p)); } };
+}
+
+test("GET /resources/douban/wish returns parsed items and caches the response", async () => {
+  freshCache();
+  const calls = installDoubanFetch(() => new Response(WISH_HTML, { status: 200, headers: { "Content-Type": "text/html" } }));
+  const ctx = makeCtx();
+  const res = await worker.fetch(new Request(`${BASE}/resources/douban/wish?uid=ahbei&status=wish&pages=2`), {}, ctx);
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.uid, "ahbei");
+  assert.equal(body.total, 23);
+  assert.equal(body.items.length, 3);
+  assert.equal(body.pages, 2);
+  assert.equal(calls.length, 2, "two pages fetched");
+  assert.ok(calls[0].url.includes("/people/ahbei/wish?start=0"));
+  assert.ok(calls[1].url.includes("start=15"));
+  assert.ok(calls[0].options.headers["User-Agent"].includes("Mozilla"));
+  assert.equal(calls[0].options.redirect, "manual");
+  await Promise.all(ctx.pending);
+
+  // 第二次命中 Cache API，不再请求豆瓣
+  const res2 = await worker.fetch(new Request(`${BASE}/resources/douban/wish?uid=ahbei&status=wish&pages=2`), {}, makeCtx());
+  assert.equal(res2.status, 200);
+  assert.equal((await res2.json()).items.length, 3);
+  assert.equal(calls.length, 2, "cached response should not hit Douban again");
+});
+
+test("GET /resources/douban/wish maps Douban blocks, login redirects and 404s", async () => {
+  freshCache();
+  installDoubanFetch(() => new Response("forbidden", { status: 403 }));
+  let res = await worker.fetch(new Request(`${BASE}/resources/douban/wish?uid=ahbei`), {}, makeCtx());
+  assert.equal(res.status, 502);
+  assert.equal((await res.json()).error, "blocked");
+
+  freshCache();
+  installDoubanFetch(() => new Response(null, { status: 302, headers: { Location: "https://accounts.douban.com/passport/login" } }));
+  res = await worker.fetch(new Request(`${BASE}/resources/douban/wish?uid=ahbei`), {}, makeCtx());
+  assert.equal(res.status, 404);
+  assert.equal((await res.json()).error, "not_public");
+
+  freshCache();
+  installDoubanFetch(() => new Response("<html><h1>检测到有异常请求</h1> 安全验证 captcha</html>", { status: 200 }));
+  res = await worker.fetch(new Request(`${BASE}/resources/douban/wish?uid=ahbei`), {}, makeCtx());
+  assert.equal(res.status, 502);
+  assert.equal((await res.json()).error, "blocked");
+
+  freshCache();
+  installDoubanFetch(() => new Response("not found", { status: 404 }));
+  res = await worker.fetch(new Request(`${BASE}/resources/douban/wish?uid=ahbei`), {}, makeCtx());
+  assert.equal(res.status, 404);
+  assert.equal((await res.json()).error, "not_found");
+});
+
+test("GET /resources/douban/wish validates uid and status before fetching", async () => {
+  freshCache();
+  const calls = installDoubanFetch(() => new Response(WISH_HTML));
+  let res = await worker.fetch(new Request(`${BASE}/resources/douban/wish?uid=../evil`), {}, makeCtx());
+  assert.equal(res.status, 400);
+  assert.equal((await res.json()).error, "bad_uid");
+  res = await worker.fetch(new Request(`${BASE}/resources/douban/wish?uid=ahbei&status=follow`), {}, makeCtx());
+  assert.equal(res.status, 400);
+  assert.equal((await res.json()).error, "bad_status");
+  assert.equal(calls.length, 0);
+});
