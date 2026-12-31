@@ -2130,16 +2130,21 @@ async function handleFestivalResolve(request, env) {
   }
   if (!hit) return { found: false };
 
-  // Director surname cross-check (loose): keep the hit but flag confidence.
-  let directorMatch = true;
-  if (directorQ && hit.director) {
-    const toks = (s) => (s || "").toLowerCase().replace(/[^a-z\u4e00-\u9fff ]/g, " ").split(/\s+/).filter(Boolean);
-    const want = toks(directorQ), got = toks(hit.director);
-    directorMatch = want.some((t) => t.length >= 3 && got.includes(t));
-  }
-
   // Full zh-CN detail (title / overview / release / vote / genres / poster).
   const zh = (await fetchTMDBDetails(hit.tmdbId, token, "zh-CN")) || {};
+  // Director surname cross-check must use the film's real (English) director name:
+  // hit.director is empty whenever the search fell back without a year match, and
+  // zh.director is localized (e.g. 特里·吉列姆), so compare against en-US credits.
+  let finalDirectorMatch = true;
+  let directorName = zh.director || hit.director || "";
+  if (directorQ) {
+    const en = (await fetchTMDBDetails(hit.tmdbId, token, "en-US")) || {};
+    const cand = en.director || directorName;
+    if (cand) directorName = directorName || cand;
+    const toks = (s) => (s || "").toLowerCase().replace(/[^a-z\u4e00-\u9fff ]/g, " ").split(/\s+/).filter(Boolean);
+    const want = toks(directorQ), got = toks(en.director || "");
+    finalDirectorMatch = want.some((t) => t.length >= 3 && got.includes(t));
+  }
   const hasZhTitle = /[\u4e00-\u9fff]/.test(zh.title || "");
   return {
     found: true,
@@ -2152,8 +2157,8 @@ async function handleFestivalResolve(request, env) {
     rating: zh.vote_average || 0,
     genre: Array.isArray(zh.genres) ? zh.genres : [],
     summary: zh.overview || "",
-    director: zh.director || hit.director || "",
-    directorMatch,
+    director: directorName,
+    directorMatch: finalDirectorMatch,
   };
 }
 
