@@ -37,7 +37,8 @@ export default function SiteFooter({ locale, activeId } = {}) {
     <footer
       className={`fixed bottom-0 left-0 w-full z-20 flex flex-nowrap items-center px-1.5 sm:px-4 py-2 sm:py-3 border-t-4 border-[#ffff00] bg-black overflow-x-auto ${zh ? "text-xs sm:text-sm" : "pixel-font text-[9px] sm:text-[10px] uppercase tracking-normal sm:tracking-widest"}`}
     >
-      <div className="flex w-full sm:w-auto flex-nowrap items-center justify-between sm:justify-center gap-0.5 sm:gap-3 sm:mx-auto sm:min-w-max">
+      {/* 手机端：admin 像素点绝对定位在右侧，不参与链接的两端对齐；桌面端：回到链接末尾居中排列 */}
+      <div className="relative flex w-full sm:w-auto flex-nowrap items-center justify-between sm:justify-center gap-0.5 sm:gap-3 pr-4 sm:pr-0 sm:mx-auto sm:min-w-max">
         {FOOTER_LINKS.map((link, i) => {
           const active = isActive(link, pathname, searchParams, activeId);
           return (
@@ -61,7 +62,7 @@ export default function SiteFooter({ locale, activeId } = {}) {
           to="/admin"
           aria-label="Admin"
           title="Admin"
-          className="group inline-flex items-center justify-center w-5 h-5 flex-shrink-0 transition-colors"
+          className="absolute right-0 top-1/2 -translate-y-1/2 sm:static sm:right-auto sm:top-auto sm:translate-y-0 group inline-flex items-center justify-center w-4 h-5 sm:w-5 sm:h-5 flex-shrink-0 transition-colors"
         >
           <span className="block w-0.5 h-0.5 bg-gray-800 group-hover:bg-[#ffff00] transition-colors" />
         </Link>

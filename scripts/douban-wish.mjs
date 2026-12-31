@@ -48,13 +48,25 @@ function stripTags(s) {
   return decodeEntities(String(s || "").replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
 }
 
-function pickFirstTitle(raw) {
-  // 豆瓣片名格式：「中文名 / 原名 / 别名」→ 取第一段作为主标题
+function splitTitleSegments(raw) {
+  // 豆瓣片名格式：「中文名 / 原名 / 别名1 / 别名2(港)」→ 拆成多段
   const text = String(raw || "").replace(/\s+/g, " ").trim();
-  if (!text) return "";
-  const first = text.split(/\s+\/\s+/)[0].trim();
-  return first || text;
+  if (!text) return [];
+  return text.split(/\s+\/\s+/).map((s) => s.trim()).filter(Boolean);
 }
+
+/** 别名尾部的地域/译名标注（如「(港)」「(台)」「(豆友译名)」）去掉，便于 TMDB 检索 */
+function cleanAltTitle(s) {
+  return String(s || "")
+    .replace(/\s*[（(][^（）()]*[）)]\s*$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const pickFirstTitle = (raw) => {
+  const segs = splitTitleSegments(raw);
+  return segs[0] || "";
+};
 
 function parseYearFromIntro(introHtml) {
   const text = stripTags(introHtml);
@@ -102,24 +114,36 @@ export function parseDoubanWishHtml(rawHtml) {
     const idM = body.match(/\/subject\/(\d+)\/?/);
     const doubanId = idM ? idM[1] : "";
     let title = "";
+    const altTitles = [];
+    const addAlt = (s) => {
+      const cleaned = cleanAltTitle(s);
+      if (!cleaned || cleaned === title) return;
+      if (altTitles.some((x) => x.toLowerCase() === cleaned.toLowerCase())) return;
+      if (altTitles.length < 6) altTitles.push(cleaned);
+    };
     const titleLi = body.match(/<li class="title"[^>]*>([\s\S]*?)<\/li>/i);
     if (titleLi) {
       const a = titleLi[1].match(/<a[^>]*>([\s\S]*?)<\/a>/i);
-      if (a) title = pickFirstTitle(stripTags(a[1]));
+      const segs = splitTitleSegments(stripTags(a ? a[1] : titleLi[1]).replace(/\s*\[可播放\]\s*/g, " "));
+      if (segs.length) {
+        title = segs[0];
+        for (const s of segs.slice(1)) addAlt(s);
+      }
       if (!title) {
         const em = titleLi[1].match(/<em[^>]*>([\s\S]*?)<\/em>/i);
         if (em) title = pickFirstTitle(stripTags(em[1]));
       }
     }
-    if (!title) {
-      const nbg = body.match(/<a[^>]*class="nbg"[^>]*title="([^"]+)"/i) || body.match(/<a[^>]*title="([^"]+)"[^>]*class="nbg"/i);
-      if (nbg) title = pickFirstTitle(decodeEntities(nbg[1]));
-    }
+    const nbgM = body.match(/<a[^>]*class="nbg"[^>]*title="([^"]+)"/i) || body.match(/<a[^>]*title="([^"]+)"[^>]*class="nbg"/i);
+    const nbgTitle = nbgM ? decodeEntities(nbgM[1]) : "";
+    if (!title && nbgTitle) title = pickFirstTitle(nbgTitle);
     if (!title) {
       const alt = body.match(/<img[^>]*alt="([^"]+)"/i);
       if (alt) title = pickFirstTitle(decodeEntities(alt[1]));
     }
     if (!title) continue;
+    // 封面 <a title="原名">（如「头号玩家」的 title 是 Ready Player One）也是可靠的检索别名
+    if (nbgTitle && pickFirstTitle(nbgTitle) !== title) addAlt(pickFirstTitle(nbgTitle));
 
     const intro = body.match(/<li class="intro"[^>]*>([\s\S]*?)<\/li>/i);
     const year = intro ? parseYearFromIntro(intro[1]) : null;
@@ -129,7 +153,7 @@ export function parseDoubanWishHtml(rawHtml) {
     const key = doubanId ? `d:${doubanId}` : `t:${title}|${year || ""}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    out.items.push({ doubanId, title, year, cover });
+    out.items.push({ doubanId, title, year, cover, ...(altTitles.length ? { altTitles } : {}) });
   }
   if (!out.items.length && out.total !== 0) out.empty = out.total === 0;
   return out;

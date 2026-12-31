@@ -12,9 +12,20 @@ import {
   parseWishInput,
   normalizeTitleKey,
   pickBestSuggestion,
+  scoreSuggestion,
+  buildQueryVariants,
+  queryLangFor,
+  findBestMatch,
+  stripSeasonSuffix,
   buildFavoriteEntry,
   mapLimit,
+  doubanLinkId,
+  doubanLinkUrl,
+  doubanStatusLabel,
+  upsertSavedLink,
+  removeSavedLink,
   MAX_WISH_ITEMS,
+  MAX_SAVED_LINKS,
 } from "../../src/utils/doubanWish.js";
 import worker from "../../workers/resources.js";
 
@@ -61,10 +72,26 @@ test("parseDoubanWishHtml extracts titles, years, covers, total and page count",
     title: "暴裂无声",
     year: 2017,
     cover: "https://img2.doubanio.com/a.jpg",
+    altTitles: ["恶人", "寻山"],
   });
   assert.equal(r.items[1].title, "头号玩家");
   assert.equal(r.items[1].year, 2018);
+  // 原名 / 别名都保留，封面 <a title> 也作为别名补入
+  assert.deepEqual(r.items[1].altTitles, ["Ready Player One", "玩家一号"]);
   assert.equal(r.items[2].title, "相对宇宙 第一季");
+  assert.deepEqual(r.items[2].altTitles, ["Counterpart Season 1"]);
+});
+
+test("parseDoubanWishHtml keeps original title and strips region tags from aliases", () => {
+  const html = WISH_HTML
+    .replace(/title="暴裂无声"/, 'title="Kingsman: The Secret Service"')
+    .replace(
+      "<em>暴裂无声</em> / 恶人 / 寻山",
+      "<em>王牌特工：特工学院 / Kingsman: The Secret Service</em> / 皇家特工：间谍密令(港) / 金牌特务(台)"
+    );
+  const r = parseDoubanWishHtml(html);
+  assert.equal(r.items[0].title, "王牌特工：特工学院");
+  assert.deepEqual(r.items[0].altTitles, ["Kingsman: The Secret Service", "皇家特工：间谍密令", "金牌特务"]);
 });
 
 test("parseDoubanWishHtml dedupes repeated subject blocks", () => {
@@ -139,7 +166,7 @@ test("parseWishText parses one-per-line lists with years, bullets and duplicates
     { title: "暴裂无声", year: null },
     { title: "银翼杀手2049", year: null },
     { title: "1917", year: 2019 },
-    { title: "相对宇宙 第一季", year: null },
+    { title: "相对宇宙 第一季", year: null, altTitles: ["Counterpart Season 1"] },
   ]);
 });
 
@@ -178,6 +205,78 @@ test("pickBestSuggestion rejects unrelated or badly mismatched titles", () => {
   assert.equal(pickBestSuggestion({ title: "沙丘", year: 2001 }, SUGGESTIONS), null);
   assert.equal(pickBestSuggestion({ title: "沙丘", year: 2021 }, []), null);
   assert.equal(normalizeTitleKey("沙丘：第二部"), normalizeTitleKey("沙丘 第二部"));
+});
+
+test("buildQueryVariants tries base title and Douban aliases, stripping season suffixes", () => {
+  assert.equal(stripSeasonSuffix("相对宇宙 第一季"), "相对宇宙");
+  assert.equal(stripSeasonSuffix("House of Cards Season 3"), "House of Cards");
+  assert.equal(stripSeasonSuffix("沙丘"), "沙丘");
+  const v = buildQueryVariants({ title: "真探 第一季", altTitles: ["True Detective Season 1", "刑警双雄(港)"] });
+  assert.deepEqual(v, ["真探 第一季", "真探", "True Detective Season 1", "True Detective", "刑警双雄"]);
+  assert.equal(queryLangFor("真探"), "zh");
+  assert.equal(queryLangFor("True Detective"), "en");
+});
+
+test("scoreSuggestion tolerates season-year gaps for TV entries and prefers TV over movies", () => {
+  const entry = { title: "纸牌屋 第三季", year: 2015 };
+  const tv = { title: "纸牌屋", year: "2013", tmdbId: 1421, originalTitle: "House of Cards", type: "剧集" };
+  const movie = { title: "纸牌屋", year: "2015", tmdbId: 99, originalTitle: "House of Cards", type: "电影" };
+  assert.ok(scoreSuggestion(entry, tv) > scoreSuggestion(entry, movie));
+  assert.equal(pickBestSuggestion(entry, [movie, tv]).tmdbId, 1421);
+  // 非季条目仍按年份严格过滤（差 5 年视为同名不同片）
+  assert.equal(pickBestSuggestion({ title: "纸牌屋", year: 2018 }, [tv]), null);
+});
+
+test("findBestMatch falls back through aliases and stops at an exact hit", async () => {
+  const calls = [];
+  const entry = { title: "相对宇宙 第一季", year: 2017, altTitles: ["Counterpart Season 1", "相对世界"] };
+  const reply = {
+    "相对宇宙 第一季": [],
+    "相对宇宙": [{ title: "相对宇宙", year: "2017", tmdbId: 69567, originalTitle: "Counterpart", type: "剧集" }],
+    "Counterpart Season 1": [{ title: "相对宇宙", year: "2017", tmdbId: 69567, originalTitle: "Counterpart", type: "剧集" }],
+  };
+  const best = await findBestMatch(entry, async (q, lang) => {
+    calls.push(`${q}|${lang}`);
+    return reply[q] || [];
+  });
+  assert.equal(best.tmdbId, 69567);
+  assert.deepEqual(calls, ["相对宇宙 第一季|zh", "相对宇宙|zh"]);
+});
+
+test("findBestMatch uses en-US queries for original titles and survives search errors", async () => {
+  const calls = [];
+  const entry = { title: "黑镜：圣诞特别篇", year: 2014, altTitles: ["Black Mirror: White Christmas"] };
+  const best = await findBestMatch(entry, async (q, lang) => {
+    calls.push(`${q}|${lang}`);
+    if (lang === "zh") throw new Error("boom");
+    return [{ title: "Black Mirror: White Christmas", year: "2014", tmdbId: 374430, originalTitle: "Black Mirror: White Christmas", type: "Movie" }];
+  });
+  assert.equal(best.tmdbId, 374430);
+  assert.ok(calls.includes("Black Mirror: White Christmas|en"));
+});
+
+test("saved Douban links upsert / dedupe / cap and remove", () => {
+  let list = [];
+  for (let i = 0; i < MAX_SAVED_LINKS + 2; i += 1) {
+    list = upsertSavedLink(list, { uid: `user${i}`, status: "wish" }, 1000 + i);
+  }
+  assert.equal(list.length, MAX_SAVED_LINKS);
+  assert.equal(list[0].uid, `user${MAX_SAVED_LINKS + 1}`);
+  // 重复保存同一链接只更新、不新增
+  list = upsertSavedLink(list, { uid: "user3", status: "wish" }, 9999);
+  assert.equal(list.length, MAX_SAVED_LINKS);
+  assert.equal(list[0].uid, "user3");
+  assert.equal(list.filter((x) => x.uid === "user3").length, 1);
+  // 同一 uid 不同片单类型互不覆盖
+  list = upsertSavedLink(list, { uid: "user3", status: "collect" }, 10000);
+  assert.equal(list.filter((x) => x.uid === "user3").length, 2);
+  list = removeSavedLink(list, doubanLinkId({ uid: "user3", status: "collect" }));
+  assert.equal(list.filter((x) => x.uid === "user3" && x.status === "collect").length, 0);
+  assert.equal(doubanLinkUrl({ uid: "ahbei", status: "wish" }), "https://movie.douban.com/people/ahbei/wish");
+  assert.equal(doubanStatusLabel("collect", true), "看过");
+  assert.equal(doubanStatusLabel("do", false), "Watching");
+  assert.equal(doubanStatusLabel("wish", true), "想看");
+  assert.equal(upsertSavedLink([], { uid: "" }).length, 0);
 });
 
 test("buildFavoriteEntry builds a personalStore-compatible favorite", () => {

@@ -29,7 +29,24 @@ export function normalizeTitleKey(s) {
 }
 
 const SEASON_RE = /第[一二三四五六七八九十\d]+季|season\s*\d+|s\d+/gi;
+const HAS_SEASON_RE = /第[一二三四五六七八九十\d]+季|season\s*\d+\b|\bS\d{1,2}\b/i;
 const baseTitle = (s) => normalizeTitleKey(s).replace(SEASON_RE, "");
+
+/** 去掉片名末尾的「第 N 季 / Season N / SN」后缀（用于检索变体与季数判断） */
+export function stripSeasonSuffix(raw) {
+  return String(raw || "")
+    .replace(/\s*(?:第[一二三四五六七八九十\d]+季|season\s*\d+|\bS\d{1,2}\b)\s*$/i, "")
+    .replace(/[\s:：\-—]+$/g, "")
+    .trim();
+}
+
+/** 别名尾部的地域/译名标注（如「(港)」「(台)」「(豆友译名)」）去掉 */
+export function cleanAltTitle(raw) {
+  return String(raw || "")
+    .replace(/\s*[（(][^（）()]*[）)]\s*$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 /** 解析纯文本片单：一行一部，支持「片名 (年份)」「片名 年份」「1. 片名」 */
 export function parseWishText(raw) {
@@ -51,14 +68,23 @@ export function parseWishText(raw) {
       line = ym[1].trim();
       year = Number(ym[2]);
     }
-    // 「片名 / 原名」只取第一段
-    if (/\s+\/\s+/.test(line)) line = line.split(/\s+\/\s+/)[0].trim();
+    // 「片名 / 原名 / 别名」：第一段为主标题，其余作为检索别名保留（提高 TMDB 命中率）
+    let alts = [];
+    if (/\s+\/\s+/.test(line)) {
+      const segs = line.split(/\s+\/\s+/).map((s) => s.trim()).filter(Boolean);
+      line = segs[0] || "";
+      alts = segs
+        .slice(1)
+        .map(cleanAltTitle)
+        .filter((s) => s && s.toLowerCase() !== line.toLowerCase());
+    }
     line = line.replace(/^[《「『【[]+|[》」』】\]]+$/g, "").trim();
     if (!line || line.length > 80) continue;
     const key = `${normalizeTitleKey(line)}|${year || ""}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push({ title: line, year });
+    const altTitles = [...new Set(alts)].slice(0, 6);
+    out.push({ title: line, year, ...(altTitles.length ? { altTitles } : {}) });
     if (out.length >= MAX_WISH_ITEMS) break;
   }
   return out;
@@ -74,12 +100,13 @@ export function parseWishInput(text) {
   return entries.length ? { kind: "text", entries } : null;
 }
 
-/** 单条 TMDB 候选与豆瓣片名的匹配分（0 = 不匹配） */
-export function scoreSuggestion(entry, s) {
+/** 单条 TMDB 候选与豆瓣片名的匹配分（0 = 不匹配）；query 缺省用 entry.title（别名检索时传别名） */
+export function scoreSuggestion(entry, s, query) {
   if (!entry || !s) return 0;
-  const q = normalizeTitleKey(entry.title);
+  const rawQ = String(query || entry.title || "");
+  const q = normalizeTitleKey(rawQ);
   if (!q) return 0;
-  const qBase = baseTitle(entry.title);
+  const qBase = baseTitle(rawQ);
   const cands = [s.title, s.originalTitle].map(normalizeTitleKey).filter(Boolean);
   const candsBase = cands.map((c) => c.replace(SEASON_RE, ""));
   let titleScore = 0;
@@ -87,9 +114,16 @@ export function scoreSuggestion(entry, s) {
   else if (cands.some((c) => c.includes(q) || q.includes(c)) || (qBase && candsBase.some((c) => c.includes(qBase) || qBase.includes(c)))) titleScore = 60;
   if (!titleScore) return 0;
 
+  const entryHasSeason = HAS_SEASON_RE.test(String(entry.title || "")) || HAS_SEASON_RE.test(rawQ);
+  const candIsTv = /剧集|TV/i.test(`${s.type || ""}`);
   const ey = Number(entry.year) || 0;
   const cy = Number(s.year) || 0;
   let yearScore = 0;
+  if (entryHasSeason && candIsTv) {
+    // 豆瓣「第 N 季」的年份是当季首播年，和 TMDB 记录的剧集首播年天然有差 → 不重罚
+    yearScore = ey && cy && Math.abs(ey - cy) <= 1 ? 10 : 0;
+    return titleScore + yearScore + 20;
+  }
   if (ey && cy) {
     const diff = Math.abs(ey - cy);
     if (diff === 0) yearScore = 20;
@@ -97,16 +131,81 @@ export function scoreSuggestion(entry, s) {
     else if (diff === 2) yearScore = -5;
     else yearScore = -50; // 年份差 3 年以上：视为同名不同片，直接压到阈值以下
   }
+  // 片名带「第 N 季」的条目几乎一定是剧集：同名电影降权
+  if (entryHasSeason && !candIsTv) yearScore -= 30;
   return titleScore + yearScore;
 }
 
+/**
+ * 构造 TMDB 检索词（按优先级）：
+ * 主标题 → 去「第 N 季」后的主标题 → 豆瓣原名/别名（含去季名版本）。
+ * 只查主标题时，带季名或译名不一致的条目会搜不到任何结果。
+ */
+export function buildQueryVariants(entry) {
+  const title = String((entry && entry.title) || "").trim();
+  const alts = Array.isArray(entry && entry.altTitles) ? entry.altTitles : [];
+  const out = [];
+  const seen = new Set();
+  const add = (q) => {
+    const s = String(q || "")
+      .replace(/[《》「」『』【】]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (s.length < 2 || s.length > 80) return;
+    const k = normalizeTitleKey(s);
+    if (!k || seen.has(k)) return;
+    seen.add(k);
+    out.push(s);
+  };
+  for (const raw of [title, ...alts]) {
+    const t = cleanAltTitle(raw);
+    if (!t) continue;
+    add(t);
+    const base = stripSeasonSuffix(t);
+    if (base && base !== t) add(base);
+  }
+  return out.slice(0, 6);
+}
+
+/** 查询语言：含中文用 zh-CN，其余（原名/别名多为英文）用 en-US */
+export function queryLangFor(q) {
+  return /[\u4e00-\u9fff]/.test(String(q || "")) ? "zh" : "en";
+}
+
+/**
+ * 多查询变体匹配：按 buildQueryVariants 依次检索，命中强匹配（标题精确）即停；
+ * 未命中则继续尝试下一个别名/去季名版本。search 为 (query, lang) => Promise<suggestions>。
+ */
+export async function findBestMatch(entry, search) {
+  const variants = buildQueryVariants(entry);
+  let best = null;
+  let bestScore = 0;
+  for (const q of variants) {
+    let suggestions = [];
+    try {
+      suggestions = await search(q, queryLangFor(q));
+    } catch (_) {
+      suggestions = [];
+    }
+    const cand = pickBestSuggestion(entry, suggestions, q);
+    if (!cand) continue;
+    const sc = scoreSuggestion(entry, cand, q);
+    if (sc > bestScore) {
+      best = cand;
+      bestScore = sc;
+    }
+    if (sc >= 100) break; // 标题精确命中，无需再试别名
+  }
+  return best;
+}
+
 /** 从 TMDB 搜索建议里挑最匹配的一条（低于阈值视为未匹配） */
-export function pickBestSuggestion(entry, suggestions) {
+export function pickBestSuggestion(entry, suggestions, query) {
   let best = null;
   let bestScore = 0;
   for (const s of Array.isArray(suggestions) ? suggestions : []) {
     if (!s || !s.tmdbId) continue;
-    const sc = scoreSuggestion(entry, s);
+    const sc = scoreSuggestion(entry, s, query);
     if (sc > bestScore) {
       best = s;
       bestScore = sc;
@@ -140,6 +239,37 @@ export function buildFavoriteEntry({ suggestion, detail, entry } = {}) {
     source: "kims-video",
     tmdbId,
   };
+}
+
+/* ── 已存链接（localStorage 里保存用户自己的豆瓣片单链接，方便下次一键填入）── */
+export const MAX_SAVED_LINKS = 5;
+
+export function doubanLinkId(link) {
+  if (!link || !link.uid) return "";
+  return `${link.uid}|${link.status || "wish"}`;
+}
+
+export function doubanLinkUrl(link) {
+  if (!link || !link.uid) return "";
+  return `https://movie.douban.com/people/${link.uid}/${link.status || "wish"}`;
+}
+
+export function doubanStatusLabel(status, zh = true) {
+  if (status === "collect") return zh ? "看过" : "Watched";
+  if (status === "do") return zh ? "在看" : "Watching";
+  return zh ? "想看" : "Want to watch";
+}
+
+/** 新增/更新已存链接：最新的排最前，按 uid+status 去重，最多保留 MAX_SAVED_LINKS 条 */
+export function upsertSavedLink(list, link, now = Date.now()) {
+  const id = doubanLinkId(link);
+  if (!id) return Array.isArray(list) ? list : [];
+  const rest = (Array.isArray(list) ? list : []).filter((x) => doubanLinkId(x) !== id);
+  return [{ uid: link.uid, status: link.status || "wish", savedAt: now }, ...rest].slice(0, MAX_SAVED_LINKS);
+}
+
+export function removeSavedLink(list, id) {
+  return (Array.isArray(list) ? list : []).filter((x) => doubanLinkId(x) !== id);
 }
 
 /** 受限并发：按顺序返回结果；单个任务抛错时该位置返回 null */

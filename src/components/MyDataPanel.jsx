@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocale } from "../i18n";
 import { Icons } from "./Icons";
@@ -66,12 +66,69 @@ function fmtTime(ts, locale) {
   }
 }
 
-/* 迁移码字体（2026-12-31）：生成框与粘贴框共用同一函数，保证字体一致。
-   短码（10 位云端短码）用「验证码」风格：大号、宽字距、居中；长码（离线 KV1: blob）自动回退紧凑等宽。 */
-function migrateCodeFontClass(value) {
-  const s = String(value || "");
-  if (s.length > 32) return "text-[10px] sm:text-xs font-mono leading-relaxed break-all";
-  return "text-lg sm:text-2xl font-mono font-black tracking-[0.2em] sm:tracking-[0.3em] leading-relaxed text-center";
+/* 迁移码框（2026-12-31 v2）：生成框与粘贴框共用同一组件与字号算法，保证字体一致。
+   - 短码（≤32 字符，10 位云端短码）：按框宽自动放大到占满整行（验证码风格：加粗等宽、居中、
+     行高 = 框高实现垂直居中），窗口尺寸变化时用 ResizeObserver 重算；
+   - 长码（离线 KV1: blob）：回退紧凑等宽小字，多行左对齐可滚动。 */
+function useFitCodeFont(ref, length) {
+  const [size, setSize] = useState(28);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !length) return undefined;
+    const calc = () => {
+      const cs = window.getComputedStyle(el);
+      const pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+      const usable = Math.max(60, el.clientWidth - pad - 4);
+      // 等宽字符实测步进约 0.6em，取 0.62 留一点字距余量 → 短码基本占满整行
+      const next = Math.max(14, Math.min(80, Math.floor(usable / (length * 0.62))));
+      setSize(next);
+    };
+    calc();
+    let ro;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(calc);
+      ro.observe(el);
+    }
+    window.addEventListener("resize", calc);
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener("resize", calc);
+    };
+  }, [ref, length]);
+  return size;
+}
+
+function MigrateCodeTextarea({ id, value, onChange, readOnly, placeholder, tone = "cyan", ariaLabel }) {
+  const ref = useRef(null);
+  const text = String(value || "").trim();
+  const isLong = text.length > 32;
+  const isShort = text.length > 0 && !isLong;
+  const size = useFitCodeFont(ref, isShort ? text.length : 0);
+  const toneClass = tone === "yellow" ? "text-[#ffff00] border-white/40" : "text-[#00ffff] border-[#00ffff]";
+  const shortBoxClass =
+    "h-20 sm:h-28 py-0 px-2 sm:px-3 leading-[76px] sm:leading-[108px] text-center font-black tracking-[0.02em] overflow-hidden";
+  const emptyBoxClass =
+    "h-20 sm:h-28 py-0 px-2 sm:px-3 leading-[76px] sm:leading-[108px] text-left placeholder:text-[11px] sm:placeholder:text-xs placeholder:text-gray-500 placeholder:font-normal placeholder:tracking-normal focus:outline-none focus:border-[#ffff00]";
+  const longBoxClass = "h-24 sm:h-28 p-2 sm:p-3 leading-relaxed break-all text-left text-[10px] sm:text-xs overflow-y-auto";
+  return (
+    <textarea
+      ref={ref}
+      id={id}
+      value={value}
+      onChange={onChange}
+      readOnly={readOnly}
+      rows={isLong ? 4 : 1}
+      placeholder={placeholder}
+      aria-label={ariaLabel}
+      spellCheck={false}
+      autoComplete="off"
+      autoCapitalize="off"
+      className={`w-full bg-black border-2 resize-none font-mono ${toneClass} ${
+        isShort ? shortBoxClass : isLong ? longBoxClass : emptyBoxClass
+      }`}
+      style={isShort ? { fontSize: `${size}px` } : undefined}
+    />
+  );
 }
 
 /* 收藏卡片的取消收藏点击处理：先阻断冒泡（否则会连带触发详情弹框），
@@ -248,7 +305,7 @@ const MyDataPanel = () => {
   }, []);
 
   const [modal, setModal] = useState(null); // "transfer" | "clear" | null
-  const [doubanHelp, setDoubanHelp] = useState(false); // 转移数据弹框右上角 ? → 豆瓣链接步骤指引
+  const [doubanHelp, setDoubanHelp] = useState(false); // 豆瓣想看导入方框右上角 ? → 豆瓣网页链接步骤指引
   const isTouch = typeof window !== "undefined" && ("ontouchstart" in window || navigator.maxTouchPoints > 0);
   const urlLevel = typeof window !== "undefined" ? Number(new URLSearchParams(window.location.search).get("level")) || null : null;
   const [code, setCode] = useState("");
@@ -737,31 +794,22 @@ const MyDataPanel = () => {
           <div className="w-full max-w-4xl bg-black border-8 border-[#ff00ff] shadow-[12px_12px_0_0_#00ffff] my-6">
             <div className="flex items-center justify-between gap-3 bg-[#ff00ff] border-b-8 border-black px-4 py-2.5">
               <h3 className="text-base sm:text-xl font-black pixel-font uppercase tracking-wider text-white">{t("panel.transfer.title")}</h3>
-              <div className="flex items-center gap-2 sm:gap-3">
-                {/* ? 步骤指引按钮：沿用 AI 推荐页输入框右上角问号样式（黑底黄边圆形 + 像素字体） */}
-                <button
-                  type="button"
-                  onClick={() => setDoubanHelp(true)}
-                  aria-label={t("douban.help.title")}
-                  title={t("douban.help.title")}
-                  className="w-7 h-7 sm:w-9 sm:h-9 bg-black border-2 border-[#ffff00] text-[#ffff00] flex items-center justify-center hover:bg-[#ffff00] hover:text-black transition-colors rounded-full pixel-font"
-                  style={{ fontFamily: "'Press Start 2P', 'Courier New', Courier, monospace", fontSize: "clamp(10px, 2.5vw, 14px)" }}
-                >
-                  ?
-                </button>
-                <button
-                  type="button"
-                  onClick={closeModal}
-                  aria-label={t("panel.close")}
-                  className="w-7 h-7 bg-black text-white border-2 border-black font-black leading-none hover:bg-[#ffff00] hover:text-black transition-colors"
-                >
-                  ✕
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={closeModal}
+                aria-label={t("panel.close")}
+                className="w-7 h-7 bg-black text-white border-2 border-black font-black leading-none hover:bg-[#ffff00] hover:text-black transition-colors"
+              >
+                ✕
+              </button>
             </div>
 
             <div className="p-3 sm:p-5">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* 豆瓣「想看」导入（第一位）：粘贴想看页链接（可保存）或片名列表 → 匹配预览 → 导入为想看；
+                  方框右上角 ? 打开网页端步骤指引 */}
+              <DoubanWishImport onImported={load} onHelp={() => setDoubanHelp(true)} />
+
+              <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* 左：传送 */}
                 <div className="border-4 border-[#ffff00] bg-[#111] p-3 sm:p-4 flex flex-col">
                   <h4 className="text-sm sm:text-base font-black pixel-font uppercase tracking-wide text-[#ffff00]">
@@ -777,13 +825,7 @@ const MyDataPanel = () => {
                   </button>
                   {code && (
                     <div className="mt-3">
-                      <textarea
-                        id="mydata-code-out"
-                        readOnly
-                        value={code}
-                        rows={code.length > 32 ? 4 : 2}
-                        className={`w-full bg-black border-2 p-2 sm:p-3 resize-none ${migrateCodeFontClass(code)} text-[#00ffff] border-[#00ffff]`}
-                      />
+                      <MigrateCodeTextarea id="mydata-code-out" value={code} readOnly tone="cyan" ariaLabel={t("mydata.migrate.gen")} />
                       <div className="flex items-center justify-between gap-2 mt-2">
                         <span className="text-[9px] text-gray-200 font-mono">
                           {t("mydata.migrate.len", { n: code.length })}
@@ -805,12 +847,12 @@ const MyDataPanel = () => {
                     {t("panel.transfer.recv.title")}
                   </h4>
                   <p className="text-[11px] sm:text-xs text-gray-300 font-bold mt-1 mb-3">{t("panel.transfer.recv.desc")}</p>
-                  <textarea
+                  <MigrateCodeTextarea
                     value={paste}
                     onChange={(e) => setPaste(e.target.value)}
-                    rows={paste.length > 32 ? 4 : 2}
                     placeholder={t("mydata.import.paste_ph")}
-                    className={`w-full flex-1 bg-black ${migrateCodeFontClass(paste)} text-[#ffff00] border-2 border-white/40 p-2 sm:p-3 resize-none placeholder:text-gray-500 placeholder:text-xs placeholder:font-normal placeholder:tracking-normal placeholder:text-left`}
+                    tone="yellow"
+                    ariaLabel={t("panel.transfer.recv.title")}
                   />
                   <button
                     onClick={doImport}
@@ -822,16 +864,13 @@ const MyDataPanel = () => {
                 </div>
               </div>
 
-              {/* 豆瓣「想看」导入：粘贴想看页链接（或片名列表）→ 匹配预览 → 导入为想看 */}
-              <DoubanWishImport onImported={load} />
-
               {msg && (
                 <p className={`mt-4 text-[11px] sm:text-xs font-bold ${msg.ok ? "text-[#00dd00]" : "text-[#ff0055]"}`}>{msg.text}</p>
               )}
             </div>
           </div>
         </div>
-        {/* 豆瓣链接步骤指引弹框（转移数据弹框右上角 ? 打开） */}
+        {/* 豆瓣网页端步骤指引弹框（豆瓣想看导入方框右上角 ? 打开） */}
         {doubanHelp && <DoubanWishHelp onClose={() => setDoubanHelp(false)} />}
         </>,
         document.body

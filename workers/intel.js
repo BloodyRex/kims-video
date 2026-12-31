@@ -1988,7 +1988,8 @@ async function searchTMDBList(query, token, language) {
   language = language || "zh-CN";
   const clean = String(query || "").replace(/[《》「」『』【】]/g, "").trim();
   if (!clean || clean.length < 2) return [];
-  const cacheKey = "suggest-v3-" + clean + "-" + language;
+  // v4（2026-12-31）：电影与剧集按热度合并排序，避免 5 条电影结果把同名剧集挤掉
+  const cacheKey = "suggest-v4-" + clean + "-" + language;
   return withCache(cacheKey, async () => {
     const searchType = async (type) => {
       const nameF = type === "movie" ? "title" : "name";
@@ -2066,8 +2067,24 @@ async function searchTMDBList(query, token, language) {
         .sort((a, b) => (Number(b.asDirector) - Number(a.asDirector)) || ((b.c.popularity || 0) - (a.c.popularity || 0)))
         .forEach((w) => push(w.c, w.type, w.asDirector ? (p.name || "") : ""));
     }
+    const peopleItems = items.slice();
     for (const m of mres) push(m, "movie");
     for (const m of tres) push(m, "tv");
+    // 剧集不再排在全部电影之后（否则同名剧集常被 5 条电影挤出前 5）：
+    // 人物结果保留在前，电影/剧集按 TMDB 热度合并重排，让「片名 → 电影/剧集」都能露出
+    if (tres.length) {
+      const merged = [
+        ...mres.map((m) => ({ m, type: "movie", pop: Number(m.popularity) || 0 })),
+        ...tres.map((m) => ({ m, type: "tv", pop: Number(m.popularity) || 0 })),
+      ].sort((a, b) => b.pop - a.pop);
+      items.length = 0;
+      seen.clear();
+      for (const it of peopleItems) {
+        items.push(it);
+        seen.add(`${it.title}|${it.year}`);
+      }
+      for (const x of merged) push(x.m, x.type);
+    }
     const top = items.slice(0, 5);
     await Promise.all(top.map(async (it) => {
       if (!it.tmdbId) return;
