@@ -304,6 +304,22 @@ test("GET /resources/douban/wish maps Douban blocks, login redirects and 404s", 
   assert.equal((await res.json()).error, "not_found");
 });
 
+test("GET /resources/douban/wish retries the first page once after a transient timeout", async () => {
+  freshCache();
+  let n = 0;
+  const calls = installDoubanFetch(() => {
+    n += 1;
+    if (n === 1) throw new Error("The operation was aborted due to timeout");
+    return new Response(WISH_HTML, { status: 200 });
+  });
+  const res = await worker.fetch(new Request(`${BASE}/resources/douban/wish?uid=ahbei&pages=1`), {}, makeCtx());
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.items.length, 3);
+  assert.equal(calls.length, 2);
+});
+
 test("GET /resources/douban/wish validates uid and status before fetching", async () => {
   freshCache();
   const calls = installDoubanFetch(() => new Response(WISH_HTML));

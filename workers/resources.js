@@ -1120,10 +1120,33 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
    只抓公开页面（movie.douban.com/people/<uid>/<status>），不带 Cookie、不登录。
    豆瓣对机房 IP 可能返回 403 / 安全验证 / 跳转登录：分别返回 blocked / not_public，
    前端据此提示「打开链接复制片名，改用文字导入」。成功结果缓存 10 分钟（Cache API，不占 KV 写额度）。 */
-const DOUBAN_TIMEOUT_MS = 6000;
-const DOUBAN_TOTAL_BUDGET_MS = 14000;
+const DOUBAN_TIMEOUT_MS = 8000;
+const DOUBAN_TOTAL_BUDGET_MS = 20000;
 const DOUBAN_UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
+
+async function fetchDoubanPage(uid, status, start, deadline, attempts) {
+  let lastErr = null;
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    if (Date.now() >= deadline) break;
+    try {
+      return await fetch(doubanWishUrl(uid, status, start), {
+        headers: {
+          "User-Agent": DOUBAN_UA,
+          Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+          "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+        },
+        redirect: "manual",
+        signal: AbortSignal.timeout(Math.max(1500, Math.min(DOUBAN_TIMEOUT_MS, deadline - Date.now()))),
+      });
+    } catch (e) {
+      lastErr = e;
+      // 首屏偶发超时（豆瓣冷连接较慢）：等 300ms 重试一次
+      if (attempt + 1 < attempts) await new Promise((r) => setTimeout(r, 300));
+    }
+  }
+  throw lastErr || new Error("timeout");
+}
 
 async function fetchDoubanWish(uid, status, maxPages, ctx) {
   const pages = Math.max(1, Math.min(DOUBAN_MAX_PAGES, maxPages || 3));
@@ -1147,15 +1170,7 @@ async function fetchDoubanWish(uid, status, maxPages, ctx) {
     const start = page * DOUBAN_PAGE_SIZE;
     let res;
     try {
-      res = await fetch(doubanWishUrl(uid, status, start), {
-        headers: {
-          "User-Agent": DOUBAN_UA,
-          Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-          "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
-        },
-        redirect: "manual",
-        signal: AbortSignal.timeout(Math.max(1500, Math.min(DOUBAN_TIMEOUT_MS, deadline - Date.now()))),
-      });
+      res = await fetchDoubanPage(uid, status, start, deadline, page === 0 ? 2 : 1);
     } catch (_) {
       if (page === 0) return { status: 502, body: { ok: false, error: "fetch_failed" } };
       break;
