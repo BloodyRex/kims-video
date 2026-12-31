@@ -47,6 +47,9 @@ export function resourceTagList(item, zh = true) {
   const out = [];
   const diskText = diskLabel(item?.disk, zh);
   if (diskText) out.push({ key: "disk", label: diskText, tone: "disk" });
+  // 链接可用性（Worker / 懒校验结果：ok=已验证；unknown=未确认；unchecked 不显示；bad 已在 Worker 剔除）
+  if (item?.linkState === "ok") out.push({ key: "link", label: zh ? "已验证" : "Verified", tone: "verified" });
+  else if (item?.linkState === "unknown") out.push({ key: "link", label: zh ? "未确认" : "Unverified", tone: "unknown" });
   const res = Number(item?.res) || 0;
   if (res > 0) {
     out.push({ key: "res", label: res >= 2160 ? "4K" : `${res}P`, tone: "res" });
@@ -81,6 +84,9 @@ export function resourceTagList(item, zh = true) {
   if (item?.provider === "pansou") out.push({ key: "provider", label: "PanSou", tone: "provider" });
   else if (item?.provider === "cue") out.push({ key: "provider", label: "Cue", tone: "provider" });
 
+  // 本次检索该来源失败，沿用的旧缓存结果（避免误以为是刚搜到的）
+  if (item?.stale) out.push({ key: "stale", label: zh ? "上次结果" : "Stale", tone: "warn" });
+
   return out;
 }
 
@@ -95,4 +101,6 @@ export const TAG_TONE_CLASS = {
   warn: "bg-[#ff8800] text-black border-black",
   season: "bg-white text-black border-black",
   provider: "bg-[#111] text-gray-300 border-gray-500",
+  verified: "bg-[#00ff00] text-black border-black",
+  unknown: "bg-[#ffdd00] text-black border-black",
 };

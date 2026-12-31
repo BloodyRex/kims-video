@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { peekResources, searchResources } from "../services/resourcesApi";
+import { checkResources, peekResources, searchResources } from "../services/resourcesApi";
 import { formatSize, resourceTagList, TAG_TONE_CLASS } from "../utils/resourceTags";
 
 /**
@@ -130,6 +130,8 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
   const [expanded, setExpanded] = useState(false);
   const [expandedOther, setExpandedOther] = useState(false);
   const [copiedKey, setCopiedKey] = useState("");
+  const [linkUpdates, setLinkUpdates] = useState({}); // id -> {linkState, linkSummary}（展开时懒校验结果）
+  const [checkingLinks, setCheckingLinks] = useState(false);
   const copiedTimer = useRef(null);
   const aliveRef = useRef(true);
 
@@ -150,6 +152,7 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
     setErrorCode("");
     setExpanded(false);
     setExpandedOther(false);
+    setLinkUpdates({});
     peekResources({ type: mediaType, tmdbId, season })
       .then((res) => {
         if (cancelled || !res || !res.cached) return;
@@ -174,6 +177,7 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
         setPhase("done");
         setExpanded(false);
         setExpandedOther(false);
+        setLinkUpdates({});
       } catch (e) {
         if (!aliveRef.current) return;
         setErrorCode(e?.code || "failed");
@@ -209,16 +213,73 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
     copiedTimer.current = setTimeout(() => setCopiedKey(""), 1800);
   }, []);
 
+  // 展开「其余 N 条」时，对仍为 unchecked 的网盘条目做懒校验（/resources/check，最多 10 条）
+  const runLazyCheck = useCallback(
+    async (list) => {
+      const ids = (Array.isArray(list) ? list : [])
+        .filter(
+          (it) =>
+            it &&
+            it.id &&
+            (it.linkState || "unchecked") === "unchecked" &&
+            /^https?:\/\//i.test(String(it.link || ""))
+        )
+        .map((it) => String(it.id))
+        .slice(0, 10);
+      if (!ids.length) return;
+      setCheckingLinks(true);
+      try {
+        const res = await checkResources({ type: mediaType, tmdbId, season: Number(season) || 0, ids });
+        if (!aliveRef.current) return;
+        const rows = Array.isArray(res?.results) ? res.results : [];
+        if (rows.length) {
+          setLinkUpdates((prev) => {
+            const next = { ...prev };
+            for (const r of rows) {
+              if (r && r.id) next[r.id] = { linkState: r.linkState || "unchecked", linkSummary: r.linkSummary || "" };
+            }
+            return next;
+          });
+        }
+      } catch (_) {
+        // 懒校验失败不影响已展示的资源（保持 unchecked，不标失效）
+      } finally {
+        if (aliveRef.current) setCheckingLinks(false);
+      }
+    },
+    [mediaType, tmdbId, season]
+  );
+
   if (!enabled) return null;
 
   const items = Array.isArray(data?.items) ? data.items : [];
   const otherSeason = Array.isArray(data?.otherSeason) ? data.otherSeason : [];
-  const rest = items.slice(1);
+  // 合并懒校验结果：stateOf 优先取 linkUpdates（本次展开后的校验结果），其次取 Worker 返回的 linkState
+  const stateOf = (item) => {
+    const upd = item?.id ? linkUpdates[item.id] : null;
+    return {
+      linkState: upd?.linkState || item?.linkState || "unchecked",
+      linkSummary: upd?.linkSummary || item?.linkSummary || "",
+    };
+  };
+  const withLinkState = (item) => (item ? { ...item, ...stateOf(item) } : item);
+  const firstItem = items.length ? withLinkState(items[0]) : null;
+  const rest = items
+    .slice(1)
+    .map(withLinkState)
+    .filter((it) => it.linkState !== "bad"); // 懒校验确认失效的条目不渲染
+  const toggleExpanded = () => {
+    const next = !expanded;
+    setExpanded(next);
+    if (next) runLazyCheck(rest);
+  };
   const searching = phase === "searching";
   const hasResult = phase === "done" && !!data;
   const seasonNo = Number(season) || Number(data?.season) || 0;
   const otherSeasons = [...new Set(otherSeason.flatMap((it) => (Array.isArray(it.seasons) ? it.seasons : [])))].sort((a, b) => a - b);
   const seasonsAvailable = Array.isArray(data?.seasonsAvailable) ? data.seasonsAvailable.filter((n) => Number.isFinite(n)) : [];
+  const verifiedN = items.filter((x) => stateOf(x).linkState === "ok").length;
+  const unknownN = items.filter((x) => stateOf(x).linkState === "unknown").length;
 
   const buttonLabel = searching
     ? zh ? "检索中…" : "Searching…"
@@ -241,9 +302,15 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
       const psN = items.filter((x) => x.provider === "pansou").length;
       const cueN = items.length - psN;
       const badge = psN || cueN ? (zh ? `（PanSou ${psN} · Cue ${cueN}）` : ` (PanSou ${psN} · Cue ${cueN})`) : "";
+      const linkBadge =
+        verifiedN || unknownN
+          ? zh
+            ? ` · 已验证 ${verifiedN} · 未确认 ${unknownN}`
+            : ` · ${verifiedN} verified · ${unknownN} unverified`
+          : "";
       return zh
-        ? `找到 ${items.length} 条匹配资源${badge}${when ? ` · 检索于 ${when}` : ""}`
-        : `${items.length} matched source(s)${badge}${when ? ` · searched ${when}` : ""}`;
+        ? `找到 ${items.length} 条匹配资源${badge}${linkBadge}${when ? ` · 检索于 ${when}` : ""}`
+        : `${items.length} matched source(s)${badge}${linkBadge}${when ? ` · searched ${when}` : ""}`;
     }
     if (otherSeason.length) {
       const list = (otherSeasons.length ? otherSeasons : seasonsAvailable).map((n) => `第${n}季`).join("、");
@@ -290,12 +357,13 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
         }`}
       >
         {statusLine}
+        {checkingLinks && hasResult ? (zh ? " · 正在校验链接…" : " · checking links…") : ""}
       </p>
 
       {hasResult && items.length > 0 && (
         <div className="mt-2 flex flex-col gap-2">
           <ResourceCard
-            item={items[0]}
+            item={firstItem}
             zh={zh}
             copiedKey={copiedKey}
             onCopy={copyText}
@@ -304,7 +372,7 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
             <>
               <button
                 type="button"
-                onClick={() => setExpanded((v) => !v)}
+                onClick={toggleExpanded}
                 className="self-start px-2.5 py-1.5 bg-white text-black border-2 border-black font-black text-[11px] pixel-font hover:bg-[#00ffff] transition-colors active:translate-y-0.5"
               >
                 {expanded

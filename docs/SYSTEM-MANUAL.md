@@ -33,7 +33,7 @@
           ├─ kims-video-digest：/intelligence/{digest,subscribe,send-digest,send-test,unsubscribe}
           ├─ kims-video-admin：/admin/*
           ├─ kims-video-wall：/api/wall/*（主题壁纸生图）
-          └─ kims-video-resources：/resources/*（影视资源检索：TMDB → PanSou 主 + Cue 补充并发 → 匹配排序 → KV 缓存）
+          └─ kims-video-resources：/resources/*（影视资源检索：TMDB → PanSou 主 + Cue 补充并发 → 匹配排序 → 链接校验 → KV 缓存）
           │
           ├─ TMDB API（电影/剧集数据，zh-CN + en-US 双语）
           ├─ Cue 公开检索网关（cue-api.nyork.cn 主 / cue.mukicheung.com 备：POST /v1/search、POST /v1/resolve）
@@ -161,7 +161,7 @@ JSON-LD（WebSite + SearchAction + 详情页）、OG 标签、hreflang（zh/en/x
 | `kims-video-digest` | `workers/digest.js` | `wrangler.digest.toml` | 邮件渲染与发送 + Cron `35 22 * * *` |
 | `kims-video-admin` | `workers/admin.js` | `wrangler.admin.toml` | `/admin/*` |
 | `kims-video-wall` | `workers/wall.js` | `wrangler.wall.toml` | `/api/wall/*` 主题壁纸生图 |
-| `kims-video-resources` | `workers/resources.js` | `wrangler.resources.toml` | `/resources/*` 影视资源检索（PanSou 主搜索源 + Cue 公开网关补充；共享纯函数 `scripts/resource-match.mjs`；复用 `DISCOVER_KV`；`PANSOU_API_BASE` 在 `[vars]`） |
+| `kims-video-resources` | `workers/resources.js` | `wrangler.resources.toml` | `/resources/*` 影视资源检索（PanSou 主搜索源 + Cue 公开网关补充 + PanSou 链接有效性校验；共享纯函数 `scripts/resource-match.mjs`；复用 `DISCOVER_KV`；`PANSOU_API_BASE` / `RESOURCE_CHECK_TOP_N` 在 `[vars]`） |
 
 ### 5.1 端点清单
 
@@ -187,13 +187,14 @@ JSON-LD（WebSite + SearchAction + 详情页）、OG 标签、hreflang（zh/en/x
 | `/discover/thumbnail/{id}` | GET | R2 缩略图读取（CDN 缓存 1 天） |
 | `/admin/login`、`/admin/results(/{id})` | POST / GET / DELETE / PATCH | 后台管理（Bearer token） |
 | `/resources/cache?type=&tmdbId=&season=` | GET | 详情页 peek：只读 KV（不触达网关），无缓存时 `{ok:true,cached:false,items:[]}` |
-| `/resources/search` | POST | 主动检索 `{type:"movie"\|"tv", tmdbId, season?, refresh?}`：TMDB 标题/原名/别名 → PanSou（主）+ Cue 网关（补充）**并发** → 统一匹配+排序+去重 → KV 写入；响应含 `providers.{pansou,cue}` 来源汇总，每个 item 带 `provider/link/pwd/disk/origin`；`refresh=true` 有 60s 节流；关键词由服务端生成（不开放任意 query） |
-| `/resources/health` | GET | Cue 两个镜像连通性探针 + PanSou `/api/health` 探针（`plugins/channels/auth`）+ `res:pansou:status` 最近检索状态 |
+| `/resources/search` | POST | 主动检索 `{type:"movie"\|"tv", tmdbId, season?, refresh?}`：TMDB 标题/原名/别名 → PanSou（主）+ Cue 网关（补充）**并发** → 统一匹配+排序+去重 → **链接有效性校验**（头部 `RESOURCE_CHECK_TOP_N` 条网盘链接）→ KV 写入；响应含 `providers.{pansou,cue}` 来源汇总（`ok/ms/checkMs/raw/matched/stale/error/queries`）、`linkCheck {checked,ok,bad,unknown,dropped,ms,topN}` 与 `linkCheckedAt`；每个 item 带 `provider/link/pwd/disk/origin/datetime/linkState/linkSummary/linkCheckedAt`（`bad` 已剔除；单家失败时继承旧缓存的条目标 `stale:true`）；`refresh=true` 有 60s 节流并强制重检链接；命中缓存且 `linkCheckedAt` 超过 6h 时顺带重检并写回；关键词由服务端生成（不开放任意 query） |
+| `/resources/check` | POST | 懒校验 `{type:"movie"\|"tv", tmdbId, season?, ids:[…]}`（最多 10 个 id）：按缓存结果里的条目 id 校验链接可用性，写 `res:link:*` 但不改主缓存条目；返回 `{ok:true,results:[{id,linkState,linkSummary}],checked}` |
+| `/resources/health` | GET | Cue 两个镜像连通性探针 + PanSou `/api/health` 探针（`plugins/channels/auth`）+ `res:pansou:status` 最近检索状态 + `searchStats.{pansou,cue}`（累计成功/失败/成功率/最近成败时间）+ `linkCheck {configured,lastCheckAt,okRate,checked24h,states24h,totals}`（最近 24h 链接校验统计） |
 
 ### 5.2 存储结构（Cloudflare KV ×2 + R2 ×1）
 
 - `SUBSCRIBE_KV`：`sub:{email}`（订阅者）、`digest:{date}`（当日邮件 HTML 缓存 24h）、`digestStatus:{date}`（发送去重标记）
-- `DISCOVER_KV`：`result:{id}`（社区精选文档，含 likes）、`wallRec:{tmdbId}`（用户推荐片）、`wallrl:{ip}`（限流计数）、`__warmup`、`res:v2:{type}:{tmdbId}` / `res:v2:tv:{tmdbId}:s{N}` / `res:v2:{type}:{tmdbId}:latest`（资源检索缓存，见 6.11；v1 旧键只读兼容）、`res:pansou:status`（PanSou 最近检索状态/连续失败次数）、`res:pansou:token`（PanSou 认证开时的 JWT 缓存）
+- `DISCOVER_KV`：`result:{id}`（社区精选文档，含 likes）、`wallRec:{tmdbId}`（用户推荐片）、`wallrl:{ip}`（限流计数）、`__warmup`、`res:v3:{type}:{tmdbId}` / `res:v3:tv:{tmdbId}:s{N}` / `res:v3:{type}:{tmdbId}:latest`（资源检索缓存，见 6.11；v2/v1 旧键只读兼容）、`res:link:{normalizeLink(link)}`（单条链接校验结果 `{state,summary,checkedAt}`，TTL ok/bad 6h、unknown 30min）、`res:linkstats:v1`（链接校验按小时分桶统计，30 天过期）、`res:pansou:status`（PanSou 最近检索状态/连续失败次数）、`res:pansou:token`（PanSou 认证开时的 JWT 缓存）、`res:stats:v1`（各 Provider 搜索成功/失败累计，供 `/resources/health` 输出最近成功率，30 天过期）
 - `DISCOVER_R2`：`thumbnails/{id}.png`
 
 ### 5.3 关键约束：Cloudflare 免费版 50 子请求上限
@@ -304,27 +305,35 @@ JSON-LD（WebSite + SearchAction + 详情页）、OG 标签、hreflang（zh/en/x
 ### 6.11 下载资源检索（`/resources/*`，2026-12-30 起）
 
 - **来源（双引擎，2026-12-30 起）**：
-  - **PanSou（主）**：开源网盘搜索 API（`github.com/fish2018/pansou`，Go）。`POST {PANSOU_API_BASE}/api/search {kw, res:"merge", src:"all"}` → `merged_by_type.{quark,baidu,aliyun,115,uc,xunlei,tianyi,123,mobile,pikpak,guangya,magnet,ed2k}`，每条 `{url, password, note, datetime, source:"tg:频道"/"plugin:插件"}`；响应有两种形状（`{code,message,data:{...}}` 信封 与 顶层 `{total,merged_by_type}`），两种都兼容。**实测特性**：单次查询返回 150–460 条（`quark` 占6–7成）；未命中 PanSou 自身缓存时首次响应要 4.4–4.8s（异步插件"先响应再回填"），返回 0 条时等 1.2s 重查一次即可命中其缓存（~0.4s）；PanSou 服务端缓存 60 分钟。`others` 分类实测是 `www.1lou.me` 论坛附件页（非网盘直链）→ **丢弃**。
+  - **PanSou（主）**：开源网盘搜索 API（`github.com/fish2018/pansou`，Go）。`POST {PANSOU_API_BASE}/api/search {kw, res:"merge", src:"all"}`；`POST {PANSOU_API_BASE}/api/check/links {items:[{disk_type,url,password?}]}`（**`disk_type` 必填**，响应 `{results:[{disk_type,url,state,summary,checked_at,expires_at}]}`，`state ∈ ok/bad/uncertain/unsupported/locked`；支持检测 aliyun/quark/uc/baidu/tianyi/123/xunlei/115/mobile，其余 unsupported；服务端单请求串行，拆单条并发更快） → `merged_by_type.{quark,baidu,aliyun,115,uc,xunlei,tianyi,123,mobile,pikpak,guangya,magnet,ed2k}`，每条 `{url, password, note, datetime, source:"tg:频道"/"plugin:插件"}`；响应有两种形状（`{code,message,data:{...}}` 信封 与 顶层 `{total,merged_by_type}`），两种都兼容。**实测特性**：单次查询返回 150–460 条（`quark` 占6–7成）；未命中 PanSou 自身缓存时首次响应要 4.4–4.8s（异步插件"先响应再回填"），返回 0 条时等 1.2s 重查一次即可命中其缓存（~0.4s）；PanSou 服务端缓存 60 分钟。`others` 分类实测是 `www.1lou.me` 论坛附件页（非网盘直链）→ **丢弃**。
   - **Cue（补充）**：公开检索网关（`cue-api.nyork.cn` 主 → `cue.mukicheung.com` 备）。已对照 Cue 源码 `cinebridge/connectors.py:626 GatewaySource`：协议只有 `POST /v1/search {query}` 与 `POST /v1/resolve {ref}`（`/health` 探针），额外字段一律 400 `invalid_query`，没有分页；Cue 的 AList/OpenList/JSON/豆瓣源是用户本地私有源，公开网关未暴露。
   - 两家**并发**（`Promise.all` 各查询并行，互不等待）；单家超时/失败不进另一家结果；响应每项带 `provider:"pansou"|"cue"`，顶层 `providers.{pansou,cue}` 给 `{ok,raw,matched,error,base,queries}` 汇总。
 - **PanSou 部署与配置**：
   - Worker 环境变量（`wrangler.resources.toml` → `[vars]`）：`PANSOU_API_BASE`，可逗号分隔多个地址做主备（最多 3 个），留空则该来源关闭（只剩 Cue）。
   - 认证（可选）：`PANSOU_TOKEN`（静态 Bearer）或 `PANSOU_USER` + `PANSOU_PASS`（worker 自动 `POST /api/auth/login` 换 JWT，缓存 KV `res:pansou:token` 到期前续期）；由 `deploy-worker.yml` 从同名 GitHub Secrets 同步（未配置自动跳过）。
-  - 自部署：`docker run -d --name pansou -p 8888:8888 -e CHANNELS=... -e ENABLED_PLUGINS=labi,panta,jikepan,qupansou,hunhepan,pansearch,duoduo,xuexizhinan ... ghcr.io/fish2018/pansou:latest`（建议放在国内可直连的 VPS/NAS，前挂 HTTPS 反代；当前仓库里先用社区公共实例 `https://pan.ailinux.de` 兜底：46 插件 / 127 TG 频道、`auth_enabled=false`）。
-  - 健康检查：`/resources/health` 返回 `pansou: { configured, bases:[{base,ok,ms,plugins,channels,auth,error}], lastStatus }`；每次检索写 KV `res:pansou:status`（`lastOkAt / lastErrorAt / lastError / consecFails`）。
+  - 实例选择（2026-12-31 修订）：Kims Video 为纯网页项目，无自建 VPS/NAS，生产直接使用公开社区实例 `https://pan.ailinux.de`（46 插件 / 127 TG 频道、`auth_enabled=false`）；该实例非本项目运维、不承诺 SLA，因此代码侧做三件事兜底——`PANSOU_API_BASE` 支持逗号分隔多地址主备（≤3，顺序切换）、搜索失败不影响 Cue、健康检查持续探活。未来若具备自建条件，只需换环境变量指向自有实例，无需改代码；自建参考：`docker run -d --name pansou -p 8888:8888 -e CHANNELS=... -e ENABLED_PLUGINS=labi,panta,jikepan,qupansou,hunhepan,pansearch,duoduo,xuexizhinan ... ghcr.io/fish2018/pansou:latest`（前挂 HTTPS 反代）。
+  - 健康检查：`/resources/health` 返回 `pansou: { configured, bases:[{base,ok,ms,plugins,channels,auth,error}], lastStatus }`、`searchStats: { pansou:{ok,fail,total,successRate,lastRunAt,lastOkAt,lastFailAt}, cue:{...}, updatedAt }` 与 `linkCheck: { configured, lastCheckAt, okRate, checked24h, states24h:{ok,bad,unknown}, totals }`（`okRate = ok / 全部校验`，最近 24 小时）；每次检索写 KV `res:pansou:status`、`res:stats:v1`，每次校验写 `res:linkstats:v1`（按小时分桶，保留 26h）。
 - **索引特征（实测）**：只有影视资源（4K 蓝光 / WEB-DL / 剧集整季包，来源含 4ksj / LelveTV / DreamHD / BlackTV / ParkTV 等），**没有音乐**（周杰伦 / Taylor Swift / 伍佰 均 0 条）；`size` 字段恒为 0（体积只能从名字解析）；`year` 常为 null；同一查询结果数会波动（多上游超时合并）；零结果查询可能慢到 4–5 s。
-- **查询**：只接受 `type + tmdbId`（不开放任意关键词代理）。服务端从 TMDB 取 `zh-CN` 标题 + 原名 + `alternative_titles`（按 `iso_3166_1` 只留 CN/TW/HK/SG/US/GB/AU/CA，避免立陶宛语之类无用别名），首轮并行发「中文名 + 原名」2 条；首轮 0 命中才发第二轮（别名 / 冒号前半 / 去空格紧凑写法 / 剧集「第N季」，≤4 条，4s 上限）。单次 6s 超时、总预算 12s；镜像按顺序切换。
+- **查询**：只接受 `type + tmdbId`（不开放任意关键词代理）。服务端从 TMDB 取 `zh-CN` 标题 + 原名 + `alternative_titles`（按 `iso_3166_1` 只留 CN/TW/HK/SG/US/GB/AU/CA，避免立陶宛语之类无用别名），首轮并行发「中文名 + 原名」2 条；首轮 0 命中才发第二轮（别名 / 冒号前半 / 去空格紧凑写法 / 剧集「第N季」，≤4 条，4s 上限）。网关单次 6s 超时、PanSou 搜索 9s 超时（空结果等 1.2s 重查一次）、**总预算 16s**（含链接校验）；镜像按顺序切换。
 - **匹配闸门**（`scripts/resource-match.mjs`，纯函数）：标题 `titlesCompatible`（完全相同；或前缀包含且长度比 ≥0.75；或长度比 ≥0.5 且短串 ≥4 字——覆盖索引站省略副标题的「利刃出鞘2 ↔ 利刃出鞘2：抽丝剥茧」）；中文名冲突闸门（双方都有中文名且不兼容 → 拒，拦「快乐老友记 Friends.S02」）；年份（电影 ±1；**剧集允许候选年份晚于首播年**，早于首播年才拒——索引里的年份通常是该季播出年）；剧集：拒单集散集、需整季/合集形态、季号必须命中（否则进 `otherSeason`）；电影：拒整季包形态；弱标题（前缀/别名）必须靠年份坐实。
 - **排序**：`tier*100 + quality`。tier 5=精确标题+精确年份，4=精确标题（年份未知/接近/剧集晚于首播），3=弱标题+年份命中。quality = 分辨率（2160=40 / 1080=24 / 720=12）+ 版本（REMUX 24 / BluRay 18 / WEB-DL 14 / WEBRip 8 / HDTV 4）+ HDR（DV 12 / HDR10+ 10 / HDR 8）+ 音频（Atmos 10 / TrueHD 6 / DTS-HD 4 / DTS 2）+ 字幕（中字 +12 / 仅英文字 −6）+ 原盘镜像 −10 + 整季包 +6 / 分段包（第01-04集）−6 + 体积合理性（4K 8–80G +3、>150G −3）。按 info_hash 去重（base32 转 hex）。
-- **缓存**：KV `res:v2:{type}:{tmdbId}`（电影）/ `res:v2:tv:{tmdbId}:s{N}` + `:latest`（剧集；只有未指定季号的调用才读 latest，指定季号不回退）；**读取时若 v2 没有会回退读 `res:v1:*`**（旧缓存结构只有磁力字段，前端照常渲染），下次主动检索写回 v2。有结果 TTL 7 天，空结果 2 天；`refresh=true` 绕过读并有 60s 节流；未上映（release_date > 今天，北京时区）直接返回 `note:"unreleased"` 不打外部接口；上映 ≤21 天标 `note:"recent"`。结果只写 KV，不写 `public/api/*.json`、不碰收藏库。
+- **缓存**：KV `res:v3:{type}:{tmdbId}`（电影）/ `res:v3:tv:{tmdbId}:s{N}` + `:latest`（剧集；只有未指定季号的调用才读 latest，指定季号不回退）；**读取时 v3 没有会依次回退 v2、v1**（旧条目没有 `linkState`，读出一律按 `unchecked` 处理，前端照常渲染），下次主动检索写回 v3。有结果 TTL 7 天，空结果 2 天；`refresh=true` 绕过读并有 60s 节流，且**强制重检链接**；未上映（release_date > 今天，北京时区）直接返回 `note:"unreleased"` 不打外部接口；上映 ≤21 天标 `note:"recent"`。**单家失败合并**（2026-12-31）：写缓存前若本次某来源失败（`pansou` 未 ok / `cue` 未 ok），把旧缓存里该来源的条目（按 `id`/规范化链接去重）带回并标 `stale:true`，不让失败方把另一家/自己此前的有效结果清空（`providers.*.stale` 计数、`stats.stale`）；合并后最多 50 条。**缓存命中重检**（Phase E）：`/resources/search` 命中缓存时若 `linkCheckedAt` 超过 6h，按 `res:link:*` / PanSou 校验缓存重检头部条目、剔除 `bad`、刷新状态并写回 v3（TTL 按原 `fetchedAt` 剩余时间折算，不延长结果缓存寿命）。结果只写 KV，不写 `public/api/*.json`、不碰收藏库。
 - **去重**：磁力按 `info_hash`（base32→hex）；网盘链接按 `normalizeLink`（去掉 `pwd/password` 参数后的 host+path，同链接不同提取码视为同一条）；跨来源同一资源合并为一条，同分同体积时 PanSou 优先。`id` = `info_hash` 或 `l<短哈希>` / `n<短哈希>`（FNV-1a base36）。
-- **前端**：`src/components/ResourceSection.jsx`（`WallDetailView` + `IntelDetailModal` 卡片**最后一块**，在「推荐来源记录」下方）；打开详情只发一次 `/resources/cache` peek；默认只显示 1 条 + 「展开其余 N 条」；整块 `data-capture-hide` → `captureDetailImage` 克隆时整块删除，**不进任何卡片图片**；音乐/无 tmdbId 不渲染。资源卡片：标签行 `网盘类型（夸克网盘/百度网盘/115 网盘/磁力链接…）→ 4K/1080P → REMUX/WEB-DL → HDR → 音频 → 字幕 → 来源（PanSou/Cue）`；操作按链接类型给：磁力 → 「复制磁力」；网盘 → 「打开链接 ↗（`target=_blank rel="noopener noreferrer nofollow"`）」「复制链接」「复制提取码 xxxx（有提取码才显示）」；都没有 → 灰字提示。状态行显示 `找到 N 条匹配资源（PanSou a · Cue b）· 检索于 …`。
+- **链接有效性校验（Phase E，2026-12-31）**：
+  - 触发：`runSearch` 在 `fillMagnet` 之后对排序头部 `RESOURCE_CHECK_TOP_N`（env，1..15，默认 8）条**网盘**链接并发校验（`checkLinks`）；`checkableLink` 只认 `disk ∈ {quark,baidu,aliyun,115,uc,xunlei,tianyi,123,mobile}` 且 `link` 为 `http(s)` 的条目，磁力 / ed2k / pikpak / guangya / others 跳过（保持 `unchecked`）。每条一个请求（`POST /api/check/links {items:[{disk_type,url,password?}]}`），并发上限 6、单条超时 4s、受总预算 16s 约束（预算不足记 `unknown/budget_exhausted`）。
+  - 状态映射（`normalizeCheckState`）：`ok → ok`（已验证）；`bad → bad`（**从列表剔除**，`linkCheck.dropped` / `stats.linkDropped`）；`uncertain / unsupported / locked / 超时 / HTTP 失败 → unknown`（保留、排序降级、前端标「未确认」；**失败不计入失效，避免误杀**）；未校验 → `unchecked`。展示排序 `orderByLinkState`：`ok(0) → unchecked(1) → unknown(2)`，同档保持原匹配排序。
+  - 校验缓存：KV `res:link:{normalizeLink(link)}` → `{state,summary,checkedAt}`；TTL `ok/bad` 6h、`unknown` 30min；每次检索先读缓存（`refresh=true` 时跳过读强制重检），命中不请求 PanSou。缓存键去掉 `pwd` 参数，与去重键一致。
+  - 懒校验：`POST /resources/check {type,tmdbId,season?,ids[]}`（≤10 条）只针对未校验条目，写 `res:link:*` 与统计，**不改主缓存条目**；前端展开「其余 N 条」时调用，返回 `bad` 的条目不再渲染。
+  - 观测：响应 `linkCheck {checked,ok,bad,unknown,dropped,ms,topN}`、`linkCheckedAt`、`providers.pansou.checkMs`；KV `res:linkstats:v1` 按小时分桶累计，`/resources/health` 的 `linkCheck.okRate / checked24h / states24h` 由此汇总。
+  - 预算（免费版 50 子请求/次，含 KV）：冷检索典型 ≈ 2 TMDB（Cache API 不计）+ 2–4 Cue + 2–4 PanSou + 8 校验 fetch，KV ≈ peek 3 + 校验读 8 + 校验写 8 + 统计/状态/缓存 8 ≈ 27，合计 ≈ 39；KV 写入预算：每次冷检索最多新增 8 条 `res:link` 写入（免费版 1000 写/天 ≈ 80 次冷检索，超流量时把 `RESOURCE_CHECK_TOP_N` 调小）。
+- **前端**：`src/components/ResourceSection.jsx`（`WallDetailView` + `IntelDetailModal` 卡片**最后一块**，在「推荐来源记录」下方）；打开详情只发一次 `/resources/cache` peek；默认只显示 1 条 + 「展开其余 N 条」；整块 `data-capture-hide` → `captureDetailImage` 克隆时整块删除，**不进任何卡片图片**；音乐/无 tmdbId 不渲染。资源卡片：标签行 `网盘类型（夸克网盘/百度网盘/115 网盘/磁力链接…）→ 有效性（已验证/未确认，unchecked 不显示）→ 4K/1080P → REMUX/WEB-DL → HDR → 音频 → 字幕 → 来源（PanSou/Cue）→ 上次结果（stale）`；操作按链接类型给：磁力 → 「复制磁力」；网盘 → 「打开链接 ↗（`target=_blank rel="noopener noreferrer nofollow"`）」「复制链接」「复制提取码 xxxx（有提取码才显示）」；都没有 → 灰字提示。状态行显示 `找到 N 条匹配资源（PanSou a · Cue b）· 已验证 x · 未确认 y · 检索于 …`（x/y 为 0 时不显示）。展开「其余 N 条」时对 `unchecked` 且为 `http(s)` 的条目调用 `POST /resources/check`（≤10 条）懒校验，返回状态合并到标签，`bad` 条目从展开列表移除。
 - **覆盖率（2026-12-30 实测）**：
   - Phase 1 单 Cue：wall.json 40 部按年份抽样 16/40 有匹配；2026 新片 0/26（`raw=0`）。
   - 双引擎 9 部抽样（5 电影 + 4 剧集，冷/温混合）：**Cue 单独命中 7/9，PanSou 单独命中 9/9，合并后 9/9；PanSou 新增有效覆盖 2/9**（铃芽之旅 916224：Cue 0 → PanSou 30 条；艾米丽在巴黎 S1：Cue 0 → PanSou 7 条）。9 部里 PanSou 都有命中（10–30 条/部）。
   - 候选量：9 部合计 2616 条候选（PanSou 约 2375 / Cue 约 241），匹配闸门拒掉 1731 条（`title` 1158、`not-series` 258、`season` 170、`weak-title` 125、`year` 15、`single-episode` 3、`series-name` 1、`cjk-mismatch` 1），跨来源重复去掉 132 条；入榜 30 条内网盘类型分布：夸克 113 / 磁力 67 / 百度 19 / 迅雷 12 / 阿里 7 / 115 6 / 光鸭 6 / 123 5 / 天翼 2。
   - 响应时间：Cue-only 平均 167ms（全 KV 冷）；双引擎 平均 1013ms（PanSou 自身缓存已热 ~0.4s/次）；PanSou 冷查询首次 4.4–8s（走「首查→空则等 1.2s 重查」路径），结果进 KV 后 7 天内不重复打外部接口。
-  - 链接有效性：用 PanSou `/api/check/links` 抽检前 10 条网盘链接（夸克/阿里/百度/115/UC/迅雷/天翼/123）→ 7 ok、1 bad（115 访问码错误）、2 uncertain（123 解析失败）；即 7/10 有效、排除 uncertain 后 7/8。
+  - 链接有效性（2026-12-30 旧抽检）：用 PanSou `/api/check/links` 抽检前 10 条 → 7 ok、1 bad、2 uncertain。
+  - **链接失效问题（2026-12-31 复测）**：`/api/check/links` 的 items 必须带 `disk_type`（缺省返回 `unsupported`）；服务端逐条串行检测（8 条一批约 23s），拆成并发单条请求约 2.8s（冷）/1.8s（命中其 6h 缓存）。抽检两组：① 《沙丘2》各网盘首条 8 条 → 7 bad/uncertain、仅百度 ok（115 已取消、夸克/UC 失效、阿里 forbidden、天翼审核失效、123 解析失败、迅雷检测失败）；② 《奥本海默》8 条 → ok 3（夸克/百度/迅雷）、bad 4、uncertain 1。**结论**：搜索结果里混入大量已失效分享链接，根因是缺少「链接可用性校验 / 失效淘汰」环节（不是 Cue 的筛选或诊断缺失）；**Phase E 已于 2026-12-31 实施**（头部校验 + bad 剔除 + unknown 降级 + `res:link` 缓存 + 懒校验 + 健康检查 `linkCheck`），上线后按「抽检 20 条头部展示资源可打开比例 ≥90%」复验。
 
 ---
 
@@ -389,6 +398,7 @@ tasks 顺序（刻意设计）：**movies → tv → coming → weekly → hidde
 - **中国大陆访问优化（2026-12-30）**：路由懒加载 + 首屏 JS 794KB→484KB、preconnect/字体预加载、SW v5 接管 `/api/*.json`（SWR）与海报（cache-first，上限 400），二次读取 `wall.json` 7–9ms（网络 458–1800ms）；详见 4.6。同日修复 SW 把 SPA 回退的 index.html 当 `/assets/*.js` 缓存导致的白屏事故（§12.14）。
 - 文档基线：本手册更新于 2026-12-30（同步精选单元/电影节精选同源、音乐墙、我的收藏 6 组细分与购物车、卡片图片导出、PWA 复验、性能/弱网优化与 SW v5；修正 6.6 重复段落与 6.8 重复编号）。
 - **下载资源检索（2026-12-30，Phase 1）**：新增第 7 个 Worker `kims-video-resources`（`wrangler.resources.toml`，复用 `DISCOVER_KV`，路由 `/resources/*`），详情页卡片最后一块新增「下载资源」（默认 1 条 + 折叠，`data-capture-hide` 不进分享图；音乐无入口；未上映/刚上映有专门提示）。见 6.11。同日：收藏按钮 8-bit 飞入购物车动画（`utils/favFly.js`）、购物车收藏详情浮层 `z-[53]` 不再遮挡右侧按钮、AI 推荐「完整资料」按条目类型取 tv/movie 且进入详情回到顶部。
+- **Phase E 链接有效性校验上线（2026-12-31）**：`workers/resources.js` 增 `checkLinks`/`checkableLink`/`normalizeCheckState`/`summarizeLinkStats`，检索时校验头部 N 条网盘链接（并发 ≤6、单条 4s、总预算 16s），`bad` 剔除、`unknown` 降级保留、`res:link:*` 缓存 6h/30min、`refresh=true` 强制重检、命中缓存超 6h 顺带重检并写回；新增 `POST /resources/check` 懒校验；响应 v3（`linkState/linkSummary/linkCheckedAt` + `linkCheck` + `providers.pansou.checkMs`），读缓存回退 v2/v1；`/resources/health` 增 `linkCheck`；`ResourceSection` 增「已验证/未确认」标签、状态行校验计数、展开懒校验；worker 集成测试扩至 29 项（全量 133 项），`RESOURCE_CHECK_TOP_N` 进 `wrangler.resources.toml`。
 - **豆瓣片单同步（Phase 2）**：未开始（需求见项目任务说明；待 Phase 1 验收后启动）。
 
 ---

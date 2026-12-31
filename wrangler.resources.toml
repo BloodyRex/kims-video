@@ -1,4 +1,4 @@
-# Resources Worker — /resources/*（影视资源检索，数据源 = Cue 公开检索网关）
+# Resources Worker — /resources/*（影视资源检索，PanSou 主 + Cue 补充）
 # TMDB_API_READ_ACCESS_TOKEN 由 deploy-worker.yml 自动写入（与 discover/intel 同一个 GitHub secret）
 name = "kims-video-resources"
 main = "workers/resources.js"
@@ -10,9 +10,13 @@ binding = "DISCOVER_KV"
 id = "76a4dab6048441cea229055a262bff8f"
 
 [vars]
-# PanSou 网盘搜索 API（主搜索来源；逗号分隔可配主备多个地址，留空则只用 Cue）
-# 生产建议自部署一个实例（docker run -d -p 8888:8888 ghcr.io/fish2018/pansou:latest），
-# 把地址换成自己的；当前先用社区公共实例做兜底，详见 docs/SYSTEM-MANUAL.md §6.11。
+# PanSou 网盘搜索 API（主搜索来源；逗号分隔可配主备多个地址，留空则只用 Cue）。
+# 修订决定（2026-12-31）：Kims Video 是纯网页项目，无自建 VPS/NAS，生产直接使用公开社区实例
+# （不承诺 SLA）；后续若具备自建条件，只需把本变量换成自建地址即可，无需改代码。
+# 多实例主备写法示例：PANSOU_API_BASE = "https://实例A,https://实例B"
 PANSOU_API_BASE = "https://pan.ailinux.de"
+# Phase E 链接可用性校验：每次检索只校验排序后头部 N 条网盘链接（1..15，默认 8；磁力/ed2k 跳过）。
+# 免费版 KV 写入 1000/天，每次冷检索最多新增 N 条 res:link 缓存写入；如流量大可调小到 4。
+RESOURCE_CHECK_TOP_N = "8"
 # 实例开启 AUTH_ENABLED 时：用 `wrangler secret put PANSOU_TOKEN -c wrangler.resources.toml`
 # 或在 GitHub Secrets 配 PANSOU_USER / PANSOU_PASS（worker 会自动调 /api/auth/login 换 JWT 并缓存）。

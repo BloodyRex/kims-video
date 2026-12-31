@@ -88,11 +88,11 @@ API 层：api.bloodyrex.xyz → Router Worker「kims-video」(workers/router.js)
   ├── /api/wall/*                       → kims-video-wall
   ├── /intelligence/{digest,subscribe,send-digest,send-test,unsubscribe} → kims-video-digest
   ├── /intelligence/*（其余）            → kims-video-intel
-  ├── /resources/*                      → kims-video-resources（影视资源检索：TMDB 标题 → Cue 公开网关 → 匹配排序 → KV 缓存）
+  ├── /resources/*                      → kims-video-resources（影视资源检索：TMDB 标题 → PanSou 主 + Cue 公开网关补充并发 → 匹配排序 → PanSou 链接校验（Phase E）→ KV res:v3 缓存）
   └── POST /*（AI 推荐 / AI 搜索）        → kims-video-intel（通用 AI 代理）
 
 存储：Cloudflare KV（DISCOVER_KV / SUBSCRIBE_KV）+ 边缘缓存 + 仓库内静态 JSON（public/api/、data/festivals/）
-外部：DeepSeek（AI）、TMDB v4（影视）、Cue 公开检索网关（cue-api.nyork.cn / cue.mukicheung.com，仅 /v1/search + /v1/resolve）、影评/剧评 RSS（IndieWire Movies / IndieWire Shows / The Film Stage / MUBI Notebook / The Playlist / TVLine / Collider TV；Letterboxd Journal 与 The A.V. Club TV 因 Cloudflare 403 预置停用；Rotten Tomatoes 无可用的官方 RSS 未接入）、Bandcamp Daily / Pitchfork / The Quietus / Stereogum / Blow 吹音乐（音乐墙 RSS）、Modern Jazz Today（WP REST 专辑）、Apple Music 热门专辑榜（Apple Marketing Tools RSS JSON）、Apple iTunes Search/Lookup API 与网易云音乐公开搜索（仅离线解析直达链接与 30 秒试听，不抓取音频流）、Resend（邮件）、电影节官方站点
+外部：DeepSeek（AI）、TMDB v4（影视）、PanSou 网盘搜索 API（公开社区实例 pan.ailinux.de，`PANSOU_API_BASE` 可配多地址主备；`/api/search` + `/api/check/links` + `/api/health`）、Cue 公开检索网关（cue-api.nyork.cn / cue.mukicheung.com，仅 /v1/search + /v1/resolve）、影评/剧评 RSS（IndieWire Movies / IndieWire Shows / The Film Stage / MUBI Notebook / The Playlist / TVLine / Collider TV；Letterboxd Journal 与 The A.V. Club TV 因 Cloudflare 403 预置停用；Rotten Tomatoes 无可用的官方 RSS 未接入）、Bandcamp Daily / Pitchfork / The Quietus / Stereogum / Blow 吹音乐（音乐墙 RSS）、Modern Jazz Today（WP REST 专辑）、Apple Music 热门专辑榜（Apple Marketing Tools RSS JSON）、Apple iTunes Search/Lookup API 与网易云音乐公开搜索（仅离线解析直达链接与 30 秒试听，不抓取音频流）、Resend（邮件）、电影节官方站点
 ```
 
 7 个 Worker 均为**自包含机械切片**（互不 import，避免 KV 前缀漂移）。部署顺序固定：6 个子 worker（`workers_dev=false`，无公网路由）→ router（保住 `api.bloodyrex.xyz` 自定义域名）。`kims-video-resources` 是唯一会 import 共享纯函数模块（`scripts/resource-match.mjs`）的 worker。
@@ -138,7 +138,7 @@ src/
 │   ├── ShareButton.jsx           # 悬浮分享面板（详情 / 购物车 / 页面三级上下文 + 卡片图片）
 │   ├── InstallAppButton.jsx      # PWA 安装按钮（beforeinstallprompt 单例捕获）
 │   ├── CartImageModal.jsx        # 卡片图片预览 / 保存 / 复制弹窗
-│   ├── ResourceSection.jsx       # 详情页「下载资源」区块（默认 1 条 + 折叠其余；data-capture-hide 不进分享图）
+│   ├── ResourceSection.jsx       # 详情页「下载资源」区块（默认 1 条 + 折叠其余；有效性标签 + 展开懒校验；data-capture-hide 不进分享图）
 │   └── Cards.jsx / IntelCards.jsx / DetailModals.jsx / SiteFooter.jsx ...
 ├── hooks/                        # useMovieDetail / useJsonData / useMusicWallData / usePeopleSearch / useActiveTabScroll / useOverlayLock
 ├── logic/useMovieEngine.js       # 推荐引擎
@@ -167,10 +167,10 @@ push `main`（`src/**`、`public/**`、`index.html`、`vite.config.*`、`package
 GitHub Pages 步骤为 `continue-on-error` 的旁路，不影响线上。
 
 ### Worker
-push `workers/**` / `wrangler*.toml` / 壁纸配置 → `deploy-worker.yml`：先 6 个子 worker，最后 router（`kims-video-resources` 与 discover/intel/digest 共用 `TMDB_API_READ_ACCESS_TOKEN` secret）。
+push `workers/**` / `wrangler*.toml` / 壁纸配置 → `deploy-worker.yml`：先 6 个子 worker，最后 router（`kims-video-resources` 与 discover/intel/digest 共用 `TMDB_API_READ_ACCESS_TOKEN` secret；PanSou 若开启认证，可配同名 GitHub Secrets `PANSOU_TOKEN` 或 `PANSOU_USER`/`PANSOU_PASS`，未配自动跳过）。
 
 ### Actions Secrets
-`CLOUDFLARE_API_TOKEN` · `CLOUDFLARE_ACCOUNT_ID` · `TMDB_API_READ_ACCESS_TOKEN` · `DEEPSEEK_API_KEY` · `RESEND_API_KEY` · `DIGEST_SECRET`
+`CLOUDFLARE_API_TOKEN` · `CLOUDFLARE_ACCOUNT_ID` · `TMDB_API_READ_ACCESS_TOKEN` · `DEEPSEEK_API_KEY` · `RESEND_API_KEY` · `DIGEST_SECRET`（可选：`PANSOU_TOKEN` / `PANSOU_USER` / `PANSOU_PASS`，仅当 PanSou 实例开启 AUTH_ENABLED）
 Worker 运行时密钥（如 `ADMIN_PASSWORD`）用 `wrangler secret put` 手动维护。
 
 ### 本地开发
@@ -184,7 +184,8 @@ npm run build        # prebuild 生成 sitemap，postbuild 生成类型页/详�
 
 ## 🆕 近期更新 / Recent Updates（2026-12）
 
-- **下载资源（2026-12-30，Phase 1）**：详情页卡片最后一块新增「下载资源」——主动点「搜索资源」才请求 Cue 公开网关（`/resources/search`，TMDB 标题/原名/别名 → 主备镜像 → 匹配+画质排序 → KV `res:v1:*` 7 天缓存，空结果 2 天）；默认只展示 1 条推荐，其余折叠；整块 `data-capture-hide`，**不会出现在任何卡片图片里**；未上映/刚上映有专门提示；音乐作品无入口（网关索引不含音乐）。
+- **下载资源双引擎（2026-12-30，2026-12-31 补强 + Phase E）**：详情页卡片最后一块「下载资源」——主动点「搜索资源」才请求 `/resources/search`（TMDB 标题/原名/别名 → **PanSou 主**（网盘分享 + 磁力，公开社区实例 `pan.ailinux.de`，`PANSOU_API_BASE` 可配主备）+ **Cue 补充**（磁力）并发 → 统一匹配+排序+去重 → **链接有效性校验** → KV `res:v3:*` 7 天缓存，空结果 2 天，读取回退兼容 v2/v1 旧键）。资源卡片带网盘类型/PanSou·Cue 来源标签 + 有效性标签（`已验证` / `未确认`），按类型给「打开链接 / 复制链接 / 复制提取码 / 复制磁力」；默认 1 条 + 折叠其余，整块 `data-capture-hide` 不进图片；未上映/刚上映有提示，音乐无入口。2026-12-31 补强：单家失败不再覆盖另一家旧缓存（沿用结果标「上次结果」）、`providers.{pansou,cue}` 增加各自耗时 `ms`、`/resources/health` 增加 `searchStats` 最近搜索成功率、新增 worker 集成测试（`tests/unit/resources-worker.test.mjs`）。
+- **链接有效性校验（Phase E，2026-12-31）**：检索时对排序后头部 N 条（`RESOURCE_CHECK_TOP_N`，默认 8）网盘链接调用 PanSou `/api/check/links`（单条并发 ≤6、超时 4s，磁力/ed2k 跳过）；`ok` → 已验证、`bad` → 从结果剔除、`uncertain/unsupported/超时` → 保留但降级标「未确认」；校验结果缓存 KV `res:link:*`（ok/bad 6h、unknown 30min，`refresh=true` 强制重检）；缓存命中时若校验时间超过 6h 会顺带重检并淘汰失效条目；新增 `POST /resources/check` 供前端展开「其余 N 条」时按 id 懒校验；`/resources/health` 输出 `linkCheck {configured,lastCheckAt,okRate,checked24h,states24h}`（KV `res:linkstats:v1` 按小时分桶）；结果缓存升到 `res:v3`。详见 docs/SYSTEM-MANUAL.md §6.11。
 - **收藏按钮飞入动画**：卡片/详情页点收藏后，8-bit 像素块从收藏按钮阶梯跳进右侧「我的收藏」购物车按钮并触发落点脉冲（`src/utils/favFly.js`）。
 - **推荐结果「完整资料」修复**：之前一律按 movie 取详情，剧集条目会解析成同 tmdbId 的另一部电影（如 无敌少侠 → The Music Box Kid）；现按条目类型取 tv/movie，并把 `&type=tv` 写进 URL；进入详情页强制回到页面顶部。
 - **购物车收藏详情浮层层级**：`FavoriteDetailModal` 在购物车内由 `z-[60]` 改为 `z-[53]`（高于购物车 50、低于右侧悬浮按钮 55），手机端右侧分享/收藏/语言按钮不再被遮挡。

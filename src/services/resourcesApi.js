@@ -49,3 +49,24 @@ export async function searchResources({ type, tmdbId, season = 0, refresh = fals
   }
   return data;
 }
+
+/** 懒校验（Phase E）：展开其余条目时按 id 校验链接可用性（最多 10 条），返回 [{id, linkState, linkSummary}] */
+export async function checkResources({ type, tmdbId, season = 0, ids = [] }) {
+  const body = { type, tmdbId: Number(tmdbId), ids: Array.isArray(ids) ? ids.slice(0, 10) : [] };
+  if (season) body.season = Number(season);
+  const res = await fetchWithTimeout(
+    `${apiBaseUrl}/resources/check`,
+    { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) },
+    12000
+  );
+  let data = null;
+  try {
+    data = await res.json();
+  } catch (_) {
+    data = null;
+  }
+  if (!res.ok || data?.ok === false) {
+    throw makeError(data?.error || `http_${res.status}`, res.status);
+  }
+  return data;
+}

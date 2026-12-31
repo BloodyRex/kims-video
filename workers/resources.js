@@ -1,11 +1,13 @@
 // ═══════════════════════════════════════════════════════════════════
 // Kim's Video — Resources Worker（影视资源检索）
 // Routes: GET  /resources/cache   （只读 KV，详情页打开时 peek，不触达网关）
-//         POST /resources/search  （主动检索：TMDB 标题 → PanSou + Cue 并发 → 匹配/排序 → KV 缓存）
-//         GET  /resources/health  （Cue 网关镜像 + PanSou 健康探针）
+//         POST /resources/search  （主动检索：TMDB 标题 → PanSou + Cue 并发 → 匹配/排序 → 链接校验 → KV 缓存）
+//         POST /resources/check   （懒校验：展开其余条目时按 id 校验链接可用性）
+//         GET  /resources/health  （Cue 网关镜像 + PanSou 健康探针 + 链接校验统计）
 //
 // 数据来源（双引擎，统一匹配/排序/去重/缓存）：
 //   · PanSou（主）：自部署 Go 服务，POST {PANSOU_API_BASE}/api/search（网盘分享链接 + 磁力）
+//                   + POST /api/check/links（网盘链接可用性校验，Phase E）
 //   · Cue（补充）：公开检索网关 POST /v1/search、/v1/resolve（磁力）
 // 只接受 tmdbId + 媒体类型（关键词由服务端从 TMDB 取），不开放任意关键词代理。
 // 资源结果只写入 KV（res: 前缀），不写 public/api/*.json，不碰收藏库。
@@ -22,13 +24,14 @@ import {
 const GATEWAYS = ["https://cue-api.nyork.cn", "https://cue.mukicheung.com"];
 const GW_TIMEOUT_MS = 6000; // 首轮单次网关请求上限
 const GW_ROUND2_TIMEOUT_MS = 4000; // 补查询轮：宁可不等也不能让首轮结果等太久
-const GW_TOTAL_BUDGET_MS = 12000; // 一次检索里所有外部请求的总预算
+const GW_TOTAL_BUDGET_MS = 16000; // 一次检索里所有外部请求的总预算（含 Phase E 链接校验）
 const MIN_ACCEPTED_FOR_NO_EXTRA = 1; // 首轮已有命中就不再发补查询（0 命中才补，避免无谓的长尾延迟）
 const KV_TTL_SECONDS = 7 * 24 * 3600; // 结果缓存 7 天
 const REFRESH_MIN_INTERVAL_MS = 60 * 1000; // 手动刷新节流
 const MAX_ITEMS = 30;
+const MERGED_MAX_ITEMS = 50; // 单家失败时并入旧缓存结果后的上限
 const MAX_RESOLVES = 10;
-const CACHE_VERSION = 2; // v2：双来源（provider/link/pwd/disk 字段）；读缓存时回退兼容 v1
+const CACHE_VERSION = 3; // v3：链接有效性（linkState/linkSummary/linkCheckedAt）；读缓存回退 v2 → v1
 // PanSou：Go 服务首次查未命中缓存时要等插件/频道聚合（实测 ~4.5s），给足 9s；
 // 若首次空返回（异步插件"先响应再回填"），稍等后重查一次（此时命中 PanSou 自己的缓存，~0.4s）。
 const PANSOU_TIMEOUT_MS = 9000;
@@ -36,6 +39,23 @@ const PANSOU_RETRY_AFTER_MS = 1200;
 const PANSOU_RETRY_TIMEOUT_MS = 4000;
 const PANSOU_HEALTH_TIMEOUT_MS = 5000;
 const PANSOU_STATUS_KEY = "res:pansou:status";
+const SEARCH_STATS_KEY = "res:stats:v1"; // 各 Provider 搜索成功/失败累计（健康检查输出最近成功率）
+
+// ── Phase E：链接可用性校验 ──────────────────────────────────────────
+// PanSou /api/check/links 支持检测的平台（其它平台会返回 unsupported → 记为 unknown）
+const CHECKABLE_DISKS = new Set(["quark", "baidu", "aliyun", "115", "uc", "xunlei", "tianyi", "123", "mobile"]);
+const CHECK_TOP_N_DEFAULT = 8; // 每次检索只校验排序后头部 N 条网盘链接（可用 env RESOURCE_CHECK_TOP_N 调整）
+const CHECK_TOP_N_MAX = 15;
+const CHECK_TIMEOUT_MS = 4000; // 单条校验请求超时
+const CHECK_CONCURRENCY = 6; // 校验并发上限（PanSou 单批是串行检测，拆单条并发更快）
+const CHECK_IDS_MAX = 10; // POST /resources/check 单次最多校验条数
+const CHECK_TOTAL_BUDGET_MS = 9000; // 懒校验接口 / 缓存重检的总预算
+const LINK_CACHE_PREFIX = "res:link:"; // 单条链接校验结果缓存：{state, summary, checkedAt}
+const LINK_TTL_OK_SECONDS = 6 * 3600; // 有效 / 失效缓存 6 小时
+const LINK_TTL_UNKNOWN_SECONDS = 30 * 60; // 未确认只缓存 30 分钟（便于下次重试）
+const LINK_RECHECK_AFTER_MS = 6 * 3600 * 1000; // 缓存结果里的校验时间超过 6h → 命中缓存时顺带重检
+const LINK_STATS_KEY = "res:linkstats:v1"; // 链接校验统计（按小时分桶，健康检查输出 24h 有效率）
+const LINK_STATE_RANK = { ok: 0, unchecked: 1, unknown: 2 }; // 展示排序：已验证 > 未校验 > 未确认（bad 已剔除）
 
 const ALLOWED_ORIGINS = [
   "https://bloodyrex.xyz",
@@ -154,7 +174,7 @@ function sleep(ms) {
 }
 
 /** PANSOU_API_BASE 支持逗号分隔多个地址（主备切换，最多 3 个）；未配置 → 该来源关闭 */
-function pansouBases(env) {
+export function pansouBases(env) {
   const raw = String(env.PANSOU_API_BASE || "").trim();
   if (!raw) return [];
   return raw
@@ -196,7 +216,7 @@ async function pansouToken(env) {
 }
 
 /** 把 PanSou merged_by_type 摊平成统一候选：{name, link, magnet, disk, pwd, datetime, source, provider} */
-function pansouItems(data) {
+export function pansouItems(data) {
   const out = [];
   const seen = new Set();
   const mb = data && data.merged_by_type && typeof data.merged_by_type === "object" ? data.merged_by_type : {};
@@ -273,26 +293,296 @@ async function kvPut(env, key, value, ttl = KV_TTL_SECONDS) {
   } catch (_) {}
 }
 
+/** 记录每个 Provider 本次搜索的成败（一次读 + 一次写，避免两家并发各写一次互相覆盖）
+ *  outcomes: { pansou?: boolean, cue?: boolean }，undefined 表示该来源未启用/未参与 */
+async function recordSearchOutcomes(env, outcomes) {
+  const nowIso = new Date().toISOString();
+  const prev = (await kvGet(env, SEARCH_STATS_KEY)) || {};
+  const next = { ...prev, updatedAt: nowIso };
+  for (const [provider, ok] of Object.entries(outcomes || {})) {
+    if (typeof ok !== "boolean") continue;
+    const cur = prev[provider] && typeof prev[provider] === "object" ? prev[provider] : {};
+    next[provider] = {
+      ok: (Number(cur.ok) || 0) + (ok ? 1 : 0),
+      fail: (Number(cur.fail) || 0) + (ok ? 0 : 1),
+      lastRunAt: nowIso,
+      lastOkAt: ok ? nowIso : cur.lastOkAt || null,
+      lastFailAt: ok ? cur.lastFailAt || null : nowIso,
+    };
+  }
+  await kvPut(env, SEARCH_STATS_KEY, next, 30 * 86400);
+}
+
+/* ── Phase E：链接可用性校验（PanSou /api/check/links） ───────────── */
+
+/** 本次检索校验头部多少条（env RESOURCE_CHECK_TOP_N，1..15，默认 8） */
+function checkTopN(env) {
+  const v = Number(env?.RESOURCE_CHECK_TOP_N);
+  if (Number.isFinite(v) && v >= 1) return Math.min(CHECK_TOP_N_MAX, Math.trunc(v));
+  return CHECK_TOP_N_DEFAULT;
+}
+
+/** 该条目能否做链接校验：只认 http(s) 网盘链接且平台在 PanSou 检测范围内；磁力 / ed2k / 其它 → null */
+export function checkableLink(item) {
+  if (!item || typeof item !== "object") return null;
+  const link = String(item.link || "").trim();
+  if (!link || link.length > 600) return null;
+  if (/^(magnet|ed2k):/i.test(link) || !/^https?:\/\//i.test(link)) return null;
+  const disk = String(item.disk || "").trim().toLowerCase();
+  if (!CHECKABLE_DISKS.has(disk)) return null;
+  return { link, disk, pwd: String(item.pwd || "").trim().slice(0, 24) };
+}
+
+/** PanSou check 状态归一：ok → ok；bad → bad；uncertain / unsupported / locked / 其它 → unknown（不误杀） */
+export function normalizeCheckState(state) {
+  const s = String(state || "").trim().toLowerCase();
+  if (s === "ok") return "ok";
+  if (s === "bad") return "bad";
+  return "unknown";
+}
+
+/** 并发上限 map（简单 worker 池，不用一次性 Promise.all 打满子请求） */
+async function mapLimit(list, limit, fn) {
+  const arr = Array.isArray(list) ? list : [];
+  let next = 0;
+  const size = Math.min(Math.max(1, Math.trunc(limit) || 1), arr.length);
+  await Promise.all(
+    Array.from({ length: size }, async () => {
+      while (next < arr.length) {
+        const i = next++;
+        await fn(arr[i], i);
+      }
+    })
+  );
+}
+
+/** 单条链接校验：逐个 PanSou 镜像尝试（单条请求 + 短超时；失败/超时 → unknown，绝不当成 bad） */
+async function pansouCheckLink(bases, token, entry, deadline) {
+  let last = "check_unavailable";
+  for (const base of bases) {
+    const left = deadline - Date.now();
+    if (left < 250) return { state: "unknown", summary: "budget_exhausted" };
+    try {
+      const headers = { "Content-Type": "application/json", Accept: "application/json" };
+      if (token) headers.Authorization = `Bearer ${token}`;
+      const payload = { items: [{ disk_type: entry.disk, url: entry.link }] };
+      if (entry.pwd) payload.items[0].password = entry.pwd;
+      const res = await fetchWithTimeout(
+        `${base}/api/check/links`,
+        { method: "POST", headers, body: JSON.stringify(payload) },
+        Math.min(CHECK_TIMEOUT_MS, left)
+      );
+      if (!res.ok) {
+        last = `http_${res.status}`;
+        continue;
+      }
+      const raw = await res.json();
+      const data = raw && typeof raw === "object" ? (raw.data && typeof raw.data === "object" ? raw.data : raw) : null;
+      const row = Array.isArray(data?.results) ? data.results[0] : null;
+      if (!row || typeof row !== "object") {
+        last = "bad_payload";
+        continue;
+      }
+      return { state: normalizeCheckState(row.state), summary: String(row.summary || "").slice(0, 80) };
+    } catch (e) {
+      last = e && e.name === "AbortError" ? "timeout" : "fetch_failed";
+    }
+  }
+  return { state: "unknown", summary: last };
+}
+
+/** 累计链接校验成败（按小时分桶，保留最近 26h；一次读 + 一次写） */
+async function recordLinkStats(env, counts, atIso) {
+  const add = Number(counts?.ok) || 0;
+  const bad = Number(counts?.bad) || 0;
+  const unknown = Number(counts?.unknown) || 0;
+  if (!add && !bad && !unknown) return;
+  const hour = Math.floor(Date.now() / 3600000);
+  const prev = (await kvGet(env, LINK_STATS_KEY)) || {};
+  const merge = (a, b) => ({
+    ok: (Number(a?.ok) || 0) + (Number(b?.ok) || 0),
+    bad: (Number(a?.bad) || 0) + (Number(b?.bad) || 0),
+    unknown: (Number(a?.unknown) || 0) + (Number(b?.unknown) || 0),
+  });
+  const hourly = {};
+  const prevHourly = prev.hourly && typeof prev.hourly === "object" ? prev.hourly : {};
+  for (const [h, v] of Object.entries(prevHourly)) {
+    if (Number(h) >= hour - 25 && v && typeof v === "object") hourly[h] = v;
+  }
+  hourly[String(hour)] = merge(hourly[String(hour)], { ok: add, bad, unknown });
+  const totals = merge(prev.totals, { ok: add, bad, unknown });
+  await kvPut(env, LINK_STATS_KEY, { totals, hourly, lastCheckAt: atIso, updatedAt: atIso }, 30 * 86400);
+}
+
+/** /resources/health 用的链接校验汇总（最近 24 个小时桶） */
+export function summarizeLinkStats(raw) {
+  const hour = Math.floor(Date.now() / 3600000);
+  const states = { ok: 0, bad: 0, unknown: 0 };
+  if (raw && raw.hourly && typeof raw.hourly === "object") {
+    for (const [h, v] of Object.entries(raw.hourly)) {
+      if (Number(h) < hour - 23 || !v || typeof v !== "object") continue;
+      states.ok += Number(v.ok) || 0;
+      states.bad += Number(v.bad) || 0;
+      states.unknown += Number(v.unknown) || 0;
+    }
+  }
+  const total = states.ok + states.bad + states.unknown;
+  return {
+    lastCheckAt: raw?.lastCheckAt || null,
+    okRate: total ? Math.round((states.ok / total) * 1000) / 10 : null,
+    checked24h: total,
+    states24h: states,
+    totals: raw?.totals || null,
+  };
+}
+
+/**
+ * 校验一批资源的链接可用性（只查网盘链接，磁力/ed2k 跳过）。
+ * 先读 KV res:link:* 缓存（force=true 强制重检），未命中再并发调 PanSou /api/check/links。
+ * @returns {Promise<Map<string, {state:"ok"|"bad"|"unknown", summary:string, checkedAt:string}>>} key = normalizeLink(link)
+ */
+async function checkLinks(env, items, { force = false, deadline = 0 } = {}) {
+  const now = Date.now();
+  const nowIso = new Date(now).toISOString();
+  const result = new Map();
+  const entries = [];
+  const seen = new Set();
+  for (const item of Array.isArray(items) ? items : []) {
+    const c = checkableLink(item);
+    if (!c) continue;
+    const key = normalizeLink(c.link);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    entries.push({ key, ...c });
+  }
+  if (!entries.length) return result;
+
+  if (!force) {
+    await Promise.all(
+      entries.map(async (e) => {
+        const hit = await kvGet(env, LINK_CACHE_PREFIX + e.key);
+        if (hit && (hit.state === "ok" || hit.state === "bad" || hit.state === "unknown")) {
+          result.set(e.key, { state: hit.state, summary: hit.summary || "", checkedAt: hit.checkedAt || nowIso });
+        }
+      })
+    );
+  }
+
+  const pending = entries.filter((e) => !result.has(e.key));
+  if (!pending.length) return result;
+
+  const counts = { ok: 0, bad: 0, unknown: 0 };
+  const bases = pansouBases(env);
+  if (!bases.length) {
+    // 没配 PanSou 就没有校验能力：一律记 unknown（保留展示，不误杀）
+    for (const e of pending) {
+      result.set(e.key, { state: "unknown", summary: "not_configured", checkedAt: nowIso });
+      counts.unknown++;
+    }
+    await recordLinkStats(env, counts, nowIso);
+    return result;
+  }
+
+  const budgetEnd = deadline || now + CHECK_TOTAL_BUDGET_MS;
+  const token = await pansouToken(env);
+  await mapLimit(pending, CHECK_CONCURRENCY, async (e) => {
+    let row;
+    if (budgetEnd - Date.now() < 300) {
+      row = { state: "unknown", summary: "budget_exhausted", checkedAt: nowIso };
+    } else {
+      const r = await pansouCheckLink(bases, token, e, budgetEnd);
+      row = { state: r.state, summary: r.summary || "", checkedAt: nowIso };
+    }
+    result.set(e.key, row);
+    counts[row.state] = (counts[row.state] || 0) + 1;
+    await kvPut(
+      env,
+      LINK_CACHE_PREFIX + e.key,
+      row,
+      row.state === "unknown" ? LINK_TTL_UNKNOWN_SECONDS : LINK_TTL_OK_SECONDS
+    );
+  });
+  await recordLinkStats(env, counts, nowIso);
+  return result;
+}
+
+/** 按链接状态稳定排序：已验证 → 未校验 → 未确认（bad 在调用前已剔除） */
+function orderByLinkState(list) {
+  return (Array.isArray(list) ? list : [])
+    .map((x, i) => ({ x, i, r: LINK_STATE_RANK[x?.linkState] ?? LINK_STATE_RANK.unchecked }))
+    .sort((a, b) => a.r - b.r || a.i - b.i)
+    .map((o) => o.x);
+}
+
+/** 命中缓存时：结果里的链接校验时间超过 6h 就顺带重检头部条目（KV / PanSou 校验缓存优先），并写回 v3 缓存 */
+async function revalidateCachedLinks(env, payload, type, tmdbId) {
+  const items = Array.isArray(payload?.items) ? payload.items : [];
+  if (!items.length) return payload;
+  const last = Date.parse(payload.linkCheckedAt || "");
+  if (Number.isFinite(last) && Date.now() - last < LINK_RECHECK_AFTER_MS) return payload;
+  const targets = items.slice(0, checkTopN(env)).filter((x) => checkableLink(x));
+  if (!targets.length) return payload;
+  const t0 = Date.now();
+  let checked;
+  try {
+    checked = await checkLinks(env, targets, { force: false, deadline: Date.now() + CHECK_TOTAL_BUDGET_MS });
+  } catch (_) {
+    return payload;
+  }
+  if (!checked || !checked.size) return payload;
+
+  const nowIso = new Date().toISOString();
+  const counts = { ok: 0, bad: 0, unknown: 0 };
+  const kept = [];
+  for (const it of items) {
+    const c = checkableLink(it);
+    const hit = c ? checked.get(normalizeLink(c.link)) : null;
+    if (!hit) {
+      kept.push(it.linkState ? it : { ...it, linkState: "unchecked" });
+      continue;
+    }
+    if (hit.state === "bad") {
+      counts.bad++;
+      continue; // 已确认失效 → 淘汰，不写回缓存
+    }
+    counts[hit.state] = (counts[hit.state] || 0) + 1;
+    kept.push({ ...it, linkState: hit.state, linkSummary: hit.summary || "", linkCheckedAt: hit.checkedAt });
+  }
+  const ageS = Math.max(0, Math.floor((Date.now() - Date.parse(payload.fetchedAt || 0)) / 1000)) || 0;
+  const ttl = Math.max(3600, KV_TTL_SECONDS - ageS);
+  const next = {
+    ...payload,
+    v: CACHE_VERSION,
+    items: orderByLinkState(kept),
+    linkCheckedAt: nowIso,
+    linkCheck: { ...counts, checked: counts.ok + counts.bad + counts.unknown, dropped: counts.bad, ms: Date.now() - t0, topN: targets.length },
+  };
+  const id = payload.tmdbId || tmdbId;
+  await kvPut(env, seasonKey(type, id, payload.season), next, ttl);
+  await kvPut(env, latestKey(type, id), next, ttl);
+  return next;
+}
+
+/** 旧缓存（v2 / v1）条目没有 linkState，统一按 unchecked 处理 */
+function normalizeCachedPayload(hit) {
+  if (!hit || typeof hit !== "object") return null;
+  const fix = (list) =>
+    Array.isArray(list) ? list.map((x) => (x && typeof x === "object" && !x.linkState ? { ...x, linkState: "unchecked" } : x)) : [];
+  if (Array.isArray(hit.items)) hit.items = fix(hit.items);
+  if (Array.isArray(hit.otherSeason)) hit.otherSeason = fix(hit.otherSeason);
+  return hit;
+}
+
 /** peek：剧集只有在"没指定季号"（收藏条目往往没有季号）时才退回 latest；
  *  明确指定了季号就只认这一季的缓存 —— 否则 S1 的详情页会显示 S5 的结果。
- *  新旧缓存结构兼容：v2 没有时回退读一次 v1（旧结构只有磁力字段，前端能照常渲染）。 */
+ *  新旧缓存结构兼容：v3 没有时依次回退 v2、v1（旧条目没有链接校验字段，按 unchecked 处理）。 */
 async function peekCache(env, type, tmdbId, season) {
-  const keys = [];
-  if (type === "tv") {
-    keys.push(season ? seasonKey(type, tmdbId, season) : latestKey(type, tmdbId));
-  } else {
-    keys.push(latestKey(type, tmdbId));
-  }
-  keys.push(
-    type === "tv"
-      ? season
-        ? `res:v1:tv:${tmdbId}:s${season}`
-        : `res:v1:tv:${tmdbId}:latest`
-      : `res:v1:movie:${tmdbId}:latest`
-  );
+  const tail =
+    type === "tv" ? (season ? `tv:${tmdbId}:s${season}` : `tv:${tmdbId}:latest`) : `movie:${tmdbId}:latest`;
+  const keys = [`res:v${CACHE_VERSION}:${tail}`, `res:v2:${tail}`, `res:v1:${tail}`];
   for (const k of keys) {
     const hit = await kvGet(env, k);
-    if (hit) return hit;
+    if (hit) return normalizeCachedPayload(hit);
   }
   return null;
 }
@@ -364,7 +654,8 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
 
   const cacheKey = seasonKey(type, tmdbId, target.season);
   const nowIso = new Date().toISOString();
-  const deadline = Date.now() + GW_TOTAL_BUDGET_MS;
+  const startedAt = Date.now();
+  const deadline = startedAt + GW_TOTAL_BUDGET_MS;
 
   // 上映日期预判（北京时区）：还没上映 → 索引里不可能有资源，直接给提示，不打网关；
   // 刚上映（≤21 天）→ 打上 "recent" 提示（索引收录有延迟）。
@@ -382,6 +673,8 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
     gateway: null,
     queries: [],
     stats: { raw: 0, matched: 0, otherSeason: 0, queries: 0 },
+    linkCheckedAt: null,
+    linkCheck: { checked: 0, ok: 0, bad: 0, unknown: 0, dropped: 0, ms: 0, topN: 0 },
     items: [],
     otherSeason: [],
     seasonsAvailable: target.seasonsAvailable,
@@ -471,9 +764,17 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
   };
 
   // 首轮：PanSou 与 Cue 并发（互不等待；单家超时/失败不影响另一家结果）
+  // 各来源耗时单独计时（健康检查/排障用：providers.{pansou,cue}.ms）
+  let cueMs = 0;
+  let psMs = 0;
+  const round1Start = Date.now();
   await Promise.all([
-    ...queries.map((q) => runQuery(q, deadline, GW_TIMEOUT_MS)),
-    ...queries.map((q) => runPansou(q, PANSOU_TIMEOUT_MS)),
+    Promise.all(queries.map((q) => runQuery(q, deadline, GW_TIMEOUT_MS))).then(() => {
+      cueMs = Date.now() - round1Start;
+    }),
+    Promise.all(queries.map((q) => runPansou(q, PANSOU_TIMEOUT_MS))).then(() => {
+      psMs = Date.now() - round1Start;
+    }),
   ]);
 
   const rankNow = () =>
@@ -486,9 +787,14 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
     const extra = [...alternateQueries(target, seenQ), ...fallbackQueries(target, seenQ)].slice(0, 4);
     if (extra.length) {
       const round2Deadline = Math.min(deadline, Date.now() + GW_ROUND2_TIMEOUT_MS);
+      const round2Start = Date.now();
       await Promise.all([
-        ...extra.map((q) => runQuery(q, round2Deadline, GW_ROUND2_TIMEOUT_MS)),
-        ...extra.slice(0, 2).map((q) => runPansou(q, Math.max(2000, round2Deadline - Date.now() + 1500))),
+        Promise.all(extra.map((q) => runQuery(q, round2Deadline, GW_ROUND2_TIMEOUT_MS))).then(() => {
+          cueMs += Date.now() - round2Start;
+        }),
+        Promise.all(extra.slice(0, 2).map((q) => runPansou(q, Math.max(2000, round2Deadline - Date.now() + 1500)))).then(() => {
+          psMs += Date.now() - round2Start;
+        }),
       ]);
       ranked = rankNow();
     }
@@ -512,10 +818,62 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
     return magnet ? { ...item, magnet } : item;
   };
   const items = await Promise.all(ranked.items.map(fillMagnet));
-  const otherSeason = await Promise.all(ranked.otherSeason.map(fillMagnet));
+  const otherSeasonRaw = await Promise.all(ranked.otherSeason.map(fillMagnet));
+
+  // ── Phase E：链接可用性校验（只查排序后头部 N 条的网盘链接；磁力 / ed2k 跳过）──
+  // 先读 KV res:link:* 缓存（refresh=true 强制重检），未命中再并发调 PanSou /api/check/links。
+  // 状态：ok → 已验证；bad → 已确认失效，从列表剔除；unknown（uncertain/unsupported/超时）→ 保留但降级、前端标「未确认」。
+  const checkStart = Date.now();
+  const topN = checkTopN(env);
+  const checkedMap = await checkLinks(env, items.slice(0, topN), {
+    force: !!refresh,
+    deadline: startedAt + GW_TOTAL_BUDGET_MS,
+  });
+  const checkMs = Date.now() - checkStart;
+  const linkCounts = { ok: 0, bad: 0, unknown: 0 };
+  const markLink = (item) => {
+    const c = checkableLink(item);
+    const hit = c ? checkedMap.get(normalizeLink(c.link)) : null;
+    if (!hit) return item.linkState ? item : { ...item, linkState: "unchecked" };
+    return { ...item, linkState: hit.state, linkSummary: hit.summary || "", linkCheckedAt: hit.checkedAt };
+  };
+  const marked = items.map(markLink);
+  for (const it of marked) {
+    if (it.linkState === "ok" || it.linkState === "bad" || it.linkState === "unknown") linkCounts[it.linkState]++;
+  }
+  const alive = marked.filter((x) => x.linkState !== "bad");
+  const otherSeason = otherSeasonRaw.map(markLink);
+
+  // 单家失败时不让失败方覆盖旧缓存里该来源的有效结果（任务书 §9.7）：
+  // 把旧缓存中「本次失败来源」的条目带回并标 stale，避免一次抖动把之前搜到的资源清空。
+  const failedProviders = [];
+  if (psBases.length && !psOk) failedProviders.push("pansou");
+  if (!cueOk) failedProviders.push("cue");
+  const carried = [];
+  if (failedProviders.length) {
+    // 兼容部署切换期：v3 还没有时回退读 v2 旧缓存
+    const prev = (await kvGet(env, cacheKey)) || (await kvGet(env, cacheKey.replace(/^res:v3:/, "res:v2:")));
+    if (prev && Array.isArray(prev.items)) {
+      const seenIds = new Set(alive.map((x) => x.id).filter(Boolean));
+      const seenKeys = new Set(alive.map((x) => normalizeLink(x.link) || x.magnet || x.name));
+      for (const old of prev.items) {
+        if (!old || typeof old !== "object") continue;
+        const prov = old.provider === "pansou" ? "pansou" : "cue";
+        if (!failedProviders.includes(prov)) continue;
+        const key = normalizeLink(old.link) || old.magnet || old.name;
+        if ((old.id && seenIds.has(old.id)) || seenKeys.has(key)) continue;
+        if (old.id) seenIds.add(old.id);
+        seenKeys.add(key);
+        carried.push({ ...old, linkState: old.linkState || "unchecked", stale: true });
+      }
+    }
+  }
+  // 已验证（ok）优先，其次未校验，最后未确认（unknown）；同档保持原匹配排序
+  const allItems = orderByLinkState([...alive, ...carried]).slice(0, MERGED_MAX_ITEMS);
 
   const psError = psOk ? "" : psErrors[0] || (psBases.length ? "empty" : "not_configured");
   const countBy = (list, p) => list.filter((x) => (x.provider || "cue") === p).length;
+  const staleBy = (list, p) => list.filter((x) => x.stale && (x.provider || "cue") === p).length;
   const payload = {
     v: CACHE_VERSION,
     type,
@@ -527,27 +885,49 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
     fetchedAt: nowIso,
     gateway: gatewayBase || null,
     queries: usedQueries,
-    // 来源标识：每个 item 自带 provider，这里再给一份按来源汇总
+    // 链接校验汇总：本次检索实际产出的各状态条数（不含 carried）与耗时
+    linkCheckedAt: nowIso,
+    linkCheck: {
+      checked: linkCounts.ok + linkCounts.bad + linkCounts.unknown,
+      ok: linkCounts.ok,
+      bad: linkCounts.bad,
+      unknown: linkCounts.unknown,
+      dropped: linkCounts.bad,
+      ms: Math.round(checkMs),
+      topN,
+    },
+    // 来源标识：每个 item 自带 provider，这里再给一份按来源汇总（含响应耗时 ms 与继承旧结果的 stale 数）
     providers: {
       pansou: {
         configured: psBases.length > 0,
         ok: psOk,
+        ms: psBases.length ? Math.round(psMs) : 0,
+        checkMs: psBases.length ? Math.round(checkMs) : 0,
         base: psBase || null,
         raw: psRaw,
-        matched: countBy(items, "pansou") + countBy(otherSeason, "pansou"),
+        matched: countBy(allItems, "pansou") + countBy(otherSeason, "pansou"),
+        stale: staleBy(allItems, "pansou"),
         queries: psUsedQueries,
         error: psError,
       },
       cue: {
         ok: cueOk,
+        ms: Math.round(cueMs),
         gateway: gatewayBase || null,
         raw: cueMerged.size,
-        matched: countBy(items, "cue") + countBy(otherSeason, "cue"),
+        matched: countBy(allItems, "cue") + countBy(otherSeason, "cue"),
+        stale: staleBy(allItems, "cue"),
         error: cueOk ? "" : errors[0] || "",
       },
     },
-    stats: { ...ranked.stats, queries: usedQueries.length, pansouRaw: psRaw },
-    items: items.map(({ ...rest }) => rest),
+    stats: {
+      ...ranked.stats,
+      queries: usedQueries.length,
+      pansouRaw: psRaw,
+      stale: carried.length,
+      linkDropped: linkCounts.bad,
+    },
+    items: allItems.map(({ ...rest }) => rest),
     otherSeason,
     seasonsAvailable: target.seasonsAvailable,
     note,
@@ -562,7 +942,7 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
       lastOk: psOk,
       base: psBase || null,
       error: psError,
-      ms: Date.now() - (deadline - GW_TOTAL_BUDGET_MS),
+      ms: Math.round(psMs),
     };
     if (psOk) status.lastOkAt = nowIso;
     else {
@@ -573,9 +953,14 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
     if (psOk) status.consecFails = 0;
     await kvPut(env, PANSOU_STATUS_KEY, status, 7 * 86400);
   }
+  // 各 Provider 搜索成败累计（/resources/health 输出最近成功率）
+  await recordSearchOutcomes(env, {
+    pansou: psBases.length ? psOk : undefined,
+    cue: cueOk,
+  });
 
   // 空结果只缓存 2 天（新片随时可能被索引收录），有结果缓存 7 天
-  const ttl = items.length || otherSeason.length ? KV_TTL_SECONDS : 2 * 86400;
+  const ttl = allItems.length || otherSeason.length ? KV_TTL_SECONDS : 2 * 86400;
   await kvPut(env, cacheKey, payload, ttl);
   await kvPut(env, latestKey(type, tmdbId), payload, ttl);
   return { ok: true, payload };
@@ -663,11 +1048,36 @@ export default {
         pansouHealth.push(row);
       }
       const psStatus = await kvGet(env, PANSOU_STATUS_KEY);
+      // 各 Provider 最近搜索成功率（来自 res:stats:v1，累计计数，30 天过期）
+      const rawStats = await kvGet(env, SEARCH_STATS_KEY);
+      // 链接校验统计（Phase E：res:linkstats:v1，最近 24 小时）
+      const rawLinkStats = await kvGet(env, LINK_STATS_KEY);
+      const summarizeStats = (s) => {
+        if (!s || typeof s !== "object") return null;
+        const ok = Number(s.ok) || 0;
+        const fail = Number(s.fail) || 0;
+        const total = ok + fail;
+        return {
+          ok,
+          fail,
+          total,
+          successRate: total ? Math.round((ok / total) * 1000) / 10 : null,
+          lastRunAt: s.lastRunAt || null,
+          lastOkAt: s.lastOkAt || null,
+          lastFailAt: s.lastFailAt || null,
+        };
+      };
       return json({
         ok: results.some((r) => r.ok) || pansouHealth.some((r) => r.ok),
         worker: "resources",
         gateways: results,
         pansou: { configured: psBases.length > 0, bases: pansouHealth, lastStatus: psStatus || null },
+        searchStats: {
+          pansou: summarizeStats(rawStats?.pansou),
+          cue: summarizeStats(rawStats?.cue),
+          updatedAt: rawStats?.updatedAt || null,
+        },
+        linkCheck: { configured: psBases.length > 0, ...summarizeLinkStats(rawLinkStats) },
       });
     }
 
@@ -703,8 +1113,14 @@ export default {
       const existing = await peekCache(env, type, tmdbId, seasonReq);
       if (existing) {
         const age = Date.now() - Date.parse(existing.fetchedAt || 0);
-        if (!refresh || (Number.isFinite(age) && age >= 0 && age < REFRESH_MIN_INTERVAL_MS)) {
-          return json({ ...existing, ok: true, cached: true, throttled: refresh && age < REFRESH_MIN_INTERVAL_MS });
+        const throttled = refresh && Number.isFinite(age) && age >= 0 && age < REFRESH_MIN_INTERVAL_MS;
+        if (!refresh || throttled) {
+          // 命中缓存时：若链接校验结果已超过 6h，顺带按 KV / PanSou 校验缓存重检头部条目并写回 v3
+          let payload = existing;
+          try {
+            payload = (await revalidateCachedLinks(env, existing, type, tmdbId)) || existing;
+          } catch (_) {}
+          return json({ ...payload, ok: true, cached: true, throttled });
         }
       }
 
@@ -715,6 +1131,47 @@ export default {
       } catch (e) {
         return json({ ok: false, error: "internal_error" }, 500);
       }
+    }
+
+    // 懒校验（Phase E）：展开「其余 N 条」时按 id 校验链接可用性；只写 res:link:*，不改主缓存条目
+    if (request.method === "POST" && path === "/resources/check") {
+      let body = null;
+      try {
+        body = await request.json();
+      } catch (_) {
+        body = null;
+      }
+      if (!body || typeof body !== "object") return json({ ok: false, error: "invalid_request" }, 400);
+      const type = body.type;
+      const tmdbId = clampInt(body.tmdbId, 1, 100000000);
+      if (type !== "movie" && type !== "tv") return json({ ok: false, error: "invalid_type" }, 400);
+      if (!tmdbId) return json({ ok: false, error: "invalid_tmdb_id" }, 400);
+      const season = clampInt(body.season, 1, 60);
+      const ids = (Array.isArray(body.ids) ? body.ids : [])
+        .map((x) => String(x || "").trim())
+        .filter(Boolean)
+        .slice(0, CHECK_IDS_MAX);
+      if (!ids.length) return json({ ok: false, error: "invalid_ids" }, 400);
+
+      const hit = await peekCache(env, type, tmdbId, season);
+      if (!hit) return json({ ok: true, results: [], checked: 0 });
+      const wantedIds = new Set(ids);
+      const all = [...(Array.isArray(hit.items) ? hit.items : []), ...(Array.isArray(hit.otherSeason) ? hit.otherSeason : [])];
+      const wanted = all.filter((x) => x && wantedIds.has(String(x.id || "")));
+      let checkedMap = new Map();
+      try {
+        checkedMap = await checkLinks(env, wanted, { force: body.refresh === true, deadline: Date.now() + CHECK_TOTAL_BUDGET_MS });
+      } catch (_) {}
+      const results = wanted.map((x) => {
+        const c = checkableLink(x);
+        const row = c ? checkedMap.get(normalizeLink(c.link)) : null;
+        return {
+          id: String(x.id || ""),
+          linkState: row ? row.state : x.linkState || "unchecked",
+          linkSummary: row ? row.summary || "" : x.linkSummary || "",
+        };
+      });
+      return json({ ok: true, results, checked: results.filter((r) => r.linkState !== "unchecked").length });
     }
 
     if (request.method === "GET") {
