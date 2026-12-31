@@ -1,5 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { checkResources, peekResources, searchResources } from "../services/resourcesApi";
+import {
+  checkResources,
+  fetchResourceDiagnostics,
+  peekResources,
+  searchResources,
+} from "../services/resourcesApi";
 import { formatSize, resourceTagList, TAG_TONE_CLASS } from "../utils/resourceTags";
 
 /**
@@ -46,6 +51,26 @@ function formatWhen(iso, zh) {
   } catch (_) {
     return "";
   }
+}
+
+function originQualityText(o, zh) {
+  const parts = [
+    `${o.ok}/${o.total}`,
+    zh ? `有效率 ${o.okRate == null ? "-" : `${o.okRate}%`}` : `${o.okRate == null ? "-" : `${o.okRate}%`} ok`,
+  ];
+  if (o.blocked) parts.push(zh ? "已屏蔽" : "blocked");
+  else if (o.penalty > 0) parts.push(zh ? `降权 -${o.penalty}` : `penalty -${o.penalty}`);
+  return parts.join(" · ");
+}
+
+function eventText(e, zh) {
+  if (e?.kind === "provider") {
+    return zh ? `来源 ${e.provider} 失败：${e.error || "-"}` : `${e.provider} failed: ${e.error || "-"}`;
+  }
+  if (e?.kind === "search_failed") {
+    return zh ? `检索失败：${e.error || "-"}` : `search failed: ${e.error || "-"}`;
+  }
+  return `${e?.kind || "event"} ${e?.error || ""}`.trim();
 }
 
 function ResourceCard({ item, zh, copiedKey, onCopy }) {
@@ -132,6 +157,10 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
   const [copiedKey, setCopiedKey] = useState("");
   const [linkUpdates, setLinkUpdates] = useState({}); // id -> {linkState, linkSummary}（展开时懒校验结果）
   const [checkingLinks, setCheckingLinks] = useState(false);
+  const [diagOpen, setDiagOpen] = useState(false); // B：诊断面板
+  const [diagLoading, setDiagLoading] = useState(false);
+  const [diagData, setDiagData] = useState(null);
+  const [diagErr, setDiagErr] = useState("");
   const copiedTimer = useRef(null);
   const aliveRef = useRef(true);
 
@@ -153,6 +182,9 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
     setExpanded(false);
     setExpandedOther(false);
     setLinkUpdates({});
+    setDiagOpen(false);
+    setDiagData(null);
+    setDiagErr("");
     peekResources({ type: mediaType, tmdbId, season })
       .then((res) => {
         if (cancelled || !res || !res.cached) return;
@@ -178,6 +210,9 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
         setExpanded(false);
         setExpandedOther(false);
         setLinkUpdates({});
+        setDiagOpen(false);
+        setDiagData(null);
+        setDiagErr("");
       } catch (e) {
         if (!aliveRef.current) return;
         setErrorCode(e?.code || "failed");
@@ -249,6 +284,27 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
     },
     [mediaType, tmdbId, season]
   );
+
+  // B：诊断面板开关（打开时才请求 /resources/diagnostics，只读 KV）
+  const toggleDiag = useCallback(async () => {
+    if (diagOpen) {
+      setDiagOpen(false);
+      return;
+    }
+    setDiagOpen(true);
+    setDiagLoading(true);
+    setDiagErr("");
+    try {
+      const res = await fetchResourceDiagnostics({ type: mediaType, tmdbId, season: Number(season) || 0 });
+      if (!aliveRef.current) return;
+      setDiagData(res);
+    } catch (e) {
+      if (!aliveRef.current) return;
+      setDiagErr(e?.code || e?.message || "failed");
+    } finally {
+      if (aliveRef.current) setDiagLoading(false);
+    }
+  }, [diagOpen, mediaType, tmdbId, season]);
 
   if (!enabled) return null;
 
@@ -331,6 +387,15 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
       : "No matching sources found (the index is 4K/Blu-ray focused and lags on new or niche titles — try Refresh later)";
   })();
 
+  // 诊断数据派生（只有 cached=true 的响应才展示明细）
+  const diag = diagData && diagData.cached === true ? diagData : null;
+  const diagPs = diag?.providers?.pansou || {};
+  const diagCue = diag?.providers?.cue || {};
+  const diagOrigins = diag ? Object.values(diag.originInfo || {}) : [];
+  const diagEvents = diag && Array.isArray(diag.events) ? diag.events : [];
+  const diagDropped = diag && Array.isArray(diag.dropped) ? diag.dropped : [];
+  const diagBlocked = diag && Array.isArray(diag.blockedOrigins) ? diag.blockedOrigins : [];
+
   return (
     <section
       data-capture-hide="true"
@@ -359,6 +424,112 @@ export default function ResourceSection({ tmdbId, mediaType, season = 0, locale 
         {statusLine}
         {checkingLinks && hasResult ? (zh ? " · 正在校验链接…" : " · checking links…") : ""}
       </p>
+
+      {hasResult && (
+        <div className="mt-1">
+          <button
+            type="button"
+            onClick={toggleDiag}
+            className="text-[10px] font-black text-gray-500 underline decoration-dotted hover:text-black pixel-font"
+          >
+            {diagOpen
+              ? zh ? "收起诊断 ▴" : "Hide diagnostics ▴"
+              : zh ? "诊断：为什么是这些结果？" : "Diagnose these results"}
+          </button>
+          {diagOpen && (
+            <div className="mt-2 border-2 border-black bg-white p-2 text-[10px] leading-relaxed font-bold text-gray-700 shadow-[3px_3px_0_0_#000]">
+              {diagLoading && <div>{zh ? "正在读取诊断信息…" : "Loading diagnostics…"}</div>}
+              {!diagLoading && diagErr && (
+                <div className="text-[#d10000]">
+                  {zh ? `诊断读取失败（${diagErr}）` : `Diagnostics failed (${diagErr})`}
+                </div>
+              )}
+              {!diagLoading && !diagErr && diagData && diagData.cached === false && (
+                <div>{zh ? "这部作品还没有缓存结果，先点「搜索资源」。" : "No cached result yet — run a search first."}</div>
+              )}
+              {!diagLoading && !diagErr && diag && (
+                <div className="flex flex-col gap-1">
+                  <div>
+                    {zh ? "缓存" : "Cache"} v{diag.v ?? "?"} · {diag.fetchedAt ? formatWhen(diag.fetchedAt, zh) : "-"}
+                    {Array.isArray(diag.queries) && diag.queries.length > 0 && (
+                      <> · {zh ? "查询词" : "Queries"}：{diag.queries.join(" / ")}</>
+                    )}
+                  </div>
+                  <div>
+                    PanSou {diagPs.ok ? "✓" : "✗"}
+                    {Number.isFinite(diagPs.ms) ? ` ${diagPs.ms}ms` : ""}
+                    {Number.isFinite(diagPs.raw)
+                      ? ` · raw ${diagPs.raw} → ${zh ? "匹配" : "matched"} ${diagPs.matched ?? 0}`
+                      : ""}
+                    {diagPs.error ? ` · ${diagPs.error}` : ""}
+                    {" | "}
+                    Cue {diagCue.ok ? "✓" : "✗"}
+                    {Number.isFinite(diagCue.ms) ? ` ${diagCue.ms}ms` : ""}
+                    {Number.isFinite(diagCue.raw)
+                      ? ` · raw ${diagCue.raw} → ${zh ? "匹配" : "matched"} ${diagCue.matched ?? 0}`
+                      : ""}
+                    {diagCue.error ? ` · ${diagCue.error}` : ""}
+                  </div>
+                  {diag.linkCheck && (
+                    <div>
+                      {zh ? "链接校验" : "Link check"}：{zh ? "已验证" : "ok"} {diag.linkCheck.ok ?? 0} ·{" "}
+                      {zh ? "未确认" : "unknown"} {diag.linkCheck.unknown ?? 0} · {zh ? "剔除" : "dropped"}{" "}
+                      {diag.linkCheck.dropped ?? 0}
+                      {Number.isFinite(diag.linkCheck.ms) ? ` · ${diag.linkCheck.ms}ms` : ""}
+                    </div>
+                  )}
+                  {diagDropped.length > 0 && (
+                    <div>
+                      <span className="text-[#d10000]">
+                        {zh ? "已剔除的失效链接" : "Dropped dead links"}（{diagDropped.length}）
+                      </span>
+                      <ul className="mt-0.5 ml-3 list-disc">
+                        {diagDropped.map((d, i) => (
+                          <li key={i} className="break-all">
+                            [{d.disk || d.provider}] {d.linkSummary || "-"}
+                            {d.origin ? ` · ${d.origin}` : ""}
+                            {d.name ? ` · ${String(d.name).slice(0, 48)}` : ""}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {diagOrigins.length > 0 && (
+                    <div>
+                      {zh ? "来源质量" : "Origin quality"}：
+                      {diagOrigins.map((o) => `${o.origin} ${originQualityText(o, zh)}`).join("；")}
+                    </div>
+                  )}
+                  {diagBlocked.length > 0 && (
+                    <div className="text-[#d10000]">
+                      {zh ? "已屏蔽来源" : "Blocked origins"}：{diagBlocked.map((o) => o.origin).join("、")}
+                    </div>
+                  )}
+                  {diagEvents.length > 0 && (
+                    <div>
+                      {zh ? "最近事件" : "Recent events"}：
+                      <ul className="mt-0.5 ml-3 list-disc">
+                        {diagEvents.slice(-5).map((e, i) => (
+                          <li key={i}>
+                            {formatWhen(e.at, zh)} · {eventText(e, zh)}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {diagDropped.length === 0 && diagOrigins.length === 0 && diagEvents.length === 0 && (
+                    <div className="text-gray-500">
+                      {zh
+                        ? "本次检索没有失败事件、没有剔除链接，也没有来源质量样本。"
+                        : "No failed events, dropped links or origin samples for this search."}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
 
       {hasResult && items.length > 0 && (
         <div className="mt-2 flex flex-col gap-2">

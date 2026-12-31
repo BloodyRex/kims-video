@@ -3,7 +3,8 @@
 // Routes: GET  /resources/cache   （只读 KV，详情页打开时 peek，不触达网关）
 //         POST /resources/search  （主动检索：TMDB 标题 → PanSou + Cue 并发 → 匹配/排序 → 链接校验 → KV 缓存）
 //         POST /resources/check   （懒校验：展开其余条目时按 id 校验链接可用性）
-//         GET  /resources/health  （Cue 网关镜像 + PanSou 健康探针 + 链接校验统计）
+//         GET  /resources/diagnostics （诊断：查询词 / 各来源耗时 / 被剔除失效链接 / 来源质量 / 最近事件）
+//         GET  /resources/health  （Cue 网关镜像 + PanSou 健康探针 + 链接校验统计 + 来源质量）
 //
 // 数据来源（双引擎，统一匹配/排序/去重/缓存）：
 //   · PanSou（主）：自部署 Go 服务，POST {PANSOU_API_BASE}/api/search（网盘分享链接 + 磁力）
@@ -19,6 +20,8 @@ import {
   fallbackQueries,
   rankCandidates,
   normalizeLink,
+  originPenalty,
+  isBlockedOrigin,
 } from "../scripts/resource-match.mjs";
 
 const GATEWAYS = ["https://cue-api.nyork.cn", "https://cue.mukicheung.com"];
@@ -54,8 +57,14 @@ const LINK_CACHE_PREFIX = "res:link:"; // 单条链接校验结果缓存：{stat
 const LINK_TTL_OK_SECONDS = 6 * 3600; // 有效 / 失效缓存 6 小时
 const LINK_TTL_UNKNOWN_SECONDS = 30 * 60; // 未确认只缓存 30 分钟（便于下次重试）
 const LINK_RECHECK_AFTER_MS = 6 * 3600 * 1000; // 缓存结果里的校验时间超过 6h → 命中缓存时顺带重检
-const LINK_STATS_KEY = "res:linkstats:v1"; // 链接校验统计（按小时分桶，健康检查输出 24h 有效率）
+const LINK_STATS_KEY = "res:linkstats:v1"; // 链接校验统计（按小时分桶）+ origins 来源质量表（健康检查 / 排序降权）
 const LINK_STATE_RANK = { ok: 0, unchecked: 1, unknown: 2 }; // 展示排序：已验证 > 未校验 > 未确认（bad 已剔除）
+
+// ── A/B：来源质量反馈闭环 + 诊断 ────────────────────────────────────
+const ORIGINS_MAX = 150; // 来源质量表最多保留的 origin 数（超出按校验样本量截断）
+const EVENTS_KEY = "res:events:v1"; // 诊断事件环（来源失败 / 检索失败；最近 30 条，14 天过期）
+const EVENTS_MAX = 30;
+const DROPPED_MAX = 30; // 结果里保留的「已剔除失效链接」明细上限（诊断展示用）
 
 const ALLOWED_ORIGINS = [
   "https://bloodyrex.xyz",
@@ -391,8 +400,10 @@ async function pansouCheckLink(bases, token, entry, deadline) {
   return { state: "unknown", summary: last };
 }
 
-/** 累计链接校验成败（按小时分桶，保留最近 26h；一次读 + 一次写） */
-async function recordLinkStats(env, counts, atIso) {
+/** 累计链接校验成败（按小时分桶，保留最近 26h；一次读 + 一次写）
+ *  originCounts（可选）：{ [origin]: {ok,bad,unknown} } —— 本次新鲜校验的来源明细，合并进 origins 表
+ *  （来源质量表供排序降权 / 屏蔽 与诊断用；只统计真实发起了校验的结果，KV 缓存命中不重复计数） */
+async function recordLinkStats(env, counts, atIso, originCounts) {
   const add = Number(counts?.ok) || 0;
   const bad = Number(counts?.bad) || 0;
   const unknown = Number(counts?.unknown) || 0;
@@ -411,7 +422,73 @@ async function recordLinkStats(env, counts, atIso) {
   }
   hourly[String(hour)] = merge(hourly[String(hour)], { ok: add, bad, unknown });
   const totals = merge(prev.totals, { ok: add, bad, unknown });
-  await kvPut(env, LINK_STATS_KEY, { totals, hourly, lastCheckAt: atIso, updatedAt: atIso }, 30 * 86400);
+  // 来源质量表：按 origin 累计 ok/bad/unknown（键名来自 PanSou source，如 plugin:melost / tg:xxx）
+  const origins =
+    prev.origins && typeof prev.origins === "object" && !Array.isArray(prev.origins) ? { ...prev.origins } : {};
+  if (originCounts && typeof originCounts === "object") {
+    for (const [o, c] of Object.entries(originCounts)) {
+      const key = String(o || "").trim().slice(0, 80);
+      if (!key || !c || typeof c !== "object") continue;
+      const cur = origins[key] && typeof origins[key] === "object" ? origins[key] : {};
+      const ok = (Number(cur.ok) || 0) + (Number(c.ok) || 0);
+      const bd = (Number(cur.bad) || 0) + (Number(c.bad) || 0);
+      const un = (Number(cur.unknown) || 0) + (Number(c.unknown) || 0);
+      if (!ok && !bd && !un) continue;
+      origins[key] = {
+        ok,
+        bad: bd,
+        unknown: un,
+        lastCheckAt: atIso,
+        lastBadAt: (Number(c.bad) || 0) > 0 ? atIso : cur.lastBadAt || null,
+      };
+    }
+    const keys = Object.keys(origins);
+    if (keys.length > ORIGINS_MAX) {
+      keys.sort((a, b) => {
+        const sa = (Number(origins[a]?.ok) || 0) + (Number(origins[a]?.bad) || 0);
+        const sb = (Number(origins[b]?.ok) || 0) + (Number(origins[b]?.bad) || 0);
+        return sb - sa;
+      });
+      for (const k of keys.slice(ORIGINS_MAX)) delete origins[k];
+    }
+  }
+  await kvPut(env, LINK_STATS_KEY, { totals, hourly, origins, lastCheckAt: atIso, updatedAt: atIso }, 30 * 86400);
+}
+
+/** 记录一条诊断事件（环状，保留最近 EVENTS_MAX 条；只在来源失败 / 检索失败时调用，避免额外写放大） */
+async function recordEvent(env, event) {
+  try {
+    const prev = (await kvGet(env, EVENTS_KEY)) || {};
+    const list = Array.isArray(prev.events) ? prev.events.slice(-(EVENTS_MAX - 1)) : [];
+    list.push({ at: new Date().toISOString(), ...event });
+    await kvPut(env, EVENTS_KEY, { events: list }, 14 * 86400);
+  } catch (_) {}
+}
+
+/** 来源质量汇总（/resources/health 与诊断共用）：按样本量排序，标注是否降权 / 屏蔽 */
+export function summarizeOrigins(origins, limit = 10) {
+  if (!origins || typeof origins !== "object") return { tracked: 0, blocked: 0, top: [] };
+  const rows = [];
+  for (const [origin, s] of Object.entries(origins)) {
+    if (!s || typeof s !== "object") continue;
+    const ok = Number(s.ok) || 0;
+    const bad = Number(s.bad) || 0;
+    const total = ok + bad;
+    rows.push({
+      origin,
+      ok,
+      bad,
+      unknown: Number(s.unknown) || 0,
+      total,
+      okRate: total ? Math.round((ok / total) * 1000) / 10 : null,
+      penalty: originPenalty(s),
+      blocked: isBlockedOrigin(s),
+      lastCheckAt: s.lastCheckAt || null,
+      lastBadAt: s.lastBadAt || null,
+    });
+  }
+  rows.sort((a, b) => b.total - a.total || a.origin.localeCompare(b.origin));
+  return { tracked: rows.length, blocked: rows.filter((r) => r.blocked).length, top: rows.slice(0, limit) };
 }
 
 /** /resources/health 用的链接校验汇总（最近 24 个小时桶） */
@@ -453,7 +530,7 @@ async function checkLinks(env, items, { force = false, deadline = 0 } = {}) {
     const key = normalizeLink(c.link);
     if (!key || seen.has(key)) continue;
     seen.add(key);
-    entries.push({ key, ...c });
+    entries.push({ key, ...c, origin: String(item.origin || "").trim().slice(0, 80) });
   }
   if (!entries.length) return result;
 
@@ -485,6 +562,8 @@ async function checkLinks(env, items, { force = false, deadline = 0 } = {}) {
 
   const budgetEnd = deadline || now + CHECK_TOTAL_BUDGET_MS;
   const token = await pansouToken(env);
+  // 来源质量：按 origin 汇总本次新鲜校验结果（ok/bad/unknown），写进 res:linkstats:v1.origins
+  const originCounts = {};
   await mapLimit(pending, CHECK_CONCURRENCY, async (e) => {
     let row;
     if (budgetEnd - Date.now() < 300) {
@@ -495,6 +574,10 @@ async function checkLinks(env, items, { force = false, deadline = 0 } = {}) {
     }
     result.set(e.key, row);
     counts[row.state] = (counts[row.state] || 0) + 1;
+    if (e.origin) {
+      const oc = originCounts[e.origin] || (originCounts[e.origin] = { ok: 0, bad: 0, unknown: 0 });
+      oc[row.state] = (oc[row.state] || 0) + 1;
+    }
     await kvPut(
       env,
       LINK_CACHE_PREFIX + e.key,
@@ -502,7 +585,7 @@ async function checkLinks(env, items, { force = false, deadline = 0 } = {}) {
       row.state === "unknown" ? LINK_TTL_UNKNOWN_SECONDS : LINK_TTL_OK_SECONDS
     );
   });
-  await recordLinkStats(env, counts, nowIso);
+  await recordLinkStats(env, counts, nowIso, originCounts);
   return result;
 }
 
@@ -512,6 +595,32 @@ function orderByLinkState(list) {
     .map((x, i) => ({ x, i, r: LINK_STATE_RANK[x?.linkState] ?? LINK_STATE_RANK.unchecked }))
     .sort((a, b) => a.r - b.r || a.i - b.i)
     .map((o) => o.x);
+}
+
+/** 被剔除（bad）的条目明细：写进缓存结果 payload.dropped，供诊断面板解释「为什么少了几条」 */
+function droppedRow(item, hit, nowIso) {
+  return {
+    name: String(item?.name || "").slice(0, 160),
+    disk: String(item?.disk || ""),
+    provider: item?.provider || "cue",
+    origin: String(item?.origin || ""),
+    link: String(item?.link || "").slice(0, 300),
+    linkSummary: String(hit?.summary || item?.linkSummary || "").slice(0, 80),
+    linkCheckedAt: hit?.checkedAt || item?.linkCheckedAt || nowIso,
+  };
+}
+
+function mergeDropped(prevList, addList) {
+  const out = [];
+  const seen = new Set();
+  for (const x of [...(Array.isArray(prevList) ? prevList : []), ...(Array.isArray(addList) ? addList : [])]) {
+    if (!x || typeof x !== "object") continue;
+    const k = String(x.link || "") || String(x.name || "");
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    out.push(x);
+  }
+  return out.slice(-DROPPED_MAX);
 }
 
 /** 命中缓存时：结果里的链接校验时间超过 6h 就顺带重检头部条目（KV / PanSou 校验缓存优先），并写回 v3 缓存 */
@@ -534,6 +643,7 @@ async function revalidateCachedLinks(env, payload, type, tmdbId) {
   const nowIso = new Date().toISOString();
   const counts = { ok: 0, bad: 0, unknown: 0 };
   const kept = [];
+  const newlyDropped = [];
   for (const it of items) {
     const c = checkableLink(it);
     const hit = c ? checked.get(normalizeLink(c.link)) : null;
@@ -543,6 +653,7 @@ async function revalidateCachedLinks(env, payload, type, tmdbId) {
     }
     if (hit.state === "bad") {
       counts.bad++;
+      newlyDropped.push(droppedRow(it, hit, nowIso));
       continue; // 已确认失效 → 淘汰，不写回缓存
     }
     counts[hit.state] = (counts[hit.state] || 0) + 1;
@@ -554,6 +665,7 @@ async function revalidateCachedLinks(env, payload, type, tmdbId) {
     ...payload,
     v: CACHE_VERSION,
     items: orderByLinkState(kept),
+    dropped: mergeDropped(payload.dropped, newlyDropped),
     linkCheckedAt: nowIso,
     linkCheck: { ...counts, checked: counts.ok + counts.bad + counts.unknown, dropped: counts.bad, ms: Date.now() - t0, topN: targets.length },
   };
@@ -650,7 +762,10 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
   if (!token) return { ok: false, status: 503, error: "tmdb_not_configured" };
 
   const target = await buildTarget(type, tmdbId, token, season);
-  if (!target) return { ok: false, status: 502, error: "tmdb_unavailable" };
+  if (!target) {
+    await recordEvent(env, { kind: "search_failed", error: "tmdb_unavailable", type, tmdbId });
+    return { ok: false, status: 502, error: "tmdb_unavailable" };
+  }
 
   const cacheKey = seasonKey(type, tmdbId, target.season);
   const nowIso = new Date().toISOString();
@@ -675,6 +790,7 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
     stats: { raw: 0, matched: 0, otherSeason: 0, queries: 0 },
     linkCheckedAt: null,
     linkCheck: { checked: 0, ok: 0, bad: 0, unknown: 0, dropped: 0, ms: 0, topN: 0 },
+    dropped: [],
     items: [],
     otherSeason: [],
     seasonsAvailable: target.seasonsAvailable,
@@ -777,8 +893,20 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
     }),
   ]);
 
+  // 首轮前先取一次来源质量快照（只读 KV；拿不到就按无降权处理）
+  let originSnapshot = null;
+  try {
+    originSnapshot = await kvGet(env, LINK_STATS_KEY);
+  } catch (_) {}
+  const originStats = originSnapshot?.origins && typeof originSnapshot.origins === "object" ? originSnapshot.origins : null;
+
+  const buildQuery = () => [...[...cueMerged.values()].map((x) => x.raw), ...psItems];
   const rankNow = () =>
-    rankCandidates(target, [...[...cueMerged.values()].map((x) => x.raw), ...psItems], { limit: MAX_ITEMS });
+    rankCandidates(target, buildQuery(), {
+      limit: MAX_ITEMS,
+      // A：来源质量反馈闭环 —— 用 res:linkstats:v1.origins 里的累计校验结果给高失效率来源降权/屏蔽
+      originStats,
+    });
   let ranked = rankNow();
 
   // 首轮 0 命中 → 补查询（别名 / 冒号前半 / 剧集"第N季"）；两家并行 + 较短超时上限
@@ -804,6 +932,7 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
   const cueOk = usedQueries.length > errors.length;
   const anyOk = cueOk || psOk;
   if (!anyOk && !cueMerged.size && !psItems.length) {
+    await recordEvent(env, { kind: "search_failed", error: "gateway_unavailable", type, tmdbId });
     return { ok: false, status: 502, error: "gateway_unavailable" };
   }
 
@@ -842,6 +971,8 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
     if (it.linkState === "ok" || it.linkState === "bad" || it.linkState === "unknown") linkCounts[it.linkState]++;
   }
   const alive = marked.filter((x) => x.linkState !== "bad");
+  // 被剔除的失效链接明细（诊断面板展示「为什么少了几条」）；随结果缓存一起写入
+  const dropped = marked.filter((x) => x.linkState === "bad").map((x) => droppedRow(x, null, nowIso));
   const otherSeason = otherSeasonRaw.map(markLink);
 
   // 单家失败时不让失败方覆盖旧缓存里该来源的有效结果（任务书 §9.7）：
@@ -926,7 +1057,9 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
       pansouRaw: psRaw,
       stale: carried.length,
       linkDropped: linkCounts.bad,
+      blocked: ranked.stats.blocked || 0,
     },
+    dropped,
     items: allItems.map(({ ...rest }) => rest),
     otherSeason,
     seasonsAvailable: target.seasonsAvailable,
@@ -958,6 +1091,13 @@ async function runSearch(env, { type, tmdbId, season, refresh }) {
     pansou: psBases.length ? psOk : undefined,
     cue: cueOk,
   });
+  // 诊断事件（B）：只在来源失败时记一条，供 /resources/diagnostics 解释「为什么少了某家的结果」
+  if (psBases.length && !psOk) {
+    await recordEvent(env, { kind: "provider", provider: "pansou", error: psError, type, tmdbId });
+  }
+  if (!cueOk) {
+    await recordEvent(env, { kind: "provider", provider: "cue", error: errors[0] || "empty", type, tmdbId });
+  }
 
   // 空结果只缓存 2 天（新片随时可能被索引收录），有结果缓存 7 天
   const ttl = allItems.length || otherSeason.length ? KV_TTL_SECONDS : 2 * 86400;
@@ -1078,6 +1218,109 @@ export default {
           updatedAt: rawStats?.updatedAt || null,
         },
         linkCheck: { configured: psBases.length > 0, ...summarizeLinkStats(rawLinkStats) },
+        // A：来源质量表（来自 res:linkstats:v1.origins；高失效率来源会被排序降权 / 屏蔽）
+        origins: summarizeOrigins(rawLinkStats?.origins, 10),
+      });
+    }
+
+    // 诊断（B）：解释「为什么只搜到这些 / 为什么少了几条」；只读 KV，不触达外部来源
+    if (request.method === "GET" && path === "/resources/diagnostics") {
+      const type = url.searchParams.get("type");
+      const tmdbId = clampInt(url.searchParams.get("tmdbId"), 1, 100000000);
+      if (type !== "movie" && type !== "tv") return json({ ok: false, error: "invalid_type" }, 400);
+      if (!tmdbId) return json({ ok: false, error: "invalid_tmdb_id" }, 400);
+      const season = clampInt(url.searchParams.get("season"), 1, 60);
+      const hit = await peekCache(env, type, tmdbId, season);
+      const rawLinkStats = await kvGet(env, LINK_STATS_KEY);
+      const originsAll =
+        rawLinkStats?.origins && typeof rawLinkStats.origins === "object" && !Array.isArray(rawLinkStats.origins)
+          ? rawLinkStats.origins
+          : {};
+      const rawEvents = await kvGet(env, EVENTS_KEY);
+      const events = (Array.isArray(rawEvents?.events) ? rawEvents.events : [])
+        .filter((e) => e && e.tmdbId === tmdbId && e.type === type)
+        .slice(-12);
+      const originInfo = (origin) => {
+        const s = origin && originsAll[origin];
+        if (!s || typeof s !== "object") return null;
+        const ok = Number(s.ok) || 0;
+        const bad = Number(s.bad) || 0;
+        const total = ok + bad;
+        return {
+          origin,
+          ok,
+          bad,
+          unknown: Number(s.unknown) || 0,
+          total,
+          okRate: total ? Math.round((ok / total) * 1000) / 10 : null,
+          penalty: originPenalty(s),
+          blocked: isBlockedOrigin(s),
+          lastCheckAt: s.lastCheckAt || null,
+          lastBadAt: s.lastBadAt || null,
+        };
+      };
+      if (!hit) {
+        return json({
+          ok: true,
+          cached: false,
+          type,
+          tmdbId,
+          season: season || null,
+          events,
+        });
+      }
+      const items = (Array.isArray(hit.items) ? hit.items : []).map((x) => ({
+        id: String(x.id || ""),
+        name: String(x.name || "").slice(0, 160),
+        disk: String(x.disk || ""),
+        provider: x.provider || "cue",
+        origin: String(x.origin || ""),
+        linkState: x.linkState || "unchecked",
+        linkSummary: String(x.linkSummary || ""),
+        linkCheckedAt: x.linkCheckedAt || null,
+        stale: !!x.stale,
+        res: Number(x.res) || 0,
+      }));
+      const dropped = (Array.isArray(hit.dropped) ? hit.dropped : []).map((x) => ({
+        name: String(x?.name || "").slice(0, 160),
+        disk: String(x?.disk || ""),
+        provider: x?.provider || "cue",
+        origin: String(x?.origin || ""),
+        linkSummary: String(x?.linkSummary || ""),
+        linkCheckedAt: x?.linkCheckedAt || null,
+      }));
+      const usedOrigins = [...new Set([...items, ...dropped].map((x) => x.origin).filter(Boolean))];
+      const originDetails = {};
+      for (const o of usedOrigins) {
+        const info = originInfo(o);
+        if (info) originDetails[o] = info;
+      }
+      const blockedOrigins = Object.keys(originsAll)
+        .filter((o) => isBlockedOrigin(originsAll[o]))
+        .map((o) => originInfo(o))
+        .filter(Boolean);
+      return json({
+        ok: true,
+        cached: true,
+        v: hit.v || null,
+        type,
+        tmdbId,
+        season: hit.season ?? null,
+        title: hit.title || "",
+        titleEn: hit.titleEn || "",
+        year: hit.year || null,
+        fetchedAt: hit.fetchedAt || null,
+        linkCheckedAt: hit.linkCheckedAt || null,
+        note: hit.note || null,
+        queries: Array.isArray(hit.queries) ? hit.queries : [],
+        providers: hit.providers || null,
+        linkCheck: hit.linkCheck || null,
+        stats: hit.stats || null,
+        items,
+        dropped,
+        originInfo: originDetails,
+        blockedOrigins,
+        events,
       });
     }
 

@@ -999,3 +999,208 @@ test("GET /resources/health linkCheck：校验后输出 okRate / checked24h / st
   assert.equal(body.linkCheck.okRate, 0);
   assert.deepEqual(body.linkCheck.states24h, { ok: 0, bad: 1, unknown: 0 });
 });
+
+/* ── A：来源质量反馈闭环 ─────────────────────────────────────────── */
+
+test("A: 校验结果按 origin 累计进 res:linkstats:v1.origins（只统计新鲜校验，缓存命中不重复计）", async () => {
+  freshGlobals();
+  const kv = makeKV();
+  installFetch(providerHandlers());
+  await callSearch(makeEnv(kv), { type: "movie", tmdbId: 916224 });
+  let stats = JSON.parse(kv.store.get("res:linkstats:v1").value);
+  assert.equal(stats.origins["plugin:demo"].ok, 1);
+  assert.equal(stats.origins["plugin:demo"].bad, 0);
+  assert.ok(stats.origins["plugin:demo"].lastCheckAt);
+  assert.equal(stats.origins["tg:demo"], undefined, "磁力不参与校验，不计入来源质量");
+
+  // 再次命中缓存（不重检）→ 计数不变
+  await callSearch(makeEnv(kv), { type: "movie", tmdbId: 916224 });
+  stats = JSON.parse(kv.store.get("res:linkstats:v1").value);
+  assert.equal(stats.origins["plugin:demo"].ok, 1);
+
+  // 刷新强制重检，这次是 bad → 同 origin 累加
+  ageCache(kv, 10 * 60 * 1000);
+  installFetch(providerHandlers({ check: checkReplyByUrl({ [PANSOU_QUARK.url]: "bad" }, "链接失效") }));
+  await callSearch(makeEnv(kv), { type: "movie", tmdbId: 916224, refresh: true });
+  stats = JSON.parse(kv.store.get("res:linkstats:v1").value);
+  assert.equal(stats.origins["plugin:demo"].ok, 1);
+  assert.equal(stats.origins["plugin:demo"].bad, 1);
+  assert.ok(stats.origins["plugin:demo"].lastBadAt);
+});
+
+test("A: 预置来源质量 —— 高失效率来源同档降权但保留；达屏蔽阈值直接剔除（stats.blocked）", async () => {
+  // 降权（未达屏蔽）：8 坏 2 好 → 保留
+  freshGlobals();
+  let kv = makeKV();
+  await kv.put("res:linkstats:v1", JSON.stringify({ origins: { "plugin:demo": { ok: 2, bad: 8 } } }), { expirationTtl: 86400 });
+  installFetch(providerHandlers());
+  let r = await callSearch(makeEnv(kv), { type: "movie", tmdbId: 916224 });
+  assert.ok(r.body.items.some((x) => x.origin === "plugin:demo"), "降权不剔除");
+  assert.equal(r.body.stats.blocked || 0, 0);
+
+  // 屏蔽：10 坏 0 好 → plugin:demo 的夸克条目被剔除，磁力（tg:demo）保留
+  freshGlobals();
+  kv = makeKV();
+  await kv.put("res:linkstats:v1", JSON.stringify({ origins: { "plugin:demo": { ok: 0, bad: 10 } } }), { expirationTtl: 86400 });
+  const calls = installFetch(providerHandlers());
+  r = await callSearch(makeEnv(kv), { type: "movie", tmdbId: 916224 });
+  assert.equal(r.status, 200);
+  assert.ok(!r.body.items.some((x) => x.origin === "plugin:demo"), "被屏蔽来源的条目不应出现");
+  assert.ok(r.body.items.some((x) => x.disk === "magnet"), "其它来源不受影响");
+  assert.equal(r.body.stats.blocked, 1);
+  assert.equal(r.body.stats.rejected.origin_blocked, 1);
+  assert.equal(calls.check, 0, "没有可校验的网盘条目，不应发起 check");
+});
+
+test("A: /resources/health 输出 origins 汇总（tracked / blocked / 降权分 / 有效率）", async () => {
+  freshGlobals();
+  const kv = makeKV();
+  await kv.put(
+    "res:linkstats:v1",
+    JSON.stringify({
+      origins: {
+        "tg:dead": { ok: 0, bad: 10, unknown: 2, lastCheckAt: "2026-12-31T00:00:00.000Z" },
+        "plugin:good": { ok: 8, bad: 1, unknown: 0 },
+      },
+    }),
+    { expirationTtl: 86400 }
+  );
+  installFetch([
+    { tag: "cue", match: (u) => u.includes("/v1/search"), reply: () => jsonRes({ items: [] }) },
+    { tag: "pansou", match: (u) => u.includes("/api/health"), reply: () => jsonRes({ status: "ok", plugin_count: 46, channels_count: 127, auth_enabled: false }) },
+  ]);
+  const res = await worker.fetch(new Request(`${BASE}/resources/health`), makeEnv(kv), { waitUntil() {} });
+  const body = await res.json();
+  assert.equal(body.origins.tracked, 2);
+  assert.equal(body.origins.blocked, 1);
+  const dead = body.origins.top.find((x) => x.origin === "tg:dead");
+  assert.equal(dead.penalty, 45);
+  assert.equal(dead.blocked, true);
+  assert.equal(dead.okRate, 0);
+  assert.equal(dead.unknown, 2);
+  const good = body.origins.top.find((x) => x.origin === "plugin:good");
+  assert.equal(good.penalty, 0);
+  assert.equal(good.blocked, false);
+  assert.equal(good.okRate, 88.9);
+});
+
+/* ── B：诊断接口 /resources/diagnostics ──────────────────────────── */
+
+test("B: 诊断返回查询词、来源耗时、校验汇总、被剔除明细与来源质量", async () => {
+  freshGlobals();
+  const kv = makeKV();
+  installFetch(providerHandlers({ check: checkReplyByUrl({ [PANSOU_QUARK.url]: "bad" }, "链接失效") }));
+  await callSearch(makeEnv(kv), { type: "movie", tmdbId: 916224 });
+
+  const res = await worker.fetch(new Request(`${BASE}/resources/diagnostics?type=movie&tmdbId=916224`), makeEnv(kv), { waitUntil() {} });
+  const body = await res.json();
+  assert.equal(res.status, 200);
+  assert.equal(body.ok, true);
+  assert.equal(body.cached, true);
+  assert.equal(body.v, 3);
+  assert.equal(body.title, "沙丘2");
+  assert.ok(body.queries.includes("沙丘2"), "应列出实际查询词");
+  assert.equal(body.providers.pansou.ok, true);
+  assert.ok(body.providers.pansou.ms >= 0);
+  assert.equal(body.linkCheck.bad, 1);
+  assert.equal(body.linkCheck.dropped, 1);
+  assert.equal(body.dropped.length, 1);
+  assert.equal(body.dropped[0].disk, "quark");
+  assert.equal(body.dropped[0].origin, "plugin:demo");
+  assert.equal(body.dropped[0].linkSummary, "链接失效");
+  assert.ok(!body.items.some((x) => x.disk === "quark"), "items 不包含已剔除条目");
+  assert.equal(body.originInfo["plugin:demo"].bad, 1);
+  assert.equal(body.originInfo["plugin:demo"].okRate, 0);
+  assert.ok(body.originInfo["plugin:demo"].penalty >= 0);
+  assert.deepEqual(body.blockedOrigins, []);
+  assert.deepEqual(body.events, []);
+
+  // 未缓存作品 → cached:false，仍返回事件（空）
+  const miss = await worker.fetch(new Request(`${BASE}/resources/diagnostics?type=movie&tmdbId=999`), makeEnv(kv), { waitUntil() {} });
+  const missBody = await miss.json();
+  assert.equal(missBody.cached, false);
+  assert.deepEqual(missBody.events, []);
+
+  // 参数校验
+  const bad = await worker.fetch(new Request(`${BASE}/resources/diagnostics?type=music&tmdbId=916224`), makeEnv(kv), { waitUntil() {} });
+  assert.equal(bad.status, 400);
+});
+
+test("B: 来源失败写事件环 res:events:v1；诊断只返回该作品相关事件", async () => {
+  freshGlobals();
+  const kv = makeKV();
+  installFetch(
+    providerHandlers({
+      pansou: () => {
+        throw abortError();
+      },
+    })
+  );
+  const r = await callSearch(makeEnv(kv), { type: "movie", tmdbId: 916224 });
+  assert.equal(r.status, 200, "PanSou 挂了但 Cue 仍可用");
+  const stored = JSON.parse(kv.store.get("res:events:v1").value);
+  assert.equal(stored.events.length, 1);
+  assert.equal(stored.events[0].provider, "pansou");
+  assert.ok(String(stored.events[0].error).includes("timeout"), "错误原文保留（含来源地址）");
+  assert.equal(stored.events[0].tmdbId, 916224);
+
+  const res = await worker.fetch(new Request(`${BASE}/resources/diagnostics?type=movie&tmdbId=916224`), makeEnv(kv), { waitUntil() {} });
+  const body = await res.json();
+  assert.equal(body.events.length, 1);
+  assert.equal(body.events[0].kind, "provider");
+  assert.equal(body.providers.pansou.ok, false);
+
+  // 另一部作品（不同 tmdbId）的诊断不包含这条事件
+  const other = await worker.fetch(new Request(`${BASE}/resources/diagnostics?type=tv&tmdbId=1399`), makeEnv(kv), { waitUntil() {} });
+  const otherBody = await other.json();
+  assert.deepEqual(otherBody.events, []);
+});
+
+test("B: 双来源都不可用 → 返回 502 并记 search_failed 事件", async () => {
+  freshGlobals();
+  const kv = makeKV();
+  installFetch(
+    providerHandlers({
+      pansou: () => {
+        throw abortError();
+      },
+      cue: () => {
+        throw abortError();
+      },
+    })
+  );
+  const r = await callSearch(makeEnv(kv), { type: "movie", tmdbId: 916224 });
+  assert.equal(r.status, 502);
+  assert.equal(r.body.error, "gateway_unavailable");
+  const stored = JSON.parse(kv.store.get("res:events:v1").value);
+  assert.ok(stored.events.some((e) => e.kind === "search_failed" && e.error === "gateway_unavailable"));
+});
+
+test("B: 缓存命中重检淘汰的 bad 追加进 payload.dropped 并写回缓存", async () => {
+  freshGlobals();
+  const kv = makeKV();
+  installFetch(providerHandlers());
+  const first = await callSearch(makeEnv(kv), { type: "movie", tmdbId: 916224 });
+  assert.deepEqual(first.body.dropped, []);
+
+  for (const k of [...kv.store.keys()]) if (k.startsWith("res:link:")) kv.store.delete(k);
+  for (const k of ["res:v3:movie:916224", "res:v3:movie:916224:latest"]) {
+    const obj = JSON.parse(kv.store.get(k).value);
+    const old = new Date(Date.now() - 7 * 3600 * 1000).toISOString();
+    obj.fetchedAt = old;
+    obj.linkCheckedAt = old;
+    kv.store.get(k).value = JSON.stringify(obj);
+  }
+  installFetch(providerHandlers({ check: checkReplyByUrl({ [PANSOU_QUARK.url]: "bad" }, "链接已取消") }));
+  const second = await callSearch(makeEnv(kv), { type: "movie", tmdbId: 916224 });
+  assert.equal(second.body.cached, true);
+  assert.equal(second.body.dropped.length, 1);
+  assert.equal(second.body.dropped[0].disk, "quark");
+  assert.equal(second.body.dropped[0].linkSummary, "链接已取消");
+  const saved = JSON.parse(kv.store.get("res:v3:movie:916224:latest").value);
+  assert.equal(saved.dropped.length, 1);
+  const diag = await worker.fetch(new Request(`${BASE}/resources/diagnostics?type=movie&tmdbId=916224`), makeEnv(kv), { waitUntil() {} });
+  const db = await diag.json();
+  assert.equal(db.dropped.length, 1);
+  assert.equal(db.originInfo["plugin:demo"].bad, 1);
+});

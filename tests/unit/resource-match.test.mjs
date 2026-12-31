@@ -16,6 +16,8 @@ import {
   diskOfUrl,
   normalizeDisk,
   normalizeLink,
+  originPenalty,
+  isBlockedOrigin,
 } from "../../scripts/resource-match.mjs";
 
 const GB = 1024 ** 3;
@@ -435,4 +437,65 @@ test("rankCandidates: 双来源合并去重（同磁力 / 同网盘链接只留�
   assert.ok(["cue", "pansou"].includes(all.find((x) => x.magnet).provider));
   // id 必须唯一
   assert.equal(new Set(all.map((x) => x.id)).size, all.length);
+});
+
+
+/* ── 来源质量反馈闭环（A） ────────────────────────────────────────── */
+
+test("originPenalty: 样本 <3 不降权；失效率 >25% 线性升到 45 上限", () => {
+  assert.equal(originPenalty(null), 0);
+  assert.equal(originPenalty({}), 0);
+  assert.equal(originPenalty({ ok: 0, bad: 2 }), 0, "样本 <3 不降权");
+  assert.equal(originPenalty({ ok: 10, bad: 0 }), 0);
+  assert.equal(originPenalty({ ok: 3, bad: 1 }), 0, "失效率 25% 不降权");
+  assert.equal(originPenalty({ ok: 2, bad: 8 }), 33, "(0.8-0.25)*60=33");
+  assert.equal(originPenalty({ ok: 0, bad: 100 }), 45, "上限 45");
+  assert.equal(originPenalty({ ok: 1, bad: 9, unknown: 50 }), 39, "unknown 不参与计算");
+});
+
+test("isBlockedOrigin: 坏链 ≥8 且失效率 ≥85% 且样本 ≥10 才屏蔽", () => {
+  assert.equal(isBlockedOrigin(null), false);
+  assert.equal(isBlockedOrigin({ ok: 0, bad: 8 }), false, "样本 8 <10");
+  assert.equal(isBlockedOrigin({ ok: 2, bad: 8 }), false, "失效率 80% <85%");
+  assert.equal(isBlockedOrigin({ ok: 0, bad: 10 }), true);
+  assert.equal(isBlockedOrigin({ ok: 1, bad: 9 }), true);
+  assert.equal(isBlockedOrigin({ ok: 3, bad: 10 }), false, "失效率 76.9%");
+});
+
+test("rankCandidates originStats: 高失效率来源同档降权（仅用 originStats 时仍跨档比较不受影响）", () => {
+  const t = movieTarget("沙丘2", "Dune: Part Two", 2024);
+  const GOOD = "沙丘2.Dune.Part.Two.2024.BluRay.REMUX.DoVi.Atmos.TrueHD7.1-AAA 64.42GB";
+  const BAD = "沙丘2[中文字幕].Dune.Part.Two.2024.BluRay.REMUX.DoVi.Atmos.TrueHD7.1-BBB 64.42GB";
+  const items = [
+    { ...item(BAD, { magnet: "magnet:?xt=urn:btih:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" }), source: "plugin:bad" },
+    { ...item(GOOD, { magnet: "magnet:?xt=urn:btih:BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB" }), source: "plugin:good" },
+  ];
+  // 无来源统计：带中文字幕的 BAD 分更高，排第一
+  const plain = rankCandidates(t, items);
+  assert.ok(plain.items[0].name.includes("中文字幕"), "默认排序：中字 REMUX 第一");
+  // 带来源统计：plugin:bad 8 坏 2 好（失效率 80%，未到屏蔽线）→ 扣 33 分，降到 GOOD 之后
+  const withStats = rankCandidates(t, items, { originStats: { "plugin:bad": { ok: 2, bad: 8 } } });
+  assert.ok(withStats.items[0].name.includes("AAA"), "降权后无中字 GOOD 排第一");
+  assert.ok(withStats.items[1].name.includes("中文字幕"));
+  assert.equal(withStats.stats.blocked, 0);
+  // 样本不足（2 条）→ 不降权，顺序不变
+  const small = rankCandidates(t, items, { originStats: { "plugin:bad": { ok: 0, bad: 2 } } });
+  assert.ok(small.items[0].name.includes("中文字幕"));
+});
+
+test("rankCandidates originStats: 达阈值来源被屏蔽剔除，并计入 stats.blocked / rejected.origin_blocked", () => {
+  const t = movieTarget("沙丘2", "Dune: Part Two", 2024);
+  const items = [
+    { ...item("沙丘2.Dune.Part.Two.2024.2160p.BluRay.REMUX.DoVi.Atmos.TrueHD7.1-AAA 64.42GB", { magnet: "magnet:?xt=urn:btih:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" }), source: "plugin:dead" },
+    { ...item("沙丘2.Dune.Part.Two.2024.2160p.WEB-DL.DDP5.1.H265-ZZZ 12GB", { magnet: "magnet:?xt=urn:btih:BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB" }), source: "plugin:alive" },
+  ];
+  const r = rankCandidates(t, items, { originStats: { "plugin:dead": { ok: 0, bad: 10 } } });
+  assert.equal(r.items.length, 1);
+  assert.equal(r.items[0].origin, "plugin:alive");
+  assert.equal(r.stats.blocked, 1);
+  assert.equal(r.stats.rejected.origin_blocked, 1);
+  // 其它 origin / 没有 origin 的候选不受影响
+  const r2 = rankCandidates(t, items, { originStats: { "plugin:other": { ok: 0, bad: 10 } } });
+  assert.equal(r2.items.length, 2);
+  assert.equal(r2.stats.blocked, 0);
 });

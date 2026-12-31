@@ -50,6 +50,27 @@ export async function searchResources({ type, tmdbId, season = 0, refresh = fals
   return data;
 }
 
+/** 诊断（B）：只读 KV 缓存与统计，解释「为什么是这些结果 / 为什么少了几条」 */
+export async function fetchResourceDiagnostics({ type, tmdbId, season = 0 }) {
+  const params = new URLSearchParams({ type, tmdbId: String(tmdbId) });
+  if (season) params.set("season", String(season));
+  const res = await fetchWithTimeout(
+    `${apiBaseUrl}/resources/diagnostics?${params.toString()}`,
+    { method: "GET" },
+    8000
+  );
+  let data = null;
+  try {
+    data = await res.json();
+  } catch (_) {
+    data = null;
+  }
+  if (!res.ok || data?.ok === false) {
+    throw makeError(data?.error || `http_${res.status}`, res.status);
+  }
+  return data;
+}
+
 /** 懒校验（Phase E）：展开其余条目时按 id 校验链接可用性（最多 10 条），返回 [{id, linkState, linkSummary}] */
 export async function checkResources({ type, tmdbId, season = 0, ids = [] }) {
   const body = { type, tmdbId: Number(tmdbId), ids: Array.isArray(ids) ? ids.slice(0, 10) : [] };

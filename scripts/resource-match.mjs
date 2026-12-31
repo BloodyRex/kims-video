@@ -535,17 +535,53 @@ export function dedupeKeyOf(c) {
 }
 
 /**
+ * 来源质量降权（A：来源质量反馈闭环）
+ * 依据链接校验累计结果（ok / bad）：样本 < 3 不降权；失效率 > 25% 起线性加分惩罚，上限 45。
+ * 惩罚只减 score（tier*100 + quality），不会跨匹配档位，也不会把条目直接删掉。
+ */
+export function originPenalty(stats) {
+  if (!stats || typeof stats !== "object") return 0;
+  const ok = Number(stats.ok) || 0;
+  const bad = Number(stats.bad) || 0;
+  const total = ok + bad;
+  if (total < 3) return 0;
+  const badRate = bad / total;
+  if (badRate <= 0.25) return 0;
+  return Math.min(45, Math.round((badRate - 0.25) * 60));
+}
+
+/**
+ * 来源屏蔽阈值（保守）：该校验过的网盘链接里坏链 ≥ 8 条且失效率 ≥ 85% → 屏蔽该来源的候选。
+ * unknown 不计入（校验失败不等于链接失效）。
+ */
+export function isBlockedOrigin(stats) {
+  const ok = Number(stats?.ok) || 0;
+  const bad = Number(stats?.bad) || 0;
+  const total = ok + bad;
+  return total >= 10 && bad >= 8 && bad / total >= 0.85;
+}
+
+/**
  * 排序：匹配档位（tier*100）主导，其次画质分、体积，最后按名字稳定排序。
  * 同一 info_hash 只保留分最高的一条。
+ * originStats（可选）：{ [origin]: {ok,bad,...} } —— 来自 Worker 的 res:linkstats:v1.origins；
+ * 传入时高失效率来源同档内降权，达到屏蔽阈值的来源直接剔除（stats.blocked 计数）。
  */
-export function rankCandidates(target, items, { limit = 30, otherSeasonLimit = 12 } = {}) {
+export function rankCandidates(target, items, { limit = 30, otherSeasonLimit = 12, originStats = null } = {}) {
   const accepted = [];
   const otherSeasonCands = [];
-  const stats = { raw: Array.isArray(items) ? items.length : 0, matched: 0, otherSeason: 0, rejected: {} };
+  const stats = { raw: Array.isArray(items) ? items.length : 0, matched: 0, otherSeason: 0, blocked: 0, rejected: {} };
+  const originOf = (cand) => (originStats && cand.origin ? originStats[cand.origin] : null);
 
   for (const raw of Array.isArray(items) ? items : []) {
     if (!raw || typeof raw !== "object") continue;
     const cand = parseRelease(raw);
+    // 来源屏蔽：高失效率来源（见 isBlockedOrigin）不参与匹配，计入 blocked / rejected.origin_blocked
+    if (originStats && cand.origin && isBlockedOrigin(originStats[cand.origin])) {
+      stats.blocked++;
+      stats.rejected.origin_blocked = (stats.rejected.origin_blocked || 0) + 1;
+      continue;
+    }
     const m = matchCandidate(target, cand);
     if (!m.ok) {
       stats.rejected[m.reason] = (stats.rejected[m.reason] || 0) + 1;
@@ -553,7 +589,8 @@ export function rankCandidates(target, items, { limit = 30, otherSeasonLimit = 1
       continue;
     }
     const quality = qualityScore(cand);
-    accepted.push({ cand, tier: m.tier, quality, score: m.tier * 100 + quality });
+    const penalty = originPenalty(originOf(cand));
+    accepted.push({ cand, tier: m.tier, quality, penalty, score: m.tier * 100 + quality - penalty });
   }
 
   accepted.sort(
