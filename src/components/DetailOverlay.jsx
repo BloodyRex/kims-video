@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import useBackClose from "../hooks/useBackClose";
+import { enterOverlayLayer } from "../utils/overlayLayer";
 
 /**
  * DetailOverlay — site-wide standard for detail views (2026-08-24).
@@ -15,6 +16,9 @@ import useBackClose from "../hooks/useBackClose";
  */
 export default function DetailOverlay({ children, onClose }) {
   useBackClose(true, onClose);
+
+  // 浮层打开期间通知 App 把右侧悬浮按钮抬到浮层之上，避免被遮住
+  useEffect(() => enterOverlayLayer(), []);
 
   // Lock background scroll while the overlay is open
   useEffect(() => {

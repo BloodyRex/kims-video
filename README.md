@@ -26,7 +26,7 @@
     <td width="50%"><img src="docs/screenshots/wall.jpg" alt="影视墙" /><br/><sub><b>影视墙 Wall</b> — 电影墙 / 剧集墙 / 社区墙三墙合一，今日电影 / 剧集精选 + 状态、类型与来源筛选</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/festivals.jpg" alt="电影节" /><br/><sub><b>电影节 Festivals</b> — 11 个国际电影节排片：今天 / 本周 / 月历 / 电影节库 / 变更记录 + 每日摘要与精选单元</sub></td>
+    <td width="50%"><img src="docs/screenshots/festivals.jpg" alt="电影节" /><br/><sub><b>电影节 Festivals</b> — 11 个国际电影节排片：今天 / 本周 / 月历 / 电影节购票 / 变更记录 + 每日摘要与精选单元</sub></td>
     <td width="50%"><img src="docs/screenshots/my-data.jpg" alt="我的数据" /><br/><sub><b>我的数据 My Data</b> — 收藏（想看 ★ / 喜欢 ♥）、搜索与推荐历史、加密导出 / 导入、跨设备迁移码</sub></td>
   </tr>
 </table>
@@ -56,7 +56,7 @@
 | **音乐墙 Music Wall** | `/music-wall` | 音乐发现（今日音乐精选 6 项 + 四分类折叠卡：每类每日 +3、每周最多 18，周日暂停）/ 特别企划（每日 +6、每周最多 36）/ 音乐墙档案（全量去重、筛选、搜索、分页） | `public/api/music-wall.json`（每日管道）+ Admin KV 覆盖层 |
 | **周情报 Intelligence** | `/intelligence` | 每日摘要 / 今日精选 / 即将上映，总览 / 电影 / 剧集 / 电影节精选 / 搜索 | `public/api/*.json`（每日流水线生成） |
 | **影视墙 Wall** | `/wall` | 电影墙 / 剧集墙 / 社区墙（`?type=tv` / `?type=community`），今日电影 / 剧集精选、搜索与筛选、分页 | `public/api/wall.json` / `tvwall.json` + 社区 KV |
-| **电影节 Festivals** | `/festivals` | 11 个国际电影节排片：今天 / 本周 / 月历 / 电影节库 / 变更记录 + 单届详情 | `public/api/festivals*.json`（Worker Cron 每 30 分钟触发抓取） |
+| **电影节 Festivals** | `/festivals` | 11 个国际电影节排片：今天 / 本周 / 月历 / 电影节购票 / 变更记录 + 单届详情 | `public/api/festivals*.json`（Worker Cron 每 30 分钟触发抓取） |
 | **我的数据 My Data** | `/my-data` | 收藏（想看 ★ / 喜欢 ♥ 两态 × 电影 / 剧集 / 音乐 三类 = 6 组）、搜索与推荐历史、加密导出 / 导入、跨设备迁移码 | 浏览器本地存储 + discover worker |
 
 另有 `/admin`（管理后台，口令登录）与 `/entry`（开屏四图入口）。旧 `/discover`、`/intelligence/music` 均重定向到 `/music-wall`。
@@ -128,7 +128,7 @@ src/
 │   ├── IntelligencePage.jsx      # 周情报（总览 / 电影 / 剧集 / 电影节精选 / 搜索）
 │   ├── IntelViews/FestivalPicksView.jsx  # 周情报 · 电影节精选（按电影节来源筛选）
 │   ├── WallPage.jsx              # 影视墙（电影墙 / 剧集墙 / 社区墙）
-│   ├── FestivalCalendarPage.jsx  # 电影节（今天 / 本周 / 月历 / 电影节库 / 变更 + 详情）
+│   ├── FestivalCalendarPage.jsx  # 电影节（今天 / 本周 / 月历 / 电影节购票 / 变更 + 详情）
 │   ├── MyDataPage.jsx / MyDataPanel.jsx  # 我的数据：独立页 + 首页内嵌版，共享逻辑需同步改
 │   ├── AdminPage.jsx             # 管理后台（卡片审核 / 参数配置 / 电影节授权 / 音乐墙覆盖层）
 │   ├── FavGroup.jsx / SafeCover.jsx / PlatformLink.jsx  # 折叠收藏卡 / 封面降级 / 平台 App 深链
@@ -189,6 +189,7 @@ npm run build        # prebuild 生成 sitemap，postbuild 生成类型页/详�
 - **来源质量反馈闭环与作品诊断（2026-12-31，A/B）**：链接校验结果按 `origin`（PanSou 插件/频道，如 `plugin:melost`、`tg:xxx`）累计进 `res:linkstats:v1.origins`；排序时高失效率来源降权（样本 ≥3、失效率 >25% 起扣分，上限 45，只降同档不跨匹配档位），坏链 ≥8 且失效率 ≥85%（样本 ≥10）时直接屏蔽该来源；来源失败/检索失败写入 `res:events:v1`（最近 30 条，14 天过期）；结果 payload 增 `dropped`（被剔除的失效链接明细）；新增 `GET /resources/diagnostics?type=&tmdbId=&season=` 只读诊断（查询词 / 各来源耗时 / 校验汇总 / 被剔除明细 / 来源质量 / 最近事件）；`/resources/health` 增 `origins {tracked,blocked,top}`；详情页「下载资源」增「诊断：为什么是这些结果？」入口与面板。
 - **豆瓣「想看」导入 + 转移数据弹框改版（2026-12-31）**：首页「我的数据 → 转移数据」弹框内**第一区块**为「豆瓣想看导入」——粘贴豆瓣公开想看页链接（`movie.douban.com/people/<ID>/wish`）经 `GET /resources/douban/wish` 读取（worker 抓公开页并解析标题 / 原名 / 别名，Cache API 缓存 10 分钟，不占 KV 写额度；被豆瓣反爬/非公开时返回 `blocked` / `not_public` 并提示改用文字粘贴），或直接粘贴一行一部片名；用户可点「保存此链接」把片单链接存到本机（`localStorage: kims:douban:savedLinks:v1`，最多 5 条），下次点「已存链接」即可填入并解析。TMDB 匹配按「主标题 → 去第 N 季 → 豆瓣原名/别名（中文 zh-CN、原名 en-US）」逐个变体检索，带季名的条目放宽年份并优先剧集（worker `searchTMDBList` 缓存 v4：电影/剧集按热度合并排序，避免同名剧集被电影挤出前 5），完整片单按 worker 返回的 `nextStart` 游标读取（`readAllDoubanWish`：首段拿总数与步长，其余各段并发 2 路读取，每次请求最多 4 页 / 60 条，上限 600 部，界面显示读取进度），预览勾选后导入为本地「想看」收藏（`tmdb:<id>`，已收藏自动跳过）。豆瓣导入方框右上角新增 ? 问号按钮（沿用 AI 推荐页问号样式）打开「如何获取豆瓣『想看』网页链接」步骤指引（仅网页端）；精简弹框文字介绍；生成/粘贴迁移码共用 `MigrateCodeTextarea`：短码按框宽自动放大占满整行并水平/垂直居中（验证码风格），长码自动回退紧凑等宽；Footer 首位新增「首页」(`/`)，移动端链接两端对齐并显示与桌面端一致的竖线分隔（admin 像素点绝对定位不参与排布，仍可点击）。
 - **Footer 调整（2026-12-31）**：页脚首位新增「首页」（`/`），保留「AI 推荐」（`/search`）；移动端链接两端对齐（隐藏竖线分隔），桌面端保持居中 + 竖线分隔。
+- **电影节购票 / 本周影片**：本周页按电影节可折叠展示本周放映影片（小海报），点影片卡片直接打开影片详情浮层；海报走 poster-proxy 三级回退；打开详情浮层时右侧悬浮按钮保持可见可点。
 - **收藏按钮飞入动画**：卡片/详情页点收藏后，8-bit 像素块从收藏按钮阶梯跳进右侧「我的收藏」购物车按钮并触发落点脉冲（`src/utils/favFly.js`）。
 - **收藏按时间排序 + 电影节海报/月历分色/本周影片（2026-12-31）**：我的收藏 6 个分组内默认按上映时间倒序（`sortFavoritesByTime`，对齐电影墙 `releaseDate` 降序、无日期沉底按收藏时间；`makeEntry` 记录 `releaseDate`，`favoriteSync` 每日从 `festival-films.json` / `wall.json` / `tvwall.json` 为旧收藏补全日期与海报）；电影节日历：月历按电影节分色标注（格内名称 / 图例 / 选中日），本周页新增「本周放映影片」按活跃电影节可折叠分类（小海报 + 片名 + 场次）且排片行显示小海报，电影节详情页排片总表与影片目录同样显示小海报；新增 `scripts/festivals/resolve-posters.mjs` 经 worker `festival-resolve` 增量解析海报到 `data/festivals/film-posters.json`（`run.mjs` 发布时合并进详情，`festival-daily.yml` 每轮预算 80 部），`workers/intel.js festival-resolve` 改用英文 credits 校验导演。
 - **推荐结果「完整资料」修复**：之前一律按 movie 取详情，剧集条目会解析成同 tmdbId 的另一部电影（如 无敌少侠 → The Music Box Kid）；现按条目类型取 tv/movie，并把 `&type=tv` 写进 URL；进入详情页强制回到页面顶部。

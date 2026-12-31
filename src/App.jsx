@@ -31,6 +31,7 @@ import { BrowserRouter, Routes, Route, Link, Navigate, useLocation, useNavigatio
 import { LocaleProvider, useLocale } from "./i18n";
 import ShareButton from "./components/ShareButton";
 import SiteFooter from "./components/SiteFooter";
+import { useOverlayLayerActive } from "./utils/overlayLayer";
 
 // Entry portal route — the classic engine home lives here now (new home owns "/")
 const ENTRY_ROUTE = "/recommend";
@@ -153,6 +154,8 @@ function ScrollManager() {
     // 购物车（我的收藏）开关放在 App 级：打开时右侧悬浮按钮组 + 分享按钮要抬到
     // 浮层之上继续可见可点（Rex 2026-12-29）。
     const [cartOpen, setCartOpen] = useState(false);
+    // 任何 DetailOverlay（影片详情/电影节影片详情等）打开时，右侧悬浮按钮同样抬到浮层之上
+    const overlayActive = useOverlayLayerActive();
     return (
     <BrowserRouter>
       <ScrollManager />
@@ -194,8 +197,8 @@ function ScrollManager() {
                           <Route path="*" element={<div style={{padding: '20px', color: 'white'}}>404: Not Found</div>} />
         </Routes>
         </Suspense>
-        <LangButtonWrapper cartOpen={cartOpen} setCartOpen={setCartOpen} />
-        <ShareButtonWrapper cartOpen={cartOpen} />
+        <LangButtonWrapper cartOpen={cartOpen} overlayActive={overlayActive} setCartOpen={setCartOpen} />
+        <ShareButtonWrapper cartOpen={cartOpen} overlayActive={overlayActive} />
       </LocaleProvider>
     </BrowserRouter>
   );
@@ -569,22 +572,23 @@ function hideFloatingButtons(pathname) {
   return pathname === ENTRY_ROUTE || pathname === "/entry" || pathname === "/admin" || pathname === "/my-data";
 }
 
-function ShareButtonWrapper({ cartOpen = false }) {
+function ShareButtonWrapper({ cartOpen = false, overlayActive = false }) {
   const { locale } = useLocale();
   const { pathname } = useLocation();
   if (hideFloatingButtons(pathname)) return null;
-  return <ShareButton locale={locale} raised={!!cartOpen} />;
+  return <ShareButton locale={locale} raised={!!cartOpen || !!overlayActive} />;
 }
 
 const LANG_BUTTON_STYLE_APP = {
   fontFamily: "'Press Start 2P','Courier New',Courier,monospace",
 };
 
-function LangButtonWrapper({ cartOpen = false, setCartOpen }) {
+function LangButtonWrapper({ cartOpen = false, overlayActive = false, setCartOpen }) {
   const { locale, toggleLocale } = useLocale();
   const { pathname } = useLocation();
   const hidden = hideFloatingButtons(pathname);
   const setOpen = (v) => setCartOpen(typeof v === "function" ? v(cartOpen) : v);
+  const raised = !!cartOpen || !!overlayActive;
   // App root level (outside .graffiti-bg's `isolation: isolate` stacking
   // context) so it shares the exact same stacking behaviour as ShareButton:
   // visible above card detail overlays on every page.
@@ -592,7 +596,7 @@ function LangButtonWrapper({ cartOpen = false, setCartOpen }) {
   // 购物车打开时整组抬到浮层之上（z-[55] > DetailOverlay z-50），四个按钮依旧可见可点。
   return (
     <>
-      <div className={`fixed bottom-[116px] sm:bottom-[120px] right-3 sm:right-4 ${cartOpen ? "z-[55]" : "z-40"} flex flex-col gap-2`}>
+      <div className={`fixed bottom-[116px] sm:bottom-[120px] right-3 sm:right-4 ${raised ? "z-[55]" : "z-40"} flex flex-col gap-2`}>
         {!hidden && <InstallAppButton locale={locale} />}
         <FavoritesCartButton locale={locale} open={cartOpen} onClick={() => setOpen(!cartOpen)} />
         {!hidden && (

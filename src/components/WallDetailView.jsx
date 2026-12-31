@@ -23,6 +23,8 @@ export default function WallDetailView({ item, locale, onClose }) {
 
   const title = zh ? item.title : item.titleEn || item.title;
     const genres = Array.isArray(item.genre) ? item.genre : [];
+    // 电影节影片等没有 TMDB 补全的条目，导演来自条目自身（官方片单）
+    const directorText = (detailData || {}).director || item.director || "";
     const tmdbUrl = `https://www.themoviedb.org/${isTV ? "tv" : "movie"}/${item.tmdbId}`;
     // Exact IMDb page when imdb_id is available (new Worker field), else fallback search
     const imdbUrl = (detailData || {}).imdb_id
@@ -54,7 +56,7 @@ export default function WallDetailView({ item, locale, onClose }) {
         {...detailShareAttrs({
           locale, title, titleEn: item.titleEn, year: item.year,
           typeLabel: isTV ? (zh ? "剧集" : "TV") : (zh ? "电影" : "MOVIE"),
-          subtitle: (!isTV && (detailData || {}).director) || "",
+          subtitle: (!isTV && directorText) || "",
           summary: item.summary || (detailData || {}).overview || "",
           rating: item.rating, releaseDate: item.releaseDate,
           genres: Array.isArray(item.genre) ? item.genre : [],
@@ -107,9 +109,9 @@ export default function WallDetailView({ item, locale, onClose }) {
                 </span>
               )}
               <StarRating score={item.rating} max={10} />
-              {!isTV && (detailData || {}).director && (
+              {!isTV && directorText && (
                               <span className="bg-white text-black px-2 py-1 font-black text-xs border-2 border-black uppercase leading-snug break-words">
-                                🎬 {zh ? ((detailData || {}).directorEn || (detailData || {}).director) : (detailData || {}).director}
+                                🎬 {zh ? ((detailData || {}).directorEn || directorText) : ((detailData || {}).director || directorText)}
                               </span>
                             )}
                             {(detailData || {}).runtime && (

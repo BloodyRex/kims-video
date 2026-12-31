@@ -33,7 +33,7 @@ const TABS = [
   { id: "today", path: "/festivals", zh: "今天", en: "TODAY", icon: "Target", color: "#ff00ff" },
   { id: "week", path: "/festivals/week", zh: "本周", en: "WEEK", icon: "Calendar", color: "#ffff00" },
   { id: "month", path: "/festivals/month", zh: "月历", en: "MONTH", icon: "Calendar", color: "#00ffff" },
-  { id: "festivals", path: "/festivals/all", zh: "电影节库", en: "FESTIVALS", icon: "Film", color: "#ff00ff" },
+  { id: "festivals", path: "/festivals/all", zh: "电影节购票", en: "TICKETS", icon: "Film", color: "#ff00ff" },
   { id: "changes", path: "/festivals/changes", zh: "变更", en: "CHANGES", icon: "RefreshCw", color: "#ffff00" },
 ];
 const TAB_BY_PATH = Object.fromEntries(TABS.map((t) => [t.path, t.id]));
@@ -108,19 +108,37 @@ function buildFestivalColorMap(cards) {
   return map;
 }
 
+/**
+ * 海报候选地址链：优先走自家 poster-proxy（国内可访问），失败重试一次，
+ * 最后回退 TMDB 原图（海外网络可用）。逐级 onError 切换，全部失败才显示占位。
+ */
+function posterCandidates(src) {
+  if (!src) return [];
+  const proxy = posterProxy(src);
+  if (proxy === src) return [src];
+  return [proxy, `${proxy}&retry=1`, src];
+}
+
+function usePosterFallback(src) {
+  const [idx, setIdx] = useState(0);
+  useEffect(() => { setIdx(0); }, [src]);
+  const urls = useMemo(() => posterCandidates(src), [src]);
+  const url = urls[idx] || "";
+  const failed = !url;
+  return { url, failed, onError: () => setIdx((i) => i + 1) };
+}
+
 /** 排片行左侧的小海报（无海报 / 加载失败时不占位，保持「尽量显示」） */
 function FilmPoster({ src, alt = "", className = "w-7 h-10 sm:w-8 sm:h-11" }) {
-  const [failed, setFailed] = useState(false);
-  useEffect(() => { setFailed(false); }, [src]);
-  const url = src ? posterProxy(src) : "";
-  if (!url || failed) return null;
+  const { url, failed, onError } = usePosterFallback(src);
+  if (failed) return null;
   return (
     <img
       src={url}
       alt={alt}
       loading="lazy"
       decoding="async"
-      onError={() => setFailed(true)}
+      onError={onError}
       className={`${className} flex-shrink-0 object-cover border-2 border-black bg-[#1a1a1a]`}
     />
   );
@@ -128,10 +146,8 @@ function FilmPoster({ src, alt = "", className = "w-7 h-10 sm:w-8 sm:h-11" }) {
 
 /** 小图卡片里的海报（无海报时显示胶片图标占位） */
 function MiniPoster({ src, alt = "", className = "w-full h-full", iconClass = "w-4 h-4" }) {
-  const [failed, setFailed] = useState(false);
-  useEffect(() => { setFailed(false); }, [src]);
-  const url = src ? posterProxy(src) : "";
-  if (!url || failed) {
+  const { url, failed, onError } = usePosterFallback(src);
+  if (failed) {
     return (
       <div className={`${className} flex items-center justify-center bg-[#1a1a1a] text-[#ffff00]`}>
         <Icons.Film className={iconClass} />
@@ -144,7 +160,7 @@ function MiniPoster({ src, alt = "", className = "w-full h-full", iconClass = "w
       alt={alt}
       loading="lazy"
       decoding="async"
-      onError={() => setFailed(true)}
+      onError={onError}
       className={`${className} object-cover`}
     />
   );
@@ -161,7 +177,7 @@ function useJsonData(endpoint) {
     let cancelled = false;
     setLoading(true);
     setError(false);
-    fetch(endpoint)
+    fetch(endpoint, { cache: "no-cache" })
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then((json) => { if (!cancelled) setData(json); })
       .catch(() => { if (!cancelled) { setData(null); setError(true); } })
@@ -194,7 +210,9 @@ function useDetail(slug) {
     if (hit) { setState({ data: hit, loading: false, error: false, missing: false }); return undefined; }
     let cancelled = false;
     setState({ data: null, loading: true, error: false, missing: false });
-    fetch(`/api/festivals/${slug}.json`)
+    // no-cache：GitHub Pages 默认 max-age=600，刚发布的新数据（如新补的海报/tmdbId）
+    // 否则会被浏览器旧缓存盖住，表现为整页海报缺失。每次都带 ETag 校验，未变则 304。
+    fetch(`/api/festivals/${slug}.json`, { cache: "no-cache" })
       .then((r) => {
         const ct = (r.headers.get("content-type") || "").toLowerCase();
         if (!r.ok || !ct.includes("json")) throw missingEdition();
@@ -838,10 +856,32 @@ function card_city(card, locale) {
 
 // ── WEEK ─────────────────────────────────────────────
 /**
+ * 把电影节排片里的影片条目转成 WallDetailView 可用的 item：
+ * 有 tmdbId 时详情页会补齐导演/简介/类型/剧照等 TMDB 资料；没有 tmdbId 的
+ * 老片仍可打开详情，展示海报、片名、导演与官方链接。
+ */
+function festivalFilmItem(film, card) {
+  return {
+    tmdbId: film.tmdbId || undefined,
+    title: film.title || "",
+    titleEn: film.titleEn && film.titleEn !== film.title ? film.titleEn : undefined,
+    year: film.year || (card?.year ? String(card.year) : undefined),
+    poster: film.poster || undefined,
+    director: film.director || undefined,
+    country: film.country || undefined,
+    officialUrl: film.officialUrl || undefined,
+    mediaType: "movie",
+    genre: [],
+    festivalName: card?.name || "",
+    festivalSlug: card?.slug || "",
+  };
+}
+
+/**
  * 本周放映影片 · 单个电影节的可折叠分类：
  * 读取该届详情，取本周区间内的 SCREENING，按影片去重后显示小海报 + 片名 + 本周场次数。
  */
-function WeekFestivalFilms({ card, start, end, locale, onOpen }) {
+function WeekFestivalFilms({ card, start, end, locale, onFilm }) {
   const { data, loading, error } = useDetail(card.slug);
   const [open, setOpen] = useState(true);
   const zh = locale === "zh";
@@ -891,7 +931,7 @@ function WeekFestivalFilms({ card, start, end, locale, onOpen }) {
               <button
                 key={film.id}
                 type="button"
-                onClick={() => onOpen(card.slug)}
+                onClick={() => onFilm(film, card)}
                 title={`${title}${slots.length ? ` · ${slots.join(" / ")}` : ""}`}
                 className="block w-full text-left border-2 border-black bg-[#111] shadow-[2px_2px_0_0_#ffff00] hover:translate-y-0.5 hover:shadow-[1px_1px_0_0_#ffff00] transition-all"
               >
@@ -920,6 +960,7 @@ function WeekFestivalFilms({ card, start, end, locale, onOpen }) {
 function WeekView({ locale, onOpen }) {
   const { data, loading, error, retry } = useJsonData("/api/festivals.json");
   const [selected, setSelected] = useState(null);
+  const [filmDetail, setFilmDetail] = useState(null);
   if (loading) return <LoadingSpinner locale={locale} />;
   if (error) return <DataError locale={locale} onRetry={retry} />;
   if (!data) return <Empty locale={locale} />;
@@ -958,7 +999,14 @@ function WeekView({ locale, onOpen }) {
         {active.length ? (
           <div className="space-y-3">
             {active.map((f) => (
-              <WeekFestivalFilms key={f.slug} card={f} start={start} end={end} locale={locale} onOpen={onOpen} />
+              <WeekFestivalFilms
+                key={f.slug}
+                card={f}
+                start={start}
+                end={end}
+                locale={locale}
+                onFilm={(film, card) => setFilmDetail(festivalFilmItem(film, card))}
+              />
             ))}
           </div>
         ) : (
@@ -1003,6 +1051,12 @@ function WeekView({ locale, onOpen }) {
           </div>
         );
       })}
+
+      {filmDetail && (
+        <DetailOverlay onClose={() => setFilmDetail(null)}>
+          <WallDetailView item={filmDetail} locale={locale} onClose={() => setFilmDetail(null)} />
+        </DetailOverlay>
+      )}
     </div>
   );
 }
@@ -1254,7 +1308,7 @@ function FestivalsView({ locale, onOpen }) {
     <div className="space-y-4">
       <div className="border-4 border-black bg-black max-sm:p-0 sm:p-3" style={{ boxShadow: "6px 6px 0 0 #ff00ff" }}>
         <h2 className="text-sm sm:text-lg font-black pixel-font text-white uppercase">
-          {locale === "zh" ? "电影节库" : "FESTIVAL DATABASE"} · {filtered.length}/{cards.length}
+          {locale === "zh" ? "电影节购票" : "FESTIVAL TICKETS"} · {filtered.length}/{cards.length}
         </h2>
         <p className="text-[10px] text-gray-400 mt-1">
           {locale === "zh"
