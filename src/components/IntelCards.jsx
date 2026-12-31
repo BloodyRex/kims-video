@@ -156,6 +156,9 @@ export function CardShell({ children, className = "" }) {
 
 // ── 星标收藏按钮 ──
 export function makeEntry(item, type) {
+  // 收藏排序按上映时间倒序（对齐电影墙）：保存时一并记录 releaseDate
+  const releaseDate =
+    item.releaseDate || item.latestAirDate || item.firstAirDate || item.seriesFirstAirDate || undefined;
   return {
     id: item.tmdbId
       ? `tmdb:${item.tmdbId}`
@@ -166,6 +169,7 @@ export function makeEntry(item, type) {
     title: item.titleEn || item.title || "",
     titleEn: item.titleEn || undefined,
     year: item.year || undefined,
+    ...(releaseDate ? { releaseDate } : {}),
     poster: item.poster || item.cover || undefined,
     source: "kims-video",
     summary: item.summary || undefined,

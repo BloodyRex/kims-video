@@ -22,6 +22,7 @@ import { createFetcher, nowIso, daysBetween } from "./lib.mjs";
 import { normalize, validate } from "./normalize.mjs";
 import { detectChanges, summarize } from "./diff.mjs";
 import { buildPublished, registryOnlyStore, blockedEditions, authorizationAllows, GATE_ENFORCED } from "./publish.mjs";
+import { withFilmPosters } from "./posters.mjs";
 import * as biff from "./adapters/biff.mjs";
 import * as idfa from "./adapters/idfa.mjs";
 import * as bfi from "./adapters/bfi.mjs";
@@ -54,6 +55,7 @@ const opt = (name, dflt = null) => {
 
 const FORCE = flag("force");
 const DRY = flag("dry-run");
+const PUBLISH_ONLY = flag("publish-only");
 const ONLY = opt("only");
 const PROXY = opt("proxy");
 const SNAPSHOT = opt("snapshot"); // 离线快照目录：用本地已抓页面替代网络抓取（未获授权时的合规模式）
@@ -162,6 +164,11 @@ async function main() {
       const adapter = festival.adapter ? ADAPTERS[festival.adapter] : null;
       if (!adapter) {
         entry.action = "registry-only (no adapter)";
+        report.editions.push(entry);
+        continue;
+      }
+      if (PUBLISH_ONLY) {
+        entry.action = "skipped (publish-only)";
         report.editions.push(entry);
         continue;
       }
@@ -282,8 +289,13 @@ async function main() {
   // ── 发布授权门禁（P1）── 未明确放行（granted / testing）的届次不得进入任何公开产物。
   // 门禁在「写盘前」集中执行：详情文件也只写已放行届次，杜绝旧待授权数据被重新发布。
   // 注意：只决定「是否发布」，绝不修改 store 自身字段，也不改动磁盘上的 editions/*.json。
-  const publishable = stores.filter((s) => authorizationAllows(s.festival?.authorization));
-  report.blockedEditions = blockedEditions(stores);
+  // 影片海报（2026-12-31）：从 data/festivals/film-posters.json 缓存合并进 films（只加 poster 字段，
+  // 不覆盖官方事实），详情页与本周页即可显示小海报。
+  const posterCache = readJson(join(DATA_DIR, "film-posters.json"), null);
+  const posterEntries = posterCache?.entries || {};
+  const publishStores = stores.map((s) => withFilmPosters(s, posterEntries));
+  const publishable = publishStores.filter((s) => authorizationAllows(s.festival?.authorization));
+  report.blockedEditions = blockedEditions(publishStores);
   if (GATE_ENFORCED && report.blockedEditions.length) {
     log(
       `[run] authorization gate blocked ${report.blockedEditions.length} edition(s): ` +
@@ -304,7 +316,7 @@ async function main() {
       writeJson(join(ROOT, "data", "festivals", "last-run.json"), report);
       process.exit(1);
     }
-    const published = buildPublished({ stores, changes: changeLog.changes || [], now });
+    const published = buildPublished({ stores: publishStores, changes: changeLog.changes || [], now });
     for (const store of publishable) {
       const detail = { ...store };
       delete detail.warnings;

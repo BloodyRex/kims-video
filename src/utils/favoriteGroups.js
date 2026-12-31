@@ -25,7 +25,37 @@ export const FAV_GROUPS = [
   { key: "like-music", status: "like", kind: "music", labelKey: "fav.group.like.music" },
 ];
 
-/** 按 6 个细分分组把收藏列表分桶，返回 { [groupKey]: fav[] } */
+/**
+ * 收藏卡片排序（2026-12-31）：默认按「上映时间」倒序，参考电影墙的排列方式
+ * （wall.json 按 releaseDate 降序；没有日期的条目排在最后，按收藏时间倒序）。
+ *  - 影视条目优先用 releaseDate（旧收藏可能只有 year，回退到 year-01-01）；
+ *  - 音乐等没有日期的条目排在所有有日期条目之后，按 addedAt 倒序；
+ *  - 同一天上映的条目按加入收藏的时间倒序（稳定、可预期）。
+ */
+export function favoriteTimeKey(fav) {
+  const d = fav && (fav.releaseDate || fav.latestAirDate || fav.firstAirDate || fav.seriesFirstAirDate);
+  if (d) return String(d);
+  const y = parseInt(fav && fav.year, 10);
+  if (Number.isFinite(y) && y > 0) return `${y}-01-01`;
+  return "";
+}
+
+export function sortFavoritesByTime(list) {
+  return [...(list || [])].sort((a, b) => {
+    const da = favoriteTimeKey(a);
+    const db = favoriteTimeKey(b);
+    if (da && db) {
+      const cmp = db.localeCompare(da);
+      if (cmp !== 0) return cmp;
+      return (b.addedAt || 0) - (a.addedAt || 0);
+    }
+    if (da) return -1; // 有日期的排在无日期之前（对齐电影墙：无日期沉底）
+    if (db) return 1;
+    return (b.addedAt || 0) - (a.addedAt || 0);
+  });
+}
+
+/** 按 6 个细分分组把收藏列表分桶，返回 { [groupKey]: fav[] }（组内按时间倒序） */
 export function groupFavorites(favs) {
   const out = {};
   for (const g of FAV_GROUPS) out[g.key] = [];
@@ -36,6 +66,7 @@ export function groupFavorites(favs) {
     if (out[key]) out[key].push(f);
     else out[`${status}-movie`].push(f);
   }
+  for (const g of FAV_GROUPS) out[g.key] = sortFavoritesByTime(out[g.key]);
   return out;
 }
 

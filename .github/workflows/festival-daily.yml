@@ -36,6 +36,21 @@ jobs:
       - name: Fetch official festival data (throttled per edition)
         run: node scripts/festivals/run.mjs
 
+      # 影片海报解析（TMDB，经 intel worker，增量缓存 data/festivals/film-posters.json）：
+      # 每次最多解析 80 部新影片；失败不阻断发布（run.mjs 会用已有缓存合并 poster）。
+      - name: Resolve film posters (TMDB, cached, best-effort)
+        if: always()
+        run: node scripts/festivals/resolve-posters.mjs
+        env:
+          POSTER_BUDGET: "80"
+        continue-on-error: true
+
+      # 把新解析到的海报合并进已发布详情文件（只重写产物，不重新抓取）
+      - name: Publish with film posters (no fetch)
+        if: always()
+        run: node scripts/festivals/run.mjs --publish-only
+        continue-on-error: true
+
       - name: Show run report
         if: always()
         run: |

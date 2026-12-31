@@ -129,6 +129,7 @@ export function blockedEditions(stores) {
 function cardOf(store, { today, changes }) {
   const tz = store.edition.timezone;
   const entries = store.screenings || [];
+  const filmById = new Map((store.films || []).map((f) => [f.id, f]));
   const todayEntries = entries.filter((s) => s.date === today);
   const venuesToday = new Set(todayEntries.map((s) => s.venueId));
   const items = todayEntries.slice(0, 160).map((s) => ({
@@ -142,6 +143,8 @@ function cardOf(store, { today, changes }) {
     subtitle: s.subtitle,
     qa: s.qa,
     ticketStatus: s.ticketStatus || null,
+    // 影片海报（有则落键，供今日排片行显示小图；无海报不落键）
+    ...(s.filmId && filmById.get(s.filmId)?.poster ? { poster: filmById.get(s.filmId).poster } : {}),
     // 票价仅在来源确有官方价时落键；无价则不落键，避免给未接入票价的届次写入 null 噪声
     ...(s.minPrice ? { minPrice: s.minPrice } : {}),
     ticketUrl: s.ticketUrl,

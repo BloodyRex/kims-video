@@ -12,6 +12,7 @@ import { useActiveTabScroll } from "../hooks/useActiveTabScroll";
 import { CITY_ZH, COUNTRY_ZH, SECTION_ZH, VENUE_ZH, glossSourceLabel } from "./festivalGlossary.js";
 import SiteFooter from "./SiteFooter";
 import SubscribeSection from "./SubscribeSection";
+import { posterProxy } from "../utils/url";
 
 /**
  * FESTIVAL CALENDAR / 全球电影节排片日历
@@ -83,6 +84,71 @@ const TYPE_ZH = {
   "FAMILY / YOUTH": "家庭/青少年", EXPERIMENTAL: "实验", GENRE: "类型", IMMERSIVE: "沉浸式",
   CLASSIC: "经典", RESTORED: "修复",
 };
+
+// 月历 / 周视图的「按电影节分色」色板（黑底高对比，避开状态色语义）。
+// 同一个 festivalId 在不同届次保持同色，不同电影节按注册表顺序取不同颜色。
+const FESTIVAL_PALETTE = [
+  "#00ffff", "#ffff00", "#ff00ff", "#ff7a45", "#7cff00",
+  "#b388ff", "#ff5fa2", "#00ffa3", "#5ea8ff", "#ffd166",
+  "#ff4d6d", "#9dff5e",
+];
+
+function buildFestivalColorMap(cards) {
+  const map = new Map();
+  const byFestival = new Map();
+  let i = 0;
+  for (const c of cards || []) {
+    const fid = c.festivalId || c.slug;
+    if (!byFestival.has(fid)) {
+      byFestival.set(fid, FESTIVAL_PALETTE[i % FESTIVAL_PALETTE.length]);
+      i++;
+    }
+    map.set(c.slug, byFestival.get(fid));
+  }
+  return map;
+}
+
+/** 排片行左侧的小海报（无海报 / 加载失败时不占位，保持「尽量显示」） */
+function FilmPoster({ src, alt = "", className = "w-7 h-10 sm:w-8 sm:h-11" }) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => { setFailed(false); }, [src]);
+  const url = src ? posterProxy(src) : "";
+  if (!url || failed) return null;
+  return (
+    <img
+      src={url}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+      className={`${className} flex-shrink-0 object-cover border-2 border-black bg-[#1a1a1a]`}
+    />
+  );
+}
+
+/** 小图卡片里的海报（无海报时显示胶片图标占位） */
+function MiniPoster({ src, alt = "", className = "w-full h-full", iconClass = "w-4 h-4" }) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => { setFailed(false); }, [src]);
+  const url = src ? posterProxy(src) : "";
+  if (!url || failed) {
+    return (
+      <div className={`${className} flex items-center justify-center bg-[#1a1a1a] text-[#ffff00]`}>
+        <Icons.Film className={iconClass} />
+      </div>
+    );
+  }
+  return (
+    <img
+      src={url}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+      className={`${className} object-cover`}
+    />
+  );
+}
 
 // ── 取数 ──────────────────────────────────────────────
 function useJsonData(endpoint) {
@@ -340,14 +406,15 @@ function Empty({ locale, text }) {
   );
 }
 
-/** 单条排片行 —— 所有事实字段均来自官方页面 */
-function ScreeningRow({ s, locale, color = "#ffff00" }) {
+/** 单条排片行 —— 所有事实字段均来自官方页面；有海报时左侧显示小图 */
+function ScreeningRow({ s, locale, color = "#ffff00", poster = "" }) {
   const k = KIND[s.kind] || KIND.TBA;
   return (
     <div className="flex gap-2 items-start py-1.5 border-b border-gray-800 last:border-b-0">
       <span className="text-xs sm:text-sm font-black tabular-nums pt-0.5 flex-shrink-0" style={{ color }}>
         {s.time || s.localTime}
       </span>
+      <FilmPoster src={poster} alt={s.title || ""} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="text-xs sm:text-sm text-white font-bold break-words">{s.title || "—"}</span>
@@ -517,7 +584,7 @@ function FestivalCard({ card, locale, onOpen }) {
                         {locale === "zh" ? VENUE_ZH[venue] || venue : venue} <span className="text-gray-600">({list.length})</span>
                       </div>
                       <div className="pl-2 border-l-2 border-gray-800">
-                        {shown.map((i) => <ScreeningRow key={i.id} s={i} locale={locale} color={s.color} />)}
+                        {shown.map((i) => <ScreeningRow key={i.id} s={i} locale={locale} color={s.color} poster={i.poster || ""} />)}
                         {!expanded && list.length > limit ? (
                           <button onClick={() => setExpanded(true)} className="text-[9px] pixel-font text-[#00ffff] mt-1 hover:text-white">
                             {locale === "zh" ? `+ 展开其余 ${list.length - limit} 场` : `+ ${list.length - limit} MORE`}
@@ -770,6 +837,86 @@ function card_city(card, locale) {
 }
 
 // ── WEEK ─────────────────────────────────────────────
+/**
+ * 本周放映影片 · 单个电影节的可折叠分类：
+ * 读取该届详情，取本周区间内的 SCREENING，按影片去重后显示小海报 + 片名 + 本周场次数。
+ */
+function WeekFestivalFilms({ card, start, end, locale, onOpen }) {
+  const { data, loading, error } = useDetail(card.slug);
+  const [open, setOpen] = useState(true);
+  const zh = locale === "zh";
+  const info = useMemo(() => {
+    const filmById = new Map((data?.films || []).map((f) => [f.id, f]));
+    const week = (data?.screenings || []).filter(
+      (s) => s.kind === "SCREENING" && s.date >= start && s.date <= end
+    );
+    const map = new Map();
+    for (const s of week) {
+      const f = filmById.get(s.filmId) || { id: s.filmId, title: s.title };
+      let e = map.get(f.id);
+      if (!e) {
+        e = { film: f, count: 0, slots: [] };
+        map.set(f.id, e);
+      }
+      e.count++;
+      if (e.slots.length < 3) e.slots.push(`${s.date.slice(5)} ${s.localTime}`);
+    }
+    const films = [...map.values()].sort((a, b) =>
+      String(a.film.title || "").localeCompare(String(b.film.title || ""))
+    );
+    return { films, total: week.length };
+  }, [data, start, end]);
+  const countText = loading
+    ? zh ? "加载中…" : "LOADING…"
+    : zh ? `${info.films.length} 部 · ${info.total} 场` : `${info.films.length} FILMS · ${info.total} SCREENINGS`;
+
+  return (
+    <FavGroup
+      title={fname(card.name, locale)}
+      countText={countText}
+      open={open}
+      onToggle={() => setOpen((v) => !v)}
+    >
+      {loading ? (
+        <p className="text-[10px] pixel-font text-gray-500 py-2">
+          {zh ? "正在加载本周排片…" : "Loading this week's schedule…"}
+        </p>
+      ) : error ? (
+        <p className="text-[10px] text-red-400 py-2">{zh ? "排片加载失败" : "Failed to load schedule"}</p>
+      ) : info.films.length ? (
+        <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-1.5 sm:gap-2">
+          {info.films.map(({ film, count, slots }) => {
+            const title = contentText(film.title, locale, film.titleZh) || film.title || "—";
+            return (
+              <button
+                key={film.id}
+                type="button"
+                onClick={() => onOpen(card.slug)}
+                title={`${title}${slots.length ? ` · ${slots.join(" / ")}` : ""}`}
+                className="block w-full text-left border-2 border-black bg-[#111] shadow-[2px_2px_0_0_#ffff00] hover:translate-y-0.5 hover:shadow-[1px_1px_0_0_#ffff00] transition-all"
+              >
+                <div className="relative w-full aspect-[2/3] overflow-hidden bg-[#1a1a1a]">
+                  <MiniPoster src={film.poster} alt={title} />
+                </div>
+                <div className="px-1 py-0.5 text-[8px] sm:text-[9px] font-bold text-white truncate leading-tight">
+                  {title}
+                </div>
+                <div className="px-1 pb-0.5 text-[7px] sm:text-[8px] font-mono text-[#00ffff] truncate leading-tight">
+                  {zh ? `${count} 场` : `${count}×`}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <p className="text-[10px] text-gray-500 py-2">
+          {zh ? "本周该电影节没有已公布排片。" : "No published screenings this week."}
+        </p>
+      )}
+    </FavGroup>
+  );
+}
+
 function WeekView({ locale, onOpen }) {
   const { data, loading, error, retry } = useJsonData("/api/festivals.json");
   const [selected, setSelected] = useState(null);
@@ -783,6 +930,8 @@ function WeekView({ locale, onOpen }) {
   const end = days[6];
   const active = cards.filter((c) => c.startDate <= end && c.endDate >= start);
   const cal = data.calendar || {};
+  const colorOf = buildFestivalColorMap(cards);
+  const zh = locale === "zh";
 
   const dayCards = (d) => active.filter((c) => c.startDate <= d && c.endDate >= d);
 
@@ -790,14 +939,32 @@ function WeekView({ locale, onOpen }) {
     <div className="space-y-4">
       <div className="border-4 border-black bg-black max-sm:p-0 sm:p-3" style={{ boxShadow: "6px 6px 0 0 #ffff00" }}>
         <h2 className="text-sm sm:text-lg font-black pixel-font text-white uppercase">
-          {locale === "zh" ? `本周 · ${fmtDateRange(start, end, locale)}` : `WEEK · ${fmtDateRange(start, end, locale)}`}
+          {zh ? `本周 · ${fmtDateRange(start, end, locale)}` : `WEEK · ${fmtDateRange(start, end, locale)}`}
         </h2>
         <p className="text-[10px] text-gray-400 mt-1">
-          {locale === "zh"
-            ? `${active.length} 个电影节在本周内活动；点开任意一天查看当日影片场次。`
-            : `${active.length} festival(s) active this week — open any day for its screenings.`}
+          {zh
+            ? `${active.length} 个电影节在本周内活动；下方按正在放映的电影节分类展示本周影片，点开任意一天查看当日场次。`
+            : `${active.length} festival(s) active this week — this week's films are grouped by festival below; open any day for its screenings.`}
         </p>
       </div>
+
+      {/* 本周放映影片：按正在放映的电影节可折叠分类，小海报展示 */}
+      <section>
+        <SectionHeader
+          label={zh ? "本周放映影片" : "FILMS THIS WEEK"}
+          count={active.length}
+          color="#ff00ff"
+        />
+        {active.length ? (
+          <div className="space-y-3">
+            {active.map((f) => (
+              <WeekFestivalFilms key={f.slug} card={f} start={start} end={end} locale={locale} onOpen={onOpen} />
+            ))}
+          </div>
+        ) : (
+          <Empty locale={locale} text={zh ? "本周没有已收录的电影节在放映" : "No tracked festival is screening this week"} />
+        )}
+      </section>
 
       {days.map((d) => {
         const list = dayCards(d);
@@ -812,25 +979,25 @@ function WeekView({ locale, onOpen }) {
               <span className={`text-xs sm:text-sm font-black pixel-font ${isToday ? "text-[#ff00ff]" : "text-white"}`}>
                 {dayOfWeek(d, locale)} {fmtDate(d, locale, false)}
               </span>
-              {isToday ? <span className="text-[8px] pixel-font bg-[#ff00ff] text-black px-1 border border-black">{locale === "zh" ? "今天" : "TODAY"}</span> : null}
+              {isToday ? <span className="text-[8px] pixel-font bg-[#ff00ff] text-black px-1 border border-black">{zh ? "今天" : "TODAY"}</span> : null}
               <span className="text-[9px] pixel-font text-gray-500 ml-auto">
-                {locale === "zh" ? `${c.screenings} 场 · ${c.events} 活动 · ${list.length} 个电影节` : `${c.screenings} screenings · ${c.events} events · ${list.length} festivals`}
+                {zh ? `${c.screenings} 场 · ${c.events} 活动 · ${list.length} 个电影节` : `${c.screenings} screenings · ${c.events} events · ${list.length} festivals`}
               </span>
             </button>
             <div className="px-3 pb-3 flex flex-wrap gap-1.5">
               {list.length ? list.map((f) => {
-                const s = STATUS[f.status] || STATUS.TBC;
+                const color = colorOf.get(f.slug) || (STATUS[f.status] || STATUS.TBC).color;
                 return (
                   <button
                     key={f.slug}
                     onClick={() => onOpen(f.slug)}
-                    className="px-2 py-1 border-2 border-black text-[10px] font-black bg-gray-900 hover:bg-gray-800 text-white"
-                    style={{ borderColor: s.color }}
+                    className="px-2 py-1 border-2 border-black text-[10px] font-black bg-gray-900 hover:bg-gray-800"
+                    style={{ borderColor: color, color }}
                   >
                     {fname(f.name, locale)}
                   </button>
                 );
-              }) : <span className="text-[10px] text-gray-600 pixel-font">{locale === "zh" ? "无已收录电影节" : "NO TRACKED FESTIVAL"}</span>}
+              }) : <span className="text-[10px] text-gray-600 pixel-font">{zh ? "无已收录电影节" : "NO TRACKED FESTIVAL"}</span>}
             </div>
             {selected === d ? <DaySchedulePanel date={d} active={list} locale={locale} onOpen={onOpen} /> : null}
           </div>
@@ -850,6 +1017,10 @@ function DaySchedulePanel({ date, active, locale, onOpen }) {
 
 function DayFestivalSchedule({ date, card, locale, onOpen }) {
   const { data, loading, error } = useDetail(card.slug);
+  const filmById = useMemo(
+    () => new Map((data?.films || []).map((f) => [f.id, f])),
+    [data?.films]
+  );
   const items = useMemo(
     () => (data?.screenings || []).filter((s) => s.date === date).sort((a, b) => a.localTime.localeCompare(b.localTime)),
     [data, date]
@@ -867,7 +1038,14 @@ function DayFestivalSchedule({ date, card, locale, onOpen }) {
       </div>
       {items.length ? (
         <>
-          {limited.map((s) => <ScreeningRow key={s.id} s={s} locale={locale} />)}
+          {limited.map((s) => (
+            <ScreeningRow
+              key={s.id}
+              s={s}
+              locale={locale}
+              poster={filmById.get(s.filmId)?.poster || ""}
+            />
+          ))}
           {items.length > limited.length ? (
             <button onClick={() => onOpen(card.slug)} className="text-[9px] pixel-font text-[#00ffff] mt-1">
               {locale === "zh" ? `还有 ${items.length - limited.length} 条 → 完整排片` : `+ ${items.length - limited.length} more → full schedule`}
@@ -906,6 +1084,11 @@ function MonthView({ locale, onOpen }) {
     setPicked(null);
   };
   const festivalsOn = (d) => cards.filter((c) => c.startDate <= d && c.endDate >= d);
+  const colorOf = buildFestivalColorMap(cards);
+  const monthEnd = `${cursor}-${String(daysInMonth).padStart(2, "0")}`;
+  const monthFestivals = cards
+    .filter((c) => c.startDate <= monthEnd && c.endDate >= first)
+    .sort((a, b) => a.startDate.localeCompare(b.startDate));
 
   return (
     <div className="space-y-4">
@@ -921,12 +1104,33 @@ function MonthView({ locale, onOpen }) {
           </div>
         </div>
         <p className="text-[10px] text-gray-400 mt-1">
-          {locale === "zh" ? "月历只展示电影节档期；具体影片进入详情页。" : "Month shows festival runs only — film details are in the festival page."}
+          {locale === "zh"
+            ? "月历只展示电影节档期；不同电影节以不同颜色标注，具体影片进入详情页。"
+            : "Month shows festival runs only — each festival has its own colour; film details are in the festival page."}
         </p>
       </div>
 
       <div className="border-4 border-black bg-black p-2 overflow-x-auto">
         <div className="min-w-[640px]">
+          {monthFestivals.length ? (
+            <div className="flex flex-wrap gap-1.5 mb-2">
+              {monthFestivals.map((f) => {
+                const color = colorOf.get(f.slug) || "#ffffff";
+                return (
+                  <button
+                    key={f.slug}
+                    type="button"
+                    onClick={() => onOpen(f.slug)}
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 border-2 border-black bg-gray-950 text-[9px] font-black hover:bg-gray-900 transition-colors"
+                    style={{ color, borderColor: color }}
+                  >
+                    <span className="inline-block w-2 h-2 flex-shrink-0" style={{ background: color }} />
+                    {fname(f.name, locale)}
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
           <div className="grid grid-cols-7 gap-1 mb-1">
             {(locale === "zh" ? ["日", "一", "二", "三", "四", "五", "六"] : ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]).map((d) => (
               <div key={d} className="text-center text-[9px] pixel-font text-gray-500 uppercase py-1">{d}</div>
@@ -950,9 +1154,14 @@ function MonthView({ locale, onOpen }) {
                   </div>
                   <div className="space-y-0.5 mt-0.5">
                     {fs.slice(0, 2).map((f) => {
-                      const s = STATUS[f.status] || STATUS.TBC;
+                      const color = colorOf.get(f.slug) || (STATUS[f.status] || STATUS.TBC).color;
                       return (
-                        <div key={f.slug} className="text-[8px] px-0.5 truncate border-l-2" style={{ borderColor: s.color, color: s.color }}>
+                        <div
+                          key={f.slug}
+                          className="text-[8px] px-0.5 truncate border-l-2 font-bold"
+                          style={{ borderColor: color, color }}
+                          title={fname(f.name, locale)}
+                        >
                           {fname(f.name, locale)}
                         </div>
                       );
@@ -976,18 +1185,31 @@ function MonthView({ locale, onOpen }) {
           </div>
           {festivalsOn(picked).length ? (
             <div className="space-y-2">
-              {festivalsOn(picked).map((f) => (
-                <div key={f.slug} className="border-2 border-gray-800 p-2 flex flex-wrap items-center gap-2">
-                  <StatusBadge status={f.status} locale={locale} small />
-                  <button onClick={() => onOpen(f.slug)} className="text-xs font-black text-white hover:text-[#ffff00]">{fname(f.name, locale)}</button>
-                  <span className="text-[9px] pixel-font text-gray-500">
-                    {locale === "zh" ? `今日 ${(cal[picked]?.screenings || 0)} 场` : `${cal[picked]?.screenings || 0} screenings`}
-                  </span>
-                  <button onClick={() => onOpen(f.slug)} className="ml-auto text-[9px] pixel-font text-[#00ffff] hover:text-white">
-                    {locale === "zh" ? "排片 »" : "SCHEDULE »"}
-                  </button>
-                </div>
-              ))}
+              {festivalsOn(picked).map((f) => {
+                const color = colorOf.get(f.slug) || "#ffffff";
+                return (
+                  <div
+                    key={f.slug}
+                    className="border-2 border-gray-800 p-2 flex flex-wrap items-center gap-2 border-l-4"
+                    style={{ borderLeftColor: color }}
+                  >
+                    <StatusBadge status={f.status} locale={locale} small />
+                    <button
+                      onClick={() => onOpen(f.slug)}
+                      className="text-xs font-black hover:underline"
+                      style={{ color }}
+                    >
+                      {fname(f.name, locale)}
+                    </button>
+                    <span className="text-[9px] pixel-font text-gray-500">
+                      {locale === "zh" ? `今日 ${(cal[picked]?.screenings || 0)} 场` : `${cal[picked]?.screenings || 0} screenings`}
+                    </span>
+                    <button onClick={() => onOpen(f.slug)} className="ml-auto text-[9px] pixel-font text-[#00ffff] hover:text-white">
+                      {locale === "zh" ? "排片 »" : "SCHEDULE »"}
+                    </button>
+                  </div>
+                );
+              })}
             </div>
           ) : (
             <p className="text-[10px] text-gray-600">{locale === "zh" ? "这一天没有已收录的电影节" : "No tracked festival on this day"}</p>
@@ -1558,7 +1780,15 @@ function DetailView({ slug, locale, onBack }) {
                             {locale === "zh" ? VENUE_ZH[v] || v : v} <span className="text-gray-600">({list.length})</span>
                           </div>
                           <div className="pl-2 border-l-2 border-gray-800">
-                            {list.map((x) => <ScreeningRow key={x.id} s={x} locale={locale} color={s.color} />)}
+                            {list.map((x) => (
+                              <ScreeningRow
+                                key={x.id}
+                                s={x}
+                                locale={locale}
+                                color={s.color}
+                                poster={filmById.get(x.filmId)?.poster || ""}
+                              />
+                            ))}
                           </div>
                         </div>
                       ))}
@@ -1601,10 +1831,13 @@ function DetailView({ slug, locale, onBack }) {
                       const director = contentText(f.director, locale, f.directorZh);
                       const country = contentText(f.country, locale, f.countryZh);
                       return (
-                        <div key={f.id} className="text-[10px] text-gray-300 border-l-2 border-gray-800 pl-2 break-words">
-                          <span className="text-white font-bold">{title}</span>
-                          {director ? <span className="text-gray-500"> · {director}</span> : null}
-                          {country ? <span className="text-gray-600"> · {country}</span> : null}
+                        <div key={f.id} className="flex items-start gap-2 text-[10px] text-gray-300 border-l-2 border-gray-800 pl-2 py-0.5 break-words">
+                          <FilmPoster src={f.poster} alt={title} className="w-8 h-11 sm:w-9 sm:h-12" />
+                          <div className="min-w-0">
+                            <span className="text-white font-bold">{title}</span>
+                            {director ? <span className="text-gray-500"> · {director}</span> : null}
+                            {country ? <span className="text-gray-600"> · {country}</span> : null}
+                          </div>
                         </div>
                       );
                     })}
