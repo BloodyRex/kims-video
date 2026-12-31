@@ -1,7 +1,1767 @@
 {
- "updated": "2026-12-31T17:10:33Z",
- "count7d": 1,
+ "updated": "2026-12-31T17:38:21Z",
+ "count7d": 89,
  "changes": [
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270102-202701021430-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270102-202701021430",
+   "label": "Barren Lives — 2027-01-02 14:30 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Barren Lives",
+     "to": "Aferim!",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/barren-lives-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270102-202701021645-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270102-202701021645",
+   "label": "Black God, White Devil — 2027-01-02 16:45 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Black God, White Devil",
+     "to": "Amour",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/black-god-white-devil-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270102-202701021930-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270102-202701021930",
+   "label": "Jabberwocky — 2027-01-02 19:30 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Jabberwocky",
+     "to": "California Dreamin'",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/jabberwocky-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270103-202701031430-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270103-202701031430",
+   "label": "The Guns — 2027-01-03 14:30 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "The Guns",
+     "to": "Jabberwocky",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-guns-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270103-202701031630-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270103-202701031630",
+   "label": "São Paulo, Incorporated — 2027-01-03 16:30 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "São Paulo, Incorporated",
+     "to": "If I Want to Whistle, I Whistle",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/sao-paulo-incorporated-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270103-202701031930-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270103-202701031930",
+   "label": "Time Bandits — 2027-01-03 19:30 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Time Bandits",
+     "to": "Man Marked for Death, 20 Years Later",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/time-bandits-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270109-202701091430-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270109-202701091430",
+   "label": "Journey to the Beginning of Time — 2027-01-09 14:30 · M+ Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Journey to the Beginning of Time",
+     "to": "Child's Pose",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/journey-to-the-beginning-of-time-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270109-202701091630-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270109-202701091630",
+   "label": "Invention for Destruction — 2027-01-09 16:30 · M+ Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Invention for Destruction",
+     "to": "Black God, White Devil",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/invention-for-destruction-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270110-202701101430-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270110-202701101430",
+   "label": "The Fabulous Baron Munchausen — 2027-01-10 14:30 · M+ Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "The Fabulous Baron Munchausen",
+     "to": "Iracema",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-fabulous-baron-munchausen-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270110-202701101630-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270110-202701101630",
+   "label": "The Sorcerer's Apprentice — 2027-01-10 16:30 · M+ Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "The Sorcerer's Apprentice",
+     "to": "Lemmings",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-sorcerers-apprentice-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270110-202701101845-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270110-202701101845",
+   "label": "The Adventures of Baron Munchausen — 2027-01-10 18:45 · M+ Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "The Adventures of Baron Munchausen",
+     "to": "Invention for Destruction",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-adventures-of-baron-munchausen-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270116-202701161430-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270116-202701161430",
+   "label": "The Hour and Turn of Augusto Matraga — 2027-01-16 14:30 · EMP Cinemas iSQUARE",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "The Hour and Turn of Augusto Matraga",
+     "to": "Journey to the Beginning of Time",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-hour-and-turn-of-augusto-matraga-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270116-202701161700-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270116-202701161700",
+   "label": "Entranced Earth — 2027-01-16 17:00 · EMP Cinemas iSQUARE",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Entranced Earth",
+     "to": "Barren Lives",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/entranced-earth-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270116-202701161930-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270116-202701161930",
+   "label": "Monty Python and the Holy Grail — 2027-01-16 19:30 · EMP Cinemas iSQUARE",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Monty Python and the Holy Grail",
+     "to": "Entranced Earth",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/monty-python-and-the-holy-grail-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270117-202701171430-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270117-202701171430",
+   "label": "Antonio das Mortes — 2027-01-17 14:30 · EMP Cinemas iSQUARE",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Antonio das Mortes",
+     "to": "4 Months, 3 Weeks and 2 Days",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/antonio-das-mortes-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270117-202701171745-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270117-202701171745",
+   "label": "Iracema — 2027-01-17 17:45 · EMP Cinemas iSQUARE",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Iracema",
+     "to": "Bye Bye Brazil",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/iracema-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270117-202701172000-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270117-202701172000",
+   "label": "Monty Python's Life of Brian — 2027-01-17 20:00 · EMP Cinemas iSQUARE",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Monty Python's Life of Brian",
+     "to": "Funny Games (2007)",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/monty-pythons-life-of-brian-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270123-202701231430-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270123-202701231430",
+   "label": "Bye Bye Brazil — 2027-01-23 14:30 · PREMIERE Elements",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Bye Bye Brazil",
+     "to": "Antonio das Mortes",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/bye-bye-brazil-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270123-202701231700-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270123-202701231700",
+   "label": "Man Marked for Death, 20 Years Later — 2027-01-23 17:00 · PREMIERE Elements",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Man Marked for Death, 20 Years Later",
+     "to": "Code Unknown",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/man-marked-for-death-20-years-later-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270123-202701231930-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270123-202701231930",
+   "label": "Monty Python's The Meaning of Life — 2027-01-23 19:30 · PREMIERE Elements",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Monty Python's The Meaning of Life",
+     "to": "Hidden",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/monty-pythons-the-meaning-of-life-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270124-202701241430-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270124-202701241430",
+   "label": "Jabberwocky — 2027-01-24 14:30 · PREMIERE Elements",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Jabberwocky",
+     "to": "California Dreamin'",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/jabberwocky-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270124-202701241645-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270124-202701241645",
+   "label": "Barren Lives — 2027-01-24 16:45 · PREMIERE Elements",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Barren Lives",
+     "to": "Aferim!",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/barren-lives-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270124-202701241915-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270124-202701241915",
+   "label": "The Guns — 2027-01-24 19:15 · PREMIERE Elements",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "The Guns",
+     "to": "Jabberwocky",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-guns-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270130-202701301430-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270130-202701301430",
+   "label": "Time Bandits — 2027-01-30 14:30 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Time Bandits",
+     "to": "Man Marked for Death, 20 Years Later",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/time-bandits-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270130-202701301715-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270130-202701301715",
+   "label": "Journey to the Beginning of Time — 2027-01-30 17:15 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Journey to the Beginning of Time",
+     "to": "Child's Pose",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/journey-to-the-beginning-of-time-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270130-202701301915-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270130-202701301915",
+   "label": "Invention for Destruction — 2027-01-30 19:15 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Invention for Destruction",
+     "to": "Black God, White Devil",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/invention-for-destruction-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270131-202701311715-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270131-202701311715",
+   "label": "Black God, White Devil — 2027-01-31 17:15 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Black God, White Devil",
+     "to": "Amour",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/black-god-white-devil-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270131-202701312015-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270131-202701312015",
+   "label": "Antonio das Mortes — 2027-01-31 20:15 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Antonio das Mortes",
+     "to": "4 Months, 3 Weeks and 2 Days",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/antonio-das-mortes-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270220-202702201430-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270220-202702201430",
+   "label": "The Adventures of Baron Munchausen — 2027-02-20 14:30 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "The Adventures of Baron Munchausen",
+     "to": "Invention for Destruction",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-adventures-of-baron-munchausen-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270220-202702201745-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270220-202702201745",
+   "label": "The Fabulous Baron Munchausen — 2027-02-20 17:45 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "The Fabulous Baron Munchausen",
+     "to": "Iracema",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-fabulous-baron-munchausen-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270220-202702201945-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270220-202702201945",
+   "label": "The Sorcerer's Apprentice — 2027-02-20 19:45 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "The Sorcerer's Apprentice",
+     "to": "Lemmings",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-sorcerers-apprentice-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270221-202702211430-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270221-202702211430",
+   "label": "Monty Python and the Holy Grail — 2027-02-21 14:30 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Monty Python and the Holy Grail",
+     "to": "Entranced Earth",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/monty-python-and-the-holy-grail-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270221-202702211645-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270221-202702211645",
+   "label": "The Hour and Turn of Augusto Matraga — 2027-02-21 16:45 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "The Hour and Turn of Augusto Matraga",
+     "to": "Journey to the Beginning of Time",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-hour-and-turn-of-augusto-matraga-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270221-202702211930-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270221-202702211930",
+   "label": "São Paulo, Incorporated — 2027-02-21 19:30 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "São Paulo, Incorporated",
+     "to": "If I Want to Whistle, I Whistle",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/sao-paulo-incorporated-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270227-202702271430-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270227-202702271430",
+   "label": "Monty Python's Life of Brian — 2027-02-27 14:30 · EMP Cinemas Times Square",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Monty Python's Life of Brian",
+     "to": "Funny Games (2007)",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/monty-pythons-life-of-brian-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270227-202702271700-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270227-202702271700",
+   "label": "Iracema — 2027-02-27 17:00 · EMP Cinemas Times Square",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Iracema",
+     "to": "Bye Bye Brazil",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/iracema-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270227-202702271915-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270227-202702271915",
+   "label": "Bye Bye Brazil — 2027-02-27 19:15 · EMP Cinemas Times Square",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Bye Bye Brazil",
+     "to": "Antonio das Mortes",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/bye-bye-brazil-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270228-202702281430-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270228-202702281430",
+   "label": "Monty Python's The Meaning of Life — 2027-02-28 14:30 · EMP Cinemas Times Square",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Monty Python's The Meaning of Life",
+     "to": "Hidden",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/monty-pythons-the-meaning-of-life-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270228-202702281645-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270228-202702281645",
+   "label": "Entranced Earth — 2027-02-28 16:45 · EMP Cinemas Times Square",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Entranced Earth",
+     "to": "Barren Lives",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/entranced-earth-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-CHANGED-SCREENING-hkiff-cinefan-2026-20270228-202702281915-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "CHANGED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20270228-202702281915",
+   "label": "Man Marked for Death, 20 Years Later — 2027-02-28 19:15 · EMP Cinemas Times Square",
+   "fields": [
+    {
+     "field": "filmId",
+     "from": "Man Marked for Death, 20 Years Later",
+     "to": "Code Unknown",
+     "fieldLabel": "影片"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/man-marked-for-death-20-years-later-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261107-202611071615-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261107-202611071615",
+   "label": "Occident — 2026-11-07 16:15 · PREMIERE Elements",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "16:15",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/occident-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261114-202611141400-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261114-202611141400",
+   "label": "California Dreamin' — 2026-11-14 14:00 · PREMIERE Elements",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "14:00",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/california-dreamin-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261114-202611141700-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261114-202611141700",
+   "label": "4 Months, 3 Weeks and 2 Days — 2026-11-14 17:00 · PREMIERE Elements",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "17:00",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/4-months-3-weeks-and-2-days-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261115-202611151400-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261115-202611151400",
+   "label": "If I Want to Whistle, I Whistle — 2026-11-15 14:00 · PREMIERE Elements",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "14:00",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/if-i-want-to-whistle-i-whistle-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261115-202611151600-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261115-202611151600",
+   "label": "The Autobiography of Nicolae Ceaușescu — 2026-11-15 16:00 · PREMIERE Elements",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "16:00",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-autobiography-of-nicolae-ceausescu-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261121-202611212000-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261121-202611212000",
+   "label": "Child's Pose — 2026-11-21 20:00 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "20:00",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/childs-pose-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261122-202611221930-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261122-202611221930",
+   "label": "Aferim! — 2026-11-22 19:30 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "19:30",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/aferim-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261128-202611281400-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261128-202611281400",
+   "label": "Code Unknown — 2026-11-28 14:00 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "14:00",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/code-unknown-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261128-202611281730-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261128-202611281730",
+   "label": "Funny Games (2007) — 2026-11-28 17:30 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "17:30",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/funny-games-2007-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261129-202611291945-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261129-202611291945",
+   "label": "The Vanishing — 2026-11-29 19:45 · EMP Cinemas iSQUARE",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "19:45",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-vanishing-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261205-202612051400-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261205-202612051400",
+   "label": "The Piano Teacher — 2026-12-05 14:00 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "14:00",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-piano-teacher-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261205-202612051745-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261205-202612051745",
+   "label": "Lemmings — 2026-12-05 17:45 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "17:45",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/lemmings-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261206-202612061330-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261206-202612061330",
+   "label": "Hidden — 2026-12-06 13:30 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "13:30",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/hidden-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261206-202612061700-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261206-202612061700",
+   "label": "California Dreamin' — 2026-12-06 17:00 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "17:00",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/california-dreamin-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261206-202612062000-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261206-202612062000",
+   "label": "Thesis — 2026-12-06 20:00 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "20:00",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/thesis-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261212-202612121400-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261212-202612121400",
+   "label": "The White Ribbon — 2026-12-12 14:00 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "14:00",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-white-ribbon-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261212-202612121745-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261212-202612121745",
+   "label": "Occident — 2026-12-12 17:45 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "17:45",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/occident-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261212-202612122000-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261212-202612122000",
+   "label": "4 Months, 3 Weeks and 2 Days — 2026-12-12 20:00 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "20:00",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/4-months-3-weeks-and-2-days-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261213-202612131430-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261213-202612131430",
+   "label": "Child's Pose — 2026-12-13 14:30 · EMP Cinemas iSQUARE",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "14:30",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/childs-pose-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261213-202612131700-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261213-202612131700",
+   "label": "Code Unknown — 2026-12-13 17:00 · EMP Cinemas iSQUARE",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "17:00",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/code-unknown-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261213-202612131930-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261213-202612131930",
+   "label": "The Piano Teacher — 2026-12-13 19:30 · EMP Cinemas iSQUARE",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "19:30",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-piano-teacher-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261219-202612191400-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261219-202612191400",
+   "label": "Amour — 2026-12-19 14:00 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "14:00",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/amour-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261219-202612191745-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261219-202612191745",
+   "label": "Aferim! — 2026-12-19 17:45 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "17:45",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/aferim-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261219-202612192000-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261219-202612192000",
+   "label": "If I Want to Whistle, I Whistle — 2026-12-19 20:00 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "20:00",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/if-i-want-to-whistle-i-whistle-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261220-202612201330-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261220-202612201330",
+   "label": "The Vanishing — 2026-12-20 13:30 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "13:30",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-vanishing-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261220-202612201615-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261220-202612201615",
+   "label": "Thesis — 2026-12-20 16:15 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "16:15",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/thesis-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261220-202612201900-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261220-202612201900",
+   "label": "The Autobiography of Nicolae Ceaușescu — 2026-12-20 19:00 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "19:00",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-autobiography-of-nicolae-ceausescu-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261226-202612261400-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261226-202612261400",
+   "label": "Lemmings — 2026-12-26 14:00 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "14:00",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/lemmings-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261226-202612261900-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261226-202612261900",
+   "label": "Hidden — 2026-12-26 19:00 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "19:00",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/hidden-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261227-202612271400-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261227-202612271400",
+   "label": "Funny Games (2007) — 2026-12-27 14:00 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "14:00",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/funny-games-2007-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261227-202612271630-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261227-202612271630",
+   "label": "The White Ribbon — 2026-12-27 16:30 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "16:30",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-white-ribbon-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-SCREENING-hkiff-cinefan-2026-20261227-202612271945-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "SCREENING",
+   "ref": "hkiff-cinefan-2026-20261227-202612271945",
+   "label": "Amour — 2026-12-27 19:45 · Hong Kong Arts Centre Louis Koo Cinema",
+   "fields": [
+    {
+     "field": "localTime",
+     "from": "19:45",
+     "to": null,
+     "fieldLabel": "放映时间"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/amour-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-FILM-hkiff-cinefan-2026-f37-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "FILM",
+   "ref": "hkiff-cinefan-2026-f37",
+   "label": "Time Bandits",
+   "fields": [
+    {
+     "field": "title",
+     "from": "Time Bandits",
+     "to": null,
+     "fieldLabel": "片名 / 活动名"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/time-bandits-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-FILM-hkiff-cinefan-2026-f27-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "FILM",
+   "ref": "hkiff-cinefan-2026-f27",
+   "label": "The Adventures of Baron Munchausen",
+   "fields": [
+    {
+     "field": "title",
+     "from": "The Adventures of Baron Munchausen",
+     "to": null,
+     "fieldLabel": "片名 / 活动名"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-adventures-of-baron-munchausen-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-FILM-hkiff-cinefan-2026-f22-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "FILM",
+   "ref": "hkiff-cinefan-2026-f22",
+   "label": "Monty Python and the Holy Grail",
+   "fields": [
+    {
+     "field": "title",
+     "from": "Monty Python and the Holy Grail",
+     "to": null,
+     "fieldLabel": "片名 / 活动名"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/monty-python-and-the-holy-grail-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-FILM-hkiff-cinefan-2026-f23-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "FILM",
+   "ref": "hkiff-cinefan-2026-f23",
+   "label": "Monty Python's Life of Brian",
+   "fields": [
+    {
+     "field": "title",
+     "from": "Monty Python's Life of Brian",
+     "to": null,
+     "fieldLabel": "片名 / 活动名"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/monty-pythons-life-of-brian-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-FILM-hkiff-cinefan-2026-f24-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "FILM",
+   "ref": "hkiff-cinefan-2026-f24",
+   "label": "Monty Python's The Meaning of Life",
+   "fields": [
+    {
+     "field": "title",
+     "from": "Monty Python's The Meaning of Life",
+     "to": null,
+     "fieldLabel": "片名 / 活动名"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/monty-pythons-the-meaning-of-life-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-FILM-hkiff-cinefan-2026-f26-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "FILM",
+   "ref": "hkiff-cinefan-2026-f26",
+   "label": "São Paulo, Incorporated",
+   "fields": [
+    {
+     "field": "title",
+     "from": "São Paulo, Incorporated",
+     "to": null,
+     "fieldLabel": "片名 / 活动名"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/sao-paulo-incorporated-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-FILM-hkiff-cinefan-2026-f30-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "FILM",
+   "ref": "hkiff-cinefan-2026-f30",
+   "label": "The Guns",
+   "fields": [
+    {
+     "field": "title",
+     "from": "The Guns",
+     "to": null,
+     "fieldLabel": "片名 / 活动名"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-guns-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-FILM-hkiff-cinefan-2026-f31-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "FILM",
+   "ref": "hkiff-cinefan-2026-f31",
+   "label": "The Hour and Turn of Augusto Matraga",
+   "fields": [
+    {
+     "field": "title",
+     "from": "The Hour and Turn of Augusto Matraga",
+     "to": null,
+     "fieldLabel": "片名 / 活动名"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-hour-and-turn-of-augusto-matraga-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-FILM-hkiff-cinefan-2026-f29-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "FILM",
+   "ref": "hkiff-cinefan-2026-f29",
+   "label": "The Fabulous Baron Munchausen",
+   "fields": [
+    {
+     "field": "title",
+     "from": "The Fabulous Baron Munchausen",
+     "to": null,
+     "fieldLabel": "片名 / 活动名"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-fabulous-baron-munchausen-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-FILM-hkiff-cinefan-2026-f33-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "FILM",
+   "ref": "hkiff-cinefan-2026-f33",
+   "label": "The Sorcerer's Apprentice",
+   "fields": [
+    {
+     "field": "title",
+     "from": "The Sorcerer's Apprentice",
+     "to": null,
+     "fieldLabel": "片名 / 活动名"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-sorcerers-apprentice-27",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-FILM-hkiff-cinefan-2026-f25-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "FILM",
+   "ref": "hkiff-cinefan-2026-f25",
+   "label": "Occident",
+   "fields": [
+    {
+     "field": "title",
+     "from": "Occident",
+     "to": null,
+     "fieldLabel": "片名 / 活动名"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/occident-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-FILM-hkiff-cinefan-2026-f28-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "FILM",
+   "ref": "hkiff-cinefan-2026-f28",
+   "label": "The Autobiography of Nicolae Ceaușescu",
+   "fields": [
+    {
+     "field": "title",
+     "from": "The Autobiography of Nicolae Ceaușescu",
+     "to": null,
+     "fieldLabel": "片名 / 活动名"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-autobiography-of-nicolae-ceausescu-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-FILM-hkiff-cinefan-2026-f32-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "FILM",
+   "ref": "hkiff-cinefan-2026-f32",
+   "label": "The Piano Teacher",
+   "fields": [
+    {
+     "field": "title",
+     "from": "The Piano Teacher",
+     "to": null,
+     "fieldLabel": "片名 / 活动名"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-piano-teacher-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-FILM-hkiff-cinefan-2026-f34-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "FILM",
+   "ref": "hkiff-cinefan-2026-f34",
+   "label": "The Vanishing",
+   "fields": [
+    {
+     "field": "title",
+     "from": "The Vanishing",
+     "to": null,
+     "fieldLabel": "片名 / 活动名"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-vanishing-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-FILM-hkiff-cinefan-2026-f35-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "FILM",
+   "ref": "hkiff-cinefan-2026-f35",
+   "label": "The White Ribbon",
+   "fields": [
+    {
+     "field": "title",
+     "from": "The White Ribbon",
+     "to": null,
+     "fieldLabel": "片名 / 活动名"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/the-white-ribbon-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
+  {
+   "id": "hkiff-cinefan-2026-REMOVED-FILM-hkiff-cinefan-2026-f36-2026-12-31T17:37:50Z",
+   "at": "2026-12-31T17:37:50Z",
+   "slug": "hkiff-cinefan-2026",
+   "festivalId": "hkiff",
+   "kind": "REMOVED",
+   "entity": "FILM",
+   "ref": "hkiff-cinefan-2026-f36",
+   "label": "Thesis",
+   "fields": [
+    {
+     "field": "title",
+     "from": "Thesis",
+     "to": null,
+     "fieldLabel": "片名 / 活动名"
+    }
+   ],
+   "sourceUrl": "https://cinefan.hkiff.org.hk/movie/thesis-26",
+   "sourceLabel": "Hong Kong International Film Festival Cine Fan"
+  },
   {
    "id": "wfft-2026-STATUS-EDITION-wfft-2026-2026-12-26T20:37:53Z",
    "at": "2026-12-26T20:37:53Z",
@@ -2264,1766 +4024,6 @@
     }
    ],
    "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/mothmama-2026-09-11-09-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-una-fortaleza-2026-09-11-09-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-una-fortaleza-2026-09-11-09-00",
-   "label": "Una fortaleza — 2026-09-11 09:00 · Astra 1",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Una fortaleza",
-     "to": "Paper Plane",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/una-fortaleza-2026-09-11-09-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-bleu-au-loin-distant-blue-2026-09-11-09-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-bleu-au-loin-distant-blue-2026-09-11-09-00",
-   "label": "Bleu au loin (Distant Blue) — 2026-09-11 09:00 · Astra 1",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Bleu au loin (Distant Blue)",
-     "to": "Il senso della Terra",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/bleu-au-loin-distant-blue-2026-09-11-09-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-man-made-lake-2026-09-11-09-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-man-made-lake-2026-09-11-09-00",
-   "label": "Man made lake — 2026-09-11 09:00 · Astra 1",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Man made lake",
-     "to": "Angelo azzurro (My First Day of Summer)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/man-made-lake-2026-09-11-09-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-paper-plane-2026-09-11-09-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-paper-plane-2026-09-11-09-00",
-   "label": "Paper Plane — 2026-09-11 09:00 · Astra 1",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Paper Plane",
-     "to": "Mothmama",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/paper-plane-2026-09-11-09-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-f%C3%B6ldszint-ground-floor-2026-09-11-09-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-f%C3%B6ldszint-ground-floor-2026-09-11-09-00",
-   "label": "Földszint (Ground floor) — 2026-09-11 09:00 · Sala Giardino",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Földszint (Ground floor)",
-     "to": "Man made lake",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/f%C3%B6ldszint-ground-floor-2026-09-11-09-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-les-indes-2026-09-11-09-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-les-indes-2026-09-11-09-00",
-   "label": "Les Indes — 2026-09-11 09:00 · Sala Perla",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Les Indes",
-     "to": "Földszint (Ground floor)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/les-indes-2026-09-11-09-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-woo-yuet-dik-goo-si-story-woo-viet-2026-09-11-11-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-woo-yuet-dik-goo-si-story-woo-viet-2026-09-11-11-00",
-   "label": "Woo Yuet dik goo si (The Story of Woo Viet) — 2026-09-11 11:00 · Sala Corinto",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Woo Yuet dik goo si (The Story of Woo Viet)",
-     "to": "Agata The Writer",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/woo-yuet-dik-goo-si-story-woo-viet-2026-09-11-11-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-agata-writer-2026-09-11-11-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-agata-writer-2026-09-11-11-00",
-   "label": "Agata The Writer — 2026-09-11 11:00 · Sala Perla",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Agata The Writer",
-     "to": "Woo Yuet dik goo si (The Story of Woo Viet)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/agata-writer-2026-09-11-11-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-rider-2026-09-11-13-30-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-rider-2026-09-11-13-30",
-   "label": "Rider — 2026-09-11 13:30 · Sala Perla",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Rider",
-     "to": "Un breve incontro (A brief encounter)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/rider-2026-09-11-13-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-un-breve-incontro-brief-encounter-2026-09-11-13-30-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-un-breve-incontro-brief-encounter-2026-09-11-13-30",
-   "label": "Un breve incontro (A brief encounter) — 2026-09-11 13:30 · Sala Perla",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Un breve incontro (A brief encounter)",
-     "to": "Rider",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/un-breve-incontro-brief-encounter-2026-09-11-13-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-wild-angels-2026-09-11-14-30-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-wild-angels-2026-09-11-14-30",
-   "label": "The Wild Angels — 2026-09-11 14:30 · Astra 1",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "The Wild Angels",
-     "to": "Cudze rzeczy (What belongs to others)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/wild-angels-2026-09-11-14-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-cudze-rzeczy-what-belongs-others-2026-09-11-14-30-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-cudze-rzeczy-what-belongs-others-2026-09-11-14-30",
-   "label": "Cudze rzeczy (What belongs to others) — 2026-09-11 14:30 · PalaBiennale",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Cudze rzeczy (What belongs to others)",
-     "to": "Huangyan shenghuo (Big Little Things)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/cudze-rzeczy-what-belongs-others-2026-09-11-14-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-huangyan-shenghuo-big-little-things-2026-09-11-14-30-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-huangyan-shenghuo-big-little-things-2026-09-11-14-30",
-   "label": "Huangyan shenghuo (Big Little Things) — 2026-09-11 14:30 · Sala Darsena",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Huangyan shenghuo (Big Little Things)",
-     "to": "The Wild Angels",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/huangyan-shenghuo-big-little-things-2026-09-11-14-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-do-kraja-dana-until-day-ends-2026-09-11-17-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-do-kraja-dana-until-day-ends-2026-09-11-17-00",
-   "label": "Do kraja dana (Until the day ends) — 2026-09-11 17:00 · Astra 1",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Do kraja dana (Until the day ends)",
-     "to": "Silence",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/do-kraja-dana-until-day-ends-2026-09-11-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-naza-2026-09-11-17-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-naza-2026-09-11-17-00",
-   "label": "NAZA — 2026-09-11 17:00 · PalaBiennale",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "NAZA",
-     "to": "Do kraja dana (Until the day ends)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/naza-2026-09-11-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-dai-nostri-inviati-la-rai-racconta-la-mostra-del-cinema-di-venezia-2001-2012-2026-09-11-17-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-dai-nostri-inviati-la-rai-racconta-la-mostra-del-cinema-di-venezia-2001-2012-2026-09-11-17-00",
-   "label": "Dai nostri inviati. La Rai racconta la Mostra del Cinema di Venezia 2001-2012 — 2026-09-11 17:00 · Sala Corinto",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Dai nostri inviati. La Rai racconta la Mostra del Cinema di Venezia 2001-2012",
-     "to": "Head of a Camel",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/dai-nostri-inviati-la-rai-racconta-la-mostra-del-cinema-di-venezia-2001-2012-2026-09-11-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-sounds-home-2026-09-11-17-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-sounds-home-2026-09-11-17-00",
-   "label": "Sounds from home — 2026-09-11 17:00 · Sala Giardino",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Sounds from home",
-     "to": "Los poderes",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/sounds-home-2026-09-11-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-tesztp%C3%A1lya-test-track-2026-09-11-17-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-tesztp%C3%A1lya-test-track-2026-09-11-17-00",
-   "label": "Tesztpálya (Test Track) — 2026-09-11 17:00 · Sala Giardino",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Tesztpálya (Test Track)",
-     "to": "Tropikos tou thrinountos gkeko (Tropic of the mourning gecko)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/tesztp%C3%A1lya-test-track-2026-09-11-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-los-poderes-2026-09-11-17-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-los-poderes-2026-09-11-17-00",
-   "label": "Los poderes — 2026-09-11 17:00 · Sala Giardino",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Los poderes",
-     "to": "Sasso, carta, forbici",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/los-poderes-2026-09-11-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-head-camel-2026-09-11-17-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-head-camel-2026-09-11-17-00",
-   "label": "Head of a Camel — 2026-09-11 17:00 · Sala Giardino",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Head of a Camel",
-     "to": "Quelques instants de bonheur",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/head-camel-2026-09-11-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-tropikos-tou-thrinountos-gkeko-tropic-mourning-gecko-2026-09-11-17-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-tropikos-tou-thrinountos-gkeko-tropic-mourning-gecko-2026-09-11-17-00",
-   "label": "Tropikos tou thrinountos gkeko (Tropic of the mourning gecko) — 2026-09-11 17:00 · Sala Giardino",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Tropikos tou thrinountos gkeko (Tropic of the mourning gecko)",
-     "to": "Be Brave",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/tropikos-tou-thrinountos-gkeko-tropic-mourning-gecko-2026-09-11-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-sasso-carta-forbici-2026-09-11-17-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-sasso-carta-forbici-2026-09-11-17-00",
-   "label": "Sasso, carta, forbici — 2026-09-11 17:00 · Sala Giardino",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Sasso, carta, forbici",
-     "to": "Sounds from home",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/sasso-carta-forbici-2026-09-11-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-quelques-instants-de-bonheur-2026-09-11-17-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-quelques-instants-de-bonheur-2026-09-11-17-00",
-   "label": "Quelques instants de bonheur — 2026-09-11 17:00 · Sala Giardino",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Quelques instants de bonheur",
-     "to": "Dai nostri inviati. La Rai racconta la Mostra del Cinema di Venezia 2001-2012",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/quelques-instants-de-bonheur-2026-09-11-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-silence-2026-09-11-17-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-silence-2026-09-11-17-00",
-   "label": "Silence — 2026-09-11 17:00 · Sala Giardino",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Silence",
-     "to": "NAZA",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/silence-2026-09-11-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-be-brave-2026-09-11-17-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-be-brave-2026-09-11-17-00",
-   "label": "Be Brave — 2026-09-11 17:00 · Sala Volpi",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Be Brave",
-     "to": "Tesztpálya (Test Track)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/be-brave-2026-09-11-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-ritorno-buenos-aires-2026-09-11-20-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-ritorno-buenos-aires-2026-09-11-20-00",
-   "label": "Ritorno a Buenos Aires — 2026-09-11 20:00 · PalaBiennale",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Ritorno a Buenos Aires",
-     "to": "Dau",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/ritorno-buenos-aires-2026-09-11-20-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260911-dau-2026-09-11-20-00-2026-12-16T07:58:09Z",
-   "at": "2026-12-16T07:58:09Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260911-dau-2026-09-11-20-00",
-   "label": "Dau — 2026-09-11 20:00 · Sala Casinò",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Dau",
-     "to": "Ritorno a Buenos Aires",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/dau-2026-09-11-20-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260903-head-camel-2026-09-03-16-45-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260903-head-camel-2026-09-03-16-45",
-   "label": "Head of a Camel — 2026-09-03 16:45 · PalaBiennale",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Head of a Camel",
-     "to": "Los poderes",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/head-camel-2026-09-03-16-45",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260903-tropikos-tou-thrinountos-gkeko-tropic-mourning-gecko-2026-09-03-16-45-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260903-tropikos-tou-thrinountos-gkeko-tropic-mourning-gecko-2026-09-03-16-45",
-   "label": "Tropikos tou thrinountos gkeko (Tropic of the mourning gecko) — 2026-09-03 16:45 · PalaBiennale",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Tropikos tou thrinountos gkeko (Tropic of the mourning gecko)",
-     "to": "Head of a Camel",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/tropikos-tou-thrinountos-gkeko-tropic-mourning-gecko-2026-09-03-16-45",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260903-sasso-carta-forbici-2026-09-03-16-45-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260903-sasso-carta-forbici-2026-09-03-16-45",
-   "label": "Sasso, carta, forbici — 2026-09-03 16:45 · PalaBiennale",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Sasso, carta, forbici",
-     "to": "Tropikos tou thrinountos gkeko (Tropic of the mourning gecko)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/sasso-carta-forbici-2026-09-03-16-45",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260903-quelques-instants-de-bonheur-2026-09-03-16-45-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260903-quelques-instants-de-bonheur-2026-09-03-16-45",
-   "label": "Quelques instants de bonheur — 2026-09-03 16:45 · PalaBiennale",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Quelques instants de bonheur",
-     "to": "Sasso, carta, forbici",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/quelques-instants-de-bonheur-2026-09-03-16-45",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260903-silence-2026-09-03-16-45-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260903-silence-2026-09-03-16-45",
-   "label": "Silence — 2026-09-03 16:45 · PalaBiennale",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Silence",
-     "to": "Quelques instants de bonheur",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/silence-2026-09-03-16-45",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260903-sounds-home-2026-09-03-16-45-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260903-sounds-home-2026-09-03-16-45",
-   "label": "Sounds from home — 2026-09-03 16:45 · PalaBiennale",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Sounds from home",
-     "to": "Silence",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/sounds-home-2026-09-03-16-45",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260903-tesztp%C3%A1lya-test-track-2026-09-03-16-45-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260903-tesztp%C3%A1lya-test-track-2026-09-03-16-45",
-   "label": "Tesztpálya (Test Track) — 2026-09-03 16:45 · PalaBiennale",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Tesztpálya (Test Track)",
-     "to": "Sounds from home",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/tesztp%C3%A1lya-test-track-2026-09-03-16-45",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260903-los-poderes-2026-09-03-16-45-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260903-los-poderes-2026-09-03-16-45",
-   "label": "Los poderes — 2026-09-03 16:45 · PalaBiennale",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Los poderes",
-     "to": "Tesztpálya (Test Track)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/los-poderes-2026-09-03-16-45",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260904-fb-astra-1-0900-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260904-fb-astra-1-0900",
-   "label": "Demetra in esilio — 2026-09-04 09:00 · Astra 1",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Demetra in esilio",
-     "to": "Sumo: Spirit Weighs Nothing",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public?date=2026-09-04",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260904-sumo-spirit-weighs-nothing-2026-09-04-09-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260904-sumo-spirit-weighs-nothing-2026-09-04-09-00",
-   "label": "Sumo: Spirit Weighs Nothing — 2026-09-04 09:00 · Sala Giardino",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Sumo: Spirit Weighs Nothing",
-     "to": "Demetra in esilio",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/sumo-spirit-weighs-nothing-2026-09-04-09-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260904-fb-astra-1-1430-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260904-fb-astra-1-1430",
-   "label": "Gyoei no mure (The Catch) — 2026-09-04 14:30 · Astra 1",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Gyoei no mure (The Catch)",
-     "to": "Moragheb (Falling House)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public?date=2026-09-04",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260904-moragheb-falling-house-2026-09-04-14-30-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260904-moragheb-falling-house-2026-09-04-14-30",
-   "label": "Moragheb (Falling House) — 2026-09-04 14:30 · PalaBiennale",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Moragheb (Falling House)",
-     "to": "Queer Edward II",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/moragheb-falling-house-2026-09-04-14-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260904-queer-edward-ii-2026-09-04-14-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260904-queer-edward-ii-2026-09-04-14-00",
-   "label": "Queer Edward II — 2026-09-04 14:30 · Sala Grande",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Queer Edward II",
-     "to": "Gyoei no mure (The Catch)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/queer-edward-ii-2026-09-04-14-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260904-la-ragazza-con-la-leica-2026-09-04-21-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260904-la-ragazza-con-la-leica-2026-09-04-21-00",
-   "label": "La ragazza con la Leica — 2026-09-04 21:00 · Astra 1",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "La ragazza con la Leica",
-     "to": "Furies",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/la-ragazza-con-la-leica-2026-09-04-21-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260904-furies-2026-09-04-21-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260904-furies-2026-09-04-21-00",
-   "label": "Furies — 2026-09-04 21:00 · Sala Giardino",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Furies",
-     "to": "La ragazza con la Leica",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/furies-2026-09-04-21-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260905-furies-2026-09-05-08-30-0-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260905-furies-2026-09-05-08-30-0",
-   "label": "Furies — 2026-09-05 08:30 · Sala Giardino",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Furies",
-     "to": "Furies",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/furies-2026-09-05-08-30-0",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260905-furies-2026-09-05-08-30-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260905-furies-2026-09-05-08-30",
-   "label": "Furies — 2026-09-05 08:30 · Sala Giardino",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Furies",
-     "to": "Furies",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/furies-2026-09-05-08-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260905-gusci-eggshells-2026-09-05-13-45-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260905-gusci-eggshells-2026-09-05-13-45",
-   "label": "Gusci (Eggshells) — 2026-09-05 13:45 · Sala Perla",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Gusci (Eggshells)",
-     "to": "Our Share of Sand",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/gusci-eggshells-2026-09-05-13-45",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260905-our-share-sand-2026-09-05-13-45-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260905-our-share-sand-2026-09-05-13-45",
-   "label": "Our Share of Sand — 2026-09-05 13:45 · Sala Perla",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Our Share of Sand",
-     "to": "Gusci (Eggshells)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/our-share-sand-2026-09-05-13-45",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260905-la-citt%C3%A0-dei-vivi-2026-09-05-14-30-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260905-la-citt%C3%A0-dei-vivi-2026-09-05-14-30",
-   "label": "La città dei vivi — 2026-09-05 14:30 · PalaBiennale",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "La città dei vivi",
-     "to": "Imperium",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/la-citt%C3%A0-dei-vivi-2026-09-05-14-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260905-imperium-2026-09-05-14-30-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260905-imperium-2026-09-05-14-30",
-   "label": "Imperium — 2026-09-05 14:30 · Sala Casinò",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Imperium",
-     "to": "La città dei vivi",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/imperium-2026-09-05-14-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260905-la-maison-du-vent-2026-09-05-16-30-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260905-la-maison-du-vent-2026-09-05-16-30",
-   "label": "La maison du vent — 2026-09-05 16:30 · Astra 2",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "La maison du vent",
-     "to": "Les Indes",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/la-maison-du-vent-2026-09-05-16-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260905-un-d%C3%A9tour-par-diane-2026-09-05-16-45-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260905-un-d%C3%A9tour-par-diane-2026-09-05-16-45",
-   "label": "Un détour par Diane — 2026-09-05 16:30 · Sala Darsena",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Un détour par Diane",
-     "to": "#31 Discipline",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/un-d%C3%A9tour-par-diane-2026-09-05-16-45",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260905-les-indes-2026-09-05-16-30-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260905-les-indes-2026-09-05-16-30",
-   "label": "Les Indes — 2026-09-05 16:30 · Sala Perla",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Les Indes",
-     "to": "La maison du vent",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/les-indes-2026-09-05-16-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260905-31-discipline-2026-09-05-16-30-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260905-31-discipline-2026-09-05-16-30",
-   "label": "#31 Discipline — 2026-09-05 16:30 · Sala Perla",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "#31 Discipline",
-     "to": "Un détour par Diane",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/31-discipline-2026-09-05-16-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260905-basics-philosophy-2026-09-05-17-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260905-basics-philosophy-2026-09-05-17-00",
-   "label": "The Basics of Philosophy — 2026-09-05 17:00 · PalaBiennale",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "The Basics of Philosophy",
-     "to": "Al mowaten Osama (Citizen Osama)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/basics-philosophy-2026-09-05-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260905-al-mowaten-osama-citizen-osama-2026-09-05-17-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260905-al-mowaten-osama-citizen-osama-2026-09-05-17-00",
-   "label": "Al mowaten Osama (Citizen Osama) — 2026-09-05 17:00 · Sala Corinto",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Al mowaten Osama (Citizen Osama)",
-     "to": "Queer Edward II",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/al-mowaten-osama-citizen-osama-2026-09-05-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260905-primetime-2026-09-05-17-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260905-primetime-2026-09-05-17-00",
-   "label": "Primetime — 2026-09-05 17:00 · Sala Grande",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Primetime",
-     "to": "The Basics of Philosophy",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/primetime-2026-09-05-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260905-queer-edward-ii-2026-09-05-17-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260905-queer-edward-ii-2026-09-05-17-00",
-   "label": "Queer Edward II — 2026-09-05 17:00 · Sala Volpi",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Queer Edward II",
-     "to": "Primetime",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/queer-edward-ii-2026-09-05-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260905-e-i-e-i-o-2026-09-05-19-30-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260905-e-i-e-i-o-2026-09-05-19-30",
-   "label": "E-I-E-I-O — 2026-09-05 19:30 · Sala Corinto",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "E-I-E-I-O",
-     "to": "Fa xian zhi lü (Zoom In, Zoom Out)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/e-i-e-i-o-2026-09-05-19-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260905-fa-xian-zhi-l%C3%BC-zoom-zoom-out-2026-09-05-19-30-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260905-fa-xian-zhi-l%C3%BC-zoom-zoom-out-2026-09-05-19-30",
-   "label": "Fa xian zhi lü (Zoom In, Zoom Out) — 2026-09-05 19:30 · Sala Corinto",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Fa xian zhi lü (Zoom In, Zoom Out)",
-     "to": "E-I-E-I-O",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/fa-xian-zhi-l%C3%BC-zoom-zoom-out-2026-09-05-19-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260906-london-2026-09-06-13-45-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260906-london-2026-09-06-13-45",
-   "label": "London — 2026-09-06 13:45 · Sala Perla",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "London",
-     "to": "Revolver",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/london-2026-09-06-13-45",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260906-revolver-2026-09-06-13-45-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260906-revolver-2026-09-06-13-45",
-   "label": "Revolver — 2026-09-06 13:45 · Sala Perla",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Revolver",
-     "to": "London",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/revolver-2026-09-06-13-45",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260906-al-mowaten-osama-citizen-osama-2026-09-06-14-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260906-al-mowaten-osama-citizen-osama-2026-09-06-14-00",
-   "label": "Al mowaten Osama (Citizen Osama) — 2026-09-06 14:00 · Astra 2",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Al mowaten Osama (Citizen Osama)",
-     "to": "From Inside Out – The Architecture of Peter Zumthor",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/al-mowaten-osama-citizen-osama-2026-09-06-14-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260906-inside-out-%E2%80%93-architecture-peter-zumthor-2026-09-06-14-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260906-inside-out-%E2%80%93-architecture-peter-zumthor-2026-09-06-14-00",
-   "label": "From Inside Out – The Architecture of Peter Zumthor — 2026-09-06 14:00 · Sala Grande",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "From Inside Out – The Architecture of Peter Zumthor",
-     "to": "Al mowaten Osama (Citizen Osama)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/inside-out-%E2%80%93-architecture-peter-zumthor-2026-09-06-14-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260906-eklipse-2026-09-06-17-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260906-eklipse-2026-09-06-17-00",
-   "label": "Eklipse — 2026-09-06 17:00 · Astra 1",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Eklipse",
-     "to": "The road to Jericho",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/eklipse-2026-09-06-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260906-primetime-2026-09-06-17-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260906-primetime-2026-09-06-17-00",
-   "label": "Primetime — 2026-09-06 17:00 · PalaBiennale",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Primetime",
-     "to": "Eklipse",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/primetime-2026-09-06-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260906-holy-wood-dust-2026-09-06-17-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260906-holy-wood-dust-2026-09-06-17-00",
-   "label": "Holy Wood Dust — 2026-09-06 17:00 · Sala Corinto",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Holy Wood Dust",
-     "to": "Primetime",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/holy-wood-dust-2026-09-06-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260906-road-jericho-2026-09-06-17-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260906-road-jericho-2026-09-06-17-00",
-   "label": "The road to Jericho — 2026-09-06 17:00 · Sala Volpi",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "The road to Jericho",
-     "to": "Holy Wood Dust",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/road-jericho-2026-09-06-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260906-our-share-sand-2026-09-06-19-45-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260906-our-share-sand-2026-09-06-19-45",
-   "label": "Our Share of Sand — 2026-09-06 19:45 · Sala Corinto",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Our Share of Sand",
-     "to": "The Echo Chamber",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/our-share-sand-2026-09-06-19-45",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260906-gusci-eggshells-2026-09-06-19-45-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260906-gusci-eggshells-2026-09-06-19-45",
-   "label": "Gusci (Eggshells) — 2026-09-06 19:45 · Sala Corinto",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Gusci (Eggshells)",
-     "to": "Our Share of Sand",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/gusci-eggshells-2026-09-06-19-45",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260906-echo-chamber-2026-09-06-19-45-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260906-echo-chamber-2026-09-06-19-45",
-   "label": "The Echo Chamber — 2026-09-06 19:45 · Sala Grande",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "The Echo Chamber",
-     "to": "Gusci (Eggshells)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/echo-chamber-2026-09-06-19-45",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260906-my-undesirable-friends-part-ii-%E2%80%93-exile-ch-4-5-2026-09-06-21-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260906-my-undesirable-friends-part-ii-%E2%80%93-exile-ch-4-5-2026-09-06-21-00",
-   "label": "My Undesirable Friends: Part II – Exile (Ch. 4-5) — 2026-09-06 21:00 · Astra 1",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "My Undesirable Friends: Part II – Exile (Ch. 4-5)",
-     "to": "The road to Jericho",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/my-undesirable-friends-part-ii-%E2%80%93-exile-ch-4-5-2026-09-06-21-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260906-road-jericho-2026-09-06-21-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260906-road-jericho-2026-09-06-21-00",
-   "label": "The road to Jericho — 2026-09-06 21:00 · Astra 2",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "The road to Jericho",
-     "to": "Hombre al agua",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/road-jericho-2026-09-06-21-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260906-hombre-al-agua-2026-09-06-21-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260906-hombre-al-agua-2026-09-06-21-00",
-   "label": "Hombre al agua — 2026-09-06 21:00 · Sala Giardino",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Hombre al agua",
-     "to": "My Undesirable Friends: Part II – Exile (Ch. 4-5)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/hombre-al-agua-2026-09-06-21-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-moonfish-2026-09-07-09-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-moonfish-2026-09-07-09-00",
-   "label": "Moonfish — 2026-09-07 09:00 · Astra 1",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Moonfish",
-     "to": "Oase (Oasis)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/moonfish-2026-09-07-09-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-oase-oasis-2026-09-07-09-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-oase-oasis-2026-09-07-09-00",
-   "label": "Oase (Oasis) — 2026-09-07 09:00 · PalaBiennale",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Oase (Oasis)",
-     "to": "Moonfish",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/oase-oasis-2026-09-07-09-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-dove-le-lacrime-aspettano-where-tears-await-2026-09-07-13-45-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-dove-le-lacrime-aspettano-where-tears-await-2026-09-07-13-45",
-   "label": "Dove le lacrime aspettano (Where tears await) — 2026-09-07 13:45 · Sala Perla",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Dove le lacrime aspettano (Where tears await)",
-     "to": "Prima della guerra (Before The War)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/dove-le-lacrime-aspettano-where-tears-await-2026-09-07-13-45",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-prima-della-guerra-war-2026-09-07-13-45-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-prima-della-guerra-war-2026-09-07-13-45",
-   "label": "Prima della guerra (Before The War) — 2026-09-07 13:45 · Sala Perla",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Prima della guerra (Before The War)",
-     "to": "Dove le lacrime aspettano (Where tears await)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/prima-della-guerra-war-2026-09-07-13-45",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-cul-de-sac-2026-09-07-14-30-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-cul-de-sac-2026-09-07-14-30",
-   "label": "Cul-de-sac — 2026-09-07 14:30 · Astra 1",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Cul-de-sac",
-     "to": "They’re Here",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/cul-de-sac-2026-09-07-14-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-flesh-impact-2026-09-07-14-30-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-flesh-impact-2026-09-07-14-30",
-   "label": "Flesh Impact — 2026-09-07 14:30 · Sala Grande",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Flesh Impact",
-     "to": "Cul-de-sac",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/flesh-impact-2026-09-07-14-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-halayon-wild-asparagus-2026-09-07-14-30-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-halayon-wild-asparagus-2026-09-07-14-30",
-   "label": "Halayon (Wild Asparagus) — 2026-09-07 14:30 · Sala Grande",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Halayon (Wild Asparagus)",
-     "to": "Flesh Impact",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/halayon-wild-asparagus-2026-09-07-14-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-they%E2%80%99re-here-2026-09-07-14-30-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-they%E2%80%99re-here-2026-09-07-14-30",
-   "label": "They’re Here — 2026-09-07 14:30 · Sala Grande",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "They’re Here",
-     "to": "Halayon (Wild Asparagus)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/they%E2%80%99re-here-2026-09-07-14-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-difficult-bride-2026-09-07-16-30-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-difficult-bride-2026-09-07-16-30",
-   "label": "The Difficult Bride — 2026-09-07 16:30 · Astra 2",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "The Difficult Bride",
-     "to": "Boatbuilders",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/difficult-bride-2026-09-07-16-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-boatbuilders-2026-09-07-16-30-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-boatbuilders-2026-09-07-16-30",
-   "label": "Boatbuilders — 2026-09-07 16:30 · Sala Corinto",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Boatbuilders",
-     "to": "Une femme aujourd'hui",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/boatbuilders-2026-09-07-16-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-une-femme-aujourdhui-2026-09-07-16-30-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-une-femme-aujourdhui-2026-09-07-16-30",
-   "label": "Une femme aujourd'hui — 2026-09-07 16:30 · Sala Perla",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Une femme aujourd'hui",
-     "to": "The Difficult Bride",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/une-femme-aujourdhui-2026-09-07-16-30",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-difficult-bride-2026-09-07-17-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-difficult-bride-2026-09-07-17-00",
-   "label": "The Difficult Bride — 2026-09-07 17:00 · Astra 1",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "The Difficult Bride",
-     "to": "Look Back",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/difficult-bride-2026-09-07-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-look-back-2026-09-07-17-00-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-look-back-2026-09-07-17-00",
-   "label": "Look Back — 2026-09-07 17:00 · Sala Grande",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Look Back",
-     "to": "The Difficult Bride",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/look-back-2026-09-07-17-00",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-kvinde-ukendt-woman-unknown-2026-09-07-17-15-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-kvinde-ukendt-woman-unknown-2026-09-07-17-15",
-   "label": "Kvinde Ukendt (Woman Unknown) — 2026-09-07 17:15 · PalaBiennale",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Kvinde Ukendt (Woman Unknown)",
-     "to": "I figli della scimmia",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/kvinde-ukendt-woman-unknown-2026-09-07-17-15",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-i-figli-della-scimmia-2026-09-07-17-15-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-i-figli-della-scimmia-2026-09-07-17-15",
-   "label": "I figli della scimmia — 2026-09-07 17:15 · Sala Darsena",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "I figli della scimmia",
-     "to": "Kvinde Ukendt (Woman Unknown)",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/biennale-danza-2026/i-figli-della-scimmia-2026-09-07-17-15",
-   "sourceLabel": "Venice International Film Festival"
-  },
-  {
-   "id": "venice-2026-CHANGED-SCREENING-venice-2026-20260907-revolver-2026-09-07-19-30-2026-12-15T16:58:58Z",
-   "at": "2026-12-15T16:58:58Z",
-   "slug": "venice-2026",
-   "festivalId": "venice",
-   "kind": "CHANGED",
-   "entity": "SCREENING",
-   "ref": "venice-2026-20260907-revolver-2026-09-07-19-30",
-   "label": "Revolver — 2026-09-07 19:30 · Sala Corinto",
-   "fields": [
-    {
-     "field": "filmId",
-     "from": "Revolver",
-     "to": "L’estranea",
-     "fieldLabel": "影片"
-    }
-   ],
-   "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/revolver-2026-09-07-19-30",
    "sourceLabel": "Venice International Film Festival"
   }
  ]

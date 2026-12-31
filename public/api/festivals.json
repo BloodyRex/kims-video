@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T17:10:33Z",
+ "updated": "2026-12-31T17:38:21Z",
  "today": "2027-01-01",
  "scopeNote": {
   "zh": "只收录已核实官方来源的电影节；尚未公布排片会明确标注状态，而不是留空。",
@@ -12,7 +12,7 @@
   "screeningsToday": 0,
   "eventsToday": 0,
   "upcoming": 0,
-  "changes7d": 1,
+  "changes7d": 89,
   "venuesToday": 0
  },
  "festivals": [
@@ -170,7 +170,7 @@
    ],
    "fetchedAt": "2026-12-31T15:37:54Z",
    "lastVerifiedAt": "2026-12-31T15:37:54Z",
-   "dataAgeMinutes": 93,
+   "dataAgeMinutes": 120,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -256,7 +256,7 @@
    ],
    "fetchedAt": "2026-11-25T10:24:06Z",
    "lastVerifiedAt": "2026-11-25T10:24:06Z",
-   "dataAgeMinutes": 52246,
+   "dataAgeMinutes": 52274,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -459,7 +459,7 @@
    ],
    "fetchedAt": "2026-12-31T16:38:01Z",
    "lastVerifiedAt": "2026-12-31T16:38:01Z",
-   "dataAgeMinutes": 33,
+   "dataAgeMinutes": 60,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -507,16 +507,16 @@
     "en": null
    },
    "stats": {
-    "films": 37,
-    "filmsTotal": 37,
-    "screenings": 74,
+    "films": 21,
+    "filmsTotal": 21,
+    "screenings": 42,
     "events": 0,
     "pending": 0,
-    "entries": 74,
+    "entries": 42,
     "venues": 5,
     "sections": 5,
-    "days": 29,
-    "guestVisits": 15
+    "days": 14,
+    "guestVisits": 8
    },
    "today": {
     "date": "2027-01-01",
@@ -535,7 +535,7 @@
      "url": "https://cinefan.hkiff.org.hk/schedule",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "PROGRAMME",
@@ -543,7 +543,7 @@
      "url": "https://cinefan.hkiff.org.hk/period/2027/jan-feb-2027",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -551,31 +551,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/12-monkeys-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
-    },
-    {
-     "kind": "FILM_DETAIL",
-     "label": "Film detail — 4-months-3-weeks-and-2-days-26",
-     "url": "https://cinefan.hkiff.org.hk/movie/4-months-3-weeks-and-2-days-26",
-     "ok": true,
-     "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
-    },
-    {
-     "kind": "FILM_DETAIL",
-     "label": "Film detail — aferim-26",
-     "url": "https://cinefan.hkiff.org.hk/movie/aferim-26",
-     "ok": true,
-     "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
-    },
-    {
-     "kind": "FILM_DETAIL",
-     "label": "Film detail — amour-26",
-     "url": "https://cinefan.hkiff.org.hk/movie/amour-26",
-     "ok": true,
-     "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -583,7 +559,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/antonio-das-mortes-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -591,7 +567,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/barren-lives-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -599,7 +575,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/black-god-white-devil-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -607,31 +583,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/bye-bye-brazil-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
-    },
-    {
-     "kind": "FILM_DETAIL",
-     "label": "Film detail — california-dreamin-26",
-     "url": "https://cinefan.hkiff.org.hk/movie/california-dreamin-26",
-     "ok": true,
-     "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
-    },
-    {
-     "kind": "FILM_DETAIL",
-     "label": "Film detail — childs-pose-26",
-     "url": "https://cinefan.hkiff.org.hk/movie/childs-pose-26",
-     "ok": true,
-     "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
-    },
-    {
-     "kind": "FILM_DETAIL",
-     "label": "Film detail — code-unknown-26",
-     "url": "https://cinefan.hkiff.org.hk/movie/code-unknown-26",
-     "ok": true,
-     "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -639,31 +591,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/entranced-earth-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
-    },
-    {
-     "kind": "FILM_DETAIL",
-     "label": "Film detail — funny-games-2007-26",
-     "url": "https://cinefan.hkiff.org.hk/movie/funny-games-2007-26",
-     "ok": true,
-     "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
-    },
-    {
-     "kind": "FILM_DETAIL",
-     "label": "Film detail — hidden-26",
-     "url": "https://cinefan.hkiff.org.hk/movie/hidden-26",
-     "ok": true,
-     "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
-    },
-    {
-     "kind": "FILM_DETAIL",
-     "label": "Film detail — if-i-want-to-whistle-i-whistle-26",
-     "url": "https://cinefan.hkiff.org.hk/movie/if-i-want-to-whistle-i-whistle-26",
-     "ok": true,
-     "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -671,7 +599,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/invention-for-destruction-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -679,7 +607,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/iracema-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -687,7 +615,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/jabberwocky-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -695,15 +623,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/journey-to-the-beginning-of-time-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
-    },
-    {
-     "kind": "FILM_DETAIL",
-     "label": "Film detail — lemmings-26",
-     "url": "https://cinefan.hkiff.org.hk/movie/lemmings-26",
-     "ok": true,
-     "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -711,7 +631,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/man-marked-for-death-20-years-later-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -719,7 +639,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/monty-python-and-the-holy-grail-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -727,7 +647,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/monty-pythons-life-of-brian-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -735,15 +655,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/monty-pythons-the-meaning-of-life-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
-    },
-    {
-     "kind": "FILM_DETAIL",
-     "label": "Film detail — occident-26",
-     "url": "https://cinefan.hkiff.org.hk/movie/occident-26",
-     "ok": true,
-     "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -751,7 +663,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/sao-paulo-incorporated-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -759,15 +671,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/the-adventures-of-baron-munchausen-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
-    },
-    {
-     "kind": "FILM_DETAIL",
-     "label": "Film detail — the-autobiography-of-nicolae-ceausescu-26",
-     "url": "https://cinefan.hkiff.org.hk/movie/the-autobiography-of-nicolae-ceausescu-26",
-     "ok": true,
-     "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -775,7 +679,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/the-fabulous-baron-munchausen-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -783,7 +687,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/the-guns-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -791,15 +695,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/the-hour-and-turn-of-augusto-matraga-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
-    },
-    {
-     "kind": "FILM_DETAIL",
-     "label": "Film detail — the-piano-teacher-26",
-     "url": "https://cinefan.hkiff.org.hk/movie/the-piano-teacher-26",
-     "ok": true,
-     "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -807,31 +703,7 @@
      "url": "https://cinefan.hkiff.org.hk/movie/the-sorcerers-apprentice-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
-    },
-    {
-     "kind": "FILM_DETAIL",
-     "label": "Film detail — the-vanishing-26",
-     "url": "https://cinefan.hkiff.org.hk/movie/the-vanishing-26",
-     "ok": true,
-     "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
-    },
-    {
-     "kind": "FILM_DETAIL",
-     "label": "Film detail — the-white-ribbon-26",
-     "url": "https://cinefan.hkiff.org.hk/movie/the-white-ribbon-26",
-     "ok": true,
-     "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
-    },
-    {
-     "kind": "FILM_DETAIL",
-     "label": "Film detail — thesis-26",
-     "url": "https://cinefan.hkiff.org.hk/movie/thesis-26",
-     "ok": true,
-     "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     },
     {
      "kind": "FILM_DETAIL",
@@ -839,13 +711,13 @@
      "url": "https://cinefan.hkiff.org.hk/movie/time-bandits-27",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:00Z"
+     "fetchedAt": "2026-12-31T17:37:55Z"
     }
    ],
-   "fetchedAt": "2026-12-31T11:08:00Z",
-   "lastVerifiedAt": "2026-12-31T11:08:00Z",
-   "dataAgeMinutes": 363,
-   "changes7d": 0,
+   "fetchedAt": "2026-12-31T17:37:55Z",
+   "lastVerifiedAt": "2026-12-31T17:37:55Z",
+   "dataAgeMinutes": 0,
+   "changes7d": 88,
    "dataSource": "official"
   },
   {
@@ -1014,7 +886,7 @@
    ],
    "fetchedAt": "2026-12-16T07:58:45.534Z",
    "lastVerifiedAt": "2026-12-16T07:58:45.534Z",
-   "dataAgeMinutes": 22152,
+   "dataAgeMinutes": 22180,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1112,7 +984,7 @@
    ],
    "fetchedAt": "2026-12-18T23:34:20Z",
    "lastVerifiedAt": "2026-12-18T23:34:20Z",
-   "dataAgeMinutes": 18336,
+   "dataAgeMinutes": 18364,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1202,7 +1074,7 @@
    ],
    "fetchedAt": "2026-12-30T22:38:20Z",
    "lastVerifiedAt": "2026-12-30T22:38:20Z",
-   "dataAgeMinutes": 1112,
+   "dataAgeMinutes": 1140,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1297,7 +1169,7 @@
    ],
    "fetchedAt": "2026-12-31T14:08:09Z",
    "lastVerifiedAt": "2026-12-31T14:08:09Z",
-   "dataAgeMinutes": 182,
+   "dataAgeMinutes": 210,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1391,7 +1263,7 @@
    ],
    "fetchedAt": "2026-12-31T14:38:13Z",
    "lastVerifiedAt": "2026-12-31T14:38:13Z",
-   "dataAgeMinutes": 152,
+   "dataAgeMinutes": 180,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1485,7 +1357,7 @@
    ],
    "fetchedAt": "2026-12-31T17:08:22Z",
    "lastVerifiedAt": "2026-12-31T17:08:22Z",
-   "dataAgeMinutes": 2,
+   "dataAgeMinutes": 30,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1558,7 +1430,7 @@
      "url": "https://eurasia-film.com/schedule-en.html",
      "ok": true,
      "httpStatus": 200,
-     "fetchedAt": "2026-12-31T11:08:41Z"
+     "fetchedAt": "2026-12-31T17:38:20Z"
     },
     {
      "kind": "OFFICIAL_SITE",
@@ -1566,12 +1438,12 @@
      "url": "https://eurasia-film.com/world-film-festival-tokyo-2026-en.html",
      "ok": true,
      "httpStatus": null,
-     "fetchedAt": "2026-12-31T11:08:41Z"
+     "fetchedAt": "2026-12-31T17:38:20Z"
     }
    ],
-   "fetchedAt": "2026-12-31T11:08:41Z",
-   "lastVerifiedAt": "2026-12-31T11:08:41Z",
-   "dataAgeMinutes": 362,
+   "fetchedAt": "2026-12-31T17:38:20Z",
+   "lastVerifiedAt": "2026-12-31T17:38:20Z",
+   "dataAgeMinutes": 0,
    "changes7d": 1,
    "dataSource": "official"
   }
@@ -1683,7 +1555,7 @@
    ]
   },
   "2026-11-14": {
-   "screenings": 2,
+   "screenings": 0,
    "events": 0,
    "festivals": [
     "hkiff-cinefan-2026",
@@ -1691,7 +1563,7 @@
    ]
   },
   "2026-11-15": {
-   "screenings": 42,
+   "screenings": 40,
    "events": 42,
    "festivals": [
     "hkiff-cinefan-2026",
@@ -1739,7 +1611,7 @@
    ]
   },
   "2026-11-21": {
-   "screenings": 31,
+   "screenings": 30,
    "events": 12,
    "festivals": [
     "hkiff-cinefan-2026",
@@ -1747,7 +1619,7 @@
    ]
   },
   "2026-11-22": {
-   "screenings": 82,
+   "screenings": 81,
    "events": 19,
    "festivals": [
     "hkiff-cinefan-2026",
@@ -2080,7 +1952,7 @@
    ]
   },
   "2026-11-07": {
-   "screenings": 1,
+   "screenings": 0,
    "events": 0,
    "festivals": [
     "hkiff-cinefan-2026"
@@ -2150,14 +2022,14 @@
    ]
   },
   "2026-11-28": {
-   "screenings": 2,
+   "screenings": 0,
    "events": 0,
    "festivals": [
     "hkiff-cinefan-2026"
    ]
   },
   "2026-11-29": {
-   "screenings": 1,
+   "screenings": 0,
    "events": 0,
    "festivals": [
     "hkiff-cinefan-2026"
@@ -2199,14 +2071,14 @@
    ]
   },
   "2026-12-05": {
-   "screenings": 2,
+   "screenings": 0,
    "events": 0,
    "festivals": [
     "hkiff-cinefan-2026"
    ]
   },
   "2026-12-06": {
-   "screenings": 3,
+   "screenings": 0,
    "events": 0,
    "festivals": [
     "hkiff-cinefan-2026"
@@ -2248,7 +2120,7 @@
    ]
   },
   "2026-12-12": {
-   "screenings": 18,
+   "screenings": 15,
    "events": 0,
    "festivals": [
     "hkiff-cinefan-2026",
@@ -2257,7 +2129,7 @@
    ]
   },
   "2026-12-13": {
-   "screenings": 64,
+   "screenings": 61,
    "events": 0,
    "festivals": [
     "hkiff-cinefan-2026",
@@ -2315,7 +2187,7 @@
    ]
   },
   "2026-12-19": {
-   "screenings": 38,
+   "screenings": 35,
    "events": 4,
    "festivals": [
     "hkiff-cinefan-2026",
@@ -2325,7 +2197,7 @@
    ]
   },
   "2026-12-20": {
-   "screenings": 14,
+   "screenings": 11,
    "events": 2,
    "festivals": [
     "hkiff-cinefan-2026",
@@ -2373,7 +2245,7 @@
    ]
   },
   "2026-12-26": {
-   "screenings": 2,
+   "screenings": 0,
    "events": 2,
    "festivals": [
     "hkiff-cinefan-2026",
@@ -2381,7 +2253,7 @@
    ]
   },
   "2026-12-27": {
-   "screenings": 3,
+   "screenings": 0,
    "events": 0,
    "festivals": [
     "hkiff-cinefan-2026"
