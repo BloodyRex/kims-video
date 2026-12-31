@@ -153,7 +153,7 @@ export default function DoubanWishImport({ onImported, onHelp }) {
       const favIds = new Set((favs || []).map((f) => f.id));
       let done = 0;
 
-      const rowsOut = await mapLimit(entries, 8, async (entry, idx) => {
+      const rowsOut = await mapLimit(entries, 10, async (entry, idx) => {
         const base = {
           key: `${entry.title}|${entry.year || ""}|${idx}`,
           sourceTitle: entry.title,

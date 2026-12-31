@@ -2,6 +2,15 @@ import { API_BASE_URL } from "./config";
 import { parseJSON } from "../utils/parseJSON";
 import { titlesLikelySame } from "../utils/mediaType";
 
+// 单次请求超时保护：避免上游偶发挂起时调用方（如豆瓣片单批量匹配）一直等待
+const timeoutSignal = (ms) => {
+  try {
+    return typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined;
+  } catch (_) {
+    return undefined;
+  }
+};
+
 export const generateAIContent = async (
   prompt,
   systemInstruction,
@@ -54,6 +63,7 @@ export const fetchMovieByTmdbId = async (tmdbId, locale = "zh", type = null) => 
         language: locale === "en" ? "en-US" : "zh-CN",
         ...(type === "tv" || type === "movie" ? { type } : {}),
       }),
+      signal: timeoutSignal(12000),
     });
     if (!response.ok) return null;
     const data = await response.json();
@@ -95,6 +105,7 @@ export const fetchMovieSuggestions = async (query, locale = "zh") => {
         searchQuery: query,
         language: locale === "en" ? "en-US" : "zh-CN",
       }),
+      signal: timeoutSignal(12000),
     });
     if (!response.ok) return [];
     const data = await response.json();

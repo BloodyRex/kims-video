@@ -273,30 +273,18 @@ export function removeSavedLink(list, id) {
 }
 
 /**
- * 用 start 游标循环读取完整豆瓣片单：fetchPage(start) 返回 worker 的响应
- * （{ items, total, nextStart, ... }），直到 nextStart 为空 / 达到 maxItems / 读满上限。
- * 中途某一页失败时保留已读到的条目（第一页失败才抛出）。onProgress({done,total}) 用于展示进度。
+ * 读取完整豆瓣片单：第一段拿总数与步长（worker 每段最多 4 页 / 60 条，返回 nextStart），
+ * 其余各段按 step 并发 2 路读取后按顺序合并去重，直到 total / maxItems；中途某段失败则跳过该段
+ * （第一段失败才抛出）。onProgress({done,total}) 用于展示进度。
  */
 export async function readAllDoubanWish(fetchPage, { maxItems = MAX_WISH_ITEMS, onProgress } = {}) {
   const items = [];
   const seen = new Set();
   let total = null;
   let totalPages = null;
-  let start = 0;
   let truncated = false;
-  for (let round = 0; round < 60; round += 1) {
-    let res;
-    try {
-      res = await fetchPage(start);
-    } catch (e) {
-      if (round === 0) throw e;
-      break;
-    }
+  const collect = (res) => {
     const batch = Array.isArray(res && res.items) ? res.items : [];
-    if (round === 0) {
-      total = res && typeof res.total === "number" ? res.total : null;
-      totalPages = res && typeof res.totalPages === "number" ? res.totalPages : null;
-    }
     for (const it of batch) {
       if (!it || !it.title) continue;
       const key = it.doubanId ? `d:${it.doubanId}` : `t:${it.title}|${it.year || ""}`;
@@ -311,10 +299,30 @@ export async function readAllDoubanWish(fetchPage, { maxItems = MAX_WISH_ITEMS, 
     if (typeof onProgress === "function") {
       onProgress({ done: items.length, total: total != null ? Math.max(total, items.length) : items.length });
     }
+  };
+
+  const first = await fetchPage(0); // 第一段失败直接抛出（交给调用方提示错误）
+  total = first && typeof first.total === "number" ? first.total : null;
+  totalPages = first && typeof first.totalPages === "number" ? first.totalPages : null;
+  collect(first);
+  if (truncated) return { items, total, totalPages, truncated };
+
+  const step = first && first.nextStart;
+  if (step == null || !(step > 0)) return { items, total, totalPages, truncated };
+  const limit =
+    total != null
+      ? Math.min(total, maxItems)
+      : totalPages != null
+        ? Math.min(totalPages * 15, maxItems)
+        : step;
+  const starts = [];
+  for (let s = step; s < limit && starts.length < 40; s += step) starts.push(s);
+  // 后续各段并发 2 路（对豆瓣更温和，302 条片单约 3 批完成），合并时按 start 顺序
+  const rest = await mapLimit(starts, 2, (s) => fetchPage(s));
+  for (const res of rest) {
+    if (!res) continue;
+    collect(res);
     if (truncated) break;
-    const next = res && res.nextStart;
-    if (next == null || !(next > start)) break;
-    start = next;
   }
   return { items, total, totalPages, truncated };
 }
