@@ -6,7 +6,7 @@
  *  - mapLimit：受限并发的小工具（匹配 / 拉海报时用）
  * 不保存任何豆瓣个人标识；导入结果只写入本地收藏库（status = "want"）。
  */
-export const MAX_WISH_ITEMS = 60;
+export const MAX_WISH_ITEMS = 600;
 
 /** 从任意文本中提取豆瓣个人主页 / 片单链接（想看 wish / 在看 do / 看过 collect） */
 export function parseDoubanLink(text) {
@@ -270,6 +270,53 @@ export function upsertSavedLink(list, link, now = Date.now()) {
 
 export function removeSavedLink(list, id) {
   return (Array.isArray(list) ? list : []).filter((x) => doubanLinkId(x) !== id);
+}
+
+/**
+ * 用 start 游标循环读取完整豆瓣片单：fetchPage(start) 返回 worker 的响应
+ * （{ items, total, nextStart, ... }），直到 nextStart 为空 / 达到 maxItems / 读满上限。
+ * 中途某一页失败时保留已读到的条目（第一页失败才抛出）。onProgress({done,total}) 用于展示进度。
+ */
+export async function readAllDoubanWish(fetchPage, { maxItems = MAX_WISH_ITEMS, onProgress } = {}) {
+  const items = [];
+  const seen = new Set();
+  let total = null;
+  let totalPages = null;
+  let start = 0;
+  let truncated = false;
+  for (let round = 0; round < 60; round += 1) {
+    let res;
+    try {
+      res = await fetchPage(start);
+    } catch (e) {
+      if (round === 0) throw e;
+      break;
+    }
+    const batch = Array.isArray(res && res.items) ? res.items : [];
+    if (round === 0) {
+      total = res && typeof res.total === "number" ? res.total : null;
+      totalPages = res && typeof res.totalPages === "number" ? res.totalPages : null;
+    }
+    for (const it of batch) {
+      if (!it || !it.title) continue;
+      const key = it.doubanId ? `d:${it.doubanId}` : `t:${it.title}|${it.year || ""}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      items.push(it);
+      if (items.length >= maxItems) {
+        truncated = true;
+        break;
+      }
+    }
+    if (typeof onProgress === "function") {
+      onProgress({ done: items.length, total: total != null ? Math.max(total, items.length) : items.length });
+    }
+    if (truncated) break;
+    const next = res && res.nextStart;
+    if (next == null || !(next > start)) break;
+    start = next;
+  }
+  return { items, total, totalPages, truncated };
 }
 
 /** 受限并发：按顺序返回结果；单个任务抛错时该位置返回 null */

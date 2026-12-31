@@ -7,7 +7,8 @@
 
 export const DOUBAN_STATUSES = ["wish", "do", "collect"];
 export const DOUBAN_PAGE_SIZE = 15;
-export const DOUBAN_MAX_ITEMS = 60; // 单次最多导入 60 部（4 页）
+// 单次请求最多抓 4 页（60 条）；完整片单由前端用 start 游标循环读取，总上限 600 条
+export const DOUBAN_MAX_ITEMS = 600;
 export const DOUBAN_MAX_PAGES = 4;
 
 /** 豆瓣用户 ID（个人主页路径里的那段）：字母 / 数字 / 下划线 / 连字符 / 点 */

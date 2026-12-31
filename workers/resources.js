@@ -5,7 +5,8 @@
 //         POST /resources/check   （懒校验：展开其余条目时按 id 校验链接可用性）
 //         GET  /resources/diagnostics （诊断：查询词 / 各来源耗时 / 被剔除失效链接 / 来源质量 / 最近事件）
 //         GET  /resources/health  （Cue 网关镜像 + PanSou 健康探针 + 链接校验统计 + 来源质量）
-//         GET  /resources/douban/wish （豆瓣公开「想看/在看/看过」片单读取：首页「转移数据 → 豆瓣想看导入」用）
+//         GET  /resources/douban/wish （豆瓣公开「想看/在看/看过」片单读取：首页「转移数据 → 豆瓣想看导入」用；
+//                                       支持 start 游标分页，每次最多 4 页，返回 nextStart 供前端循环读取完整片单）
 //
 // 数据来源（双引擎，统一匹配/排序/去重/缓存）：
 //   · PanSou（主）：自部署 Go 服务，POST {PANSOU_API_BASE}/api/search（网盘分享链接 + 磁力）
@@ -1148,10 +1149,12 @@ async function fetchDoubanPage(uid, status, start, deadline, attempts) {
   throw lastErr || new Error("timeout");
 }
 
-async function fetchDoubanWish(uid, status, maxPages, ctx) {
-  const pages = Math.max(1, Math.min(DOUBAN_MAX_PAGES, maxPages || 3));
+async function fetchDoubanWish(uid, status, maxPages, baseStart, ctx) {
+  const pages = Math.max(1, Math.min(DOUBAN_MAX_PAGES, maxPages || DOUBAN_MAX_PAGES));
+  const start0 = Math.max(0, Math.min(DOUBAN_MAX_ITEMS, Math.floor((baseStart || 0) / DOUBAN_PAGE_SIZE) * DOUBAN_PAGE_SIZE));
+  // 缓存键按「起始位置 + 本次页数」分开存：前端游标循环读取各段，10 分钟内重复导入直接命中
   const cacheKey = new Request(
-    `https://douban-wish-cache.bloodyrex.xyz/${encodeURIComponent(uid)}/${status}/${pages}`
+    `https://douban-wish-cache.bloodyrex.xyz/${encodeURIComponent(uid)}/${status}/s${start0}-p${pages}`
   );
   try {
     const hit = await caches.default.match(cacheKey);
@@ -1161,13 +1164,16 @@ async function fetchDoubanWish(uid, status, maxPages, ctx) {
   const deadline = Date.now() + DOUBAN_TOTAL_BUDGET_MS;
   const items = [];
   const seen = new Set();
+  const startPage = start0 / DOUBAN_PAGE_SIZE;
   let total = null;
-  let totalPages = 1;
+  let totalPages = null;
   let pagesFetched = 0;
 
   for (let page = 0; page < pages; page += 1) {
     if (Date.now() >= deadline) break;
-    const start = page * DOUBAN_PAGE_SIZE;
+    if (start0 + items.length >= DOUBAN_MAX_ITEMS) break;
+    if (totalPages != null && startPage + page >= totalPages) break;
+    const start = start0 + page * DOUBAN_PAGE_SIZE;
     let res;
     try {
       res = await fetchDoubanPage(uid, status, start, deadline, page === 0 ? 2 : 1);
@@ -1203,14 +1209,31 @@ async function fetchDoubanWish(uid, status, maxPages, ctx) {
       if (seen.has(key)) continue;
       seen.add(key);
       items.push(it);
-      if (items.length >= DOUBAN_MAX_ITEMS) break;
+      if (start0 + items.length >= DOUBAN_MAX_ITEMS) break;
     }
-    if (items.length >= DOUBAN_MAX_ITEMS) break;
-    if (page + 1 >= Math.min(pages, totalPages)) break;
-    if (!parsed.items.length) break;
+    if (start0 + items.length >= DOUBAN_MAX_ITEMS) break;
+    if (!parsed.items.length) {
+      // 空页（超出实际页数或解析不到条目）：不再往后翻，也不推进游标
+      pagesFetched = Math.max(0, pagesFetched - 1);
+      break;
+    }
   }
 
-  const body = { ok: true, uid, status, total, items: items.slice(0, DOUBAN_MAX_ITEMS), pages: pagesFetched, totalPages };
+  // 游标：本次读到的末尾位置 < 片单总数且未到总上限 → 还有下一页，前端继续请求
+  const nextStart = start0 + pagesFetched * DOUBAN_PAGE_SIZE;
+  const totalCount = total != null ? total : (totalPages || 1) * DOUBAN_PAGE_SIZE;
+  const hasMore = pagesFetched > 0 && items.length > 0 && nextStart < totalCount && nextStart < DOUBAN_MAX_ITEMS;
+  const body = {
+    ok: true,
+    uid,
+    status,
+    total,
+    start: start0,
+    nextStart: hasMore ? nextStart : null,
+    items,
+    pages: pagesFetched,
+    totalPages,
+  };
   try {
     const resp = new Response(JSON.stringify(body), {
       headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=600" },
@@ -1534,10 +1557,12 @@ export default {
     if (request.method === "GET" && path === "/resources/douban/wish") {
       const uid = String(url.searchParams.get("uid") || "").trim();
       const status = String(url.searchParams.get("status") || "wish").toLowerCase();
-      const pages = clampInt(url.searchParams.get("pages"), 1, DOUBAN_MAX_PAGES, 3);
+      const pages = clampInt(url.searchParams.get("pages"), 1, DOUBAN_MAX_PAGES, DOUBAN_MAX_PAGES);
+      const startRaw = clampInt(url.searchParams.get("start"), 0, DOUBAN_MAX_ITEMS, 0);
+      const start = Math.floor(startRaw / DOUBAN_PAGE_SIZE) * DOUBAN_PAGE_SIZE;
       if (!isValidDoubanUid(uid)) return json({ ok: false, error: "bad_uid" }, 400);
       if (!DOUBAN_STATUSES.includes(status)) return json({ ok: false, error: "bad_status" }, 400);
-      const out = await fetchDoubanWish(uid, status, pages, ctx);
+      const out = await fetchDoubanWish(uid, status, pages, start, ctx);
       return json(out.body, out.status);
     }
 

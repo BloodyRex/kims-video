@@ -4,7 +4,7 @@ import { useLocale } from "../i18n";
 
 /* 站点统一页脚：固定 6 个入口，首页置首（2026-12-31），其余顺序与首页板块一致
    （AI 推荐 → 周情报 → 影视墙 → 音乐墙 → 电影节）；当前页 aria-current="page" + cyan 高亮。
-   移动端：链接两端对齐（justify-between）且隐藏竖线分隔；桌面端：居中 + 竖线分隔。 */
+   移动端：链接两端对齐（justify-between）+ 白色竖线分隔（间距略小）；桌面端：居中 + 竖线分隔。 */
 const FOOTER_LINKS = [
   { id: "index", key: "footer.index", to: "/" },
   { id: "home", key: "footer.home", to: "/search" },
@@ -51,7 +51,7 @@ export default function SiteFooter({ locale, activeId } = {}) {
                 {t(link.key)}
               </Link>
               {i < FOOTER_LINKS.length - 1 && (
-                <span className="hidden sm:inline text-gray-600 mx-2 leading-none font-black">|</span>
+                <span className="inline text-gray-600 mx-0.5 sm:mx-2 leading-none font-black" aria-hidden="true">|</span>
               )}
             </Fragment>
           );

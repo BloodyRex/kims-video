@@ -16,6 +16,7 @@ import {
   buildQueryVariants,
   queryLangFor,
   findBestMatch,
+  readAllDoubanWish,
   stripSeasonSuffix,
   buildFavoriteEntry,
   mapLimit,
@@ -429,4 +430,131 @@ test("GET /resources/douban/wish validates uid and status before fetching", asyn
   assert.equal(res.status, 400);
   assert.equal((await res.json()).error, "bad_status");
   assert.equal(calls.length, 0);
+});
+
+/* ── 完整片单：start 游标分页与前端循环读取 ─────────────────────── */
+
+function wishPageHtml(start, count, total, totalPages) {
+  const blocks = Array.from({ length: count }, (_, i) => {
+    const id = 100000 + start + i;
+    const title = `测试片${start + i + 1}`;
+    return `<div class="item comment-item" data-cid="${id}">
+    <div class="pic"><a title="${title}" href="https://movie.douban.com/subject/${id}/" class="nbg"><img alt="${title}" src="https://img2.doubanio.com/${id}.jpg"></a></div>
+    <div class="info"><ul><li class="title"><a href="https://movie.douban.com/subject/${id}/"><em>${title}</em></a></li>
+    <li class="intro">2020-01-01 / 演员</li></ul></div>
+  </div>`;
+  }).join("");
+  return `<!DOCTYPE html><html><body><h1>某人想看的影视(${total})</h1><div class="grid-view">${blocks}</div>
+<div class="paginator"><span class="thispage" data-total-page="${totalPages}">1</span></div></body></html>`;
+}
+
+test("GET /resources/douban/wish walks the whole list with the start cursor and returns nextStart", async () => {
+  freshCache();
+  const TOTAL = 40;
+  const calls = installDoubanFetch((url) => {
+    const start = Number((url.match(/[?&]start=(\d+)/) || [])[1] || 0);
+    const count = Math.max(0, Math.min(15, TOTAL - start));
+    return new Response(wishPageHtml(start, count, TOTAL, 3), { status: 200 });
+  });
+  const ctx = makeCtx();
+  // 第一段：start=0&pages=2 → 30 条，nextStart=30
+  let res = await worker.fetch(new Request(`${BASE}/resources/douban/wish?uid=ahbei&status=wish&start=0&pages=2`), {}, ctx);
+  let body = await res.json();
+  assert.equal(res.status, 200);
+  assert.equal(body.start, 0);
+  assert.equal(body.items.length, 30);
+  assert.equal(body.total, TOTAL);
+  assert.equal(body.nextStart, 30);
+  assert.equal(body.pages, 2);
+  await Promise.all(ctx.pending);
+
+  // 第二段：start=30 → 剩 10 条，nextStart=null（且不会多抓第 4 页）
+  res = await worker.fetch(new Request(`${BASE}/resources/douban/wish?uid=ahbei&status=wish&start=30&pages=2`), {}, makeCtx());
+  body = await res.json();
+  assert.equal(body.start, 30);
+  assert.equal(body.items.length, 10);
+  assert.equal(body.nextStart, null);
+  assert.equal(calls.length, 3, "second segment fetches only the remaining page");
+  assert.ok(calls[2].url.includes("start=30"));
+  assert.equal(body.items[0].title, "测试片31");
+  assert.equal(body.items[9].title, "测试片40");
+
+  // 不同 start 各自缓存，互不复用
+  res = await worker.fetch(new Request(`${BASE}/resources/douban/wish?uid=ahbei&status=wish&start=0&pages=2`), {}, makeCtx());
+  assert.equal((await res.json()).items.length, 30);
+  assert.equal(calls.length, 3, "start=0 segment is served from cache");
+});
+
+test("GET /resources/douban/wish clamps start to page boundaries and total cap", async () => {
+  freshCache();
+  const calls = installDoubanFetch(() => new Response(wishPageHtml(15, 15, 40, 3), { status: 200 }));
+  const res = await worker.fetch(new Request(`${BASE}/resources/douban/wish?uid=ahbei&start=22&pages=1`), {}, makeCtx());
+  const body = await res.json();
+  assert.equal(body.start, 15);
+  assert.ok(calls[0].url.includes("start=15"), "start is snapped down to a 15-item page boundary");
+  // 超出上限的 start 回落到 0
+  const calls2 = installDoubanFetch(() => new Response(wishPageHtml(0, 15, 40, 3), { status: 200 }));
+  const res2 = await worker.fetch(new Request(`${BASE}/resources/douban/wish?uid=ahbei&start=99999&pages=1`), {}, makeCtx());
+  assert.equal((await res2.json()).start, 0);
+  assert.equal(calls2.length, 1);
+});
+
+test("readAllDoubanWish follows nextStart, dedupes and reports progress", async () => {
+  const pages = {
+    0: { items: [{ doubanId: "1", title: "A", year: 2000 }, { doubanId: "2", title: "B", year: 2001 }], total: 5, nextStart: 2, totalPages: 3 },
+    2: { items: [{ doubanId: "2", title: "B", year: 2001 }, { doubanId: "3", title: "C", year: 2002 }], total: 5, nextStart: 4, totalPages: 3 },
+    4: { items: [{ doubanId: "4", title: "D", year: 2003 }], total: 5, nextStart: null, totalPages: 3 },
+  };
+  const seenStarts = [];
+  const progress = [];
+  const out = await readAllDoubanWish(
+    async (start) => {
+      seenStarts.push(start);
+      return pages[start];
+    },
+    { onProgress: (p) => progress.push(p) }
+  );
+  assert.deepEqual(seenStarts, [0, 2, 4]);
+  assert.deepEqual(out.items.map((x) => x.title), ["A", "B", "C", "D"]);
+  assert.equal(out.total, 5);
+  assert.equal(out.truncated, false);
+  assert.deepEqual(progress, [
+    { done: 2, total: 5 },
+    { done: 3, total: 5 },
+    { done: 4, total: 5 },
+  ]);
+});
+
+test("readAllDoubanWish stops at maxItems, keeps partial results on later-page failure and throws on first-page failure", async () => {
+  const truncated = await readAllDoubanWish(
+    async (start) => ({
+      items: [{ doubanId: String(start + 1), title: `T${start + 1}` }, { doubanId: String(start + 2), title: `T${start + 2}` }],
+      total: 100,
+      nextStart: start + 2,
+    }),
+    { maxItems: 3 }
+  );
+  assert.equal(truncated.items.length, 3);
+  assert.equal(truncated.truncated, true);
+
+  let round = 0;
+  const partial = await readAllDoubanWish(async (start) => {
+    round += 1;
+    if (round === 1) return { items: [{ doubanId: "1", title: "A" }], total: 10, nextStart: 1 };
+    throw new Error("blocked");
+  });
+  assert.deepEqual(partial.items.map((x) => x.title), ["A"]);
+
+  await assert.rejects(
+    () => readAllDoubanWish(async () => { throw new Error("blocked"); }),
+    /blocked/
+  );
+  // nextStart 不前进时结束，避免死循环
+  let n = 0;
+  const stuck = await readAllDoubanWish(async () => {
+    n += 1;
+    return { items: [{ doubanId: "1", title: "A" }], total: 10, nextStart: 0 };
+  });
+  assert.equal(n, 1);
+  assert.equal(stuck.items.length, 1);
 });

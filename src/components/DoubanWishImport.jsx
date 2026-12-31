@@ -10,6 +10,7 @@ import {
   parseDoubanLink,
   parseWishInput,
   findBestMatch,
+  readAllDoubanWish,
   kindFromSuggestion,
   buildFavoriteEntry,
   mapLimit,
@@ -70,7 +71,9 @@ export default function DoubanWishImport({ onImported, onHelp }) {
 
   const statusText =
     phase === "reading"
-      ? t("douban.reading")
+      ? progress.total > 0
+        ? t("douban.reading_progress", { done: progress.done, total: progress.total })
+        : t("douban.reading")
       : phase === "matching"
         ? t("douban.matching", { done: progress.done, total: progress.total })
         : phase === "importing"
@@ -99,9 +102,18 @@ export default function DoubanWishImport({ onImported, onHelp }) {
       let truncated = false;
 
       if (parsed.kind === "link") {
-        let res;
+        // 完整片单可能很多页（每页 15 条）：按 worker 返回的 nextStart 游标循环读取，直到读完或到上限
+        let read;
         try {
-          res = await fetchDoubanWish(parsed.uid, parsed.status, { pages: 4 });
+          read = await readAllDoubanWish(
+            (start) => fetchDoubanWish(parsed.uid, parsed.status, { start, pages: 4 }),
+            {
+              maxItems: MAX_WISH_ITEMS,
+              onProgress: ({ done, total }) => {
+                if (runIdRef.current === runId) setProgress({ done, total });
+              },
+            }
+          );
         } catch (e) {
           const code = String((e && e.message) || "fetch_failed");
           const key = ["blocked", "not_public", "not_found"].includes(code) ? `douban.err.${code}` : "douban.err.fetch_failed";
@@ -112,7 +124,8 @@ export default function DoubanWishImport({ onImported, onHelp }) {
           }
           return;
         }
-        entries = (Array.isArray(res.items) ? res.items : []).map((it) => ({
+        truncated = !!read.truncated;
+        entries = (Array.isArray(read.items) ? read.items : []).map((it) => ({
           title: String(it.title || "").trim(),
           year: it.year || null,
           altTitles: Array.isArray(it.altTitles) ? it.altTitles : [],
@@ -140,7 +153,7 @@ export default function DoubanWishImport({ onImported, onHelp }) {
       const favIds = new Set((favs || []).map((f) => f.id));
       let done = 0;
 
-      const rowsOut = await mapLimit(entries, 5, async (entry, idx) => {
+      const rowsOut = await mapLimit(entries, 8, async (entry, idx) => {
         const base = {
           key: `${entry.title}|${entry.year || ""}|${idx}`,
           sourceTitle: entry.title,
