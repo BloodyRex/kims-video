@@ -35,11 +35,11 @@
     "films": 260,
     "screenings": 261
    },
-   "failCount": 682,
+   "failCount": 683,
    "lastError": "schedule covers only 5/11 days",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2027-01-01T12:07:50Z"
+   "lastAttemptAt": "2027-01-01T12:37:51Z"
   },
   "bfi-2026": {
    "lastFetchedAt": "2027-01-01T11:37:57Z",
@@ -96,11 +96,11 @@
     "films": 347,
     "screenings": 350
    },
-   "failCount": 639,
+   "failCount": 640,
    "lastError": "schedule covers only 0/11 days | regression: entries 0 vs previous 350 (<50%)",
    "changesLastRun": 132,
    "collapsed": 0,
-   "lastAttemptAt": "2027-01-01T12:07:50Z"
+   "lastAttemptAt": "2027-01-01T12:37:51Z"
   },
   "iffr-2026": {
    "lastFetchedAt": "2026-12-30T22:38:20Z",
@@ -117,11 +117,11 @@
     "films": 496,
     "screenings": 0
    },
-   "failCount": 71,
+   "failCount": 72,
    "lastError": "iffr feed yielded 0 films (parse warnings: feed fetch failed: HTTP 403; feed parse failed: Unexpected end of JSON input)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2027-01-01T12:07:50Z"
+   "lastAttemptAt": "2027-01-01T12:37:51Z"
   },
   "cannes-2026": {
    "lastFetchedAt": "2026-12-18T23:34:20Z",
@@ -138,11 +138,11 @@
     "films": 150,
     "screenings": 0
    },
-   "failCount": 627,
+   "failCount": 628,
    "lastError": "cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2027-01-01T12:07:50Z"
+   "lastAttemptAt": "2027-01-01T12:37:51Z"
   },
   "siff-2026": {
    "lastFetchedAt": "2027-01-01T09:38:09Z",
@@ -185,8 +185,8 @@
    "collapsed": 0
   },
   "lesarcs-2026": {
-   "lastFetchedAt": "2027-01-01T06:08:10Z",
-   "lastVerifiedAt": "2027-01-01T06:08:10Z",
+   "lastFetchedAt": "2027-01-01T12:38:14Z",
+   "lastVerifiedAt": "2027-01-01T12:38:14Z",
    "lastChangedAt": "2026-12-20T05:07:55Z",
    "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
@@ -225,5 +225,5 @@
    "collapsed": 0
   }
  },
- "updated": "2027-01-01T12:08:15Z"
+ "updated": "2027-01-01T12:40:44Z"
 }
