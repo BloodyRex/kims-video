@@ -35,11 +35,11 @@
     "films": 260,
     "screenings": 261
    },
-   "failCount": 657,
+   "failCount": 658,
    "lastError": "schedule covers only 5/11 days",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-31T23:37:50Z"
+   "lastAttemptAt": "2027-01-01T00:07:50Z"
   },
   "bfi-2026": {
    "lastFetchedAt": "2026-12-31T22:38:17Z",
@@ -62,8 +62,8 @@
    "collapsed": 0
   },
   "hkiff-cinefan-2026": {
-   "lastFetchedAt": "2026-12-31T17:37:55Z",
-   "lastVerifiedAt": "2026-12-31T17:37:55Z",
+   "lastFetchedAt": "2027-01-01T00:07:56Z",
+   "lastVerifiedAt": "2027-01-01T00:07:56Z",
    "lastChangedAt": "2026-12-31T17:37:50Z",
    "lastStatus": "SCREENING_LIVE",
    "statusDetail": {
@@ -78,7 +78,7 @@
    },
    "failCount": 0,
    "lastError": null,
-   "changesLastRun": 88,
+   "changesLastRun": 0,
    "collapsed": 0
   },
   "venice-2026": {
@@ -96,11 +96,11 @@
     "films": 347,
     "screenings": 350
    },
-   "failCount": 614,
+   "failCount": 615,
    "lastError": "schedule covers only 0/11 days | regression: entries 0 vs previous 350 (<50%)",
    "changesLastRun": 132,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-31T23:37:50Z"
+   "lastAttemptAt": "2027-01-01T00:07:50Z"
   },
   "iffr-2026": {
    "lastFetchedAt": "2026-12-30T22:38:20Z",
@@ -117,11 +117,11 @@
     "films": 496,
     "screenings": 0
    },
-   "failCount": 46,
+   "failCount": 47,
    "lastError": "iffr feed yielded 0 films (parse warnings: feed fetch failed: HTTP 403; feed parse failed: Unexpected end of JSON input)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-31T23:37:50Z"
+   "lastAttemptAt": "2027-01-01T00:07:50Z"
   },
   "cannes-2026": {
    "lastFetchedAt": "2026-12-18T23:34:20Z",
@@ -138,11 +138,11 @@
     "films": 150,
     "screenings": 0
    },
-   "failCount": 602,
+   "failCount": 603,
    "lastError": "cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2026-12-31T23:37:50Z"
+   "lastAttemptAt": "2027-01-01T00:07:50Z"
   },
   "siff-2026": {
    "lastFetchedAt": "2026-12-31T20:38:09Z",
@@ -205,8 +205,8 @@
    "collapsed": 0
   },
   "wfft-2026": {
-   "lastFetchedAt": "2026-12-31T17:38:20Z",
-   "lastVerifiedAt": "2026-12-31T17:38:20Z",
+   "lastFetchedAt": "2027-01-01T00:08:20Z",
+   "lastVerifiedAt": "2027-01-01T00:08:20Z",
    "lastChangedAt": "2026-12-26T20:37:53Z",
    "lastStatus": "SCHEDULE_LIVE",
    "statusDetail": {
@@ -225,5 +225,5 @@
    "collapsed": 0
   }
  },
- "updated": "2026-12-31T23:40:32Z"
+ "updated": "2027-01-01T00:08:21Z"
 }
