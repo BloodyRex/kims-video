@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-31",
-  "updatedAt": "2026-12-30T22:52:12.258Z",
+  "updated": "2027-01-02",
+  "updatedAt": "2027-01-01T22:58:45.273Z",
   "schemaVersion": 1,
   "stats": {
-    "works": 164,
-    "specials": 137,
-    "articles": 428,
-    "newWorks": 3,
-    "updatedWorks": 115,
+    "works": 174,
+    "specials": 142,
+    "articles": 463,
+    "newWorks": 11,
+    "updatedWorks": 103,
     "bySource": {
       "bandcamp": {
         "status": "stale",
@@ -27,7 +27,7 @@
       "stereogum": {
         "status": "ok",
         "itemCount": 40,
-        "workCount": 4
+        "workCount": 5
       },
       "blow": {
         "status": "ok",
@@ -35,37 +35,818 @@
         "workCount": 3
       },
       "modernjazztoday": {
-        "status": "ok",
-        "itemCount": 10,
-        "workCount": 10
+        "status": "stale",
+        "itemCount": 0,
+        "workCount": 0
       },
       "applemusic": {
         "status": "ok",
-        "itemCount": 30,
-        "workCount": 30
+        "itemCount": 35,
+        "workCount": 35
       }
     },
     "links": {
-      "resolved": 2,
-      "apple": 145,
-      "preview": 143,
-      "netease": 139,
+      "resolved": 10,
+      "apple": 153,
+      "preview": 151,
+      "netease": 146,
       "bandcamp": 68,
-      "failed": 28,
-      "examined": 28,
-      "storefronts": 2,
-      "total": 164,
-      "checked": 164,
-      "missingBoth": 11
+      "failed": 38,
+      "examined": 38,
+      "storefronts": 8,
+      "total": 174,
+      "checked": 174,
+      "missingBoth": 12
     },
     "categories": {
-      "world": 42,
-      "hidden": 35,
-      "editor": 56,
-      "trending": 10
+      "world": 48,
+      "editor": 59,
+      "trending": 11,
+      "hidden": 35
     }
   },
   "works": [
+    {
+      "id": "mw-16y1n72",
+      "title": "3⁰",
+      "artist": "阿密特",
+      "workType": "album",
+      "releaseDate": "2026-12-31",
+      "year": "2026",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/1c/86/231c86e9-2e51-7206-56a6-66b2be70b5bd/4896043955027.jpg/600x600bb.jpg",
+      "autoTags": [
+        "Pop"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "Most-Played Albums · CN #1",
+        "音乐",
+        "国际流行"
+      ],
+      "sources": [
+        {
+          "source": "applemusic",
+          "sourceName": "Apple Music",
+          "sourceCategory": "Most-Played Albums · CN #1",
+          "sourceCategories": [
+            "Most-Played Albums · CN #1",
+            "音乐",
+            "国际流行"
+          ],
+          "articleTitle": "3⁰ — 阿密特",
+          "url": "https://music.apple.com/cn/album/3/6853455371",
+          "publishedAt": "2027-01-02T00:00:00.000Z",
+          "author": "",
+          "excerpt": "Apple Music CN Most-Played Albums chart #1",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/1c/86/231c86e9-2e51-7206-56a6-66b2be70b5bd/4896043955027.jpg/100x100bb.jpg"
+        }
+      ],
+      "editorialPick": false,
+      "review": false,
+      "firstSeen": "2027-01-02",
+      "lastSeen": "2027-01-02",
+      "addedAt": "2027-01-02",
+      "categories": [
+        "world"
+      ],
+      "links": {
+        "apple": {
+          "storefront": "cn",
+          "albumId": "6853455371",
+          "albumUrl": "https://music.apple.com/cn/album/3/6853455371",
+          "trackId": "6851255815",
+          "trackName": "談日夜",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a5/de/b6/a5deb650-b92d-424f-e973-769a161430a9/mzaf_6949323028386096908.plus.aac.p.m4a",
+          "previewStorefront": "tw",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/1c/86/231c86e9-2e51-7206-56a6-66b2be70b5bd/4896043955027.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/3/6853455371"
+            },
+            "tw": null,
+            "hk": null,
+            "jp": null,
+            "us": null
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2027-01-02"
+        },
+        "appleCheckedAt": "2027-01-02",
+        "netease": null,
+        "neteaseCheckedAt": "2027-01-02"
+      }
+    },
+    {
+      "id": "mw-1afzqwv",
+      "title": "MAMIHLAPINATAPAI",
+      "artist": "ILLIT",
+      "workType": "ep",
+      "releaseDate": "2026-04-30",
+      "year": "2026",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cc/76/26/cc76262a-dc2e-0746-ed85-070a56d23d40/26UMGIM46377.rgb.jpg/600x600bb.jpg",
+      "autoTags": [
+        "Pop"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "Most-Played Albums · JP #8",
+        "K-Pop",
+        "ミュージック",
+        "ポップ"
+      ],
+      "sources": [
+        {
+          "source": "applemusic",
+          "sourceName": "Apple Music",
+          "sourceCategory": "Most-Played Albums · JP #8",
+          "sourceCategories": [
+            "Most-Played Albums · JP #8",
+            "K-Pop",
+            "ミュージック",
+            "ポップ"
+          ],
+          "articleTitle": "MAMIHLAPINATAPAI — ILLIT",
+          "url": "https://music.apple.com/jp/album/mamihlapinatapai-ep/1894837142",
+          "publishedAt": "2027-01-02T00:00:00.000Z",
+          "author": "",
+          "excerpt": "Apple Music JP Most-Played Albums chart #8",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cc/76/26/cc76262a-dc2e-0746-ed85-070a56d23d40/26UMGIM46377.rgb.jpg/100x100bb.jpg"
+        }
+      ],
+      "editorialPick": false,
+      "review": false,
+      "firstSeen": "2027-01-02",
+      "lastSeen": "2027-01-02",
+      "addedAt": "2027-01-02",
+      "categories": [
+        "world"
+      ],
+      "links": {
+        "apple": {
+          "storefront": "jp",
+          "albumId": "1894837142",
+          "albumUrl": "https://music.apple.com/jp/album/mamihlapinatapai-ep/1894837142",
+          "trackId": "1894837351",
+          "trackName": "Mamihlapinatapai",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d1/24/df/d124dfc8-df64-ab30-5c3a-32a09e587ade/mzaf_6123764769984962239.plus.aac.p.m4a",
+          "previewStorefront": "jp",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cc/76/26/cc76262a-dc2e-0746-ed85-070a56d23d40/26UMGIM46377.rgb.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": null,
+            "hk": null,
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/mamihlapinatapai-ep/1894837142"
+            },
+            "us": null
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2027-01-02"
+        },
+        "appleCheckedAt": "2027-01-02",
+        "netease": {
+          "kind": "album",
+          "id": "375176643",
+          "albumId": "375176643",
+          "name": "MAMIHLAPINATAPAI",
+          "artist": "ILLIT",
+          "url": "https://music.163.com/album?id=375176643"
+        },
+        "neteaseCheckedAt": "2027-01-02"
+      }
+    },
+    {
+      "id": "mw-1dm9l81",
+      "title": "Nasty Dirty Gross",
+      "artist": "Adéla",
+      "workType": "single",
+      "releaseDate": "",
+      "year": "2026",
+      "cover": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/adela-nasty-dirty-gross.jpg?w=564",
+      "autoTags": [
+        "Pop"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "New Music",
+        "Adéla",
+        "Blake Slatkin",
+        "Chris Horan",
+        "Dylan Brady",
+        "Katseye",
+        "Substack"
+      ],
+      "sources": [
+        {
+          "source": "stereogum",
+          "sourceName": "Stereogum",
+          "sourceCategory": "New Music",
+          "sourceCategories": [
+            "New Music",
+            "Adéla",
+            "Blake Slatkin",
+            "Chris Horan",
+            "Dylan Brady",
+            "Katseye",
+            "Substack"
+          ],
+          "articleTitle": "Adéla Launches Substack, Shares New Single “Nasty Dirty Gross”",
+          "url": "https://stereogum.com/2682309/adela-launches-substack-shares-new-single-nasty-dirty-gross/music/",
+          "publishedAt": "2026-12-31T18:06:54.000Z",
+          "author": "Tom Breihan",
+          "excerpt": "The Slovakian-born pop artist Adéla had one of 2026’s great revenge narratives. After competing on the YouTube reality show Dream Academy and ultimately being rejected from getting to join KATSEYE, she took off as a solo artist, while KATSEYE continue to dissolve in slow motion. ",
+          "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/adela-nasty-dirty-gross.jpg?w=564"
+        }
+      ],
+      "editorialPick": true,
+      "review": false,
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
+      "addedAt": "2027-01-02",
+      "categories": [
+        "editor"
+      ],
+      "links": {
+        "apple": {
+          "storefront": "us",
+          "albumId": "6844476698",
+          "albumUrl": "https://music.apple.com/us/album/nasty-dirty-gross-single/6844476698",
+          "trackId": "6844476705",
+          "trackName": "Nasty Dirty Gross",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/95/14/ca/9514ca52-45ca-d131-a1a1-c8eb9bafe605/mzaf_6539863581676180050.plus.aac.p.m4a",
+          "previewStorefront": "us",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0f/2f/da/0f2fda58-bd4a-dd6c-cd4a-87c926fc53f2/26UM1IM42907.rgb.jpg/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/nasty-dirty-gross-single/6844476698"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/nasty-dirty-gross-single/6844476698"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/nasty-dirty-gross-single/6844476698"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/nasty-dirty-gross-single/6844476698"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/nasty-dirty-gross-single/6844476698"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2027-01-02"
+        },
+        "appleCheckedAt": "2027-01-02",
+        "netease": {
+          "kind": "song",
+          "id": "3680279349",
+          "songId": "3680279349",
+          "albumId": "618652758",
+          "name": "Nasty Dirty Gross",
+          "artist": "ADÉLA",
+          "url": "https://music.163.com/song?id=3680279349"
+        },
+        "neteaseCheckedAt": "2027-01-02"
+      }
+    },
+    {
+      "id": "mw-1pdpn2t",
+      "title": "Kiss & Bite",
+      "artist": "Anson Lo 盧瀚霆",
+      "workType": "album",
+      "releaseDate": "2026-12-31",
+      "year": "2026",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a3/ba/82/a3ba822b-e293-cb4d-a0db-b183a553228d/301627921151.jpg/600x600bb.jpg",
+      "autoTags": [
+        "Pop"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "Most-Played Albums · HK #6",
+        "廣東歌/香港流行樂",
+        "音樂",
+        "流行樂"
+      ],
+      "sources": [
+        {
+          "source": "applemusic",
+          "sourceName": "Apple Music",
+          "sourceCategory": "Most-Played Albums · HK #6",
+          "sourceCategories": [
+            "Most-Played Albums · HK #6",
+            "廣東歌/香港流行樂",
+            "音樂",
+            "流行樂"
+          ],
+          "articleTitle": "Kiss & Bite — Anson Lo 盧瀚霆",
+          "url": "https://music.apple.com/hk/album/kiss-bite/6850973992",
+          "publishedAt": "2027-01-02T00:00:00.000Z",
+          "author": "",
+          "excerpt": "Apple Music HK Most-Played Albums chart #6",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a3/ba/82/a3ba822b-e293-cb4d-a0db-b183a553228d/301627921151.jpg/100x100bb.jpg"
+        }
+      ],
+      "editorialPick": false,
+      "review": false,
+      "firstSeen": "2027-01-02",
+      "lastSeen": "2027-01-02",
+      "addedAt": "2027-01-02",
+      "categories": [
+        "world"
+      ],
+      "links": {
+        "apple": {
+          "storefront": "hk",
+          "albumId": "6850973992",
+          "albumUrl": "https://music.apple.com/hk/album/kiss-bite/6850973992",
+          "trackId": "6850973993",
+          "trackName": "Prototype",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ce/74/cc/ce74ccd6-98bf-a992-ad8e-3cbef19b4358/mzaf_18207372596119898297.plus.aac.p.m4a",
+          "previewStorefront": "hk",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a3/ba/82/a3ba822b-e293-cb4d-a0db-b183a553228d/301627921151.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/kiss-bite/6850973992"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/kiss-bite/6850973992"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/kiss-bite/6850973992"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/kiss-bite/6850973992"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/kiss-bite/6850973992"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2027-01-02"
+        },
+        "appleCheckedAt": "2027-01-02",
+        "netease": {
+          "kind": "album",
+          "id": "617308002",
+          "albumId": "617308002",
+          "name": "Kiss & Bite",
+          "artist": "Anson Lo 卢瀚霆",
+          "url": "https://music.163.com/album?id=617308002"
+        },
+        "neteaseCheckedAt": "2027-01-02"
+      }
+    },
+    {
+      "id": "mw-1s3uhrd",
+      "title": "Liz Harris Closes Out 2026 With Surprise Album Of Engine Noise",
+      "artist": "Grouper",
+      "workType": "album",
+      "releaseDate": "",
+      "year": "2026",
+      "cover": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/Nivhek.jpg?w=564",
+      "autoTags": [
+        "Experimental"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "New Music",
+        "Coby Sey",
+        "Grouper",
+        "Liz Harris",
+        "Mica Levi",
+        "Nivhek",
+        "Takashi Makino"
+      ],
+      "sources": [
+        {
+          "source": "stereogum",
+          "sourceName": "Stereogum",
+          "sourceCategory": "New Music",
+          "sourceCategories": [
+            "New Music",
+            "Coby Sey",
+            "Grouper",
+            "Liz Harris",
+            "Mica Levi",
+            "Nivhek",
+            "Takashi Makino"
+          ],
+          "articleTitle": "Grouper’s Liz Harris Closes Out 2026 With Surprise Album Of Engine Noise",
+          "url": "https://stereogum.com/2681234/groupers-liz-harris-closes-out-2026-with-surprise-album-of-engine-noise/music/",
+          "publishedAt": "2026-12-31T14:43:08.000Z",
+          "author": "Tom Breihan",
+          "excerpt": "Over the past week or two, there’s been a lot of mysterious online chatter about one more big album coming out before the end of the year. People went crazy with speculation: Beyoncé? Jay-Z? Frank Ocean? You fools were thinking far too small. You didn’t even think to anticipate a",
+          "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/Nivhek.jpg?w=564"
+        }
+      ],
+      "editorialPick": true,
+      "review": false,
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
+      "addedAt": "2027-01-02",
+      "categories": [
+        "editor"
+      ],
+      "links": {
+        "apple": null,
+        "appleCheckedAt": "2027-01-02",
+        "netease": null,
+        "neteaseCheckedAt": "2027-01-02"
+      }
+    },
+    {
+      "id": "mw-1uj446w",
+      "title": "你也是夢想家",
+      "artist": "滅火器",
+      "workType": "album",
+      "releaseDate": "2027-01-01",
+      "year": "2027",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/79/a9/dc/79a9dc30-1e85-fac2-d396-40ee9c4e629e/711641435044.jpg/600x600bb.jpg",
+      "autoTags": [
+        "Indie"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "Most-Played Albums · TW #4",
+        "音樂",
+        "另類音樂"
+      ],
+      "sources": [
+        {
+          "source": "applemusic",
+          "sourceName": "Apple Music",
+          "sourceCategory": "Most-Played Albums · TW #4",
+          "sourceCategories": [
+            "Most-Played Albums · TW #4",
+            "音樂",
+            "另類音樂"
+          ],
+          "articleTitle": "你也是夢想家 — 滅火器",
+          "url": "https://music.apple.com/tw/album/%E4%BD%A0%E4%B9%9F%E6%98%AF%E5%A4%A2%E6%83%B3%E5%AE%B6/6841789650",
+          "publishedAt": "2027-01-02T00:00:00.000Z",
+          "author": "",
+          "excerpt": "Apple Music TW Most-Played Albums chart #4",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/79/a9/dc/79a9dc30-1e85-fac2-d396-40ee9c4e629e/711641435044.jpg/100x100bb.jpg"
+        }
+      ],
+      "editorialPick": false,
+      "review": false,
+      "firstSeen": "2027-01-02",
+      "lastSeen": "2027-01-02",
+      "addedAt": "2027-01-02",
+      "categories": [
+        "world"
+      ],
+      "links": {
+        "apple": {
+          "storefront": "tw",
+          "albumId": "6841789650",
+          "albumUrl": "https://music.apple.com/tw/album/%E4%BD%A0%E4%B9%9F%E6%98%AF%E5%A4%A2%E6%83%B3%E5%AE%B6/6841789650",
+          "trackId": "6841789652",
+          "trackName": "Insert a coin (feat. PUZZLEMAN)",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a2/48/4f/a2484f9a-9772-bb07-e9ed-0397e1b3ca58/mzaf_4547584802247708224.plus.aac.p.m4a",
+          "previewStorefront": "tw",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/79/a9/dc/79a9dc30-1e85-fac2-d396-40ee9c4e629e/711641435044.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": null,
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/%E4%BD%A0%E4%B9%9F%E6%98%AF%E5%A4%A2%E6%83%B3%E5%AE%B6/6841789650"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/%E4%BD%A0%E4%B9%9F%E6%98%AF%E5%A4%A2%E6%83%B3%E5%AE%B6/6841789650"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/%E4%BD%A0%E4%B9%9F%E6%98%AF%E5%A4%A2%E6%83%B3%E5%AE%B6/6841789650"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/%E4%BD%A0%E4%B9%9F%E6%98%AF%E5%A4%A2%E6%83%B3%E5%AE%B6/6841789650"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2027-01-02"
+        },
+        "appleCheckedAt": "2027-01-02",
+        "netease": null,
+        "neteaseCheckedAt": "2027-01-02"
+      }
+    },
+    {
+      "id": "mw-1uwujc5",
+      "title": "Soothing New Album Pocket Loops",
+      "artist": "Otto Benson",
+      "workType": "album",
+      "releaseDate": "",
+      "year": "2026",
+      "cover": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/pocket-loops-4444444.png?w=564",
+      "autoTags": [],
+      "themes": [],
+      "sourceTags": [
+        "New Music",
+        "Otto Benson"
+      ],
+      "sources": [
+        {
+          "source": "stereogum",
+          "sourceName": "Stereogum",
+          "sourceCategory": "New Music",
+          "sourceCategories": [
+            "New Music",
+            "Otto Benson"
+          ],
+          "articleTitle": "Close Out 2026 With Otto Benson’s Soothing New Album Pocket Loops",
+          "url": "https://stereogum.com/2575707/close-out-2026-with-otto-bensons-soothing-new-album-pocket-loops/music/",
+          "publishedAt": "2026-12-31T19:44:00.000Z",
+          "author": "Chris DeVille",
+          "excerpt": "Every year since 2022, Otto Benson has closed out the calendar with a new album on New Year’s Eve. The warm, wonky psychedelia of last year’s Peanut saw him adding vocals to the mix for the first time, accruing unprecedented critical acclaim in the process. But he’s back in instr",
+          "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/pocket-loops-4444444.png?w=564"
+        }
+      ],
+      "editorialPick": true,
+      "review": false,
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
+      "addedAt": "2027-01-02",
+      "categories": [
+        "editor"
+      ],
+      "links": {
+        "apple": null,
+        "appleCheckedAt": "2027-01-02",
+        "netease": {
+          "kind": "song",
+          "id": "3470707615",
+          "songId": "3470707615",
+          "albumId": "414388852",
+          "name": "20230427",
+          "artist": "Otto Benson",
+          "url": "https://music.163.com/song?id=3470707615"
+        },
+        "neteaseCheckedAt": "2027-01-02"
+      }
+    },
+    {
+      "id": "mw-1ver4bu",
+      "title": "HeartBreakFast 傷心早餐店",
+      "artist": "盧廣仲",
+      "workType": "album",
+      "releaseDate": "2025-09-17",
+      "year": "2025",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/85/8f/ee858f39-7c88-5390-4061-6f2de8c43279/4711508138732.jpg/600x600bb.jpg",
+      "autoTags": [
+        "Pop"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "Most-Played Albums · TW #7",
+        "華語流行樂",
+        "音樂",
+        "流行樂"
+      ],
+      "sources": [
+        {
+          "source": "applemusic",
+          "sourceName": "Apple Music",
+          "sourceCategory": "Most-Played Albums · TW #7",
+          "sourceCategories": [
+            "Most-Played Albums · TW #7",
+            "華語流行樂",
+            "音樂",
+            "流行樂"
+          ],
+          "articleTitle": "HeartBreakFast 傷心早餐店 — 盧廣仲",
+          "url": "https://music.apple.com/tw/album/heartbreakfast-%E5%82%B7%E5%BF%83%E6%97%A9%E9%A4%90%E5%BA%97/1839368226",
+          "publishedAt": "2027-01-02T00:00:00.000Z",
+          "author": "",
+          "excerpt": "Apple Music TW Most-Played Albums chart #7",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/85/8f/ee858f39-7c88-5390-4061-6f2de8c43279/4711508138732.jpg/100x100bb.jpg"
+        }
+      ],
+      "editorialPick": false,
+      "review": false,
+      "firstSeen": "2027-01-02",
+      "lastSeen": "2027-01-02",
+      "addedAt": "2027-01-02",
+      "categories": [
+        "world"
+      ],
+      "links": {
+        "apple": {
+          "storefront": "tw",
+          "albumId": "1839368226",
+          "albumUrl": "https://music.apple.com/tw/album/heartbreakfast-%E5%82%B7%E5%BF%83%E6%97%A9%E9%A4%90%E5%BA%97/1839368226",
+          "trackId": "1839368227",
+          "trackName": "一夜一夜一夜",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3a/ec/2e/3aec2ee7-0124-6a19-68ca-871ae6a73621/mzaf_18189462829470518139.plus.aac.p.m4a",
+          "previewStorefront": "tw",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/85/8f/ee858f39-7c88-5390-4061-6f2de8c43279/4711508138732.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/heartbreakfast-%E5%82%B7%E5%BF%83%E6%97%A9%E9%A4%90%E5%BA%97/1839368226"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/heartbreakfast-%E5%82%B7%E5%BF%83%E6%97%A9%E9%A4%90%E5%BA%97/1839368226"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/heartbreakfast-%E5%82%B7%E5%BF%83%E6%97%A9%E9%A4%90%E5%BA%97/1839368226"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/heartbreakfast-%E5%82%B7%E5%BF%83%E6%97%A9%E9%A4%90%E5%BA%97/1839368226"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/heartbreakfast-%E5%82%B7%E5%BF%83%E6%97%A9%E9%A4%90%E5%BA%97/1839368226"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2027-01-02"
+        },
+        "appleCheckedAt": "2027-01-02",
+        "netease": {
+          "kind": "album",
+          "id": "284885008",
+          "albumId": "284885008",
+          "name": "HeartBreakFast 伤心早餐店",
+          "artist": "卢广仲",
+          "url": "https://music.163.com/album?id=284885008"
+        },
+        "neteaseCheckedAt": "2027-01-02"
+      }
+    },
+    {
+      "id": "mw-9ly7g4",
+      "title": "HALLELUJAH",
+      "artist": "Yogee New Waves",
+      "workType": "album",
+      "releaseDate": "",
+      "year": "2026",
+      "cover": "https://blow.streetvoice.com/wp-content/uploads/2026/12/987.jpg",
+      "autoTags": [
+        "Ambient",
+        "Rock",
+        "Pop",
+        "R&B/Soul",
+        "Indie"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "新聞",
+        "新歌",
+        "Yogee New Waves",
+        "Andr"
+      ],
+      "sources": [
+        {
+          "source": "blow",
+          "sourceName": "Blow 吹音乐",
+          "sourceCategory": "新聞",
+          "sourceCategories": [
+            "新聞",
+            "新歌",
+            "Yogee New Waves",
+            "Andr"
+          ],
+          "articleTitle": "YOGEE NEW WAVES推出新專輯《HALLELUJAH》MV來台取景邀Andr入鏡",
+          "url": "https://blow.streetvoice.com/92698/",
+          "publishedAt": "2026-12-31T07:21:16.000Z",
+          "author": "吹編輯",
+          "excerpt": "來自東京的獨立樂團 YOGEE NEW WAVES 於 12 月 9 日正式發行第五張專輯《HALLELUJAH》，其中〈Night Picnic〉MV 驚喜邀請台灣創作歌手 Andr 出演，並遠赴台灣取景，走訪永和、遼寧街一帶街區，以及復",
+          "image": "https://blow.streetvoice.com/wp-content/uploads/2026/12/987.jpg"
+        }
+      ],
+      "editorialPick": true,
+      "review": false,
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
+      "addedAt": "2027-01-02",
+      "categories": [
+        "world"
+      ],
+      "links": {
+        "apple": {
+          "storefront": "tw",
+          "albumId": "6832415683",
+          "albumUrl": "https://music.apple.com/tw/album/hallelujah/6832415683",
+          "trackId": "6832415684",
+          "trackName": "A.Y.A",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a4/60/1e/a4601e29-2298-0f67-0dcc-d04caaf4d937/mzaf_3964187339483333962.plus.aac.p.m4a",
+          "previewStorefront": "tw",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9f/59/57/9f595774-2636-5dfc-5e93-983ddcd7a47f/4580789795220.png/100x100bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/hallelujah/6832415683"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/hallelujah/6832415683"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/hallelujah/6832415683"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/hallelujah/6832415683"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/hallelujah/6832415683"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2027-01-02"
+        },
+        "appleCheckedAt": "2027-01-02",
+        "netease": {
+          "kind": "album",
+          "id": "408328975",
+          "albumId": "408328975",
+          "name": "HALLELUJAH",
+          "artist": "Yogee New Waves",
+          "url": "https://music.163.com/album?id=408328975"
+        },
+        "neteaseCheckedAt": "2027-01-02"
+      }
+    },
+    {
+      "id": "mw-e2u3ii",
+      "title": "I’m The Problem",
+      "artist": "Morgan Wallen",
+      "workType": "album",
+      "releaseDate": "2025-05-16",
+      "year": "2025",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1e/ef/26/1eef2600-29f4-5423-3052-26874afd2947/25UMGIM46050.rgb.jpg/600x600bb.jpg",
+      "autoTags": [
+        "Country"
+      ],
+      "themes": [],
+      "sourceTags": [
+        "Most-Played Albums · US #10",
+        "Country",
+        "Music"
+      ],
+      "sources": [
+        {
+          "source": "applemusic",
+          "sourceName": "Apple Music",
+          "sourceCategory": "Most-Played Albums · US #10",
+          "sourceCategories": [
+            "Most-Played Albums · US #10",
+            "Country",
+            "Music"
+          ],
+          "articleTitle": "I’m The Problem — Morgan Wallen",
+          "url": "https://music.apple.com/us/album/im-the-problem/1802103958",
+          "publishedAt": "2027-01-02T00:00:00.000Z",
+          "author": "",
+          "excerpt": "Apple Music US Most-Played Albums chart #10",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1e/ef/26/1eef2600-29f4-5423-3052-26874afd2947/25UMGIM46050.rgb.jpg/100x100bb.jpg"
+        }
+      ],
+      "editorialPick": false,
+      "review": false,
+      "firstSeen": "2027-01-02",
+      "lastSeen": "2027-01-02",
+      "addedAt": "2027-01-02",
+      "categories": [
+        "trending"
+      ],
+      "links": {
+        "apple": {
+          "storefront": "us",
+          "albumId": "1802103958",
+          "albumUrl": "https://music.apple.com/us/album/im-the-problem/1802103958",
+          "trackId": "1802103970",
+          "trackName": "I'm The Problem",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4d/ca/26/4dca2667-33de-a871-7b3f-4a6b28558109/mzaf_8581491301158910393.plus.aac.p.m4a",
+          "previewStorefront": "us",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1e/ef/26/1eef2600-29f4-5423-3052-26874afd2947/25UMGIM46050.rgb.jpg/600x600bb.jpg",
+          "storefronts": {
+            "cn": {
+              "albumUrl": "https://music.apple.com/cn/album/im-the-problem/1802103958"
+            },
+            "tw": {
+              "albumUrl": "https://music.apple.com/tw/album/im-the-problem/1802103958"
+            },
+            "hk": {
+              "albumUrl": "https://music.apple.com/hk/album/im-the-problem/1802103958"
+            },
+            "jp": {
+              "albumUrl": "https://music.apple.com/jp/album/im-the-problem/1802103958"
+            },
+            "us": {
+              "albumUrl": "https://music.apple.com/us/album/im-the-problem/1802103958"
+            }
+          },
+          "storefrontsVersion": 1,
+          "storefrontsCheckedAt": "2027-01-02"
+        },
+        "appleCheckedAt": "2027-01-02",
+        "netease": {
+          "kind": "album",
+          "id": "261305467",
+          "albumId": "261305467",
+          "name": "I'm The Problem",
+          "artist": "Morgan Wallen",
+          "url": "https://music.163.com/album?id=261305467"
+        },
+        "neteaseCheckedAt": "2027-01-02"
+      }
+    },
     {
       "id": "mw-1jq9n4l",
       "title": "MADE 1N",
@@ -81,15 +862,16 @@
       "sourceTags": [
         "Most-Played Albums · JP #3",
         "ヒップホップ／ラップ",
-        "ミュージック"
+        "ミュージック",
+        "Most-Played Albums · JP #5"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · JP #3",
+          "sourceCategory": "Most-Played Albums · JP #5",
           "sourceCategories": [
-            "Most-Played Albums · JP #3",
+            "Most-Played Albums · JP #5",
             "ヒップホップ／ラップ",
             "ミュージック"
           ],
@@ -97,14 +879,14 @@
           "url": "https://music.apple.com/jp/album/made-1n/6852109159",
           "publishedAt": "2026-12-31T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music JP Most-Played Albums chart #3",
+          "excerpt": "Apple Music JP Most-Played Albums chart #5",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/50/6b/e4/506be453-2811-63a1-13e2-774b22e9a890/4550798102159_cover.png/100x100bb.jpg"
         }
       ],
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-31",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-31",
       "categories": [
         "world"
@@ -147,7 +929,8 @@
           "url": "https://music.163.com/album?id=617692529"
         },
         "neteaseCheckedAt": "2026-12-31"
-      }
+      },
+      "tagsEn": []
     },
     {
       "id": "mw-5jq0xn",
@@ -181,7 +964,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-30",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-31",
       "categories": [
         "hidden"
@@ -224,7 +1007,8 @@
           "url": "https://music.163.com/album?id=408565950"
         },
         "neteaseCheckedAt": "2026-12-31"
-      }
+      },
+      "tagsEn": []
     },
     {
       "id": "mw-13wref",
@@ -257,8 +1041,8 @@
           "sourceCategories": [
             "新聞",
             "新歌",
-            "Line Today",
-            "林昱君"
+            "林昱君",
+            "Line Today"
           ],
           "articleTitle": "林昱君新專輯《WHERE THE WILD THINGS GO》搭檔製作人林逐 2027年3月舉辦專場演出",
           "url": "https://blow.streetvoice.com/92624/",
@@ -271,7 +1055,7 @@
       "editorialPick": true,
       "review": false,
       "firstSeen": "2026-12-29",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-30",
       "categories": [
         "world"
@@ -338,15 +1122,16 @@
         "流行樂",
         "Most-Played Albums · CN #1",
         "音乐",
-        "国际流行"
+        "国际流行",
+        "Most-Played Albums · CN #2"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · CN #1",
+          "sourceCategory": "Most-Played Albums · CN #2",
           "sourceCategories": [
-            "Most-Played Albums · CN #1",
+            "Most-Played Albums · CN #2",
             "音乐",
             "国际流行"
           ],
@@ -354,14 +1139,14 @@
           "url": "https://music.apple.com/cn/album/03/6849448723",
           "publishedAt": "2026-12-31T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music CN Most-Played Albums chart #1",
+          "excerpt": "Apple Music CN Most-Played Albums chart #2",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4e/5f/e7/4e5fe7c2-8362-9f66-d4be-85f3990703da/1200220690176.jpg/100x100bb.jpg"
         }
       ],
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-30",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-30",
       "categories": [
         "world"
@@ -446,7 +1231,7 @@
       "editorialPick": true,
       "review": false,
       "firstSeen": "2026-12-29",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-30",
       "categories": [
         "editor"
@@ -506,7 +1291,7 @@
       "editorialPick": true,
       "review": false,
       "firstSeen": "2026-12-29",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-30",
       "categories": [
         "world"
@@ -589,7 +1374,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-29",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-30",
       "categories": [
         "hidden"
@@ -655,15 +1440,16 @@
         "廣東歌/香港流行樂",
         "音樂",
         "流行樂",
-        "Most-Played Albums · HK #2"
+        "Most-Played Albums · HK #2",
+        "Most-Played Albums · HK #5"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · HK #2",
+          "sourceCategory": "Most-Played Albums · HK #5",
           "sourceCategories": [
-            "Most-Played Albums · HK #2",
+            "Most-Played Albums · HK #5",
             "廣東歌/香港流行樂",
             "音樂",
             "流行樂"
@@ -672,14 +1458,14 @@
           "url": "https://music.apple.com/hk/album/power-of-love/6839147878",
           "publishedAt": "2026-12-29T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music HK Most-Played Albums chart #2",
+          "excerpt": "Apple Music HK Most-Played Albums chart #5",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/70/6e/3e706eb5-1ef6-e723-5450-c717e8e60110/1200220547524.jpg/100x100bb.jpg"
         }
       ],
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-29",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-29",
       "categories": [
         "world"
@@ -737,15 +1523,16 @@
         "J-Pop",
         "ミュージック",
         "Most-Played Albums · JP #9",
-        "Most-Played Albums · JP #8"
+        "Most-Played Albums · JP #8",
+        "Most-Played Albums · JP #7"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · JP #8",
+          "sourceCategory": "Most-Played Albums · JP #7",
           "sourceCategories": [
-            "Most-Played Albums · JP #8",
+            "Most-Played Albums · JP #7",
             "J-Pop",
             "ミュージック"
           ],
@@ -753,14 +1540,14 @@
           "url": "https://music.apple.com/jp/album/hana/1874511603",
           "publishedAt": "2026-12-29T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music JP Most-Played Albums chart #8",
+          "excerpt": "Apple Music JP Most-Played Albums chart #7",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5b/16/2c/5b162ca7-fd06-103b-c8db-344b24fd2a80/4547366806434.jpg/100x100bb.jpg"
         }
       ],
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-29",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-29",
       "categories": [
         "world"
@@ -1024,7 +1811,7 @@
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-29",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-29",
       "categories": [
         "trending"
@@ -1279,7 +2066,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-28",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-29",
       "categories": [
         "hidden"
@@ -1368,7 +2155,7 @@
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-28",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-28",
       "categories": [
         "trending"
@@ -1458,7 +2245,7 @@
       "editorialPick": true,
       "review": false,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-28",
       "categories": [
         "editor"
@@ -1508,7 +2295,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-27",
       "categories": [],
       "links": {
@@ -1577,9 +2364,9 @@
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · TW #9",
+          "sourceCategory": "Most-Played Albums · TW #10",
           "sourceCategories": [
-            "Most-Played Albums · TW #9",
+            "Most-Played Albums · TW #10",
             "流行樂",
             "音樂"
           ],
@@ -1587,14 +2374,14 @@
           "url": "https://music.apple.com/tw/album/%E7%9D%A1%E7%9C%A0%E9%9F%B3%E4%B9%90-%E5%82%AC%E7%9C%A0%E6%9B%B25%E5%88%86%E9%92%9F%E5%85%A5%E7%9D%A1-%E9%98%BF%E5%B0%94%E6%B3%95%E8%84%91%E6%B3%A2%E9%9F%B3%E4%B9%90-%E6%94%BE%E6%9D%BE%E5%A4%A7%E8%84%91%E8%88%92%E7%BC%93%E5%8E%8B%E5%8A%9B-%E5%BF%AB%E9%80%9F%E5%85%A5%E7%9D%A1/1745633619",
           "publishedAt": "2026-12-27T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music TW Most-Played Albums chart #9",
+          "excerpt": "Apple Music TW Most-Played Albums chart #10",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/75/d3/51/75d35198-f013-1342-d1e5-f48cd0b0fe28/198588083253.jpg/100x100bb.jpg"
         }
       ],
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-27",
       "categories": [
         "world"
@@ -1750,15 +2537,16 @@
         "流行樂",
         "Most-Played Albums · TW #7",
         "Most-Played Albums · TW #10",
-        "Most-Played Albums · HK #6"
+        "Most-Played Albums · HK #6",
+        "Most-Played Albums · HK #10"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · HK #6",
+          "sourceCategory": "Most-Played Albums · HK #10",
           "sourceCategories": [
-            "Most-Played Albums · HK #6",
+            "Most-Played Albums · HK #10",
             "韓國流行樂",
             "音樂",
             "流行樂"
@@ -1767,7 +2555,7 @@
           "url": "https://music.apple.com/hk/album/2026-27-babymonster-world-tour-%EC%B6%A4-choom-in-japan/6844440117",
           "publishedAt": "2026-12-31T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music HK Most-Played Albums chart #6",
+          "excerpt": "Apple Music HK Most-Played Albums chart #10",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/17/43/69/174369ea-d7c4-8b2f-4ee3-7e66249c110c/4547366872576.jpg/100x100bb.jpg"
         },
         {
@@ -1791,7 +2579,7 @@
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-25",
       "categories": [
         "world"
@@ -2455,9 +3243,9 @@
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · TW #2",
+          "sourceCategory": "Most-Played Albums · TW #3",
           "sourceCategories": [
-            "Most-Played Albums · TW #2",
+            "Most-Played Albums · TW #3",
             "華語流行樂",
             "音樂",
             "流行樂"
@@ -2466,14 +3254,14 @@
           "url": "https://music.apple.com/tw/album/%E8%A6%81%E5%8E%BB%E4%BB%80%E9%BA%BC%E5%9C%B0%E6%96%B9/6812635395",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music TW Most-Played Albums chart #2",
+          "excerpt": "Apple Music TW Most-Played Albums chart #3",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/64/49/4c/64494cca-8338-c4d2-7225-951b8d183cd3/cover.jpg/100x100bb.jpg"
         }
       ],
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "tagsEn": [],
       "categories": [
@@ -2733,7 +3521,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "categories": [
         "hidden"
@@ -2829,7 +3617,7 @@
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "tagsEn": [],
       "categories": [
@@ -3062,15 +3850,16 @@
         "音乐",
         "国际流行",
         "Most-Played Albums · CN #3",
-        "Most-Played Albums · CN #4"
+        "Most-Played Albums · CN #4",
+        "Most-Played Albums · CN #6"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · CN #4",
+          "sourceCategory": "Most-Played Albums · CN #6",
           "sourceCategories": [
-            "Most-Played Albums · CN #4",
+            "Most-Played Albums · CN #6",
             "音乐",
             "国际流行"
           ],
@@ -3078,14 +3867,14 @@
           "url": "https://music.apple.com/cn/album/%E6%98%AF%E5%90%8D%E7%8E%8B%E8%8F%B2-ep/6843855160",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music CN Most-Played Albums chart #4",
+          "excerpt": "Apple Music CN Most-Played Albums chart #6",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/fc/89/a0fc891e-df66-64e1-31ec-cda7b746e295/602772345213.jpg/100x100bb.jpg"
         }
       ],
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "categories": [
         "world"
@@ -3152,9 +3941,9 @@
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · JP #5",
+          "sourceCategory": "Most-Played Albums · JP #9",
           "sourceCategories": [
-            "Most-Played Albums · JP #5",
+            "Most-Played Albums · JP #9",
             "ロック",
             "ミュージック"
           ],
@@ -3162,14 +3951,14 @@
           "url": "https://music.apple.com/jp/album/kettle/6826973471",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music JP Most-Played Albums chart #5",
+          "excerpt": "Apple Music JP Most-Played Albums chart #9",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/82/02/33/820233c2-db70-976c-3244-1c7fc1ea0e48/26UM1IM35069.rgb.jpg/100x100bb.jpg"
         }
       ],
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "categories": [
         "world"
@@ -3344,7 +4133,7 @@
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
@@ -3783,7 +4572,7 @@
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
@@ -3874,7 +4663,7 @@
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "categories": [
         "world"
@@ -3959,7 +4748,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-22",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "categories": [
         "hidden"
@@ -4057,7 +4846,7 @@
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "categories": [
         "world"
@@ -4303,9 +5092,9 @@
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · CN #6",
+          "sourceCategory": "Most-Played Albums · CN #7",
           "sourceCategories": [
-            "Most-Played Albums · CN #6",
+            "Most-Played Albums · CN #7",
             "音乐",
             "国际流行"
           ],
@@ -4313,14 +5102,14 @@
           "url": "https://music.apple.com/cn/album/%E5%A4%AA%E9%98%B3%E4%B9%8B%E5%AD%90/6771326786",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music CN Most-Played Albums chart #6",
+          "excerpt": "Apple Music CN Most-Played Albums chart #7",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ce/56/90/ce5690ac-67d8-49e7-b047-a01afacfd1d2/4000x4000_fa.jpg/100x100bb.jpg"
         }
       ],
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "categories": [
         "world"
@@ -4378,15 +5167,16 @@
         "華語流行樂",
         "音樂",
         "流行樂",
-        "Most-Played Albums · TW #3"
+        "Most-Played Albums · TW #3",
+        "Most-Played Albums · TW #5"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · TW #3",
+          "sourceCategory": "Most-Played Albums · TW #5",
           "sourceCategories": [
-            "Most-Played Albums · TW #3",
+            "Most-Played Albums · TW #5",
             "華語流行樂",
             "音樂",
             "流行樂"
@@ -4395,14 +5185,14 @@
           "url": "https://music.apple.com/tw/album/you/6842391930",
           "publishedAt": "2026-12-27T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music TW Most-Played Albums chart #3",
+          "excerpt": "Apple Music TW Most-Played Albums chart #5",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/77/5d/a3/775da335-6e92-09be-be4a-fdd3321ee341/196875041818.jpg/100x100bb.jpg"
         }
       ],
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "categories": [
         "world"
@@ -4480,7 +5270,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-22",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "categories": [
         "hidden"
@@ -4735,15 +5525,16 @@
         "音樂",
         "流行樂",
         "Most-Played Albums · CN #2",
-        "Most-Played Albums · CN #1"
+        "Most-Played Albums · CN #1",
+        "Most-Played Albums · CN #4"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · CN #2",
+          "sourceCategory": "Most-Played Albums · CN #4",
           "sourceCategories": [
-            "Most-Played Albums · CN #2",
+            "Most-Played Albums · CN #4",
             "音乐",
             "国际流行"
           ],
@@ -4751,7 +5542,7 @@
           "url": "https://music.apple.com/cn/album/%E8%81%B2%E9%9F%B3%E7%9A%84%E9%9A%B1%E5%96%BB/6835775124",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music CN Most-Played Albums chart #2",
+          "excerpt": "Apple Music CN Most-Played Albums chart #4",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/48/ea/25/48ea25f6-bb34-3b22-4f71-bd4aeba880c0/4711720353234.jpg/100x100bb.jpg"
         },
         {
@@ -4775,7 +5566,7 @@
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "categories": [
         "world"
@@ -5165,9 +5956,9 @@
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · US #6",
+          "sourceCategory": "Most-Played Albums · US #4",
           "sourceCategories": [
-            "Most-Played Albums · US #6",
+            "Most-Played Albums · US #4",
             "Music",
             "Hip-Hop/Rap"
           ],
@@ -5175,14 +5966,14 @@
           "url": "https://music.apple.com/us/album/fresh-deluxe/6839383557",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music US Most-Played Albums chart #6",
+          "excerpt": "Apple Music US Most-Played Albums chart #4",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/84/81/69/8481694b-8c73-9dbc-ef7c-1cdce3105259/26UM1IM52376.rgb.jpg/100x100bb.jpg"
         }
       ],
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
@@ -5257,9 +6048,9 @@
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · US #9",
+          "sourceCategory": "Most-Played Albums · US #8",
           "sourceCategories": [
-            "Most-Played Albums · US #9",
+            "Most-Played Albums · US #8",
             "Hip-Hop/Rap",
             "Music"
           ],
@@ -5267,14 +6058,14 @@
           "url": "https://music.apple.com/us/album/abominable/6848496869",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music US Most-Played Albums chart #9",
+          "excerpt": "Apple Music US Most-Played Albums chart #8",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e6/3c/b2/e63cb2e1-60d4-79fa-942f-6981810fdbd1/cover_4062851391825.jpg/100x100bb.jpg"
         }
       ],
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
@@ -5343,15 +6134,16 @@
         "Most-Played Albums · US #8",
         "Most-Played Albums · US #10",
         "Most-Played Albums · US #6",
-        "Most-Played Albums · US #4"
+        "Most-Played Albums · US #4",
+        "Most-Played Albums · US #3"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · US #4",
+          "sourceCategory": "Most-Played Albums · US #3",
           "sourceCategories": [
-            "Most-Played Albums · US #4",
+            "Most-Played Albums · US #3",
             "Hip-Hop/Rap",
             "Music"
           ],
@@ -5359,14 +6151,14 @@
           "url": "https://music.apple.com/us/album/iceman/6769568449",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music US Most-Played Albums chart #4",
+          "excerpt": "Apple Music US Most-Played Albums chart #3",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/35/b9/06/35b90629-a873-14f8-4789-ffc324960038/26UMGIM63614.rgb.jpg/100x100bb.jpg"
         }
       ],
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "categories": [
         "trending"
@@ -5446,15 +6238,17 @@
         "Most-Played Albums · TW #5",
         "Most-Played Albums · TW #4",
         "Most-Played Albums · HK #6",
-        "Most-Played Albums · HK #4"
+        "Most-Played Albums · HK #4",
+        "Most-Played Albums · HK #7",
+        "Most-Played Albums · TW #9"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · HK #5",
+          "sourceCategory": "Most-Played Albums · HK #7",
           "sourceCategories": [
-            "Most-Played Albums · HK #5",
+            "Most-Played Albums · HK #7",
             "韓國流行樂",
             "音樂",
             "流行樂"
@@ -5463,15 +6257,15 @@
           "url": "https://music.apple.com/hk/album/unspecial-the-4th-album/6835781570",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music HK Most-Played Albums chart #5",
+          "excerpt": "Apple Music HK Most-Played Albums chart #7",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/56/b1/9256b135-a929-bfc4-607a-b37dd3ea74cc/888735957604.png/100x100bb.jpg"
         },
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · TW #4",
+          "sourceCategory": "Most-Played Albums · TW #9",
           "sourceCategories": [
-            "Most-Played Albums · TW #4",
+            "Most-Played Albums · TW #9",
             "韓國流行樂",
             "音樂",
             "流行樂"
@@ -5480,14 +6274,14 @@
           "url": "https://music.apple.com/tw/album/unspecial-the-4th-album/6835781570",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music TW Most-Played Albums chart #4",
+          "excerpt": "Apple Music TW Most-Played Albums chart #9",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/56/b1/9256b135-a929-bfc4-607a-b37dd3ea74cc/888735957604.png/100x100bb.jpg"
         }
       ],
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "categories": [
         "world"
@@ -5729,15 +6523,16 @@
         "Most-Played Albums · JP #6",
         "Most-Played Albums · JP #8",
         "Most-Played Albums · JP #9",
-        "Most-Played Albums · JP #7"
+        "Most-Played Albums · JP #7",
+        "Most-Played Albums · JP #10"
       ],
       "sources": [
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · JP #7",
+          "sourceCategory": "Most-Played Albums · JP #10",
           "sourceCategories": [
-            "Most-Played Albums · JP #7",
+            "Most-Played Albums · JP #10",
             "ポップ",
             "ミュージック"
           ],
@@ -5745,14 +6540,14 @@
           "url": "https://music.apple.com/jp/album/prema/1819419299",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music JP Most-Played Albums chart #7",
+          "excerpt": "Apple Music JP Most-Played Albums chart #10",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/66/16/6a/66166a67-597d-5444-4983-9c7701ec6b54/25UMGIM80468.rgb.jpg/100x100bb.jpg"
         }
       ],
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "tagsEn": [],
       "categories": [
@@ -6079,9 +6874,9 @@
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · TW #5",
+          "sourceCategory": "Most-Played Albums · TW #6",
           "sourceCategories": [
-            "Most-Played Albums · TW #5",
+            "Most-Played Albums · TW #6",
             "流行樂",
             "音樂",
             "韓國流行樂"
@@ -6090,14 +6885,14 @@
           "url": "https://music.apple.com/tw/album/arirang/1868862375",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music TW Most-Played Albums chart #5",
+          "excerpt": "Apple Music TW Most-Played Albums chart #6",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/83/cb/bc/83cbbc49-cfad-aeaf-3292-0dd428290d81/198704942365_Cover.jpg/100x100bb.jpg"
         }
       ],
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "categories": [
         "world"
@@ -6363,7 +7158,7 @@
       "editorialPick": false,
       "review": false,
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-23",
       "categories": [
         "world"
@@ -6638,7 +7433,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-11-13",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -6728,7 +7523,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-08-12",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -6785,7 +7580,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-10-26",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -6998,7 +7793,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-11-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -7088,7 +7883,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-10-12",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -7178,7 +7973,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-10-22",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -7354,7 +8149,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-20",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "hidden"
@@ -7438,7 +8233,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-08-14",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -7528,7 +8323,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "hidden"
@@ -7615,7 +8410,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-07-09",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -7706,7 +8501,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-10-01",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -7794,7 +8589,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-05-29",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -7983,7 +8778,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-16",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "hidden"
@@ -8076,7 +8871,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-07-24",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [],
       "addedAt": "2026-12-22",
@@ -8429,7 +9224,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-10-09",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [],
       "addedAt": "2026-12-22",
@@ -8520,7 +9315,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-06-09",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -8699,7 +9494,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-08-25",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -8781,7 +9576,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "hidden"
@@ -8863,7 +9658,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-05-08",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -9102,7 +9897,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "hidden"
@@ -9281,7 +10076,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-10-16",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -9332,7 +10127,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-09-03",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -9422,7 +10217,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "hidden"
@@ -9507,7 +10302,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -9556,7 +10351,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-11",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [],
       "addedAt": "2026-12-22",
@@ -9732,7 +10527,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "hidden"
@@ -9882,7 +10677,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [],
       "addedAt": "2026-12-22",
@@ -9963,7 +10758,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-10-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -10056,7 +10851,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [],
       "addedAt": "2026-12-22",
@@ -10219,7 +11014,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "hidden"
@@ -10273,7 +11068,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-06-30",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -10355,7 +11150,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-10-13",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -10499,7 +11294,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-09-25",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -10587,7 +11382,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-08-13",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -10758,7 +11553,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-07-27",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "world"
@@ -10848,7 +11643,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-09-30",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -11007,9 +11802,9 @@
         {
           "source": "applemusic",
           "sourceName": "Apple Music",
-          "sourceCategory": "Most-Played Albums · US #3",
+          "sourceCategory": "Most-Played Albums · US #6",
           "sourceCategories": [
-            "Most-Played Albums · US #3",
+            "Most-Played Albums · US #6",
             "Pop",
             "Music"
           ],
@@ -11017,7 +11812,7 @@
           "url": "https://music.apple.com/us/album/you-seem-pretty-sad-for-a-girl-so-in-love/1889992111",
           "publishedAt": "2026-12-23T00:00:00.000Z",
           "author": "",
-          "excerpt": "Apple Music US Most-Played Albums chart #3",
+          "excerpt": "Apple Music US Most-Played Albums chart #6",
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1d/1b/f9/1d1bf9b1-44c6-9a6c-6ffb-c158488c06ce/26UMGIM39303.rgb.jpg/100x100bb.jpg"
         },
         {
@@ -11038,7 +11833,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-06-12",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "trending"
@@ -11124,7 +11919,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-19",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [],
       "addedAt": "2026-12-22",
@@ -11296,7 +12091,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "hidden"
@@ -11385,7 +12180,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-11",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "hidden"
@@ -11475,7 +12270,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-11-04",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -11531,7 +12326,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -11639,7 +12434,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-16",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "trending"
@@ -11721,7 +12516,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-13",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "hidden"
@@ -11861,7 +12656,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "hidden"
@@ -11952,7 +12747,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-10-17",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -12040,7 +12835,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-21",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "hidden"
@@ -12101,7 +12896,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [],
       "addedAt": "2026-12-22",
@@ -12273,7 +13068,7 @@
       "editorialPick": true,
       "review": true,
       "firstSeen": "2026-10-19",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "editor"
@@ -12364,7 +13159,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-16",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "hidden"
@@ -12536,7 +13331,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "hidden"
@@ -12803,7 +13598,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-11",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [
         "hidden"
@@ -12899,7 +13694,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "tagsEn": [],
       "categories": [],
       "addedAt": "2026-12-22",
@@ -13057,7 +13852,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-21",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-21",
       "categories": [
         "hidden"
@@ -13143,7 +13938,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-21",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-21",
       "categories": [
         "hidden"
@@ -13279,7 +14074,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-18",
       "categories": [
         "hidden"
@@ -13365,7 +14160,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-17",
       "categories": [
         "hidden"
@@ -13451,7 +14246,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-17",
       "categories": [
         "hidden"
@@ -13546,7 +14341,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-16",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-16",
       "categories": [],
       "tagsEn": [],
@@ -13601,7 +14396,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-15",
       "categories": [],
       "tagsEn": [],
@@ -13689,7 +14484,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-14",
       "categories": [
         "hidden"
@@ -13783,7 +14578,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-11",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-11",
       "categories": [],
       "tagsEn": [],
@@ -13836,7 +14631,7 @@
       "editorialPick": false,
       "review": true,
       "firstSeen": "2026-12-11",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "addedAt": "2026-12-11",
       "categories": [
         "hidden"
@@ -13947,6 +14742,121 @@
   ],
   "specials": [
     {
+      "id": "art-stereogum-t68vep",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "New Music",
+      "sourceCategories": [
+        "New Music",
+        "Magazine Beach"
+      ],
+      "title": "Magazine Beach Announce Breakup, Release Surprise Final Album Julie Shrine",
+      "url": "https://stereogum.com/2689071/magazine-beach-share-surprise-new-album-julie-shrine/music/",
+      "publishedAt": "2027-01-01T21:27:10.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "We were big fans of Magazine Beach’s 2023 debut album Constant Springtime and the next year’s digital single. Today they surprised us by returning with a whole new LP, and it’s also their last: In the Instagram post announcing the album, the band revealed that they’ve broken up. ",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2027/01/a0539683716_10.jpg?w=564",
+      "kind": "article",
+      "autoTags": [],
+      "themes": [],
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-02"
+    },
+    {
+      "id": "art-stereogum-4hwkpp",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "New Music",
+      "sourceCategories": [
+        "New Music",
+        "Dream Unending",
+        "Tomb Mold"
+      ],
+      "title": "Dream Unending Share Surprise New EP I Carry The Light Of A New Day",
+      "url": "https://stereogum.com/2688907/dream-unending-share-surprise-new-ep-i-carry-the-light-of-a-new-day/music/",
+      "publishedAt": "2027-01-01T21:13:34.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "It’s only been two months since Dream Unending, the death-doom band featuring Tomb Mold guitarist Derrick Vella, released their album Certain Uncertainties. And yet, here they are with a gargantuan new EP. To ring in the new year, the band surprise-released I Carry The Light Of A",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2027/01/a3806671177_10.jpg?w=564",
+      "kind": "article",
+      "autoTags": [
+        "Metal"
+      ],
+      "themes": [],
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-02"
+    },
+    {
+      "id": "art-stereogum-9ilko1",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "New Music",
+      "sourceCategories": [
+        "New Music",
+        "Huremic",
+        "Mydreamfever",
+        "Parannoul"
+      ],
+      "title": "Parannoul – “하늘하늘”",
+      "url": "https://stereogum.com/2688164/parannoul-%ed%95%98%eb%8a%98%ed%95%98%eb%8a%98/music/",
+      "publishedAt": "2027-01-01T18:17:35.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "The anonymous, influential Korean musician known as Parannoul released his surprise album Sky Hundred in the summer of 2024 and retired from live performance a month later. Since then, he’s mostly released music under the aliases Huremic and Mydreamfever, but he did supply us wit",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2027/01/a2554475857_10.jpg?w=564",
+      "kind": "article",
+      "autoTags": [],
+      "themes": [],
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-02"
+    },
+    {
+      "id": "art-quietus-ctdl0z",
+      "source": "quietus",
+      "sourceName": "The Quietus",
+      "sourceCategory": "Anniversary",
+      "sourceCategories": [
+        "Anniversary"
+      ],
+      "title": "Vous et Nous by Brigitte Fontaine & Areski Belkacem at 50",
+      "url": "https://thequietus.com/opinion-and-essays/anniversary/brigitte-fontaine-areski-vous-et-nous-review/",
+      "publishedAt": "2027-01-01T09:00:00.000Z",
+      "author": "John Doran",
+      "excerpt": "Jeremy Allen on the long tail of the future-heralding, countercultural gem which initially slipped between the cracks on release half a century ago From chanson to chaabi, freak folk to free jazz, one of the great joys of Brigitte Fontaine’s music career over the last 60 years is",
+      "image": "https://thequietus.com/app/uploads/2026/12/vous-et-nous.avif",
+      "kind": "article",
+      "autoTags": [
+        "Folk",
+        "Jazz"
+      ],
+      "themes": [
+        "anniversary"
+      ],
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-02"
+    },
+    {
+      "id": "art-stereogum-1jhkatm",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "2026 In Review",
+      "sourceCategories": [
+        "2026 In Review",
+        "Lists",
+        "Year In Review"
+      ],
+      "title": "Our 100 Most Cursed Headlines Of 2026",
+      "url": "https://stereogum.com/2676861/our-100-most-cursed-headlines-of-2026/lists/year-in-review/2026-in-review/",
+      "publishedAt": "2026-12-31T17:24:41.000Z",
+      "author": "Scott Lapatine",
+      "excerpt": "Tomorrow marks exactly 25 years since, on a whim, I started an account named Stereogum on a website called LiveJournal. LiveJournal was an early blogging platform. A website was where people would go for music news before AI. The type of post published on Stereogum is pretty simi",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/Most-Cursed-Headlines-2026.jpg?w=564",
+      "kind": "article",
+      "autoTags": [],
+      "themes": [],
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2027-01-02"
+    },
+    {
       "id": "art-blow-1np8v7l",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
@@ -13969,7 +14879,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-30",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-stereogum-1gqufix",
@@ -13991,7 +14901,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-29",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-blow-1835k3k",
@@ -14020,7 +14930,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-29",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-stereogum-4ajvvj",
@@ -14043,7 +14953,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-29",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-stereogum-13kz6xz",
@@ -14072,7 +14982,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-28",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-1flscwo",
@@ -14094,7 +15004,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-28",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-stereogum-8s66e8",
@@ -14117,7 +15027,7 @@
         "film"
       ],
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-stereogum-k11as6",
@@ -14144,7 +15054,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-stereogum-1vkzx2i",
@@ -14167,7 +15077,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-stereogum-pmqqvy",
@@ -14200,7 +15110,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-stereogum-lu43tl",
@@ -14227,7 +15137,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-stereogum-sftwjs",
@@ -14449,7 +15359,7 @@
         "festival"
       ],
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-zjsdi4",
@@ -14471,7 +15381,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-blow-1npxlvg",
@@ -14614,7 +15524,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-22",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-blow-yxvsf8",
@@ -14743,7 +15653,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-21",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-eavl8n",
@@ -14763,7 +15673,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-19",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-stereogum-pj2dyg",
@@ -14814,7 +15724,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-stereogum-iu4ohu",
@@ -15023,7 +15933,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-bandcamp-2okyx3",
@@ -15113,7 +16023,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-sntt0y",
@@ -15133,7 +16043,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-stereogum-1qan738",
@@ -15246,7 +16156,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-16",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-bandcamp-1wq5daf",
@@ -15313,7 +16223,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-1pq4imv",
@@ -15333,7 +16243,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-sy2cl6",
@@ -15353,7 +16263,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-g4iltw",
@@ -15375,7 +16285,7 @@
         "game"
       ],
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-bandcamp-22b7l7",
@@ -15441,7 +16351,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-4ofrhp",
@@ -15465,7 +16375,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-a2984c",
@@ -15485,7 +16395,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-11",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1iwkgwy",
@@ -15505,7 +16415,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-tf8qnh",
@@ -15569,7 +16479,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-dweopg",
@@ -15633,7 +16543,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-10mob97",
@@ -15655,7 +16565,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-bandcamp-kkjvil",
@@ -15698,7 +16608,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-07",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-bandcamp-1ckgv95",
@@ -15740,7 +16650,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1gfqkx3",
@@ -15760,7 +16670,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-bandcamp-uhskzn",
@@ -15851,7 +16761,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1it0auh",
@@ -15873,7 +16783,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-02",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-bandcamp-1b4h486",
@@ -15913,7 +16823,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-01",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-bandcamp-12uu37e",
@@ -15955,7 +16865,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-01",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-db2nix",
@@ -15975,7 +16885,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-11-30",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-kkzib6",
@@ -15997,7 +16907,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-11-30",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-bandcamp-s088c3",
@@ -16217,7 +17127,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-11-19",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-izpmto",
@@ -16239,7 +17149,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-11-16",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1cd4p6r",
@@ -16259,7 +17169,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-11-12",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-p27tz7",
@@ -16279,7 +17189,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-11-11",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-ksovfo",
@@ -16301,7 +17211,7 @@
         "festival"
       ],
       "firstSeen": "2026-11-10",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-19m5e8f",
@@ -16324,7 +17234,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-11-10",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1fkfc2",
@@ -16346,7 +17256,7 @@
         "festival"
       ],
       "firstSeen": "2026-11-09",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1vimyeq",
@@ -16370,7 +17280,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-11-09",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1f2kb38",
@@ -16393,7 +17303,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-11-09",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-foek8a",
@@ -16416,7 +17326,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-11-09",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1qazjlo",
@@ -16436,7 +17346,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-11-04",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1tc5ncj",
@@ -16460,7 +17370,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-11-02",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-5fgyeh",
@@ -16481,7 +17391,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-10-27",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-11zu3j8",
@@ -16505,7 +17415,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-10-21",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-f69w1l",
@@ -16527,7 +17437,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-10-08",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-qru5n4",
@@ -16550,7 +17460,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-10-07",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1aantb3",
@@ -16573,7 +17483,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-09-29",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-cyajmz",
@@ -16595,7 +17505,7 @@
         "festival"
       ],
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-15cd96m",
@@ -16615,7 +17525,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-l7d58d",
@@ -16635,7 +17545,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-09-24",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1vk4cpt",
@@ -16655,7 +17565,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-09-22",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-19ujwom",
@@ -16675,7 +17585,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-09-18",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1e2d9me",
@@ -16695,7 +17605,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-09-18",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-ha5juh",
@@ -16717,7 +17627,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-09-16",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-jtp9bv",
@@ -16739,7 +17649,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-09-08",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1y463nh",
@@ -16764,7 +17674,7 @@
         "festival"
       ],
       "firstSeen": "2026-09-03",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1v0cb70",
@@ -16784,7 +17694,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-09-01",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-18naqj0",
@@ -16809,7 +17719,7 @@
         "festival"
       ],
       "firstSeen": "2026-08-31",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-eovdod",
@@ -16832,7 +17742,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-08-27",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-14cgfh4",
@@ -16854,7 +17764,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-08-25",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-qzgynv",
@@ -16876,7 +17786,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-08-24",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-lvzpgd",
@@ -16899,7 +17809,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-08-20",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1jhoim1",
@@ -16921,7 +17831,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-08-18",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1jtkmbc",
@@ -16943,7 +17853,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-08-14",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-abqdnm",
@@ -16967,7 +17877,7 @@
         "festival"
       ],
       "firstSeen": "2026-08-06",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1yb9fer",
@@ -16987,7 +17897,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-08-05",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-19uaodx",
@@ -17009,7 +17919,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-07-31",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1bjs7w2",
@@ -17033,7 +17943,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-07-30",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-cea69u",
@@ -17053,7 +17963,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-07-30",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-qyyuim",
@@ -17073,7 +17983,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-07-21",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-q1mom2",
@@ -17109,7 +18019,7 @@
       ],
       "title": "NITROUS — Don Toliver",
       "url": "https://music.apple.com/us/album/nitrous/6842594048",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
       "author": "",
       "excerpt": "Apple Music US Most-Played Albums chart #1",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/87/aa/a387aaf2-367f-5445-1196-5ae316b7eba4/075679547279.jpg/100x100bb.jpg"
@@ -17118,34 +18028,34 @@
       "id": "art-applemusic-10its0l",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · US #9",
+      "sourceCategory": "Most-Played Albums · US #8",
       "sourceCategories": [
-        "Most-Played Albums · US #9",
+        "Most-Played Albums · US #8",
         "Hip-Hop/Rap",
         "Music"
       ],
       "title": "Abominable — Jeezy",
       "url": "https://music.apple.com/us/album/abominable/6848496869",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music US Most-Played Albums chart #9",
+      "excerpt": "Apple Music US Most-Played Albums chart #8",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e6/3c/b2/e63cb2e1-60d4-79fa-942f-6981810fdbd1/cover_4062851391825.jpg/100x100bb.jpg"
     },
     {
       "id": "art-applemusic-10bz7ti",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · US #6",
+      "sourceCategory": "Most-Played Albums · US #4",
       "sourceCategories": [
-        "Most-Played Albums · US #6",
+        "Most-Played Albums · US #4",
         "Music",
         "Hip-Hop/Rap"
       ],
       "title": "FRESH (Deluxe) — Lil Baby",
       "url": "https://music.apple.com/us/album/fresh-deluxe/6839383557",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music US Most-Played Albums chart #6",
+      "excerpt": "Apple Music US Most-Played Albums chart #4",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/84/81/69/8481694b-8c73-9dbc-ef7c-1cdce3105259/26UM1IM52376.rgb.jpg/100x100bb.jpg"
     },
     {
@@ -17160,7 +18070,7 @@
       ],
       "title": "HABIBTI (FOMO) — Drake",
       "url": "https://music.apple.com/us/album/habibti-fomo/6818209777",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
       "author": "",
       "excerpt": "Apple Music US Most-Played Albums chart #5",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bb/45/62/bb4562a3-45a2-539c-b557-a18ea060a476/26UMGIM63616.rgb.jpg/100x100bb.jpg"
@@ -17169,105 +18079,105 @@
       "id": "art-applemusic-z89rj0",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · CN #4",
-      "sourceCategories": [
-        "Most-Played Albums · CN #4",
-        "音乐",
-        "国际流行"
-      ],
-      "title": "是名王菲 — 王菲",
-      "url": "https://music.apple.com/cn/album/%E6%98%AF%E5%90%8D%E7%8E%8B%E8%8F%B2-ep/6843855160",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
-      "author": "",
-      "excerpt": "Apple Music CN Most-Played Albums chart #4",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/fc/89/a0fc891e-df66-64e1-31ec-cda7b746e295/602772345213.jpg/100x100bb.jpg"
-    },
-    {
-      "id": "art-applemusic-oo5ead",
-      "source": "applemusic",
-      "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · CN #2",
-      "sourceCategories": [
-        "Most-Played Albums · CN #2",
-        "音乐",
-        "国际流行"
-      ],
-      "title": "声音的隐喻 — 徐佳莹",
-      "url": "https://music.apple.com/cn/album/%E8%81%B2%E9%9F%B3%E7%9A%84%E9%9A%B1%E5%96%BB/6835775124",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
-      "author": "",
-      "excerpt": "Apple Music CN Most-Played Albums chart #2",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/48/ea/25/48ea25f6-bb34-3b22-4f71-bd4aeba880c0/4711720353234.jpg/100x100bb.jpg"
-    },
-    {
-      "id": "art-applemusic-cff7ow",
-      "source": "applemusic",
-      "sourceName": "Apple Music",
       "sourceCategory": "Most-Played Albums · CN #6",
       "sourceCategories": [
         "Most-Played Albums · CN #6",
         "音乐",
         "国际流行"
       ],
-      "title": "太阳之子 — 周杰伦",
-      "url": "https://music.apple.com/cn/album/%E5%A4%AA%E9%98%B3%E4%B9%8B%E5%AD%90/6771326786",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "title": "是名王菲 — 王菲",
+      "url": "https://music.apple.com/cn/album/%E6%98%AF%E5%90%8D%E7%8E%8B%E8%8F%B2-ep/6843855160",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
       "author": "",
       "excerpt": "Apple Music CN Most-Played Albums chart #6",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/fc/89/a0fc891e-df66-64e1-31ec-cda7b746e295/602772345213.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-oo5ead",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · CN #4",
+      "sourceCategories": [
+        "Most-Played Albums · CN #4",
+        "音乐",
+        "国际流行"
+      ],
+      "title": "声音的隐喻 — 徐佳莹",
+      "url": "https://music.apple.com/cn/album/%E8%81%B2%E9%9F%B3%E7%9A%84%E9%9A%B1%E5%96%BB/6835775124",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music CN Most-Played Albums chart #4",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/48/ea/25/48ea25f6-bb34-3b22-4f71-bd4aeba880c0/4711720353234.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-cff7ow",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · CN #7",
+      "sourceCategories": [
+        "Most-Played Albums · CN #7",
+        "音乐",
+        "国际流行"
+      ],
+      "title": "太阳之子 — 周杰伦",
+      "url": "https://music.apple.com/cn/album/%E5%A4%AA%E9%98%B3%E4%B9%8B%E5%AD%90/6771326786",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music CN Most-Played Albums chart #7",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ce/56/90/ce5690ac-67d8-49e7-b047-a01afacfd1d2/4000x4000_fa.jpg/100x100bb.jpg"
     },
     {
       "id": "art-applemusic-1nfgfl4",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · TW #2",
+      "sourceCategory": "Most-Played Albums · TW #3",
       "sourceCategories": [
-        "Most-Played Albums · TW #2",
+        "Most-Played Albums · TW #3",
         "華語流行樂",
         "音樂",
         "流行樂"
       ],
       "title": "要去什麼地方 — 田馥甄",
       "url": "https://music.apple.com/tw/album/%E8%A6%81%E5%8E%BB%E4%BB%80%E9%BA%BC%E5%9C%B0%E6%96%B9/6812635395",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music TW Most-Played Albums chart #2",
+      "excerpt": "Apple Music TW Most-Played Albums chart #3",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/64/49/4c/64494cca-8338-c4d2-7225-951b8d183cd3/cover.jpg/100x100bb.jpg"
     },
     {
       "id": "art-applemusic-1u43lct",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · TW #4",
+      "sourceCategory": "Most-Played Albums · TW #9",
       "sourceCategories": [
-        "Most-Played Albums · TW #4",
+        "Most-Played Albums · TW #9",
         "韓國流行樂",
         "音樂",
         "流行樂"
       ],
       "title": "Unspecial - The 4th Album — TAEYEON",
       "url": "https://music.apple.com/tw/album/unspecial-the-4th-album/6835781570",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music TW Most-Played Albums chart #4",
+      "excerpt": "Apple Music TW Most-Played Albums chart #9",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/56/b1/9256b135-a929-bfc4-607a-b37dd3ea74cc/888735957604.png/100x100bb.jpg"
     },
     {
       "id": "art-applemusic-s1a19i",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · TW #5",
+      "sourceCategory": "Most-Played Albums · TW #6",
       "sourceCategories": [
-        "Most-Played Albums · TW #5",
+        "Most-Played Albums · TW #6",
         "流行樂",
         "音樂",
         "韓國流行樂"
       ],
       "title": "ARIRANG — 防彈少年團",
       "url": "https://music.apple.com/tw/album/arirang/1868862375",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music TW Most-Played Albums chart #5",
+      "excerpt": "Apple Music TW Most-Played Albums chart #6",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/83/cb/bc/83cbbc49-cfad-aeaf-3292-0dd428290d81/198704942365_Cover.jpg/100x100bb.jpg"
     },
     {
@@ -17283,7 +18193,7 @@
       ],
       "title": "Live Session on a Bus (Live) — Kiri T",
       "url": "https://music.apple.com/hk/album/live-session-on-a-bus-live-ep/6841591052",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
       "author": "",
       "excerpt": "Apple Music HK Most-Played Albums chart #3",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ef/ff/21/efff2111-e3f3-1a60-cb43-1182b31ad57d/1200220569687.jpg/100x100bb.jpg"
@@ -17301,7 +18211,7 @@
       ],
       "title": "E=MCz — MC 張天賦",
       "url": "https://music.apple.com/hk/album/e-mcz/6836319742",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
       "author": "",
       "excerpt": "Apple Music HK Most-Played Albums chart #4",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/95/1d/f2/951df2b4-f12d-6177-e9cb-098b605cf9c5/1200220425037.jpg/100x100bb.jpg"
@@ -17310,18 +18220,18 @@
       "id": "art-applemusic-m1dwb9",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · HK #5",
+      "sourceCategory": "Most-Played Albums · HK #7",
       "sourceCategories": [
-        "Most-Played Albums · HK #5",
+        "Most-Played Albums · HK #7",
         "韓國流行樂",
         "音樂",
         "流行樂"
       ],
       "title": "Unspecial - The 4th Album — 太妍",
       "url": "https://music.apple.com/hk/album/unspecial-the-4th-album/6835781570",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music HK Most-Played Albums chart #5",
+      "excerpt": "Apple Music HK Most-Played Albums chart #7",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/56/b1/9256b135-a929-bfc4-607a-b37dd3ea74cc/888735957604.png/100x100bb.jpg"
     },
     {
@@ -17336,7 +18246,7 @@
       ],
       "title": "POPS — Mrs. GREEN APPLE",
       "url": "https://music.apple.com/jp/album/pops/6808172946",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
       "author": "",
       "excerpt": "Apple Music JP Most-Played Albums chart #1",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d9/cc/da/d9ccdae5-6251-b671-dbf3-5b0508dc52ad/26UM1IM13923.rgb.jpg/100x100bb.jpg"
@@ -17353,7 +18263,7 @@
       ],
       "title": "Juliet — Hey! Say! JUMP",
       "url": "https://music.apple.com/jp/album/juliet/6823080117",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
       "author": "",
       "excerpt": "Apple Music JP Most-Played Albums chart #2",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/63/26/3b/63263b3b-ea9a-fdde-d7c1-5b43fb67188a/4517331102175.jpg/100x100bb.jpg"
@@ -17362,35 +18272,968 @@
       "id": "art-applemusic-1w7j311",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · JP #7",
+      "sourceCategory": "Most-Played Albums · JP #10",
       "sourceCategories": [
-        "Most-Played Albums · JP #7",
+        "Most-Played Albums · JP #10",
         "ポップ",
         "ミュージック"
       ],
       "title": "Prema — 藤井 風",
       "url": "https://music.apple.com/jp/album/prema/1819419299",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
       "author": "",
-      "excerpt": "Apple Music JP Most-Played Albums chart #7",
+      "excerpt": "Apple Music JP Most-Played Albums chart #10",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/66/16/6a/66166a67-597d-5444-4983-9c7701ec6b54/25UMGIM80468.rgb.jpg/100x100bb.jpg"
     },
     {
       "id": "art-applemusic-1g2x6f9",
       "source": "applemusic",
       "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · JP #5",
+      "sourceCategory": "Most-Played Albums · JP #9",
       "sourceCategories": [
-        "Most-Played Albums · JP #5",
+        "Most-Played Albums · JP #9",
         "ロック",
         "ミュージック"
       ],
       "title": "kettle — スピッツ",
       "url": "https://music.apple.com/jp/album/kettle/6826973471",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music JP Most-Played Albums chart #9",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/82/02/33/820233c2-db70-976c-3244-1c7fc1ea0e48/26UM1IM35069.rgb.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-1x6e2vl",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · US #6",
+      "sourceCategories": [
+        "Most-Played Albums · US #6",
+        "Pop",
+        "Music"
+      ],
+      "title": "you seem pretty sad for a girl so in love — Olivia Rodrigo",
+      "url": "https://music.apple.com/us/album/you-seem-pretty-sad-for-a-girl-so-in-love/1889992111",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music US Most-Played Albums chart #6",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1d/1b/f9/1d1bf9b1-44c6-9a6c-6ffb-c158488c06ce/26UMGIM39303.rgb.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-lxrtfu",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · US #3",
+      "sourceCategories": [
+        "Most-Played Albums · US #3",
+        "Hip-Hop/Rap",
+        "Music"
+      ],
+      "title": "ICEMAN — Drake",
+      "url": "https://music.apple.com/us/album/iceman/6769568449",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music US Most-Played Albums chart #3",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/35/b9/06/35b90629-a873-14f8-4789-ffc324960038/26UMGIM63614.rgb.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-mxuzkw",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · TW #5",
+      "sourceCategories": [
+        "Most-Played Albums · TW #5",
+        "華語流行樂",
+        "音樂",
+        "流行樂"
+      ],
+      "title": "你 — A-Lin",
+      "url": "https://music.apple.com/tw/album/you/6842391930",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music TW Most-Played Albums chart #5",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/77/5d/a3/775da335-6e92-09be-be4a-fdd3321ee341/196875041818.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-psu1sr",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · TW #10",
+      "sourceCategories": [
+        "Most-Played Albums · TW #10",
+        "流行樂",
+        "音樂"
+      ],
+      "title": "睡眠音樂 催眠曲5分鐘入睡 阿爾法腦波音樂 放鬆大腦舒緩壓力 快速入睡 — 憐樂",
+      "url": "https://music.apple.com/tw/album/%E7%9D%A1%E7%9C%A0%E9%9F%B3%E4%B9%90-%E5%82%AC%E7%9C%A0%E6%9B%B25%E5%88%86%E9%92%9F%E5%85%A5%E7%9D%A1-%E9%98%BF%E5%B0%94%E6%B3%95%E8%84%91%E6%B3%A2%E9%9F%B3%E4%B9%90-%E6%94%BE%E6%9D%BE%E5%A4%A7%E8%84%91%E8%88%92%E7%BC%93%E5%8E%8B%E5%8A%9B-%E5%BF%AB%E9%80%9F%E5%85%A5%E7%9D%A1/1745633619",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music TW Most-Played Albums chart #10",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/75/d3/51/75d35198-f013-1342-d1e5-f48cd0b0fe28/198588083253.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-z917sr",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · US #2",
+      "sourceCategories": [
+        "Most-Played Albums · US #2",
+        "Pop",
+        "Music"
+      ],
+      "title": "GIRLJUNK MIXTAPE — Doja Cat",
+      "url": "https://music.apple.com/us/album/girljunk-mixtape/6851317781",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music US Most-Played Albums chart #2",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c4/8c/5e/c48c5ea4-d884-68a2-4c9a-c6a211e28f64/196875112778.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-1ybedn6",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · US #7",
+      "sourceCategories": [
+        "Most-Played Albums · US #7",
+        "Pop",
+        "Music"
+      ],
+      "title": "The Art of Loving — Olivia Dean",
+      "url": "https://music.apple.com/us/album/the-art-of-loving/1817609404",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music US Most-Played Albums chart #7",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/08/e2/21/08e22164-7c0b-1522-818f-e0e74f62dc49/25UMGIM69703.rgb.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-gf3k6r",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · HK #5",
+      "sourceCategories": [
+        "Most-Played Albums · HK #5",
+        "廣東歌/香港流行樂",
+        "音樂",
+        "流行樂"
+      ],
+      "title": "Power of Love — 鄭秀文",
+      "url": "https://music.apple.com/hk/album/power-of-love/6839147878",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music HK Most-Played Albums chart #5",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/70/6e/3e706eb5-1ef6-e723-5450-c717e8e60110/1200220547524.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-1rfqcst",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · JP #7",
+      "sourceCategories": [
+        "Most-Played Albums · JP #7",
+        "J-Pop",
+        "ミュージック"
+      ],
+      "title": "HANA — HANA",
+      "url": "https://music.apple.com/jp/album/hana/1874511603",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music JP Most-Played Albums chart #7",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5b/16/2c/5b162ca7-fd06-103b-c8db-344b24fd2a80/4547366806434.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-mdsqhi",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · CN #2",
+      "sourceCategories": [
+        "Most-Played Albums · CN #2",
+        "音乐",
+        "国际流行"
+      ],
+      "title": "03 — Gareth.T",
+      "url": "https://music.apple.com/cn/album/03/6849448723",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music CN Most-Played Albums chart #2",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4e/5f/e7/4e5fe7c2-8362-9f66-d4be-85f3990703da/1200220690176.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-ql70vj",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · HK #10",
+      "sourceCategories": [
+        "Most-Played Albums · HK #10",
+        "韓國流行樂",
+        "音樂",
+        "流行樂"
+      ],
+      "title": "2026-27 BABYMONSTER WORLD TOUR [춤 (CHOOM)] IN JAPAN — BABYMONSTER",
+      "url": "https://music.apple.com/hk/album/2026-27-babymonster-world-tour-%EC%B6%A4-choom-in-japan/6844440117",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music HK Most-Played Albums chart #10",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/17/43/69/174369ea-d7c4-8b2f-4ee3-7e66249c110c/4547366872576.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-a1tcus",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · JP #5",
+      "sourceCategories": [
+        "Most-Played Albums · JP #5",
+        "ヒップホップ／ラップ",
+        "ミュージック"
+      ],
+      "title": "MADE 1N — MADEINBEN10",
+      "url": "https://music.apple.com/jp/album/made-1n/6852109159",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
       "author": "",
       "excerpt": "Apple Music JP Most-Played Albums chart #5",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/82/02/33/820233c2-db70-976c-3244-1c7fc1ea0e48/26UM1IM35069.rgb.jpg/100x100bb.jpg"
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/50/6b/e4/506be453-2811-63a1-13e2-774b22e9a890/4550798102159_cover.png/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-15z1o5f",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · US #9",
+      "sourceCategories": [
+        "Most-Played Albums · US #9",
+        "Hip-Hop/Rap",
+        "Music"
+      ],
+      "title": "everything i said i am. / everything she said she is. — YFN Lucci",
+      "url": "https://music.apple.com/us/album/everything-i-said-i-am-everything-she-said-she-is/6834596383",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music US Most-Played Albums chart #9",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/34/e2/4f/34e24f49-2675-8572-e1a9-4f982f2b2ca1/075679546210.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-1cjsv2a",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · US #10",
+      "sourceCategories": [
+        "Most-Played Albums · US #10",
+        "Country",
+        "Music"
+      ],
+      "title": "I’m The Problem — Morgan Wallen",
+      "url": "https://music.apple.com/us/album/im-the-problem/1802103958",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music US Most-Played Albums chart #10",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1e/ef/26/1eef2600-29f4-5423-3052-26874afd2947/25UMGIM46050.rgb.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-1n1gg52",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · CN #1",
+      "sourceCategories": [
+        "Most-Played Albums · CN #1",
+        "音乐",
+        "国际流行"
+      ],
+      "title": "3⁰ — 阿密特",
+      "url": "https://music.apple.com/cn/album/3/6853455371",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music CN Most-Played Albums chart #1",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/1c/86/231c86e9-2e51-7206-56a6-66b2be70b5bd/4896043955027.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-153rf5z",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · TW #4",
+      "sourceCategories": [
+        "Most-Played Albums · TW #4",
+        "音樂",
+        "另類音樂"
+      ],
+      "title": "你也是夢想家 — 滅火器",
+      "url": "https://music.apple.com/tw/album/%E4%BD%A0%E4%B9%9F%E6%98%AF%E5%A4%A2%E6%83%B3%E5%AE%B6/6841789650",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music TW Most-Played Albums chart #4",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/79/a9/dc/79a9dc30-1e85-fac2-d396-40ee9c4e629e/711641435044.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-dxfux9",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · TW #7",
+      "sourceCategories": [
+        "Most-Played Albums · TW #7",
+        "華語流行樂",
+        "音樂",
+        "流行樂"
+      ],
+      "title": "HeartBreakFast 傷心早餐店 — 盧廣仲",
+      "url": "https://music.apple.com/tw/album/heartbreakfast-%E5%82%B7%E5%BF%83%E6%97%A9%E9%A4%90%E5%BA%97/1839368226",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music TW Most-Played Albums chart #7",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ee/85/8f/ee858f39-7c88-5390-4061-6f2de8c43279/4711508138732.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-1q6jfox",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · HK #6",
+      "sourceCategories": [
+        "Most-Played Albums · HK #6",
+        "廣東歌/香港流行樂",
+        "音樂",
+        "流行樂"
+      ],
+      "title": "Kiss & Bite — Anson Lo 盧瀚霆",
+      "url": "https://music.apple.com/hk/album/kiss-bite/6850973992",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music HK Most-Played Albums chart #6",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a3/ba/82/a3ba822b-e293-cb4d-a0db-b183a553228d/301627921151.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-applemusic-12xu7a4",
+      "source": "applemusic",
+      "sourceName": "Apple Music",
+      "sourceCategory": "Most-Played Albums · JP #8",
+      "sourceCategories": [
+        "Most-Played Albums · JP #8",
+        "K-Pop",
+        "ミュージック",
+        "ポップ"
+      ],
+      "title": "MAMIHLAPINATAPAI — ILLIT",
+      "url": "https://music.apple.com/jp/album/mamihlapinatapai-ep/1894837142",
+      "publishedAt": "2027-01-02T00:00:00.000Z",
+      "author": "",
+      "excerpt": "Apple Music JP Most-Played Albums chart #8",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cc/76/26/cc76262a-dc2e-0746-ed85-070a56d23d40/26UMGIM46377.rgb.jpg/100x100bb.jpg"
+    },
+    {
+      "id": "art-stereogum-t68vep",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "New Music",
+      "sourceCategories": [
+        "New Music",
+        "Magazine Beach"
+      ],
+      "title": "Magazine Beach Announce Breakup, Release Surprise Final Album Julie Shrine",
+      "url": "https://stereogum.com/2689071/magazine-beach-share-surprise-new-album-julie-shrine/music/",
+      "publishedAt": "2027-01-01T21:27:10.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "We were big fans of Magazine Beach’s 2023 debut album Constant Springtime and the next year’s digital single. Today they surprised us by returning with a whole new LP, and it’s also their last: In the Instagram post announcing the album, the band revealed that they’ve broken up. ",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2027/01/a0539683716_10.jpg?w=564",
+      "kind": "article",
+      "autoTags": [],
+      "themes": [],
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-02"
+    },
+    {
+      "id": "art-stereogum-4hwkpp",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "New Music",
+      "sourceCategories": [
+        "New Music",
+        "Dream Unending",
+        "Tomb Mold"
+      ],
+      "title": "Dream Unending Share Surprise New EP I Carry The Light Of A New Day",
+      "url": "https://stereogum.com/2688907/dream-unending-share-surprise-new-ep-i-carry-the-light-of-a-new-day/music/",
+      "publishedAt": "2027-01-01T21:13:34.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "It’s only been two months since Dream Unending, the death-doom band featuring Tomb Mold guitarist Derrick Vella, released their album Certain Uncertainties. And yet, here they are with a gargantuan new EP. To ring in the new year, the band surprise-released I Carry The Light Of A",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2027/01/a3806671177_10.jpg?w=564",
+      "kind": "article",
+      "autoTags": [
+        "Metal"
+      ],
+      "themes": [],
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-02"
+    },
+    {
+      "id": "art-stereogum-1h9u45a",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News",
+        "Hanson",
+        "Isaac Hanson",
+        "Taylor Hanson",
+        "Zac Hanson"
+      ],
+      "title": "It Looks Like Hanson Quietly Broke Up",
+      "url": "https://stereogum.com/2688568/it-looks-like-hanson-quietly-broke-up/news/",
+      "publishedAt": "2027-01-01T20:51:48.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "The post It Looks Like Hanson Quietly Broke Up appeared first on Stereogum .",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2027/01/hanson-2027-bw.jpg?w=564"
+    },
+    {
+      "id": "art-pitchfork-e62bfg",
+      "source": "pitchfork",
+      "sourceName": "Pitchfork",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News"
+      ],
+      "title": "Tainy Releasing New Album Bestia Next Week",
+      "url": "https://pitchfork.com/story/tainy-releasing-new-album-bestia-next-week/",
+      "publishedAt": "2027-01-01T19:42:22.000Z",
+      "author": "Jazz Monroe",
+      "excerpt": "Penélope Cruz narrates a trailer for the Data follow-up",
+      "image": "https://media.pitchfork.com/photos/6b38013f468fe81a92520f95/master/pass/tainy-new-album.jpg"
+    },
+    {
+      "id": "art-pitchfork-vogswj",
+      "source": "pitchfork",
+      "sourceName": "Pitchfork",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News"
+      ],
+      "title": "Louie Pérez, Guitarist and Lyricist of Los Lobos, Dies at 73",
+      "url": "https://pitchfork.com/story/louie-perez-guitarist-and-lyricist-of-los-lobos-dies-at-73/",
+      "publishedAt": "2027-01-01T18:54:16.000Z",
+      "author": "Jazz Monroe",
+      "excerpt": "Initially a percussionist, Pérez co-founded the titanic Mexican American group alongside David Hidalgo",
+      "image": "https://media.pitchfork.com/photos/6b37f48fe6e89ac022906278/master/pass/los-lobos-loiue-perez.jpg"
+    },
+    {
+      "id": "art-stereogum-oqt370",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News",
+        "Jonny Greenwood",
+        "Radiohead",
+        "The Smile",
+        "Thom Yorke",
+        "Tom Skinner"
+      ],
+      "title": "The Smile Are Working On A New Album",
+      "url": "https://stereogum.com/2688324/the-smile-are-working-on-a-new-album/news/",
+      "publishedAt": "2027-01-01T18:52:01.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "The post The Smile Are Working On A New Album appeared first on Stereogum .",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2027/01/FL_The-Smile_10.23_1v_AB_F03_credit-Frank-Lebon.jpg?w=564"
+    },
+    {
+      "id": "art-stereogum-9ilko1",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "New Music",
+      "sourceCategories": [
+        "New Music",
+        "Huremic",
+        "Mydreamfever",
+        "Parannoul"
+      ],
+      "title": "Parannoul – “하늘하늘”",
+      "url": "https://stereogum.com/2688164/parannoul-%ed%95%98%eb%8a%98%ed%95%98%eb%8a%98/music/",
+      "publishedAt": "2027-01-01T18:17:35.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "The anonymous, influential Korean musician known as Parannoul released his surprise album Sky Hundred in the summer of 2024 and retired from live performance a month later. Since then, he’s mostly released music under the aliases Huremic and Mydreamfever, but he did supply us wit",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2027/01/a2554475857_10.jpg?w=564",
+      "kind": "article",
+      "autoTags": [],
+      "themes": [],
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-02"
+    },
+    {
+      "id": "art-stereogum-1p6f583",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News",
+        "Latin Playboys",
+        "Los Lobos",
+        "Louie Pérez"
+      ],
+      "title": "Los Lobos Co-Founder Louie Pérez Dead At 73",
+      "url": "https://stereogum.com/2687871/los-lobos-co-founder-louie-perez-dead-at-73/news/",
+      "publishedAt": "2027-01-01T17:52:42.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "The post Los Lobos Co-Founder Louie Pérez Dead At 73 appeared first on Stereogum .",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2027/01/GettyImages-488739002.jpg?w=564"
+    },
+    {
+      "id": "art-stereogum-essytg",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News",
+        "Billy Corgan",
+        "Druski",
+        "Frank Iero",
+        "James Iha",
+        "Kiki Wong",
+        "My Chemical Romance",
+        "Smashing Pumpkins"
+      ],
+      "title": "Smashing Pumpkins Play New Year’s Rockin’ Eve With My Chemical Romance’s Frank Iero",
+      "url": "https://stereogum.com/2687668/smashing-pumpkins-play-new-years-rockin-eve-with-my-chemical-romances-frank-iero/news/",
+      "publishedAt": "2027-01-01T16:05:05.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "The post Smashing Pumpkins Play New Year’s Rockin’ Eve With My Chemical Romance’s Frank Iero appeared first on Stereogum .",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2027/01/Druski-Billy.jpeg?w=564"
+    },
+    {
+      "id": "art-stereogum-1gksz59",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News",
+        "John Hogg",
+        "Mikey Rowe",
+        "Pete Townshend",
+        "Roger Daltrey",
+        "The Who",
+        "Zak Starkey"
+      ],
+      "title": "The Who Are Making A New Album",
+      "url": "https://stereogum.com/2687436/the-who-are-making-a-new-album/news/",
+      "publishedAt": "2027-01-01T15:29:27.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "The post The Who Are Making A New Album appeared first on Stereogum .",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2027/01/SnapInsta-Ai_4063853430555826177.jpg?w=564"
+    },
+    {
+      "id": "art-pitchfork-f0apgd",
+      "source": "pitchfork",
+      "sourceName": "Pitchfork",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News"
+      ],
+      "title": "Alicia Keys to Host 2027 Grammys",
+      "url": "https://pitchfork.com/story/alicia-keys-to-host-2027-grammys/",
+      "publishedAt": "2027-01-01T15:12:34.000Z",
+      "author": "Jazz Monroe",
+      "excerpt": "Seventeen-statuette holder Keys returns after hosting in 2019 and 2020",
+      "image": "https://media.pitchfork.com/photos/6b37c1acb5d497300963b563/master/pass/alicia-keys-grammys-2027.jpg"
+    },
+    {
+      "id": "art-stereogum-15j2sx6",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News",
+        "Chappell Roan"
+      ],
+      "title": "Chappell Roan Reflects On “Maybe The Worst Year Of My Life,” Says New Album Is 80% Written",
+      "url": "https://stereogum.com/2687356/chappell-roan-reflects-on-maybe-the-worst-year-of-my-life-says-new-album-is-80-written/news/",
+      "publishedAt": "2027-01-01T14:40:19.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "The post Chappell Roan Reflects On “Maybe The Worst Year Of My Life,” Says New Album Is 80% Written appeared first on Stereogum .",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2027/01/unnamed-2027-01-01T092511.066.png?w=564"
+    },
+    {
+      "id": "art-pitchfork-qhfh69",
+      "source": "pitchfork",
+      "sourceName": "Pitchfork",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News"
+      ],
+      "title": "Otto Benson Drops New Batch of Pocket Loops",
+      "url": "https://pitchfork.com/story/otto-benson-drops-new-batch-of-pocket-loops/",
+      "publishedAt": "2027-01-01T14:26:02.000Z",
+      "author": "Jazz Monroe",
+      "excerpt": "An ambient downtempo record is 2027’s new-year release from the NYC producer",
+      "image": "https://media.pitchfork.com/photos/6b36645416aadd1c7d2f410f/master/pass/otto-b-press-pic.jpeg"
+    },
+    {
+      "id": "art-quietus-ctdl0z",
+      "source": "quietus",
+      "sourceName": "The Quietus",
+      "sourceCategory": "Anniversary",
+      "sourceCategories": [
+        "Anniversary"
+      ],
+      "title": "Vous et Nous by Brigitte Fontaine & Areski Belkacem at 50",
+      "url": "https://thequietus.com/opinion-and-essays/anniversary/brigitte-fontaine-areski-vous-et-nous-review/",
+      "publishedAt": "2027-01-01T09:00:00.000Z",
+      "author": "John Doran",
+      "excerpt": "Jeremy Allen on the long tail of the future-heralding, countercultural gem which initially slipped between the cracks on release half a century ago From chanson to chaabi, freak folk to free jazz, one of the great joys of Brigitte Fontaine’s music career over the last 60 years is",
+      "image": "https://thequietus.com/app/uploads/2026/12/vous-et-nous.avif",
+      "kind": "article",
+      "autoTags": [
+        "Folk",
+        "Jazz"
+      ],
+      "themes": [
+        "anniversary"
+      ],
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-02"
+    },
+    {
+      "id": "art-stereogum-172ikrn",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "New Music",
+      "sourceCategories": [
+        "New Music",
+        "Otto Benson"
+      ],
+      "title": "Close Out 2026 With Otto Benson’s Soothing New Album Pocket Loops",
+      "url": "https://stereogum.com/2575707/close-out-2026-with-otto-bensons-soothing-new-album-pocket-loops/music/",
+      "publishedAt": "2026-12-31T19:44:00.000Z",
+      "author": "Chris DeVille",
+      "excerpt": "Every year since 2022, Otto Benson has closed out the calendar with a new album on New Year’s Eve. The warm, wonky psychedelia of last year’s Peanut saw him adding vocals to the mix for the first time, accruing unprecedented critical acclaim in the process. But he’s back in instr",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/pocket-loops-4444444.png?w=564"
+    },
+    {
+      "id": "art-pitchfork-n4xr7c",
+      "source": "pitchfork",
+      "sourceName": "Pitchfork",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News"
+      ],
+      "title": "Watch SZA Bug Out in Aerobics Class in New “Scorsese Baby Daddy” Video",
+      "url": "https://pitchfork.com/story/watch-sza-bug-out-in-aerobics-class-in-new-scorsese-baby-daddy-video/",
+      "publishedAt": "2026-12-31T19:37:03.000Z",
+      "author": "Nina Corcoran",
+      "excerpt": "The R&B star keeps rolling out visuals for SOS Deluxe: Lana tracks before this year ends",
+      "image": "https://media.pitchfork.com/photos/6b36ae5a1e2641f889178a24/master/pass/SZA%20in%20%22Scorsese%20Baby%20Daddy%22.png"
+    },
+    {
+      "id": "art-pitchfork-16hjp0p",
+      "source": "pitchfork",
+      "sourceName": "Pitchfork",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News"
+      ],
+      "title": "Watch Underscores Dance in a Hotel Lobby in New “Innuendo (I Get U)” Video",
+      "url": "https://pitchfork.com/story/watch-underscores-dance-in-a-hotel-lobby-in-new-innuendo-i-get-u-video/",
+      "publishedAt": "2026-12-31T18:50:35.000Z",
+      "author": "Hattie Lindert",
+      "excerpt": "New year, more U",
+      "image": "https://media.pitchfork.com/photos/6b36a30216aadd1c7d2f4192/master/pass/Underscores%20in%20%E2%80%9CInnuendo%20(I%20Get%20U)%E2%80%9D%20(YouTube).png"
+    },
+    {
+      "id": "art-stereogum-1lv81oy",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News",
+        "Drew Erickson",
+        "Jack Antonoff",
+        "Laci Kaye Booth",
+        "Lana Del Rey",
+        "Luke Laird",
+        "The Secret Sisters"
+      ],
+      "title": "Lana Del Rey Details New Albums Stove & You’ve Got A Friend",
+      "url": "https://stereogum.com/2682598/lana-del-rey-details-new-albums-stove-youve-got-a-friend/news/",
+      "publishedAt": "2026-12-31T18:44:03.000Z",
+      "author": "Tom Breihan",
+      "excerpt": "The post Lana Del Rey Details New Albums Stove & You’ve Got A Friend appeared first on Stereogum .",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/lana-del-rey-stove-youve-got-a-friend-landscape.png?w=564"
+    },
+    {
+      "id": "art-pitchfork-wdy23c",
+      "source": "pitchfork",
+      "sourceName": "Pitchfork",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News"
+      ],
+      "title": "Lana Del Rey Announces New Albums Stove and You’ve Got a Friend",
+      "url": "https://pitchfork.com/story/lana-del-rey-announces-new-albums-stove-and-youve-got-a-friend/",
+      "publishedAt": "2026-12-31T18:17:27.000Z",
+      "author": "Nina Corcoran",
+      "excerpt": "Ring in the new year by marking your calendars for April 16",
+      "image": "https://media.pitchfork.com/photos/6b36d21b8e9ae2716b3baa28/master/pass/20250111_CG_LDR_ALBUM_COVER_03_0217_edit.jpg"
+    },
+    {
+      "id": "art-stereogum-13069ao",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "New Music",
+      "sourceCategories": [
+        "New Music",
+        "Adéla",
+        "Blake Slatkin",
+        "Chris Horan",
+        "Dylan Brady",
+        "Katseye",
+        "Substack"
+      ],
+      "title": "Adéla Launches Substack, Shares New Single “Nasty Dirty Gross”",
+      "url": "https://stereogum.com/2682309/adela-launches-substack-shares-new-single-nasty-dirty-gross/music/",
+      "publishedAt": "2026-12-31T18:06:54.000Z",
+      "author": "Tom Breihan",
+      "excerpt": "The Slovakian-born pop artist Adéla had one of 2026’s great revenge narratives. After competing on the YouTube reality show Dream Academy and ultimately being rejected from getting to join KATSEYE, she took off as a solo artist, while KATSEYE continue to dissolve in slow motion. ",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/adela-nasty-dirty-gross.jpg?w=564"
+    },
+    {
+      "id": "art-stereogum-ta47qt",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News",
+        "Cameron Winter",
+        "Geese",
+        "Max Bassin",
+        "Popcast"
+      ],
+      "title": "Geese Are So Sick Of Talking About The Psyop Thing",
+      "url": "https://stereogum.com/2681636/geese-are-so-sick-of-talking-about-the-psyop-thing/news/",
+      "publishedAt": "2026-12-31T17:32:56.000Z",
+      "author": "Tom Breihan",
+      "excerpt": "The post Geese Are So Sick Of Talking About The Psyop Thing appeared first on Stereogum .",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/Geese.jpg?w=564"
+    },
+    {
+      "id": "art-stereogum-1jhkatm",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "2026 In Review",
+      "sourceCategories": [
+        "2026 In Review",
+        "Lists",
+        "Year In Review"
+      ],
+      "title": "Our 100 Most Cursed Headlines Of 2026",
+      "url": "https://stereogum.com/2676861/our-100-most-cursed-headlines-of-2026/lists/year-in-review/2026-in-review/",
+      "publishedAt": "2026-12-31T17:24:41.000Z",
+      "author": "Scott Lapatine",
+      "excerpt": "Tomorrow marks exactly 25 years since, on a whim, I started an account named Stereogum on a website called LiveJournal. LiveJournal was an early blogging platform. A website was where people would go for music news before AI. The type of post published on Stereogum is pretty simi",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/Most-Cursed-Headlines-2026.jpg?w=564",
+      "kind": "article",
+      "autoTags": [],
+      "themes": [],
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2027-01-02"
+    },
+    {
+      "id": "art-pitchfork-3nhfft",
+      "source": "pitchfork",
+      "sourceName": "Pitchfork",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News"
+      ],
+      "title": "Grouper’s Liz Harris Surprise Releases New Album Engine",
+      "url": "https://pitchfork.com/story/groupers-liz-harris-surprise-releases-new-album-engine/",
+      "publishedAt": "2026-12-31T17:07:08.000Z",
+      "author": "Nina Corcoran",
+      "excerpt": "Operating as Nivhek, the ambient musician puts on an auto mechanic’s jumpsuit for a collection of revs, vrooms, and clangs",
+      "image": "https://media.pitchfork.com/photos/6b368b1eefece07707008914/master/pass/Grouper,%20photo%20by%20Nina%20Corcoran.png"
+    },
+    {
+      "id": "art-pitchfork-ema236",
+      "source": "pitchfork",
+      "sourceName": "Pitchfork",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News"
+      ],
+      "title": "Atlanta Rapper Lil Tony Arrested on Murder Charge",
+      "url": "https://pitchfork.com/story/atlanta-rapper-lil-tony-arrested-on-murder-charge/",
+      "publishedAt": "2026-12-31T15:44:06.000Z",
+      "author": "Jazz Monroe",
+      "excerpt": "Police have linked the rapper to a 2025 shooting in his hometown",
+      "image": "https://media.pitchfork.com/photos/6a18bfeb67b26820db61de2b/master/pass/Pitchfork%20News%20Banner.png"
+    },
+    {
+      "id": "art-stereogum-1rcjg7n",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News",
+        "Alexandria Ocasio-Cortez",
+        "Donald Trump",
+        "Gary Johnson",
+        "Krist Novoselic",
+        "Meta",
+        "Nirvana",
+        "Zohran Mamdani"
+      ],
+      "title": "Nirvana’s Krist Novoselic Knocks Socialism: “It’s A Hipster Thing”",
+      "url": "https://stereogum.com/2681289/nirvanas-krist-novoselic-knocks-socialism-its-a-hipster-thing/news/",
+      "publishedAt": "2026-12-31T15:35:13.000Z",
+      "author": "Tom Breihan",
+      "excerpt": "The post Nirvana’s Krist Novoselic Knocks Socialism: “It’s A Hipster Thing” appeared first on Stereogum .",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/Krist-Novoselic.jpeg?w=564"
+    },
+    {
+      "id": "art-stereogum-1sjzaa9",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "New Music",
+      "sourceCategories": [
+        "New Music",
+        "Coby Sey",
+        "Grouper",
+        "Liz Harris",
+        "Mica Levi",
+        "Nivhek",
+        "Takashi Makino"
+      ],
+      "title": "Grouper’s Liz Harris Closes Out 2026 With Surprise Album Of Engine Noise",
+      "url": "https://stereogum.com/2681234/groupers-liz-harris-closes-out-2026-with-surprise-album-of-engine-noise/music/",
+      "publishedAt": "2026-12-31T14:43:08.000Z",
+      "author": "Tom Breihan",
+      "excerpt": "Over the past week or two, there’s been a lot of mysterious online chatter about one more big album coming out before the end of the year. People went crazy with speculation: Beyoncé? Jay-Z? Frank Ocean? You fools were thinking far too small. You didn’t even think to anticipate a",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/Nivhek.jpg?w=564"
+    },
+    {
+      "id": "art-stereogum-cmxrv",
+      "source": "stereogum",
+      "sourceName": "Stereogum",
+      "sourceCategory": "News",
+      "sourceCategories": [
+        "News",
+        "Jigitz",
+        "ninajirachi",
+        "Porter Robinson",
+        "Temper Festival"
+      ],
+      "title": "Ninajirachi Cancels Rest Of US Tour Due To Visa Issues",
+      "url": "https://stereogum.com/2680968/ninajirachi-cancels-rest-of-us-tour-due-to-visa-issues/news/",
+      "publishedAt": "2026-12-31T14:12:25.000Z",
+      "author": "Tom Breihan",
+      "excerpt": "The post Ninajirachi Cancels Rest Of US Tour Due To Visa Issues appeared first on Stereogum .",
+      "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/Ninajirachi.jpg?w=564"
+    },
+    {
+      "id": "art-blow-istgwm",
+      "source": "blow",
+      "sourceName": "Blow 吹音乐",
+      "sourceCategory": "編輯室報告",
+      "sourceCategories": [
+        "編輯室報告",
+        "陳珊妮",
+        "張立長",
+        "張執翰",
+        "淺堤",
+        "STUTS",
+        "回聲樂團",
+        "理想混蛋",
+        "Kim Oki",
+        "奇哥",
+        "持修",
+        "廖仲雲",
+        "甜約翰",
+        "鶴The Crane",
+        "Hello Nico",
+        "黃宇寒",
+        "共振效應",
+        "JABBERLOOP",
+        "普通隊長",
+        "suly",
+        "椅子樂團",
+        "格式塔少女",
+        "拍謝少年",
+        "洪佩瑜",
+        "Ichika Nito",
+        "顏社",
+        "wannasleep",
+        "瑞等",
+        "好樂團",
+        "野巢",
+        "Hot",
+        "陳嫺靜",
+        "奇妙礼太郎",
+        "落日飛車",
+        "LÜCY",
+        "袁惟仁",
+        "無妄合作社",
+        "夜間限定",
+        "老貓偵探社",
+        "同根生",
+        "Moyka",
+        "金曲獎",
+        "陳盈潔",
+        "9m88",
+        "new little one",
+        "鄭宜農",
+        "浮現祭",
+        "Mariska",
+        "吳蓓雅",
+        "盧可沛",
+        "廖志堅",
+        "黃大煒",
+        "PEDRO",
+        "馬世芳",
+        "范宗沛",
+        "子慶",
+        "榕幫",
+        "Julia Wu 吳卓源",
+        "Joanna 王若琳",
+        "羅大佑",
+        "片山凉太",
+        "閃靈",
+        "溫蒂漫步",
+        "杜郢",
+        "謝明諺",
+        "VH",
+        "黃奇斌",
+        "公館青少年",
+        "血肉果汁機",
+        "鳳小岳",
+        "白潔如",
+        "體熊專科",
+        "赤聲躁動",
+        "南瓜妮歌迷俱樂部",
+        "火球祭",
+        "JAM JAM ASIA",
+        "搖滾台中",
+        "SIRUP",
+        "松寧",
+        "冰球樂團",
+        "修齊",
+        "滅火器",
+        "ØZI",
+        "BIURET"
+      ],
+      "title": "【年度回顧】樂團迎周年潮、滅火器攻佔北高雙蛋、奇哥公開病情、Threads流量造星⋯⋯2026年度台灣音樂事件簿",
+      "url": "https://blow.streetvoice.com/92672/",
+      "publishedAt": "2026-12-31T10:34:53.000Z",
+      "author": "吹編輯",
+      "excerpt": "細數 2026 年的樂壇變化，彷彿坐落於時空的夾縫裡。回頭望，這十年是台灣獨立音樂文化發展空前熱鬧的十年，大批樂團邁向周年里程、音樂祭激烈競爭造福了許多樂迷；往前看，社群將我們的注意力分割再分割，AI 帶來便利卻也讓創作的本真蒙上幢幢陰影。",
+      "image": "https://blow.streetvoice.com/wp-content/uploads/2026/12/02-scaled.jpeg"
+    },
+    {
+      "id": "art-blow-1lho1yy",
+      "source": "blow",
+      "sourceName": "Blow 吹音乐",
+      "sourceCategory": "新聞",
+      "sourceCategories": [
+        "新聞",
+        "新歌",
+        "Yogee New Waves",
+        "Andr"
+      ],
+      "title": "YOGEE NEW WAVES推出新專輯《HALLELUJAH》MV來台取景邀Andr入鏡",
+      "url": "https://blow.streetvoice.com/92698/",
+      "publishedAt": "2026-12-31T07:21:16.000Z",
+      "author": "吹編輯",
+      "excerpt": "來自東京的獨立樂團 YOGEE NEW WAVES 於 12 月 9 日正式發行第五張專輯《HALLELUJAH》，其中〈Night Picnic〉MV 驚喜邀請台灣創作歌手 Andr 出演，並遠赴台灣取景，走訪永和、遼寧街一帶街區，以及復",
+      "image": "https://blow.streetvoice.com/wp-content/uploads/2026/12/987.jpg"
     },
     {
       "id": "art-applemusic-1jpsy7q",
@@ -17410,92 +19253,6 @@
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ab/0a/6e/ab0a6ec4-38a9-d18a-109b-f67758daf7cb/ANTCD-A0000020952.jpg/100x100bb.jpg"
     },
     {
-      "id": "art-applemusic-1x6e2vl",
-      "source": "applemusic",
-      "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · US #3",
-      "sourceCategories": [
-        "Most-Played Albums · US #3",
-        "Pop",
-        "Music"
-      ],
-      "title": "you seem pretty sad for a girl so in love — Olivia Rodrigo",
-      "url": "https://music.apple.com/us/album/you-seem-pretty-sad-for-a-girl-so-in-love/1889992111",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
-      "author": "",
-      "excerpt": "Apple Music US Most-Played Albums chart #3",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1d/1b/f9/1d1bf9b1-44c6-9a6c-6ffb-c158488c06ce/26UMGIM39303.rgb.jpg/100x100bb.jpg"
-    },
-    {
-      "id": "art-applemusic-lxrtfu",
-      "source": "applemusic",
-      "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · US #4",
-      "sourceCategories": [
-        "Most-Played Albums · US #4",
-        "Hip-Hop/Rap",
-        "Music"
-      ],
-      "title": "ICEMAN — Drake",
-      "url": "https://music.apple.com/us/album/iceman/6769568449",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
-      "author": "",
-      "excerpt": "Apple Music US Most-Played Albums chart #4",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/35/b9/06/35b90629-a873-14f8-4789-ffc324960038/26UMGIM63614.rgb.jpg/100x100bb.jpg"
-    },
-    {
-      "id": "art-applemusic-mxuzkw",
-      "source": "applemusic",
-      "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · TW #3",
-      "sourceCategories": [
-        "Most-Played Albums · TW #3",
-        "華語流行樂",
-        "音樂",
-        "流行樂"
-      ],
-      "title": "你 — A-Lin",
-      "url": "https://music.apple.com/tw/album/you/6842391930",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
-      "author": "",
-      "excerpt": "Apple Music TW Most-Played Albums chart #3",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/77/5d/a3/775da335-6e92-09be-be4a-fdd3321ee341/196875041818.jpg/100x100bb.jpg"
-    },
-    {
-      "id": "art-applemusic-psu1sr",
-      "source": "applemusic",
-      "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · TW #9",
-      "sourceCategories": [
-        "Most-Played Albums · TW #9",
-        "流行樂",
-        "音樂"
-      ],
-      "title": "睡眠音樂 催眠曲5分鐘入睡 阿爾法腦波音樂 放鬆大腦舒緩壓力 快速入睡 — 憐樂",
-      "url": "https://music.apple.com/tw/album/%E7%9D%A1%E7%9C%A0%E9%9F%B3%E4%B9%90-%E5%82%AC%E7%9C%A0%E6%9B%B25%E5%88%86%E9%92%9F%E5%85%A5%E7%9D%A1-%E9%98%BF%E5%B0%94%E6%B3%95%E8%84%91%E6%B3%A2%E9%9F%B3%E4%B9%90-%E6%94%BE%E6%9D%BE%E5%A4%A7%E8%84%91%E8%88%92%E7%BC%93%E5%8E%8B%E5%8A%9B-%E5%BF%AB%E9%80%9F%E5%85%A5%E7%9D%A1/1745633619",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
-      "author": "",
-      "excerpt": "Apple Music TW Most-Played Albums chart #9",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/75/d3/51/75d35198-f013-1342-d1e5-f48cd0b0fe28/198588083253.jpg/100x100bb.jpg"
-    },
-    {
-      "id": "art-applemusic-z917sr",
-      "source": "applemusic",
-      "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · US #2",
-      "sourceCategories": [
-        "Most-Played Albums · US #2",
-        "Pop",
-        "Music"
-      ],
-      "title": "GIRLJUNK MIXTAPE — Doja Cat",
-      "url": "https://music.apple.com/us/album/girljunk-mixtape/6851317781",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
-      "author": "",
-      "excerpt": "Apple Music US Most-Played Albums chart #2",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c4/8c/5e/c48c5ea4-d884-68a2-4c9a-c6a211e28f64/196875112778.jpg/100x100bb.jpg"
-    },
-    {
       "id": "art-applemusic-1c7du1c",
       "source": "applemusic",
       "sourceName": "Apple Music",
@@ -17511,110 +19268,6 @@
       "author": "",
       "excerpt": "Apple Music US Most-Played Albums chart #8",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f9/aa/69/f9aa6992-40ca-a756-85ca-b27c48f7c720/26UMGIM02802.rgb.jpg/100x100bb.jpg"
-    },
-    {
-      "id": "art-applemusic-1ybedn6",
-      "source": "applemusic",
-      "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · US #7",
-      "sourceCategories": [
-        "Most-Played Albums · US #7",
-        "Pop",
-        "Music"
-      ],
-      "title": "The Art of Loving — Olivia Dean",
-      "url": "https://music.apple.com/us/album/the-art-of-loving/1817609404",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
-      "author": "",
-      "excerpt": "Apple Music US Most-Played Albums chart #7",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/08/e2/21/08e22164-7c0b-1522-818f-e0e74f62dc49/25UMGIM69703.rgb.jpg/100x100bb.jpg"
-    },
-    {
-      "id": "art-applemusic-gf3k6r",
-      "source": "applemusic",
-      "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · HK #2",
-      "sourceCategories": [
-        "Most-Played Albums · HK #2",
-        "廣東歌/香港流行樂",
-        "音樂",
-        "流行樂"
-      ],
-      "title": "Power of Love — 鄭秀文",
-      "url": "https://music.apple.com/hk/album/power-of-love/6839147878",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
-      "author": "",
-      "excerpt": "Apple Music HK Most-Played Albums chart #2",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/70/6e/3e706eb5-1ef6-e723-5450-c717e8e60110/1200220547524.jpg/100x100bb.jpg"
-    },
-    {
-      "id": "art-applemusic-1rfqcst",
-      "source": "applemusic",
-      "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · JP #8",
-      "sourceCategories": [
-        "Most-Played Albums · JP #8",
-        "J-Pop",
-        "ミュージック"
-      ],
-      "title": "HANA — HANA",
-      "url": "https://music.apple.com/jp/album/hana/1874511603",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
-      "author": "",
-      "excerpt": "Apple Music JP Most-Played Albums chart #8",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5b/16/2c/5b162ca7-fd06-103b-c8db-344b24fd2a80/4547366806434.jpg/100x100bb.jpg"
-    },
-    {
-      "id": "art-applemusic-mdsqhi",
-      "source": "applemusic",
-      "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · CN #1",
-      "sourceCategories": [
-        "Most-Played Albums · CN #1",
-        "音乐",
-        "国际流行"
-      ],
-      "title": "03 — Gareth.T",
-      "url": "https://music.apple.com/cn/album/03/6849448723",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
-      "author": "",
-      "excerpt": "Apple Music CN Most-Played Albums chart #1",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4e/5f/e7/4e5fe7c2-8362-9f66-d4be-85f3990703da/1200220690176.jpg/100x100bb.jpg"
-    },
-    {
-      "id": "art-applemusic-ql70vj",
-      "source": "applemusic",
-      "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · HK #6",
-      "sourceCategories": [
-        "Most-Played Albums · HK #6",
-        "韓國流行樂",
-        "音樂",
-        "流行樂"
-      ],
-      "title": "2026-27 BABYMONSTER WORLD TOUR [춤 (CHOOM)] IN JAPAN — BABYMONSTER",
-      "url": "https://music.apple.com/hk/album/2026-27-babymonster-world-tour-%EC%B6%A4-choom-in-japan/6844440117",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
-      "author": "",
-      "excerpt": "Apple Music HK Most-Played Albums chart #6",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/17/43/69/174369ea-d7c4-8b2f-4ee3-7e66249c110c/4547366872576.jpg/100x100bb.jpg"
-    },
-    {
-      "id": "art-applemusic-a1tcus",
-      "source": "applemusic",
-      "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · JP #3",
-      "sourceCategories": [
-        "Most-Played Albums · JP #3",
-        "ヒップホップ／ラップ",
-        "ミュージック"
-      ],
-      "title": "MADE 1N — MADEINBEN10",
-      "url": "https://music.apple.com/jp/album/made-1n/6852109159",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
-      "author": "",
-      "excerpt": "Apple Music JP Most-Played Albums chart #3",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/50/6b/e4/506be453-2811-63a1-13e2-774b22e9a890/4550798102159_cover.png/100x100bb.jpg"
     },
     {
       "id": "art-stereogum-1phsf11",
@@ -17758,7 +19411,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-30",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1khengv",
@@ -17783,15 +19436,15 @@
       "sourceCategories": [
         "新聞",
         "音樂節｜現場",
+        "洪榮宏",
+        "江老師",
         "2027大港開唱",
         "拍謝少年",
         "鄭宜農",
         "大港開唱",
         "體熊專科",
         "淺堤",
-        "Line Today",
-        "洪榮宏",
-        "江老師"
+        "Line Today"
       ],
       "title": "2027大港開唱解禁新陣容！金曲歌王洪榮宏對決黃奇斌、體熊專科限定合體江老師",
       "url": "https://blow.streetvoice.com/92654/",
@@ -17804,13 +19457,13 @@
       "id": "art-blow-ppxuys",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
-      "sourceCategory": "新聞",
+      "sourceCategory": "音樂節｜現場",
       "sourceCategories": [
-        "新聞",
         "音樂節｜現場",
-        "鄭宜農",
+        "新聞",
         "黃浩庭",
-        "SAX MACHINE"
+        "SAX MACHINE",
+        "鄭宜農"
       ],
       "title": "鄭宜農《缺與圓之後》高雄場驚喜合體SAX MACHINE！首唱〈TOGETHER〉解鎖應援海",
       "url": "https://blow.streetvoice.com/92645/",
@@ -17896,6 +19549,7 @@
       "sourceCategory": "News",
       "sourceCategories": [
         "News",
+        "Bradley J. Calder",
         "Gibson Hazard",
         "SZA",
         "Travis Scott"
@@ -18012,7 +19666,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-29",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-blow-1835k3k",
@@ -18041,7 +19695,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-29",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-blow-9lnfm0",
@@ -18090,8 +19744,8 @@
       "sourceCategories": [
         "新聞",
         "新歌",
-        "Line Today",
-        "林昱君"
+        "林昱君",
+        "Line Today"
       ],
       "title": "林昱君新專輯《WHERE THE WILD THINGS GO》搭檔製作人林逐 2027年3月舉辦專場演出",
       "url": "https://blow.streetvoice.com/92624/",
@@ -18104,10 +19758,10 @@
       "id": "art-blow-15lr9ma",
       "source": "blow",
       "sourceName": "Blow 吹音乐",
-      "sourceCategory": "音樂節｜現場",
+      "sourceCategory": "新聞",
       "sourceCategories": [
-        "音樂節｜現場",
         "新聞",
+        "音樂節｜現場",
         "HVOB"
       ],
       "title": "維也納電子雙人組合HVOB登陸台北！1/14 MOONDOG開唱",
@@ -18140,8 +19794,8 @@
       "sourceCategories": [
         "新聞",
         "音樂節｜現場",
-        "甜約翰",
-        "恐龍的皮"
+        "恐龍的皮",
+        "甜約翰"
       ],
       "title": "甜約翰十週年專場連唱兩晚 恐龍的皮、創團團員阿獎驚喜現身",
       "url": "https://blow.streetvoice.com/92612/",
@@ -18171,7 +19825,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-29",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-18ep9m7",
@@ -18291,7 +19945,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-28",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-1flscwo",
@@ -18313,7 +19967,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-28",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-blow-1mcs8pr",
@@ -18533,7 +20187,7 @@
         "film"
       ],
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-stereogum-k11as6",
@@ -18560,7 +20214,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-stereogum-10dmxck",
@@ -18651,7 +20305,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-applemusic-txomsa",
@@ -18753,7 +20407,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1k7nc2i",
@@ -18848,7 +20502,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-stereogum-sftwjs",
@@ -18910,23 +20564,6 @@
       "author": "Danielle Chelosky",
       "excerpt": "The post Lana Del Rey Previews New Ballad, Promises More On New Year’s Eve appeared first on Stereogum .",
       "image": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/IMG_4578.jpeg?w=564"
-    },
-    {
-      "id": "art-applemusic-15z1o5f",
-      "source": "applemusic",
-      "sourceName": "Apple Music",
-      "sourceCategory": "Most-Played Albums · US #9",
-      "sourceCategories": [
-        "Most-Played Albums · US #9",
-        "Hip-Hop/Rap",
-        "Music"
-      ],
-      "title": "everything i said i am. / everything she said she is. — YFN Lucci",
-      "url": "https://music.apple.com/us/album/everything-i-said-i-am-everything-she-said-she-is/6834596383",
-      "publishedAt": "2026-12-25T00:00:00.000Z",
-      "author": "",
-      "excerpt": "Apple Music US Most-Played Albums chart #9",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/34/e2/4f/34e24f49-2675-8572-e1a9-4f982f2b2ca1/075679546210.jpg/100x100bb.jpg"
     },
     {
       "id": "art-applemusic-1nwtksu",
@@ -19399,7 +21036,7 @@
         "festival"
       ],
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-stereogum-14dlu5a",
@@ -19511,7 +21148,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-blow-140p9xw",
@@ -19945,7 +21582,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-22",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-blow-1iccsuu",
@@ -20390,7 +22027,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-21",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-1u14xwl",
@@ -20746,7 +22383,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-19",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-tta00m",
@@ -20827,7 +22464,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-stereogum-iu4ohu",
@@ -21257,7 +22894,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-blow-12zq08z",
@@ -21592,7 +23229,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-sntt0y",
@@ -21612,7 +23249,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-1dmna9z",
@@ -21875,7 +23512,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-16",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-2glgcu",
@@ -22032,7 +23669,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-ol7jbi",
@@ -22097,7 +23734,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-sy2cl6",
@@ -22117,7 +23754,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-y2k1ap",
@@ -22259,7 +23896,7 @@
         "game"
       ],
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-bandcamp-22b7l7",
@@ -22340,7 +23977,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-q9v40z",
@@ -22499,7 +24136,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-c3n9xq",
@@ -22594,7 +24231,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-11",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-quietus-166xtcm",
@@ -22689,7 +24326,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-bandcamp-17bedjl",
@@ -22843,7 +24480,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-bandcamp-5k0eqz",
@@ -22937,7 +24574,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-10mob97",
@@ -22959,7 +24596,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-bandcamp-9b3viw",
@@ -23017,7 +24654,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-07",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-bandcamp-1ckgv95",
@@ -23074,7 +24711,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1gfqkx3",
@@ -23094,7 +24731,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-bandcamp-uhskzn",
@@ -23215,7 +24852,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1it0auh",
@@ -23237,7 +24874,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-12-02",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-bandcamp-1b4h486",
@@ -23292,7 +24929,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-01",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-bandcamp-12uu37e",
@@ -23349,7 +24986,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-12-01",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-modernjazztoday-70b1oh",
@@ -23384,7 +25021,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-11-30",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-kkzib6",
@@ -23406,7 +25043,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-11-30",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-bandcamp-s088c3",
@@ -23701,7 +25338,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-11-19",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-izpmto",
@@ -23723,7 +25360,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-11-16",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-modernjazztoday-pwm3ir",
@@ -23773,7 +25410,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-11-12",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-p27tz7",
@@ -23793,7 +25430,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-11-11",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-ksovfo",
@@ -23815,7 +25452,7 @@
         "festival"
       ],
       "firstSeen": "2026-11-10",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-19m5e8f",
@@ -23838,7 +25475,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-11-10",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1fkfc2",
@@ -23860,7 +25497,7 @@
         "festival"
       ],
       "firstSeen": "2026-11-09",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1vimyeq",
@@ -23884,7 +25521,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-11-09",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1f2kb38",
@@ -23907,7 +25544,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-11-09",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-foek8a",
@@ -23930,7 +25567,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-11-09",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-modernjazztoday-va0qc2",
@@ -23965,7 +25602,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-11-04",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1sxebk5",
@@ -24004,7 +25641,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-11-02",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-modernjazztoday-xaxf1",
@@ -24040,7 +25677,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-10-27",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-15rg5k6",
@@ -24124,7 +25761,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-10-21",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-modernjazztoday-3ny1mr",
@@ -24266,7 +25903,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-10-08",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-qru5n4",
@@ -24289,7 +25926,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-10-07",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1309frd",
@@ -24342,7 +25979,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-09-29",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-cyajmz",
@@ -24364,7 +26001,7 @@
         "festival"
       ],
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-15cd96m",
@@ -24384,7 +26021,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-191m70g",
@@ -24419,7 +26056,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-09-24",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1vk4cpt",
@@ -24439,7 +26076,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-09-22",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-19ujwom",
@@ -24459,7 +26096,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-09-18",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1e2d9me",
@@ -24479,7 +26116,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-09-18",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-ha5juh",
@@ -24501,7 +26138,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-09-16",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-jtp9bv",
@@ -24523,7 +26160,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-09-08",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1y463nh",
@@ -24548,7 +26185,7 @@
         "festival"
       ],
       "firstSeen": "2026-09-03",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-exvup0",
@@ -24583,7 +26220,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-09-01",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-18naqj0",
@@ -24608,7 +26245,7 @@
         "festival"
       ],
       "firstSeen": "2026-08-31",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-eovdod",
@@ -24631,7 +26268,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-08-27",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-14cgfh4",
@@ -24653,7 +26290,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-08-25",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1xo6avh",
@@ -24690,7 +26327,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-08-24",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-lvzpgd",
@@ -24713,7 +26350,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-08-20",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1jhoim1",
@@ -24735,7 +26372,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-08-18",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1jtkmbc",
@@ -24757,7 +26394,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-08-14",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-j38gg3",
@@ -24826,7 +26463,7 @@
         "festival"
       ],
       "firstSeen": "2026-08-06",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1yb9fer",
@@ -24846,7 +26483,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-08-05",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-19uaodx",
@@ -24868,7 +26505,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-07-31",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-1bjs7w2",
@@ -24892,7 +26529,7 @@
       ],
       "themes": [],
       "firstSeen": "2026-07-30",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-cea69u",
@@ -24912,7 +26549,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-07-30",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-171hw6v",
@@ -24962,7 +26599,7 @@
       "autoTags": [],
       "themes": [],
       "firstSeen": "2026-07-21",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "art-pitchfork-q1mom2",
@@ -25093,8 +26730,6 @@
     "181ggei": "精选发行：次中音萨克斯手 Eric Alexander 携新四重奏推出《Fifth Quadrant》，成员包括钢琴手 Cyrus Chestnut、贝斯手 Nat Reeves 和鼓手 Carl……",
     "y78jt": "这位瑞典多领域艺术家的最新作品是一张关于消费主义的先见而挽歌式的专辑，听来像一场由强迫性购物者主持的无政府主义诗歌朗诵会。",
     "yn3del": "乐评 / 专辑",
-    "1pnjrwd": "Apple Music HK 最多播放专辑榜第 2 名",
-    "ti32ip": "最多播放专辑 · HK 第 2 名",
     "16t61ds": "Apple Music CN 最多播放专辑榜第 10 名",
     "1ghhwgw": "最多播放专辑 · CN 第 10 名",
     "f7fatf": "Apple Music US 最多播放专辑榜第 10 名",
@@ -25719,8 +27354,6 @@
     "1ccib2p": "试听 R.A.P. Ferreira 新专辑《Playboy In Braille》",
     "vurln4": "地下说唱歌手兼制作人 R.A.P. Ferreira 发布了 Bandcamp 独家新专辑《Playboy In Braille》。",
     "1ydvamn": "这支阿姆斯特丹独立摇滚乐队的第三张专辑将躁动能量与额外的音乐风采注入 Willem Smit 关于普通人迷茫与胜利的故事中。",
-    "1i8need": "Apple Music 台湾最多播放专辑榜第 2 名",
-    "1y5rgrd": "最多播放专辑 · 台湾第 2 名",
     "1r1nknc": "Apple Music 中国大陆最多播放专辑榜第 9 名",
     "1316yqw": "最多播放专辑 · 中国大陆第 9 名",
     "vd9cqu": "Apple Music 日本最多播放专辑榜第 2 名",
@@ -25742,8 +27375,6 @@
     "gwehde": "《Mazzy Star 的 Suki Ewers 去世，享年 66 岁》一文首发于 Stereogum。",
     "6mlvs4": "观看 SZA 与 Travis Scott 在新歌《Low》MV 中飙车",
     "18ia08e": "这首《SOS》曲目推出新视觉作品，为 2026 年收尾",
-    "vn8yft": "Apple Music 日本最多播放专辑榜第3名",
-    "zx3eyv": "最多播放专辑 · 日本第3名",
     "1kof0b2": "鸡年",
     "1hucbmj": "加拿大朋克乐队 Zodiac 系列的最终章收录了他们迄今最具颂歌气质、最野性、也最动听的作品——为这个宏大而雄心勃勃的项目画上了恰如其分的盛大句点。",
     "x16ywo": "Apple Music 日本最多播放专辑榜第8名",
@@ -25771,7 +27402,65 @@
     "1y8a6mq": "Coachella 在性侵指控后撤下 Love Spells",
     "1j6f4t9": "Coachella 在性侵指控后撤下 Love Spells 一文首发于 Stereogum。",
     "19q9mhx": "Journey 乐队成员在妻子、上帝和 ChatGPT 的帮助下结束九年不和",
-    "pqtai8": "Journey 乐队成员在妻子、上帝和 ChatGPT 的帮助下结束九年不和一文首发于 Stereogum。"
+    "pqtai8": "Journey 乐队成员在妻子、上帝和 ChatGPT 的帮助下结束九年不和一文首发于 Stereogum。",
+    "15tpn0n": "Adéla 开设 Substack，分享新单曲《Nasty Dirty Gross》",
+    "257ese": "出生于斯洛伐克的流行歌手 Adéla 拥有 2026 年最精彩的复仇故事之一。在参加 YouTube 真人秀 Dream Academy 并最终被拒绝加入 KATSEYE 后，她以个人歌手身份起飞，而 KATSEYE 则继续缓慢瓦解。",
+    "tb764s": "Kiss & Bite — Anson Lo 盧瀚霆",
+    "fopo65": "Grouper 的 Liz Harris 以一张惊喜的引擎噪音专辑为 2026 年收尾",
+    "4imku2": "过去一两周里，网上有大量神秘议论，说年底前还会有一张重磅专辑发行。人们疯狂猜测：Beyoncé？Jay-Z？Frank Ocean？你们这些傻瓜想得太小了。你们甚至没想到要期待一张",
+    "1d6746x": "Otto Benson 以舒缓的新专辑 Pocket Loops 为 2026 年收尾",
+    "xn0eau": "自 2022 年以来，Otto Benson 每年都会在跨年夜以一张新专辑为这一年收尾。去年《Peanut》温暖而古怪的迷幻风格让他首次在混音中加入人声，并因此获得前所未有的评论界赞誉。但他又回到了器乐",
+    "d9mf0l": "YOGEE NEW WAVES 推出新专辑《HALLELUJAH》MV 来台取景邀 Andr 入镜",
+    "1h4ozmh": "Apple Music TW 播放量最高专辑榜第 6 名",
+    "8ltk5": "播放量最高专辑 · TW 第 6 名",
+    "v0798m": "Magazine Beach 宣布解散，惊喜发布最终专辑 Julie Shrine",
+    "bhy20t": "我们曾是 Magazine Beach 2023 年首张专辑 Constant Springtime 和次年数字单曲的忠实粉丝。今天他们惊喜回归，带来一张全新 LP，而这也是他们的最后一张：在宣布专辑的 Instagram 帖子中，乐队透露他们已经解散。",
+    "13c6etw": "Dream Unending 惊喜发布新 EP I Carry The Light Of A New Day",
+    "qyp4to": "距离 Dream Unending——由 Tomb Mold 吉他手 Derrick Vella 领衔的死亡厄运金属乐队——发行专辑 Certain Uncertainties 才过去两个月。然而，他们又带着一张庞大的新 EP 出现了。为迎接新年，乐队惊喜发布了 I Carry The Light Of A",
+    "12h4ksl": "这位匿名且颇具影响力的韩国音乐人 Parannoul 于 2024 年夏天惊喜发行专辑 Sky Hundred，一个月后退出现场演出。此后，他主要以 Huremic 和 Mydreamfever 的化名发布音乐，但他确实为我们提供了",
+    "7q0f70": "Brigitte Fontaine & Areski Belkacem 的 Vous et Nous 五十周年",
+    "1p26n87": "Jeremy Allen 谈这张预示未来、反文化瑰宝的长尾效应——它半个世纪前发行时最初被忽视。从 chanson 到 chaabi，从 freak folk 到 free jazz，Brigitte Fontaine 过去 60 年音乐生涯的一大乐趣是",
+    "1v1kk09": "周年纪念",
+    "10rgwe1": "我们 2026 年最离谱的 100 个标题",
+    "13g21gz": "明天正好是 25 年前，我一时兴起在一个叫 LiveJournal 的网站上创建了一个名为 Stereogum 的账号。LiveJournal 是早期的博客平台。在 AI 出现之前，人们会去网站获取音乐新闻。Stereogum 上发布的帖子类型与此颇为相似",
+    "1sypsdn": "看起来 Hanson 悄悄解散了",
+    "jh6398": "文章《看来 Hanson 悄悄解散了》最初发表于 Stereogum。",
+    "10cn8xi": "Tainy 下周发行新专辑 Bestia",
+    "1465v1o": "Penélope Cruz 为 Data 续作的预告片配音",
+    "1t6hdfd": "Los Lobos 吉他手兼词作者 Louie Pérez 去世，享年 73 岁",
+    "11gw851": "Pérez 最初是打击乐手，与 David Hidalgo 共同创立了这支墨西哥裔美国传奇乐队",
+    "jtr6d8": "The Smile 正在制作新专辑",
+    "1ceymel": "文章《The Smile 正在制作新专辑》最初发表于 Stereogum。",
+    "8rnvx7": "Los Lobos 联合创始人 Louie Pérez 去世，享年 73 岁",
+    "1ckpogs": "文章《Los Lobos 联合创始人 Louie Pérez 去世，享年 73 岁》最初发表于 Stereogum。",
+    "9buy0s": "Smashing Pumpkins 与 My Chemical Romance 的 Frank Iero 同台演出 New Year’s Rockin’ Eve",
+    "1at2rgj": "文章《Smashing Pumpkins 与 My Chemical Romance 的 Frank Iero 同台演出 New Year’s Rockin’ Eve》最初发表于 Stereogum。",
+    "2y1do9": "The Who 正在制作新专辑",
+    "12ywhd4": "The Who 正在制作新专辑一文首发于 Stereogum。",
+    "kxk47y": "Alicia Keys 将主持 2027 年格莱美奖",
+    "1ltez6z": "曾两度主持的 Seventeen 座奖杯得主 Keys 回归，此前她曾于 2019 年和 2020 年主持",
+    "1kteqr": "Chappell Roan 回顾“也许是我人生中最糟糕的一年”，称新专辑已完成 80%",
+    "96j5je": "Chappell Roan 回顾“也许是我人生中最糟糕的一年”，称新专辑已完成 80% 一文首发于 Stereogum。",
+    "grwlnw": "Otto Benson 推出新一批 Pocket Loops",
+    "v5ghxx": "这张氛围缓拍唱片是这位纽约制作人的 2027 年新年发行作品",
+    "ovrnn": "观看 SZA 在新歌“Scorsese Baby Daddy”MV 中于健美操课上抓狂",
+    "1rvfxml": "这位 R&B 明星在年底前持续为 SOS Deluxe: Lana 曲目推出视觉作品",
+    "6o2j76": "观看 Underscores 在新歌“Innuendo (I Get U)”MV 中于酒店大堂跳舞",
+    "e0wf2c": "新年，更多 U",
+    "1cveidf": "Lana Del Rey 详述新专辑 Stove 与 You’ve Got A Friend",
+    "1k7lqnk": "Lana Del Rey 详述新专辑 Stove 与 You’ve Got A Friend 一文最初发布于 Stereogum。",
+    "12d2n7y": "Lana Del Rey 宣布新专辑 Stove 和 You’ve Got a Friend",
+    "1v7oouk": "把 4 月 16 日圈进日历，迎接新年",
+    "1ue4kbo": "Geese 已经厌倦了谈论 Psyop 那件事",
+    "1lh6cfl": "Geese 已经厌倦了谈论 Psyop 那件事一文最初发布于 Stereogum。",
+    "ns2lh9": "Grouper 的 Liz Harris 惊喜发布新专辑 Engine",
+    "1bc7odd": "以 Nivhek 之名活动的这位氛围音乐人穿上汽修工连体服，带来一组轰鸣、嗡响与铿锵之声",
+    "a1adpp": "亚特兰大说唱歌手 Lil Tony 因谋杀指控被捕",
+    "1rkuwcx": "警方将该说唱歌手与 2025 年其家乡的一起枪击案联系起来",
+    "1bc7re0": "Nirvana 的 Krist Novoselic 抨击社会主义：“那是文青的事”",
+    "11pm885": "Nirvana 的 Krist Novoselic 抨击社会主义：“那是文青的事”一文最初发布于 Stereogum。",
+    "3pf871": "Ninajirachi 因签证问题取消美国巡演剩余场次",
+    "43t2d4": "Ninajirachi 因签证问题取消美国巡演剩余场次，该文首发于 Stereogum。"
   },
   "zhSkip": [
     "12c3jta",
@@ -25895,6 +27584,9 @@
     "1gt4w0r",
     "iurtl7",
     "1nt1i4a",
-    "t8tjel"
+    "t8tjel",
+    "slivjz",
+    "tfgo45",
+    "7janlr"
   ]
 }

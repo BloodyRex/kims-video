@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-02",
   "weekStart": "2026-12-28",
   "activeSourceIds": [
     "indiewire_movies",
@@ -21,10 +21,72 @@
       "ongoing": 12
     },
     "droppedThisRun": 0,
-    "newWorksThisRun": 1,
-    "resolvedCallsThisRun": 1
+    "newWorksThisRun": 0,
+    "resolvedCallsThisRun": 6
   },
   "resolved": {
+    "any|theadventuresofcliffboothbook|": {
+      "checkedAt": "2027-01-02",
+      "query": "The Adventures Of Cliff Booth' Book",
+      "hint": "any",
+      "found": false,
+      "mediaType": null,
+      "item": null,
+      "reason": "no-exact-tmdb-match"
+    },
+    "any|ahsokaseason2|": {
+      "checkedAt": "2027-01-02",
+      "query": "Ahsoka' Season 2",
+      "hint": "any",
+      "found": false,
+      "mediaType": null,
+      "item": null,
+      "reason": "no-exact-tmdb-match"
+    },
+    "any|lagradiva|": {
+      "checkedAt": "2027-01-02",
+      "query": "La Gradiva",
+      "hint": "any",
+      "found": true,
+      "mediaType": "movie",
+      "item": {
+        "tmdbId": 1154730,
+        "title": "行走之人",
+        "titleEn": "La Gradiva",
+        "originalLanguage": "fr",
+        "originCountry": [
+          "FR"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w500/pO9N85MQbYS1vZVoUIXC26e7duL.jpg",
+        "rating": 7.2,
+        "genre": [
+          "Drama"
+        ],
+        "summary": "一群法国高中生前往那不勒斯进行游学，探访庞贝古城遗迹和维苏威火山下石化的遗体。在那里，他们身不由己地堕入眩晕的深渊。一个接一个，他们被欲望与愤怒所裹挟，直至彻底臣服。",
+        "summaryEn": "Amid the ancient ruins of Pompeii, a group of French teenagers on a class trip to Naples grapple with anxiety and exhilaration ahead of their high school graduation.",
+        "releaseDate": "2026-10-21",
+        "year": "2026"
+      },
+      "reason": ""
+    },
+    "tv|davidboreanazsuccessfullyrebootsaclassiccrimeproceduralwiththerockfordfiles|": {
+      "checkedAt": "2027-01-02",
+      "query": "David Boreanaz Successfully Reboots a Classic Crime Procedural With 'The Rockford Files' |",
+      "hint": "tv",
+      "found": false,
+      "mediaType": null,
+      "item": null,
+      "reason": "no-exact-tmdb-match"
+    },
+    "movie|essaystheodyssey|2026": {
+      "checkedAt": "2027-01-02",
+      "query": "ESSAYS The Odyssey",
+      "hint": "movie",
+      "found": false,
+      "mediaType": null,
+      "item": null,
+      "reason": "no-exact-tmdb-match"
+    },
     "tv|baywatch|": {
       "checkedAt": "2026-12-31",
       "query": "Baywatch",
@@ -190,15 +252,6 @@
       },
       "reason": ""
     },
-    "tv|theotherbennetsisterchristmasspecial|": {
-      "checkedAt": "2026-12-26",
-      "query": "The Other Bennet Sister' Christmas Special",
-      "hint": "tv",
-      "found": false,
-      "mediaType": null,
-      "item": null,
-      "reason": "no-exact-tmdb-match"
-    },
     "tv|harrypotter|": {
       "checkedAt": "2026-12-26",
       "query": "Harry Potter",
@@ -253,33 +306,6 @@
         "year": "2026"
       },
       "reason": ""
-    },
-    "any|thewatcher|": {
-      "checkedAt": "2026-12-26",
-      "query": "The Watche r,",
-      "hint": "any",
-      "found": false,
-      "mediaType": null,
-      "item": null,
-      "reason": "no-exact-tmdb-match"
-    },
-    "any|bridgertonseason5teaser|": {
-      "checkedAt": "2026-12-26",
-      "query": "Bridgerton' Season 5 Teaser",
-      "hint": "any",
-      "found": false,
-      "mediaType": null,
-      "item": null,
-      "reason": "no-exact-tmdb-match"
-    },
-    "any|disneysoswald|": {
-      "checkedAt": "2026-12-26",
-      "query": "Disney's Oswald",
-      "hint": "any",
-      "found": false,
-      "mediaType": null,
-      "item": null,
-      "reason": "no-exact-tmdb-match"
     },
     "movie|artificial|": {
       "checkedAt": "2026-12-25",
@@ -336,15 +362,6 @@
         "year": "2026"
       },
       "reason": ""
-    },
-    "tv|imnotreadytosaygoodbyetotheotherbennetsisterafterchristmas|": {
-      "checkedAt": "2026-12-25",
-      "query": "I'm Not Ready To Say Goodbye to 'The Other Bennet Sister' After Christmas |",
-      "hint": "tv",
-      "found": false,
-      "mediaType": null,
-      "item": null,
-      "reason": "no-exact-tmdb-match"
     },
     "movie|coward|": {
       "checkedAt": "2026-12-25",
@@ -1508,6 +1525,64 @@
   },
   "works": [
     {
+      "tmdbId": 1154730,
+      "title": "行走之人",
+      "titleEn": "La Gradiva",
+      "originalLanguage": "fr",
+      "originCountry": [
+        "FR"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/pO9N85MQbYS1vZVoUIXC26e7duL.jpg",
+      "rating": 7.2,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "一群法国高中生前往那不勒斯进行游学，探访庞贝古城遗迹和维苏威火山下石化的遗体。在那里，他们身不由己地堕入眩晕的深渊。一个接一个，他们被欲望与愤怒所裹挟，直至彻底臣服。",
+      "summaryEn": "Amid the ancient ruins of Pompeii, a group of French teenagers on a class trip to Naples grapple with anxiety and exhilaration ahead of their high school graduation.",
+      "releaseDate": "2026-10-21",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1154730",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2027-01-02",
+      "rssSources": [
+        {
+          "sourceId": "theplaylist",
+          "sourceName": "The Playlist",
+          "quality": 7.5,
+          "kind": "review",
+          "articleTitle": "'La Gradiva' Review: Marine Atlan Captures The Cruelties & Possibilities Of Youth In A Remarkable Debut",
+          "url": "https://theplaylist.net/la-gradiva-review-marine-atlan-coming-of-age-20270101/",
+          "publishedAt": "2027-01-01T16:30:00.000Z",
+          "firstSeen": "2027-01-02"
+        },
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'La Gradiva' Review: Cannes Critics' Week Winner Is a Wholly Transporting Story of Youth",
+          "url": "https://www.indiewire.com/criticism/movies/la-gradiva-review-marine-atlan-1235195477/",
+          "publishedAt": "2026-12-17T20:45:00.000Z",
+          "firstSeen": "2026-12-23"
+        },
+        {
+          "sourceId": "mubi",
+          "sourceName": "MUBI Notebook",
+          "quality": 9,
+          "kind": "criticism",
+          "articleTitle": "Under the Volcano: Marine Atlan on \"La Gradiva\"",
+          "url": "https://mubi.com/en/notebook/posts/under-the-volcano-marine-atlan-on-la-gradiva",
+          "publishedAt": "2026-12-17T08:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 3,
+      "rssScore": 82.8,
+      "rssIndependent": 3,
+      "bucket": "nowPlaying"
+    },
+    {
       "tmdbId": 1421903,
       "title": "狼人魔咒",
       "titleEn": "Werwulf",
@@ -1527,7 +1602,7 @@
       "mediaType": "movie",
       "key": "movie:1421903",
       "firstSeen": "2026-12-24",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "theplaylist",
@@ -1561,7 +1636,7 @@
         }
       ],
       "rssMentions": 3,
-      "rssScore": 71,
+      "rssScore": 68.9,
       "rssIndependent": 3,
       "bucket": "nowPlaying"
     },
@@ -1586,7 +1661,7 @@
       "mediaType": "movie",
       "key": "movie:1492198",
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1610,7 +1685,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 68.6,
+      "rssScore": 66.1,
       "rssIndependent": 2,
       "bucket": "nowPlaying"
     },
@@ -1636,7 +1711,7 @@
       "mediaType": "movie",
       "key": "movie:1437981",
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1660,7 +1735,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 68.4,
+      "rssScore": 65.9,
       "rssIndependent": 2,
       "bucket": "nowPlaying"
     },
@@ -1684,7 +1759,7 @@
       "mediaType": "movie",
       "key": "movie:1372443",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -1708,7 +1783,7 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 63.7,
+      "rssScore": 61.9,
       "rssIndependent": 2,
       "bucket": "nowPlaying"
     },
@@ -1750,7 +1825,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 61.6,
+      "rssScore": 57.4,
       "rssIndependent": 1,
       "bucket": "premieresThisWeek",
       "oldSeries": false
@@ -1775,7 +1850,7 @@
       "mediaType": "movie",
       "key": "movie:1591675",
       "firstSeen": "2026-12-30",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "filmstage",
@@ -1789,56 +1864,8 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 61.3,
+      "rssScore": 57.4,
       "rssIndependent": 1,
-      "bucket": "nowPlaying"
-    },
-    {
-      "tmdbId": 1154730,
-      "title": "行走之人",
-      "titleEn": "La Gradiva",
-      "originalLanguage": "fr",
-      "originCountry": [
-        "FR"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/pO9N85MQbYS1vZVoUIXC26e7duL.jpg",
-      "rating": 7.2,
-      "genre": [
-        "Drama"
-      ],
-      "summary": "一群法国高中生前往那不勒斯进行游学，探访庞贝古城遗迹和维苏威火山下石化的遗体。在那里，他们身不由己地堕入眩晕的深渊。一个接一个，他们被欲望与愤怒所裹挟，直至彻底臣服。",
-      "summaryEn": "Amid the ancient ruins of Pompeii, a group of French teenagers on a class trip to Naples grapple with anxiety and exhilaration ahead of their high school graduation.",
-      "releaseDate": "2026-10-21",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1154730",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'La Gradiva' Review: Cannes Critics' Week Winner Is a Wholly Transporting Story of Youth",
-          "url": "https://www.indiewire.com/criticism/movies/la-gradiva-review-marine-atlan-1235195477/",
-          "publishedAt": "2026-12-17T20:45:00.000Z",
-          "firstSeen": "2026-12-23"
-        },
-        {
-          "sourceId": "mubi",
-          "sourceName": "MUBI Notebook",
-          "quality": 9,
-          "kind": "criticism",
-          "articleTitle": "Under the Volcano: Marine Atlan on \"La Gradiva\"",
-          "url": "https://mubi.com/en/notebook/posts/under-the-volcano-marine-atlan-on-la-gradiva",
-          "publishedAt": "2026-12-17T08:00:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 2,
-      "rssScore": 60.9,
-      "rssIndependent": 2,
       "bucket": "nowPlaying"
     },
     {
@@ -1886,9 +1913,89 @@
         }
       ],
       "rssMentions": 2,
-      "rssScore": 58.7,
+      "rssScore": 56.6,
       "rssIndependent": 2,
       "bucket": "upcoming"
+    },
+    {
+      "tmdbId": 1145110,
+      "title": "国王",
+      "titleEn": "किंग",
+      "originalLanguage": "hi",
+      "originCountry": [
+        "IN"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/uRJAI0Lu8Yj225e9OyodzrHK6jw.jpg",
+      "rating": 7.038,
+      "genre": [
+        "Action",
+        "Thriller"
+      ],
+      "summary": "导师和弟子踏上了危险的旅程，在压倒性的困难和无情的环境中，将他们的生存技能推到了极限。",
+      "summaryEn": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
+      "releaseDate": "2026-12-23",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1145110",
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2027-01-02",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_movies",
+          "sourceName": "IndieWire Movies",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'King' Review: Siddharth Anand Once Again Delivers on Nonstop Action-Slop",
+          "url": "https://www.indiewire.com/criticism/movies/siddharth-anand-king-review-nonstop-action-slop-1235239454/",
+          "publishedAt": "2026-12-25T21:23:10.000Z",
+          "firstSeen": "2026-12-26"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 54.8,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 224377,
+      "title": "哈利·波特",
+      "titleEn": "Harry Potter",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/dqPKf8Ox9YGaeDIo7M9CKDbpQ1L.jpg",
+      "rating": 7,
+      "genre": [],
+      "summary": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。成长过程中，他与朋友们共同面对接连而来的危险与挑战。",
+      "summaryEn": "There is nothing special about Harry Potter - at least that's what his Aunt Petunia always says. On his 11th birthday, a letter of admittance to Hogwarts School of Witchcraft and Wizardry opens up a hidden world for Harry: one of fun, friendship and magic. But",
+      "releaseDate": "2026-12-25",
+      "year": "2026",
+      "latestAirDate": "",
+      "nextAirDate": "2026-12-25",
+      "season": 1,
+      "episode": 1,
+      "mediaType": "tv",
+      "key": "tv:224377",
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2027-01-02",
+      "rssSources": [
+        {
+          "sourceId": "indiewire_shows",
+          "sourceName": "IndieWire Shows",
+          "quality": 10,
+          "kind": "review",
+          "articleTitle": "'Harry Potter' Review: HBO's Sluggish Adaptation Is the Content Makeover This Worn-Out Franchise Deserves",
+          "url": "https://www.indiewire.com/criticism/shows/harry-potter-review-hbo-series-d-rating-1235238722/",
+          "publishedAt": "2026-12-25T20:08:27.000Z",
+          "firstSeen": "2026-12-26"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 54.7,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
     },
     {
       "tmdbId": 321956,
@@ -1929,131 +2036,10 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 57.6,
+      "rssScore": 54.1,
       "rssIndependent": 1,
       "bucket": "premieresThisWeek",
       "oldSeries": false
-    },
-    {
-      "tmdbId": 1145110,
-      "title": "国王",
-      "titleEn": "किंग",
-      "originalLanguage": "hi",
-      "originCountry": [
-        "IN"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/uRJAI0Lu8Yj225e9OyodzrHK6jw.jpg",
-      "rating": 7.038,
-      "genre": [
-        "Action",
-        "Thriller"
-      ],
-      "summary": "导师和弟子踏上了危险的旅程，在压倒性的困难和无情的环境中，将他们的生存技能推到了极限。",
-      "summaryEn": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
-      "releaseDate": "2026-12-23",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1145110",
-      "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-31",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_movies",
-          "sourceName": "IndieWire Movies",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'King' Review: Siddharth Anand Once Again Delivers on Nonstop Action-Slop",
-          "url": "https://www.indiewire.com/criticism/movies/siddharth-anand-king-review-nonstop-action-slop-1235239454/",
-          "publishedAt": "2026-12-25T21:23:10.000Z",
-          "firstSeen": "2026-12-26"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 57.4,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
-    },
-    {
-      "tmdbId": 224377,
-      "title": "哈利·波特",
-      "titleEn": "Harry Potter",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/dqPKf8Ox9YGaeDIo7M9CKDbpQ1L.jpg",
-      "rating": 7,
-      "genre": [],
-      "summary": "少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。成长过程中，他与朋友们共同面对接连而来的危险与挑战。",
-      "summaryEn": "There is nothing special about Harry Potter - at least that's what his Aunt Petunia always says. On his 11th birthday, a letter of admittance to Hogwarts School of Witchcraft and Wizardry opens up a hidden world for Harry: one of fun, friendship and magic. But",
-      "releaseDate": "2026-12-25",
-      "year": "2026",
-      "latestAirDate": "",
-      "nextAirDate": "2026-12-25",
-      "season": 1,
-      "episode": 1,
-      "mediaType": "tv",
-      "key": "tv:224377",
-      "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-31",
-      "rssSources": [
-        {
-          "sourceId": "indiewire_shows",
-          "sourceName": "IndieWire Shows",
-          "quality": 10,
-          "kind": "review",
-          "articleTitle": "'Harry Potter' Review: HBO's Sluggish Adaptation Is the Content Makeover This Worn-Out Franchise Deserves",
-          "url": "https://www.indiewire.com/criticism/shows/harry-potter-review-hbo-series-d-rating-1235238722/",
-          "publishedAt": "2026-12-25T20:08:27.000Z",
-          "firstSeen": "2026-12-26"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 57.3,
-      "rssIndependent": 1,
-      "bucket": "ongoing",
-      "oldSeries": false
-    },
-    {
-      "tmdbId": 1440769,
-      "title": "养蜂人2",
-      "titleEn": "The Beekeeper 2",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US",
-        "GB"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/kjMXq11Ng4VoUthyPL6OJufRSra.jpg",
-      "rating": 0,
-      "genre": [
-        "Action",
-        "Crime",
-        "Thriller"
-      ],
-      "summary": "“养蜂人”秘密组织背弃初衷、企图夺取国家政府控制权，克莱被迫再度投身战局，迎战造就了自己的这一组织。",
-      "summaryEn": "Pulled back into the fight when the Beekeeper organization goes rogue and sets its sights on controlling the government, Clay must take on the very group that made him.",
-      "releaseDate": "2027-01-13",
-      "year": "2027",
-      "mediaType": "movie",
-      "key": "movie:1440769",
-      "firstSeen": "2026-12-30",
-      "lastSeen": "2026-12-31",
-      "rssSources": [
-        {
-          "sourceId": "theplaylist",
-          "sourceName": "The Playlist",
-          "quality": 7.5,
-          "kind": "trailer",
-          "articleTitle": "'Beekeeper 2' Featurette Introduces Us To The Other Beekeepers Jason Statham Will Face In Sequel Arriving January 15",
-          "url": "https://theplaylist.net/beekeeper-2-featurette-jason-statham-january-15-20261229/",
-          "publishedAt": "2026-12-29T19:15:40.000Z",
-          "firstSeen": "2026-12-30"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 53.8,
-      "rssIndependent": 1,
-      "bucket": "upcoming"
     },
     {
       "tmdbId": 1260649,
@@ -2078,7 +2064,7 @@
       "mediaType": "movie",
       "key": "movie:1260649",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2092,9 +2078,50 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 53.3,
+      "rssScore": 51.5,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1440769,
+      "title": "养蜂人2",
+      "titleEn": "The Beekeeper 2",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US",
+        "GB"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/kjMXq11Ng4VoUthyPL6OJufRSra.jpg",
+      "rating": 0,
+      "genre": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "summary": "“养蜂人”秘密组织背弃初衷、企图夺取国家政府控制权，克莱被迫再度投身战局，迎战造就了自己的这一组织。",
+      "summaryEn": "Pulled back into the fight when the Beekeeper organization goes rogue and sets its sights on controlling the government, Clay must take on the very group that made him.",
+      "releaseDate": "2027-01-13",
+      "year": "2027",
+      "mediaType": "movie",
+      "key": "movie:1440769",
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2027-01-02",
+      "rssSources": [
+        {
+          "sourceId": "theplaylist",
+          "sourceName": "The Playlist",
+          "quality": 7.5,
+          "kind": "trailer",
+          "articleTitle": "'Beekeeper 2' Featurette Introduces Us To The Other Beekeepers Jason Statham Will Face In Sequel Arriving January 15",
+          "url": "https://theplaylist.net/beekeeper-2-featurette-jason-statham-january-15-20261229/",
+          "publishedAt": "2026-12-29T19:15:40.000Z",
+          "firstSeen": "2026-12-30"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 49.9,
+      "rssIndependent": 1,
+      "bucket": "upcoming"
     },
     {
       "tmdbId": 940009,
@@ -2119,7 +2146,7 @@
       "mediaType": "movie",
       "key": "movie:940009",
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -2133,7 +2160,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 51.3,
+      "rssScore": 49.1,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2163,7 +2190,7 @@
       "mediaType": "tv",
       "key": "tv:296244",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2177,7 +2204,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 49.9,
+      "rssScore": 48.7,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2206,7 +2233,7 @@
       "mediaType": "tv",
       "key": "tv:283220",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2220,7 +2247,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 49.4,
+      "rssScore": 48.2,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2249,7 +2276,7 @@
       "mediaType": "tv",
       "key": "tv:289729",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2263,7 +2290,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 49.2,
+      "rssScore": 48.1,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2290,7 +2317,7 @@
       "mediaType": "movie",
       "key": "movie:1003596",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2304,127 +2331,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 48.3,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
-    },
-    {
-      "tmdbId": 343253,
-      "title": "TIMBERLAKE",
-      "titleEn": "TIMBERLAKE",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/w5BzmXAbe8sg4Acn2v4ieGvh6d1.jpg",
-      "rating": 6,
-      "genre": [
-        "Documentary"
-      ],
-      "summary": "享尽30年的斐然成就，也受尽大众无情的审视，贾斯汀·汀布莱克审视现在的生活，并回溯过去的种种风波、轰动全球的新闻，并正视从不放慢步伐的代价。",
-      "summaryEn": "After 30 years of unparalleled success and relentless scrutiny, Justin Timberlake looks at his life today and reckons with the drama, the headlines, and the cost of never slowing down.",
-      "releaseDate": "2026-12-10",
-      "year": "2026",
-      "latestAirDate": "2026-12-22",
-      "nextAirDate": "",
-      "season": 1,
-      "episode": 4,
-      "mediaType": "tv",
-      "key": "tv:343253",
-      "firstSeen": "2026-12-24",
-      "lastSeen": "2026-12-28",
-      "rssSources": [
-        {
-          "sourceId": "theplaylist",
-          "sourceName": "The Playlist",
-          "quality": 7.5,
-          "kind": "review",
-          "articleTitle": "'Timberlake' Review: Fisher Stevens' Deceptively Layered Portrait Of A Pop Superstar Turns Our Rush To Judgment Against Us",
-          "url": "https://theplaylist.net/timberlake-review-justin-timberlake-fisher-stevens-20261223/",
-          "publishedAt": "2026-12-23T18:34:52.000Z",
-          "firstSeen": "2026-12-24"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 47.2,
-      "rssIndependent": 1,
-      "bucket": "ongoing",
-      "oldSeries": false
-    },
-    {
-      "tmdbId": 1629064,
-      "title": "Campeón Gabacho",
-      "titleEn": "Campeón Gabacho",
-      "originalLanguage": "en",
-      "originCountry": [
-        "MX"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/tbkid3KdR77X3PADMHn7WHb2zAb.jpg",
-      "rating": 8.5,
-      "genre": [
-        "Drama",
-        "Romance"
-      ],
-      "summary": "Liborio, an endearing and mischievous young migrant whose only talent is taking punches. He crosses the Rio Grande to escape a harsh reality in Mexico, looking for a better life in the United States, and settles in a Latino barrio in New York City. Through his",
-      "summaryEn": "Liborio, an endearing and mischievous young migrant whose only talent is taking punches. He crosses the Rio Grande to escape a harsh reality in Mexico, looking for a better life in the United States, and settles in a Latino barrio in New York City. Through his",
-      "releaseDate": "2026-10-29",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1629064",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-25",
-      "rssSources": [
-        {
-          "sourceId": "filmstage",
-          "sourceName": "The Film Stage",
-          "quality": 9,
-          "kind": "trailer",
-          "articleTitle": "Campeón Gabacho Trailer: Jonás Cuarón's SXSW Winner Arrives This February",
-          "url": "https://thefilmstage.com/campeon-gabacho-trailer-jonas-cuarons-sxsw-winner-arrives-this-february/",
-          "publishedAt": "2026-12-21T21:09:34.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 46.6,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
-    },
-    {
-      "tmdbId": 1769248,
-      "title": "Cabaret Boys",
-      "titleEn": "Cabaret Boys",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/wdfc4uvXnmKZTcFeB57FKP9iCfC.jpg",
-      "rating": 0,
-      "genre": [
-        "Drama"
-      ],
-      "summary": "A fringe therapist takes the world by storm with a galaxy-brained new approach to self-help called the Jackman Method. Through immersive sessions, he transforms wayward young men into semi-employable outsider artists—all from the comfort of his posh home offic",
-      "summaryEn": "A fringe therapist takes the world by storm with a galaxy-brained new approach to self-help called the Jackman Method. Through immersive sessions, he transforms wayward young men into semi-employable outsider artists—all from the comfort of his posh home offic",
-      "releaseDate": "2026-10-16",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1769248",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
-      "rssSources": [
-        {
-          "sourceId": "filmstage",
-          "sourceName": "The Film Stage",
-          "quality": 9,
-          "kind": "trailer",
-          "articleTitle": "Trailer for Michael M. Bilandic's Cabaret Boys Embraces a Novel Therapy",
-          "url": "https://thefilmstage.com/trailer-for-michael-m-bilandics-cabaret-boys-embraces-a-novel-therapy/",
-          "publishedAt": "2026-12-21T19:30:07.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 46.6,
+      "rssScore": 47.4,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2449,7 +2356,7 @@
       "mediaType": "movie",
       "key": "movie:1473784",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2463,7 +2370,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46.5,
+      "rssScore": 45.8,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2488,7 +2395,7 @@
       "mediaType": "movie",
       "key": "movie:1532610",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2502,45 +2409,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46.5,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
-    },
-    {
-      "tmdbId": 1601118,
-      "title": "The LeMieurs",
-      "titleEn": "The LeMieurs",
-      "originalLanguage": "en",
-      "originCountry": [
-        "US"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/sLnen6bm8wiv6BLEbp0qz3KQdMj.jpg",
-      "rating": 10,
-      "genre": [
-        "Documentary"
-      ],
-      "summary": "Fearing regret and desperate to keep hold of their history, the five sons of a small-town Minnesota matriarch must reconcile her getting on in years. Meanwhile, for her three grandsons who own and operate a funeral home, death cannot be run from.",
-      "summaryEn": "Fearing regret and desperate to keep hold of their history, the five sons of a small-town Minnesota matriarch must reconcile her getting on in years. Meanwhile, for her three grandsons who own and operate a funeral home, death cannot be run from.",
-      "releaseDate": "2026-02-20",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1601118",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-24",
-      "rssSources": [
-        {
-          "sourceId": "filmstage",
-          "sourceName": "The Film Stage",
-          "quality": 9,
-          "kind": "trailer",
-          "articleTitle": "Exclusive Trailer for Slamdance Selection The LeMieurs, Arriving This February",
-          "url": "https://thefilmstage.com/exclusive-trailer-for-slamdance-selection-the-lemieurs-arriving-this-february/",
-          "publishedAt": "2026-12-21T16:31:52.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 46.5,
+      "rssScore": 45.8,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2564,7 +2433,7 @@
       "mediaType": "movie",
       "key": "movie:1176962",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2578,7 +2447,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46.1,
+      "rssScore": 45.6,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2604,7 +2473,7 @@
       "mediaType": "movie",
       "key": "movie:1736335",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "indiewire_movies",
@@ -2618,7 +2487,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46.1,
+      "rssScore": 45.6,
       "rssIndependent": 1,
       "bucket": "upcoming"
     },
@@ -2647,7 +2516,7 @@
       "mediaType": "tv",
       "key": "tv:270596",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2661,7 +2530,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 46,
+      "rssScore": 45.5,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2702,7 +2571,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 45.9,
+      "rssScore": 45.4,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2741,7 +2610,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 45.9,
+      "rssScore": 45.4,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -2780,9 +2649,167 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 45.9,
+      "rssScore": 45.4,
       "rssIndependent": 1,
       "bucket": "upcoming"
+    },
+    {
+      "tmdbId": 343253,
+      "title": "TIMBERLAKE",
+      "titleEn": "TIMBERLAKE",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/w5BzmXAbe8sg4Acn2v4ieGvh6d1.jpg",
+      "rating": 6,
+      "genre": [
+        "Documentary"
+      ],
+      "summary": "享尽30年的斐然成就，也受尽大众无情的审视，贾斯汀·汀布莱克审视现在的生活，并回溯过去的种种风波、轰动全球的新闻，并正视从不放慢步伐的代价。",
+      "summaryEn": "After 30 years of unparalleled success and relentless scrutiny, Justin Timberlake looks at his life today and reckons with the drama, the headlines, and the cost of never slowing down.",
+      "releaseDate": "2026-12-10",
+      "year": "2026",
+      "latestAirDate": "2026-12-22",
+      "nextAirDate": "",
+      "season": 1,
+      "episode": 4,
+      "mediaType": "tv",
+      "key": "tv:343253",
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-28",
+      "rssSources": [
+        {
+          "sourceId": "theplaylist",
+          "sourceName": "The Playlist",
+          "quality": 7.5,
+          "kind": "review",
+          "articleTitle": "'Timberlake' Review: Fisher Stevens' Deceptively Layered Portrait Of A Pop Superstar Turns Our Rush To Judgment Against Us",
+          "url": "https://theplaylist.net/timberlake-review-justin-timberlake-fisher-stevens-20261223/",
+          "publishedAt": "2026-12-23T18:34:52.000Z",
+          "firstSeen": "2026-12-24"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 45,
+      "rssIndependent": 1,
+      "bucket": "ongoing",
+      "oldSeries": false
+    },
+    {
+      "tmdbId": 1629064,
+      "title": "Campeón Gabacho",
+      "titleEn": "Campeón Gabacho",
+      "originalLanguage": "en",
+      "originCountry": [
+        "MX"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/tbkid3KdR77X3PADMHn7WHb2zAb.jpg",
+      "rating": 8.5,
+      "genre": [
+        "Drama",
+        "Romance"
+      ],
+      "summary": "Liborio, an endearing and mischievous young migrant whose only talent is taking punches. He crosses the Rio Grande to escape a harsh reality in Mexico, looking for a better life in the United States, and settles in a Latino barrio in New York City. Through his",
+      "summaryEn": "Liborio, an endearing and mischievous young migrant whose only talent is taking punches. He crosses the Rio Grande to escape a harsh reality in Mexico, looking for a better life in the United States, and settles in a Latino barrio in New York City. Through his",
+      "releaseDate": "2026-10-29",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1629064",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-25",
+      "rssSources": [
+        {
+          "sourceId": "filmstage",
+          "sourceName": "The Film Stage",
+          "quality": 9,
+          "kind": "trailer",
+          "articleTitle": "Campeón Gabacho Trailer: Jonás Cuarón's SXSW Winner Arrives This February",
+          "url": "https://thefilmstage.com/campeon-gabacho-trailer-jonas-cuarons-sxsw-winner-arrives-this-february/",
+          "publishedAt": "2026-12-21T21:09:34.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 44.9,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1769248,
+      "title": "Cabaret Boys",
+      "titleEn": "Cabaret Boys",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/wdfc4uvXnmKZTcFeB57FKP9iCfC.jpg",
+      "rating": 0,
+      "genre": [
+        "Drama"
+      ],
+      "summary": "A fringe therapist takes the world by storm with a galaxy-brained new approach to self-help called the Jackman Method. Through immersive sessions, he transforms wayward young men into semi-employable outsider artists—all from the comfort of his posh home offic",
+      "summaryEn": "A fringe therapist takes the world by storm with a galaxy-brained new approach to self-help called the Jackman Method. Through immersive sessions, he transforms wayward young men into semi-employable outsider artists—all from the comfort of his posh home offic",
+      "releaseDate": "2026-10-16",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1769248",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
+      "rssSources": [
+        {
+          "sourceId": "filmstage",
+          "sourceName": "The Film Stage",
+          "quality": 9,
+          "kind": "trailer",
+          "articleTitle": "Trailer for Michael M. Bilandic's Cabaret Boys Embraces a Novel Therapy",
+          "url": "https://thefilmstage.com/trailer-for-michael-m-bilandics-cabaret-boys-embraces-a-novel-therapy/",
+          "publishedAt": "2026-12-21T19:30:07.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 44.8,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
+      "tmdbId": 1601118,
+      "title": "The LeMieurs",
+      "titleEn": "The LeMieurs",
+      "originalLanguage": "en",
+      "originCountry": [
+        "US"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/sLnen6bm8wiv6BLEbp0qz3KQdMj.jpg",
+      "rating": 10,
+      "genre": [
+        "Documentary"
+      ],
+      "summary": "Fearing regret and desperate to keep hold of their history, the five sons of a small-town Minnesota matriarch must reconcile her getting on in years. Meanwhile, for her three grandsons who own and operate a funeral home, death cannot be run from.",
+      "summaryEn": "Fearing regret and desperate to keep hold of their history, the five sons of a small-town Minnesota matriarch must reconcile her getting on in years. Meanwhile, for her three grandsons who own and operate a funeral home, death cannot be run from.",
+      "releaseDate": "2026-02-20",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1601118",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
+      "rssSources": [
+        {
+          "sourceId": "filmstage",
+          "sourceName": "The Film Stage",
+          "quality": 9,
+          "kind": "trailer",
+          "articleTitle": "Exclusive Trailer for Slamdance Selection The LeMieurs, Arriving This February",
+          "url": "https://thefilmstage.com/exclusive-trailer-for-slamdance-selection-the-lemieurs-arriving-this-february/",
+          "publishedAt": "2026-12-21T16:31:52.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 44.7,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 288672,
@@ -2808,7 +2835,7 @@
       "mediaType": "tv",
       "key": "tv:288672",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2822,7 +2849,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 44.5,
+      "rssScore": 44.3,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2853,7 +2880,7 @@
       "mediaType": "tv",
       "key": "tv:244447",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2867,7 +2894,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.8,
+      "rssScore": 43.6,
       "rssIndependent": 1,
       "bucket": "ongoing"
     },
@@ -2895,7 +2922,7 @@
       "mediaType": "tv",
       "key": "tv:171802",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2909,7 +2936,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.6,
+      "rssScore": 43.5,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2938,7 +2965,7 @@
       "mediaType": "tv",
       "key": "tv:290826",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2952,7 +2979,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.4,
+      "rssScore": 43.3,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -2982,7 +3009,7 @@
       "mediaType": "tv",
       "key": "tv:308007",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "indiewire_shows",
@@ -2996,7 +3023,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.4,
+      "rssScore": 43.3,
       "rssIndependent": 1,
       "bucket": "ongoing",
       "oldSeries": false
@@ -3046,6 +3073,45 @@
       "oldSeries": false
     },
     {
+      "tmdbId": 1736478,
+      "title": "先祖，借过一下",
+      "titleEn": "Makikiraan po",
+      "originalLanguage": "tl",
+      "originCountry": [
+        "PH"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/hwNCYExtvwC3SAWVSAoCq9yGvXt.jpg",
+      "rating": 5,
+      "genre": [
+        "History",
+        "Drama"
+      ],
+      "summary": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
+      "summaryEn": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
+      "releaseDate": "2026-09-11",
+      "year": "2026",
+      "mediaType": "movie",
+      "key": "movie:1736478",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2027-01-02",
+      "rssSources": [
+        {
+          "sourceId": "mubi",
+          "sourceName": "MUBI Notebook",
+          "quality": 9,
+          "kind": "criticism",
+          "articleTitle": "In Praise of Imperfection: Lav Diaz on \"Let Us Through, Dear Ancestors\"",
+          "url": "https://mubi.com/en/notebook/posts/in-praise-of-imperfection-lav-diaz-on-let-us-through-dear-ancestors",
+          "publishedAt": "2026-12-10T08:00:00.000Z",
+          "firstSeen": "2026-12-23"
+        }
+      ],
+      "rssMentions": 1,
+      "rssScore": 41.5,
+      "rssIndependent": 1,
+      "bucket": "nowPlaying"
+    },
+    {
       "tmdbId": 307819,
       "title": "The Screener",
       "titleEn": "The Screener",
@@ -3085,7 +3151,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 43.1,
+      "rssScore": 41.2,
       "rssIndependent": 1,
       "bucket": "upcoming",
       "oldSeries": false
@@ -3126,48 +3192,9 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 42.9,
+      "rssScore": 41,
       "rssIndependent": 1,
       "bucket": "upcoming"
-    },
-    {
-      "tmdbId": 1736478,
-      "title": "先祖，借过一下",
-      "titleEn": "Makikiraan po",
-      "originalLanguage": "tl",
-      "originCountry": [
-        "PH"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/hwNCYExtvwC3SAWVSAoCq9yGvXt.jpg",
-      "rating": 5,
-      "genre": [
-        "History",
-        "Drama"
-      ],
-      "summary": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
-      "summaryEn": "1617, Las Islas Filipinas. The Spanish friar, Father Enciso, the encomendero of one of the islands, rules with unrelenting toughness and an insatiable libido to tame the savages.",
-      "releaseDate": "2026-09-11",
-      "year": "2026",
-      "mediaType": "movie",
-      "key": "movie:1736478",
-      "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
-      "rssSources": [
-        {
-          "sourceId": "mubi",
-          "sourceName": "MUBI Notebook",
-          "quality": 9,
-          "kind": "criticism",
-          "articleTitle": "In Praise of Imperfection: Lav Diaz on \"Let Us Through, Dear Ancestors\"",
-          "url": "https://mubi.com/en/notebook/posts/in-praise-of-imperfection-lav-diaz-on-let-us-through-dear-ancestors",
-          "publishedAt": "2026-12-10T08:00:00.000Z",
-          "firstSeen": "2026-12-23"
-        }
-      ],
-      "rssMentions": 1,
-      "rssScore": 42,
-      "rssIndependent": 1,
-      "bucket": "nowPlaying"
     },
     {
       "tmdbId": 1381071,
@@ -3191,7 +3218,7 @@
       "mediaType": "movie",
       "key": "movie:1381071",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -3205,7 +3232,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 41.5,
+      "rssScore": 41,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -3231,7 +3258,7 @@
       "mediaType": "movie",
       "key": "movie:1381273",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -3245,7 +3272,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 41.3,
+      "rssScore": 40.8,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     },
@@ -3270,7 +3297,7 @@
       "mediaType": "movie",
       "key": "movie:1370191",
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "rssSources": [
         {
           "sourceId": "mubi",
@@ -3284,7 +3311,7 @@
         }
       ],
       "rssMentions": 1,
-      "rssScore": 40.5,
+      "rssScore": 40.2,
       "rssIndependent": 1,
       "bucket": "nowPlaying"
     }
