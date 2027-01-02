@@ -1,6 +1,6 @@
 {
- "updated": "2027-01-02T15:38:28Z",
- "today": "2027-01-02",
+ "updated": "2027-01-02T16:08:16Z",
+ "today": "2027-01-03",
  "scopeNote": {
   "zh": "只收录已核实官方来源的电影节；尚未公布排片会明确标注状态，而不是留空。",
   "en": "Only festivals with verified official sources. Unannounced schedules are labelled, never left blank."
@@ -170,7 +170,7 @@
    ],
    "fetchedAt": "2027-01-02T12:37:50Z",
    "lastVerifiedAt": "2027-01-02T12:37:50Z",
-   "dataAgeMinutes": 181,
+   "dataAgeMinutes": 210,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -256,7 +256,7 @@
    ],
    "fetchedAt": "2026-11-25T10:24:06Z",
    "lastVerifiedAt": "2026-11-25T10:24:06Z",
-   "dataAgeMinutes": 55034,
+   "dataAgeMinutes": 55064,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -459,7 +459,7 @@
    ],
    "fetchedAt": "2027-01-02T13:37:56Z",
    "lastVerifiedAt": "2027-01-02T13:37:56Z",
-   "dataAgeMinutes": 121,
+   "dataAgeMinutes": 150,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -519,64 +519,63 @@
     "guestVisits": 8
    },
    "today": {
-    "date": "2027-01-02",
+    "date": "2027-01-03",
     "screenings": 3,
     "events": 0,
     "entries": 3,
     "venues": 1,
-    "guestVisits": 0,
+    "guestVisits": 1,
     "items": [
      {
-      "id": "hkiff-cinefan-2026-20270102-202701021430",
+      "id": "hkiff-cinefan-2026-20270103-202701031430",
       "kind": "SCREENING",
       "time": "14:30",
-      "title": "Barren Lives",
+      "title": "The Guns",
       "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
       "section": "The Fiery Visions of Brazilian Cinema Novo",
       "grade": null,
       "subtitle": null,
       "qa": false,
       "ticketStatus": null,
-      "poster": "https://image.tmdb.org/t/p/w342/bBb4GiCZul2W6hhV8sbbnBnlhuE.jpg",
       "ticketUrl": "https://www.urbtix.hk/event-detail/16010/",
-      "eventUrl": "https://cinefan.hkiff.org.hk/movie/barren-lives-27",
-      "officialUrl": "https://cinefan.hkiff.org.hk/movie/barren-lives-27"
+      "eventUrl": "https://cinefan.hkiff.org.hk/movie/the-guns-27",
+      "officialUrl": "https://cinefan.hkiff.org.hk/movie/the-guns-27"
      },
      {
-      "id": "hkiff-cinefan-2026-20270102-202701021645",
+      "id": "hkiff-cinefan-2026-20270103-202701031630",
       "kind": "SCREENING",
-      "time": "16:45",
-      "title": "Black God, White Devil",
+      "time": "16:30",
+      "title": "São Paulo, Incorporated",
       "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
       "section": "The Fiery Visions of Brazilian Cinema Novo",
       "grade": null,
       "subtitle": null,
-      "qa": false,
+      "qa": true,
       "ticketStatus": null,
-      "poster": "https://image.tmdb.org/t/p/w342/keNDV8nbgVLiCUyzObisEDxdAI4.jpg",
+      "poster": "https://image.tmdb.org/t/p/w342/4ENjtOZc1wGuPDSKVgOLhAyb7gN.jpg",
       "ticketUrl": "https://www.urbtix.hk/event-detail/16010/",
-      "eventUrl": "https://cinefan.hkiff.org.hk/movie/black-god-white-devil-27",
-      "officialUrl": "https://cinefan.hkiff.org.hk/movie/black-god-white-devil-27"
+      "eventUrl": "https://cinefan.hkiff.org.hk/movie/sao-paulo-incorporated-27",
+      "officialUrl": "https://cinefan.hkiff.org.hk/movie/sao-paulo-incorporated-27"
      },
      {
-      "id": "hkiff-cinefan-2026-20270102-202701021930",
+      "id": "hkiff-cinefan-2026-20270103-202701031930",
       "kind": "SCREENING",
       "time": "19:30",
-      "title": "Jabberwocky",
+      "title": "Time Bandits",
       "venueName": "Hong Kong Arts Centre Louis Koo Cinema",
-      "section": "Restored Classics",
+      "section": "Back to the Screen",
       "grade": null,
       "subtitle": null,
       "qa": false,
       "ticketStatus": null,
-      "poster": "https://image.tmdb.org/t/p/w342/kprcqmFxWPU45L1ZnMXO5yPPMVA.jpg",
+      "poster": "https://image.tmdb.org/t/p/w342/4VZtpwdhHQSa4LUkvujyGAHb1hG.jpg",
       "ticketUrl": "https://www.urbtix.hk/event-detail/16010/",
-      "eventUrl": "https://cinefan.hkiff.org.hk/movie/jabberwocky-27",
-      "officialUrl": "https://cinefan.hkiff.org.hk/movie/jabberwocky-27"
+      "eventUrl": "https://cinefan.hkiff.org.hk/movie/time-bandits-27",
+      "officialUrl": "https://cinefan.hkiff.org.hk/movie/time-bandits-27"
      }
     ]
    },
-   "nextScreeningDate": "2027-01-03",
+   "nextScreeningDate": "2027-01-09",
    "sources": [
     {
      "kind": "SCHEDULE",
@@ -765,7 +764,7 @@
    ],
    "fetchedAt": "2027-01-02T15:07:55Z",
    "lastVerifiedAt": "2027-01-02T15:07:55Z",
-   "dataAgeMinutes": 31,
+   "dataAgeMinutes": 60,
    "changes7d": 88,
    "dataSource": "official"
   },
@@ -935,7 +934,7 @@
    ],
    "fetchedAt": "2026-12-16T07:58:45.534Z",
    "lastVerifiedAt": "2026-12-16T07:58:45.534Z",
-   "dataAgeMinutes": 24940,
+   "dataAgeMinutes": 24970,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1033,7 +1032,7 @@
    ],
    "fetchedAt": "2026-12-18T23:34:20Z",
    "lastVerifiedAt": "2026-12-18T23:34:20Z",
-   "dataAgeMinutes": 21124,
+   "dataAgeMinutes": 21154,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1123,7 +1122,7 @@
    ],
    "fetchedAt": "2027-01-02T15:38:27Z",
    "lastVerifiedAt": "2027-01-02T15:38:27Z",
-   "dataAgeMinutes": 0,
+   "dataAgeMinutes": 30,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1181,7 +1180,7 @@
     "guestVisits": 0
    },
    "today": {
-    "date": "2027-01-02",
+    "date": "2027-01-03",
     "screenings": 0,
     "events": 0,
     "entries": 0,
@@ -1218,7 +1217,7 @@
    ],
    "fetchedAt": "2027-01-02T11:08:13Z",
    "lastVerifiedAt": "2027-01-02T11:08:13Z",
-   "dataAgeMinutes": 270,
+   "dataAgeMinutes": 300,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1312,7 +1311,7 @@
    ],
    "fetchedAt": "2027-01-02T11:38:11Z",
    "lastVerifiedAt": "2027-01-02T11:38:11Z",
-   "dataAgeMinutes": 240,
+   "dataAgeMinutes": 270,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1406,7 +1405,7 @@
    ],
    "fetchedAt": "2027-01-02T14:08:22Z",
    "lastVerifiedAt": "2027-01-02T14:08:22Z",
-   "dataAgeMinutes": 90,
+   "dataAgeMinutes": 120,
    "changes7d": 0,
    "dataSource": "official"
   },
@@ -1492,7 +1491,7 @@
    ],
    "fetchedAt": "2027-01-02T15:08:21Z",
    "lastVerifiedAt": "2027-01-02T15:08:21Z",
-   "dataAgeMinutes": 30,
+   "dataAgeMinutes": 60,
    "changes7d": 1,
    "dataSource": "official"
   }
