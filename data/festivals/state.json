@@ -35,11 +35,11 @@
     "films": 260,
     "screenings": 261
    },
-   "failCount": 713,
+   "failCount": 714,
    "lastError": "schedule covers only 5/11 days",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2027-01-02T03:37:48Z"
+   "lastAttemptAt": "2027-01-02T04:07:54Z"
   },
   "bfi-2026": {
    "lastFetchedAt": "2027-01-02T00:37:55Z",
@@ -96,11 +96,11 @@
     "films": 347,
     "screenings": 350
    },
-   "failCount": 670,
+   "failCount": 671,
    "lastError": "schedule covers only 0/11 days | regression: entries 0 vs previous 350 (<50%)",
    "changesLastRun": 132,
    "collapsed": 0,
-   "lastAttemptAt": "2027-01-02T03:37:48Z"
+   "lastAttemptAt": "2027-01-02T04:07:54Z"
   },
   "iffr-2026": {
    "lastFetchedAt": "2027-01-02T03:15:21Z",
@@ -137,11 +137,11 @@
     "films": 150,
     "screenings": 0
    },
-   "failCount": 658,
+   "failCount": 659,
    "lastError": "cannes selection yielded 0 films (warnings: selection fetch failed: HTTP 403)",
    "changesLastRun": 0,
    "collapsed": 0,
-   "lastAttemptAt": "2027-01-02T03:37:48Z"
+   "lastAttemptAt": "2027-01-02T04:07:54Z"
   },
   "siff-2026": {
    "lastFetchedAt": "2027-01-01T22:38:08Z",
@@ -224,5 +224,5 @@
    "collapsed": 0
   }
  },
- "updated": "2027-01-02T03:38:05Z"
+ "updated": "2027-01-02T04:08:19Z"
 }
