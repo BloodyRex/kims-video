@@ -1,82 +1,82 @@
 {
- "at": "2027-01-02T07:08:10Z",
+ "at": "2027-01-02T07:41:10Z",
  "proxy": false,
  "force": false,
  "editions": [
   {
    "slug": "biff-2026",
    "due": false,
-   "reason": "age 60min < 360min",
+   "reason": "age 93min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (publish-only)"
   },
   {
    "slug": "idfa-2026",
    "due": true,
-   "reason": "age 54524min ≥ 360min",
+   "reason": "age 54557min ≥ 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (publish-only)"
   },
   {
    "slug": "bfi-2026",
    "due": false,
-   "reason": "age 0min < 360min",
+   "reason": "age 33min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (publish-only)"
   },
   {
    "slug": "hkiff-cinefan-2026",
    "due": false,
-   "reason": "age 300min < 360min",
+   "reason": "age 333min < 360min",
    "status": "SCREENING_LIVE",
    "action": "skipped (publish-only)"
   },
   {
    "slug": "venice-2026",
    "due": true,
-   "reason": "age 24429min ≥ 360min",
+   "reason": "age 24462min ≥ 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (publish-only)"
   },
   {
    "slug": "cannes-2026",
    "due": true,
-   "reason": "age 20614min ≥ 180min",
+   "reason": "age 20647min ≥ 180min",
    "status": "PROGRAM_RELEASED",
    "action": "skipped (publish-only)"
   },
   {
    "slug": "iffr-2026",
    "due": true,
-   "reason": "age 233min ≥ 180min",
+   "reason": "age 266min ≥ 180min",
    "status": "PROGRAM_RELEASED",
    "action": "skipped (publish-only)"
   },
   {
    "slug": "siff-2026",
    "due": false,
-   "reason": "age 143min < 360min",
+   "reason": "age 176min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (publish-only)"
   },
   {
    "slug": "jcc-2026",
    "due": false,
-   "reason": "age 120min < 360min",
+   "reason": "age 153min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (publish-only)"
   },
   {
    "slug": "lesarcs-2026",
    "due": false,
-   "reason": "age 330min < 360min",
+   "reason": "age 3min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (publish-only)"
   },
   {
    "slug": "wfft-2026",
    "due": false,
-   "reason": "age 300min < 360min",
+   "reason": "age 333min < 360min",
    "status": "SCHEDULE_LIVE",
    "action": "skipped (publish-only)"
   }
